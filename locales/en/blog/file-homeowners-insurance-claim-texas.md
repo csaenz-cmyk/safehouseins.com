@@ -9,6 +9,7 @@ updated: pending
 author: editorial
 seo_title: How to File a Homeowners Insurance Claim in Texas
 seo_description: Step-by-step Texas homeowners claim guidance, including documentation, policy deadlines, insurer response rules, deductibles and depreciation.
+image_alt: Texas homeowner photographing storm damage to a house from a safe distance before filing an insurance claim.
 status: published
 related: does-homeowners-insurance-cover-roof-damage-texas, how-home-insurance-deductibles-work-texas, replacement-cost-vs-actual-cash-value-texas-home-insurance
 cta: claims

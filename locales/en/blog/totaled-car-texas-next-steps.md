@@ -9,6 +9,7 @@ updated: pending
 author: editorial
 seo_title: My Car Was Totaled in Texas: What Happens Next?
 seo_description: Learn how Texas total-loss claims are valued, what happens with a car loan, whether you can keep the car and what salvage titles mean afterward.
+image_alt: Damaged passenger vehicle parked safely at a Texas auto repair facility while an assessor reviews records.
 status: published
 related: salvage-rebuilt-title-insurance-texas, what-does-car-insurance-cover-texas, liability-vs-full-coverage-car-insurance
 guides: collision-and-comprehensive, roadside-and-rental

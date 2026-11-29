@@ -888,14 +888,16 @@ def post_page(p):
         # A product the quote form does not offer: talk to an agent.
         primary = '<a class="btn pri" href="%scontact.html">%s</a>' % (up, say(p, 'cta.contact'))
     elif p['cta'] == 'claims':
-        # Reporting a loss is not a quote: the page that finds the insurer's claims line.
-        primary = '<a class="btn pri" href="%sclaims/">%s</a>' % (up, say(p, 'cta.claim'))
+        # Reporting a loss is not a quote: the page that finds the insurer's
+        # claims contact. The box says so too (blog.cta.claims.*).
+        primary = '<a class="btn pri" href="%sclaims/">%s</a>' % (up, say(p, 'cta.claims.button'))
     else:
         primary = ('<a class="btn pri" href="%squote.html%s">%s</a>'
                    % (up, ('?type=' + qtype) if qtype else '', say(p, 'cta.quote')))
     out += ('<section class="cta"%s aria-labelledby="ctah"><h2 id="ctah">%s</h2><p>%s</p><div class="row">'
             '%s<a class="btn sec" href="tel:%s">%s</a></div></section>\n'
-            % ((' data-cta="%s"' % p['cta']) if p['cta'] else '', say(p, 'cta.h2'), say(p, 'cta.p'),
+            % ((' data-cta="%s"' % p['cta']) if p['cta'] else '',
+               say(p, 'cta.claims.h2' if p['cta'] == 'claims' else 'cta.h2'), say(p, 'cta.p'),
                primary, nap.CALL_E164, say(p, 'cta.call', call=nap.CALL)))
     out += ('<p class="back"><a href="%sblog/"><span aria-hidden="true">&larr;</span> %s</a></p>\n'
             % (up, t('blog.post.back')))

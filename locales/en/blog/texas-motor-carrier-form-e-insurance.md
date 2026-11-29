@@ -9,6 +9,7 @@ updated: pending
 author: editorial
 seo_title: Texas Motor Carrier Insurance: USDOT, TxDMV and Form E
 seo_description: Understand Texas motor carrier authority, the difference between USDOT and TxDMV registration, Form E filings and how insurance requirements vary.
+image_alt: Commercial freight truck and trailer parked safely at a Texas logistics yard in daylight.
 status: published
 related: hired-non-owned-auto-business-insurance
 sources:

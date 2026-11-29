@@ -4,6 +4,7 @@ title: ¿Su seguro de auto cubre el remolque o la quinta rueda que lleva en Texa
 description: La responsabilidad civil de su troca y los daños al remolque son cuestiones distintas. Revise ambas antes de salir de viaje.
 seo_title: ¿El seguro de auto cubre un remolque o quinta rueda en Texas?
 seo_description: Conozca cuándo el seguro de la camioneta puede ofrecer responsabilidad al remolcar y por qué los daños a su travel trailer deben revisarse por separado.
+image_alt: Camioneta pickup remolcando una quinta rueda por una carretera soleada de Texas.
 sources:
   - Texas Department of Insurance — El seguro para vehículos recreacionales: Conozca su cobertura | https://www.tdi.texas.gov/tips/spanish/rv-insurance-coverage-sp.html
   - Texas Department of Insurance — Guía del seguro de auto | https://www.tdi.texas.gov/pubs/consumer/cb020s.html

@@ -9,6 +9,7 @@ updated: pending
 author: editorial
 seo_title: Does Texas Auto Insurance Cover a Towed Travel Trailer?
 seo_description: Find out when a Texas auto policy may provide liability while towing a travel trailer or fifth wheel and why trailer damage needs separate review.
+image_alt: Pickup truck towing a fifth-wheel travel trailer on a sunny Texas highway with open landscape.
 status: published
 related: rv-motorhome-insurance-texas, liability-vs-full-coverage-car-insurance, what-does-car-insurance-cover-texas
 guides: collision-and-comprehensive

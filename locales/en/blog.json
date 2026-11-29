@@ -47,7 +47,10 @@
     "quote": "Get a Quote",
     "call": "Call {call}",
     "contact": "Talk to an Agent",
-    "claim": "Report a Claim"
+    "claims": {
+      "h2": "Need to File a Homeowners Insurance Claim?",
+      "button": "Find Your Insurer's Claims Contact"
+    }
   },
   "ui": {
     "breadcrumb": "Breadcrumb",
@@ -107,7 +110,10 @@
       "quote": "Get a Quote",
       "call": "Call {call}",
       "contact": "Talk to an Agent",
-      "claim": "Report a Claim"
+      "claims": {
+        "h2": "Need to File a Homeowners Insurance Claim?",
+        "button": "Find Your Insurer's Claims Contact"
+      }
     },
     "guides": {
       "how-car-insurance-is-calculated": {

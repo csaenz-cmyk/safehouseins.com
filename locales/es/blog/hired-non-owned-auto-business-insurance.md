@@ -4,6 +4,7 @@ title: Seguro para autos rentados y no propios: ¿cuándo lo necesita su negocio
 description: Si empleados hacen mandados del negocio en su propio carro o la empresa renta vehículos, revise los riesgos de responsabilidad civil.
 seo_title: Seguro para autos rentados y no propios (HNOA)
 seo_description: Sepa cuándo conviene evaluar HNOA si su negocio renta vehículos o sus empleados utilizan autos personales para actividades de trabajo.
+image_alt: Empleado de una empresa revisando un contrato de renta de automóvil junto a un vehículo estacionado.
 sources:
   - TDI — Commercial auto biennial report (PDF en inglés) | https://tdi.texas.gov/reports/documents/commercial-auto-biennial-report-2024.pdf
   - TDI — Filings Made Easy guide, clasificación HNOA (PDF en inglés) | https://tdi.texas.gov/pubs/pc/fmeguide.pdf

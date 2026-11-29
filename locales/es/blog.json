@@ -47,7 +47,10 @@
     "quote": "Cotiza ahora",
     "call": "Llama al {call}",
     "contact": "Habla con un agente",
-    "claim": "Reporta un reclamo"
+    "claims": {
+      "h2": "¿Necesitas presentar un reclamo de seguro de vivienda?",
+      "button": "Encuentra el contacto de reclamos de tu aseguradora"
+    }
   },
   "ui": {
     "breadcrumb": "Ruta de navegación",
@@ -107,7 +110,10 @@
       "quote": "Solicite una cotización",
       "call": "Llame al {call}",
       "contact": "Hable con un agente",
-      "claim": "Reporte un reclamo"
+      "claims": {
+        "h2": "¿Necesita presentar un reclamo de seguro de vivienda?",
+        "button": "Encuentre el contacto de reclamos de su aseguradora"
+      }
     },
     "guides": {
       "how-car-insurance-is-calculated": {

@@ -4,6 +4,7 @@ title: Cómo presentar una reclamación de seguro de casa en Texas: pasos y plaz
 description: Después de daños en casa, primero seguridad y documentación. Distinga plazos de su póliza y tiempos legales de la compañía.
 seo_title: Cómo presentar una reclamación de seguro de casa en Texas
 seo_description: Pasos y plazos en Texas para reportar daños, conservar pruebas, revisar deducibles y entender las obligaciones de respuesta de la aseguradora.
+image_alt: Propietario de una casa en Texas fotografiando daños de tormenta desde un lugar seguro antes de reportar la reclamación.
 sources:
   - Legislatura de Texas — Insurance Code, capítulo 542, §§542.055–542.057 (en inglés) | https://tcss.legis.texas.gov/resources/IN/htm/IN.542.htm
   - TDI — Declaración de Derechos del Consumidor de 2026 para seguro de hogar, propiedad residencial e inquilinos (PDF) | https://tdi.texas.gov/commissioner/documents/bill-of-rights-home-sp.pdf

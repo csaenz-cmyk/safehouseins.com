@@ -4,6 +4,7 @@ title: ¿Se puede asegurar un auto con título de salvamento o reconstruido en T
 description: Un título salvage y uno rebuilt no son iguales. Revise las consecuencias para registro, manejo y contratación de seguro.
 seo_title: ¿Se puede asegurar un auto salvage o rebuilt en Texas?
 seo_description: Conozca las diferencias entre títulos de salvamento y reconstruidos en Texas, los requisitos para circular y las opciones que podría evaluar una aseguradora.
+image_alt: Vehículo usado reparado que recibe una inspección cuidadosa en un taller automotriz independiente de Texas.
 sources:
   - Texas Department of Motor Vehicles — Rebuilt vehicles (en inglés) | https://www.txdmv.gov/motorists/buying-or-selling-a-vehicle/title-check-look-before-you-buy/rebuilt
   - TxDMV — Manual de vehículos salvage/no reparables (PDF en inglés) | https://www.txdmv.gov/sites/default/files/body-files/Salvage_Nonrepairable_Manual.pdf

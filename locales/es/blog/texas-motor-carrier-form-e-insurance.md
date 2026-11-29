@@ -4,6 +4,7 @@ title: Seguro para transportistas en Texas: requisitos de USDOT, TxDMV y Form E
 description: Contratar la póliza comercial es solo parte del proceso. Entienda la autoridad de transporte y la presentación de Form E.
 seo_title: Transportistas en Texas: USDOT, TxDMV y Form E
 seo_description: Conozca las diferencias entre USDOT, registro de transportista en TxDMV y presentación electrónica de Form E, además de los requisitos que varían por operación.
+image_alt: Camión comercial de carga y remolque estacionados de forma segura en un patio logístico de Texas.
 sources:
   - TxDMV — Becoming a Texas motor carrier (en inglés) | https://www.txdmv.gov/motor-carriers/how-to-be-a-motor-carrier
   - TxDMV — TxDMV number and insurance requirements (en inglés) | https://www.txdmv.gov/motor-carriers/txdmv-number

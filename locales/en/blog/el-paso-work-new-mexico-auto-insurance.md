@@ -9,12 +9,13 @@ updated: pending
 author: editorial
 seo_title: Live in El Paso, Work in New Mexico? Car Insurance Rules
 seo_description: If you live in El Paso and commute to New Mexico, learn how residence, garaging, registration and vehicle use affect your car insurance.
+image_alt: A commuter vehicle on a Southwest roadway between El Paso, Texas, and southern New Mexico in natural daylight.
 status: published
-related: moving-to-new-mexico-car-insurance-guide, new-mexico-minimum-car-insurance-requirements
+related: moving-to-new-mexico-car-insurance-guide, new-mexico-minimum-car-insurance-requirements, motorcycle-insurance-requirements-new-mexico
 guides: texas-car-insurance-requirements, new-mexico-car-insurance-requirements
 sources:
   - Texas Department of Insurance — Auto insurance guide | https://www.tdi.texas.gov/pubs/consumer/cb020.html
-  - New Mexico Office of Superintendent of Insurance — Auto insurance | https://osi.state.nm.us/en/consumer-assistance/insurance-types/auto/
+  - New Mexico Office of Superintendent of Insurance — Auto insurance | https://www.osi.state.nm.us/en/consumer-assistance/insurance-types/auto/
   - New Mexico MVD — Insurance requirements | https://www.mvd.newmexico.gov/vehicles/insurance/
 ---
 **Working in New Mexico does not, by itself, mean an El Paso resident must replace a Texas auto policy with a New Mexico policy.** The important facts include where you actually live, where the vehicle is registered and principally kept, and how it is used. The legal requirements for driving in each state and the insurer's underwriting rules are separate questions.

@@ -9,6 +9,7 @@ updated: pending
 author: editorial
 seo_title: Can You Insure a Salvage or Rebuilt Title Car in Texas?
 seo_description: Learn the difference between salvage and rebuilt titles in Texas, when a vehicle can return to the road and what insurers may require.
+image_alt: A repaired used vehicle being inspected carefully at an independent Texas automotive workshop.
 status: published
 related: totaled-car-texas-next-steps, liability-vs-full-coverage-car-insurance, compare-car-insurance-quotes-el-paso-texas
 guides: collision-and-comprehensive, compare-car-insurance-quotes

@@ -146,7 +146,7 @@ function check(ok, what) { console.log((ok ? 'ok    ' : 'FAIL  ') + what); if (!
         check(/\/contact(\.html)?$/.test(pri) && noQuote && back, tag + ': Talk to an Agent (contact page), the phone, no quote form');
         routes.contact = routes.contact || url;
       } else if (route === 'claims') {
-        check(/\/claims\/$/.test(pri) && noQuote && back, tag + ': Report a Claim (claims page), the phone, no quote form');
+        check(/\/claims\/$/.test(pri) && noQuote && back, tag + ': the claims contact button (claims page), the phone, no quote form');
         routes.claims = routes.claims || url;
       } else {
         check(!noQuote && (await p.locator('.back a').count()) === 1, tag + ': Get a Quote and Back to the Blog');

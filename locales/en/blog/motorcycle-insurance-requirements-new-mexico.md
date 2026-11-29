@@ -9,7 +9,8 @@ updated: pending
 author: editorial
 seo_title: Motorcycle Insurance Requirements in New Mexico
 seo_description: Understand New Mexico motorcycle liability minimums, registration and IIDB verification, plus optional coverages and what riders should check.
-status: draft
+image_alt: Motorcycle parked safely in the New Mexico desert near a paved road with mountain scenery.
+status: published
 related: new-mexico-minimum-car-insurance-requirements, uninsured-motorist-coverage-required-new-mexico, el-paso-work-new-mexico-auto-insurance
 guides: new-mexico-car-insurance-requirements, uninsured-motorist-coverage
 sources:
@@ -74,6 +75,6 @@ If the rider instead moves to Texas and begins keeping the motorcycle there, the
 
 ## Compare New Mexico Motorcycle Insurance Options
 
-Safe House Insurance works with motorcycle insurance options for New Mexico. Share your motorcycle, garaging location and desired coverage so available quotes can be reviewed. Each insurer decides eligibility, policy issuance and claim outcomes; no price or approval is guaranteed.
+Safe House Insurance works with motorcycle insurance options for New Mexico. Share your motorcycle, garaging location and desired coverage so available quotes can be reviewed. Each insurer decides eligibility, policy issuance and claim outcomes. Insurance rates vary, and policy approval depends on each insurer's underwriting requirements.
 
 *Educational information only. Financial-responsibility rules, registration status, optional coverage and policy requirements should be verified for the specific motorcycle.*
