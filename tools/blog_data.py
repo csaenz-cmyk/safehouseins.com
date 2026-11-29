@@ -71,9 +71,12 @@ LOCALES = os.path.join(ROOT, 'locales')
 CATEGORIES = {
     'auto':       {'quote': 'car'},
     'home':       {'quote': 'home'},
+    'renters':    {'quote': 'renters'},
+    # Commercial auto: work trucks and fleets, the form's "commercial" type.
     'commercial': {'quote': 'commercial'},
     'motorcycle': {'quote': 'moto'},
-    'rv':         {'quote': None},
+    # The quote form has no RV option: RV articles send the reader to an agent.
+    'rv':         {'quote': None, 'cta': 'contact'},
     'guides':     {'quote': None},
 }
 
@@ -81,7 +84,14 @@ REQUIRED = ('id', 'title', 'description', 'category', 'published', 'author', 'st
 # What a translation may set. Anything else comes from the English file.
 LANGUAGE_FIELDS = {'title', 'description', 'seo_title', 'seo_description', 'image_alt',
                    'sources', 'updated', 'status', 'register'}
-KNOWN = set(REQUIRED) | LANGUAGE_FIELDS | {'image', 'featured', 'related', 'guides', 'state'}
+KNOWN = set(REQUIRED) | LANGUAGE_FIELDS | {'image', 'featured', 'related', 'guides', 'state', 'cta'}
+# Where an article's button goes when the quote form is not the right place:
+# `contact` — the contact page, for a product the form does not quote (RV,
+# hired and non-owned auto); `claims` — the claims page, for an article about
+# reporting a loss, which is not a request for a quote. Set per category in
+# CATEGORIES or per article (`cta:` in the English file); otherwise the
+# button opens the quote form for the category's product.
+CTAS = ('contact', 'claims')
 STATUSES = ('published', 'draft', 'sample')
 
 # The state an article is about, for the blog's state filter and the label on
@@ -261,6 +271,7 @@ def posts():
             'updated': _date(meta.get('updated') or meta['published'], 'updated', where),
             'author': meta['author'], 'status': meta['status'],
             'state': meta.get('state') or None,
+            'cta': meta.get('cta') or CATEGORIES.get(meta['category'], {}).get('cta'),
             'featured': str(meta.get('featured', '')).lower() in ('yes', 'true', '1'),
             'related': _list(meta.get('related', [])),
             'guides': _list(meta.get('guides', [])),
@@ -270,6 +281,8 @@ def posts():
         for g in p['guides']:
             if not os.path.isfile(os.path.join(ROOT, 'learn', g, 'index.html')):
                 raise BlogError('%s: guide "%s" is not one of the guides under /learn/' % (where, g))
+        if p['cta'] and p['cta'] not in CTAS:
+            raise BlogError('%s: cta must be one of %s' % (where, ', '.join(CTAS)))
         if p['state'] and p['state'] not in STATES:
             raise BlogError('%s: state must be one of %s' % (where, ', '.join(STATES)))
         if (p['published'] == PENDING) != (p['updated'] == PENDING):
@@ -502,6 +515,18 @@ def selftest():
         ('a clean article', {'en': {'ok': good}}, None),
         ('a promise in the body', {'en': {'ok': good.replace('Text.', 'Guaranteed approval for every driver.')}}, 'promises'),
         ('a promise in Spanish', {'en': {'ok': good}, 'es': {'ok': '---\ntitle: T\ndescription: D\n---\nTodos califican.\n'}}, 'promises'),
+        # No exception for questions: a heading or FAQ asking "¿Aprobación
+        # garantizada para todos?" is refused like the statement would be.
+        ('a promise asked as a question', {'en': {'ok': good}, 'es': {'ok': '---\ntitle: T\ndescription: D\n---\n### ¿Aprobación garantizada para todos?\n\nNo.\n'}}, 'promises'),
+        ('a promise asked as an English heading', {'en': {'ok': good.replace('## Hello', '## Guaranteed approval?')}}, 'promises'),
+        ('a promise asked in a title', {'en': {'ok': good.replace('title: A title', 'title: Everyone qualifies?')}}, 'promises'),
+        ('"sin licencia requerida" in a question', {'en': {'ok': good}, 'es': {'ok': '---\ntitle: T\ndescription: D\n---\n### ¿El seguro me permite manejar sin licencia requerida?\n\nNo.\n'}}, 'promises'),
+        ('a promise after a question', {'en': {'ok': good.replace('Text.', 'Does it matter? Guaranteed approval for every driver.')}}, 'promises'),
+        ('a promise ending in an exclamation', {'en': {'ok': good.replace('Text.', 'Guaranteed approval!')}}, 'promises'),
+        # Naming Safe House excuses nothing.
+        ('a promise made by Safe House', {'en': {'ok': good.replace('Text.', 'Safe House Insurance offers guaranteed approval.')}}, 'promises'),
+        ('a promise from Safe House in Spanish', {'en': {'ok': good}, 'es': {'ok': '---\ntitle: T\ndescription: D\n---\nCon Safe House Insurance todos califican.\n'}}, 'promises'),
+        ('a promise from Safe House as a question', {'en': {'ok': good.replace('Text.', 'Lowest rates guaranteed at Safe House?')}}, 'promises'),
         ('a missing field', {'en': {'ok': good.replace('author: editorial\n', '')}}, 'missing author'),
         ('a health category', {'en': {'ok': good.replace('category: auto', 'category: health')}}, 'category'),
         ('a bad date', {'en': {'ok': good.replace('2026-12-01', '12/01/2026')}}, 'YYYY-MM-DD'),
@@ -513,6 +538,8 @@ def selftest():
         ('a guide that does not exist', {'en': {'ok': good.replace('status:', 'guides: no-such-guide\nstatus:')}}, 'not one of the guides'),
         ('two articles with one title', {'en': {'ok': good, 'twin': good.replace('id: a', 'id: b')}}, 'the same title'),
         ('an unknown field', {'en': {'ok': good.replace('status:', 'price: 49\nstatus:')}}, 'unknown field'),
+        ('a button that goes nowhere known', {'en': {'ok': good.replace('status:', 'cta: elsewhere\nstatus:')}}, 'cta must be'),
+        ('a button to the claims page', {'en': {'ok': good.replace('status:', 'cta: claims\nstatus:')}}, None),
         ('a bad file name', {'en': {'Bad_Name': good}}, 'file name'),
     ]
     saved, fails = LOCALES, 0

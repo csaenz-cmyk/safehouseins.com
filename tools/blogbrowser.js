@@ -114,6 +114,10 @@ function check(ok, what) { console.log((ok ? 'ok    ' : 'FAIL  ') + what); if (!
   }
 
   // ---- every article ----
+  // The quote form's type each topic's button must open (blog_data.CATEGORIES).
+  const QUOTE = { auto: 'car', home: 'home', renters: 'renters', commercial: 'commercial', motorcycle: 'moto' };
+  const byType = {};
+  const routes = {};
   let n = 0;
   for (const lang of ['en', 'es']) {
     for (const href of links[lang]) {
@@ -131,8 +135,28 @@ function check(ok, what) { console.log((ok ? 'ok    ' : 'FAIL  ') + what); if (!
       const times = await p.locator('.byline time').evaluateAll((ts) => ts.map((t) => t.getAttribute('datetime')));
       check(post && post.datePublished === times[0] && post.dateModified === (times[1] || times[0]) && post.headline,
         tag + ': BlogPosting dates are the ones on the page');
-      check((await p.locator('.cta a[href*="quote.html"]').count()) === 1 && (await p.locator('.back a').count()) === 1,
-        tag + ': Get a Quote and Back to the Blog');
+      // Where the button must go (blog_data.CTAS): an agent for a product the
+      // quote form does not offer, the claims page for reporting a loss, and
+      // otherwise the quote form for the article's own product.
+      const route = await p.locator('section.cta').getAttribute('data-cta');
+      const pri = new URL(await p.locator('.cta a.pri').getAttribute('href'), url).pathname;
+      const noQuote = (await p.locator('.cta a[href*="quote.html"]').count()) === 0;
+      const back = (await p.locator('.back a').count()) === 1 && (await p.locator('.cta a[href^="tel:"]').count()) === 1;
+      if (route === 'contact') {
+        check(/\/contact(\.html)?$/.test(pri) && noQuote && back, tag + ': Talk to an Agent (contact page), the phone, no quote form');
+        routes.contact = routes.contact || url;
+      } else if (route === 'claims') {
+        check(/\/claims\/$/.test(pri) && noQuote && back, tag + ': Report a Claim (claims page), the phone, no quote form');
+        routes.claims = routes.claims || url;
+      } else {
+        check(!noQuote && (await p.locator('.back a').count()) === 1, tag + ': Get a Quote and Back to the Blog');
+        const topic = new URL(await p.locator('nav.crumbs a[href*="topic="]').getAttribute('href'), url).searchParams.get('topic');
+        const qtype = new URL(await p.locator('.cta a.pri').getAttribute('href'), url).searchParams.get('type');
+        if (topic in QUOTE) {
+          check(qtype === QUOTE[topic], tag + ': the button opens the "' + QUOTE[topic] + '" quote (' + topic + ')');
+          byType[qtype] = byType[qtype] || url;
+        }
+      }
       const alts = await p.locator('link[rel=alternate][hreflang]').evaluateAll((l) => l.map((x) => x.hreflang));
       if (!isEs && !alts.includes('es')) {
         const sw = await p.locator('header > nav .lsw a[data-lang=es]').getAttribute('href');
@@ -144,6 +168,26 @@ function check(ok, what) { console.log((ok ? 'ok    ' : 'FAIL  ') + what); if (!
   }
   check(n === links.en.length + links.es.filter((h) => !h.startsWith('../../')).length || n > 0 || !links.en.length,
     'visited ' + n + ' article pages');
+
+  // ---- each product's button opens the form with that product chosen ----
+  for (const [type, url] of Object.entries(byType)) {
+    await p.goto(url);
+    await p.click('.cta a.pri');
+    await p.waitForLoadState('domcontentloaded');
+    await p.waitForTimeout(300);
+    check(/\/quote(\.html)?/.test(p.url()) && await p.locator('input[name=type][value="' + type + '"]').isChecked(),
+      'a ' + type + ' article opens the quote form with "' + type + '" chosen');
+  }
+
+  // ---- the agent and claims buttons land where they say ----
+  for (const [route, url] of Object.entries(routes)) {
+    await p.goto(url);
+    await p.click('.cta a.pri');
+    await p.waitForLoadState('domcontentloaded');
+    const path = new URL(p.url()).pathname;
+    check(route === 'contact' ? /\/contact(\.html)?$/.test(path) : /\/claims\/$/.test(path),
+      'the ' + route + ' button opens ' + path);
+  }
 
   // ---- the quote button and language preference ----
   if (links.en.length) {
