@@ -7,11 +7,12 @@ state: tx
 published: pending
 updated: pending
 author: editorial
+image: blog/02-texas-general-liability-requirements.webp
 image_alt: Texas small-business owner reviewing a business agreement at a desk.
 seo_title: Is General Liability Insurance Required in Texas?
 seo_description: Understand why Texas businesses may need general liability insurance for leases, jobs, and contracts even without one universal statewide rule.
 status: published
-related: certificates-of-insurance-general-liability-texas, general-liability-insurance-texas-commercial-tenants
+related: certificates-of-insurance-general-liability-texas, general-liability-insurance-texas-commercial-tenants, general-liability-insurance-texas-contractors
 sources:
   - Texas Department of Insurance — Commercial general liability insurance | https://www.tdi.texas.gov/pubs/pc/pcgenliab.html
   - Texas Department of Insurance — Certificates of insurance FAQs | https://www.tdi.texas.gov/certificates/faq.html

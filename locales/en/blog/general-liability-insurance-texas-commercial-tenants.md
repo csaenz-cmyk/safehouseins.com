@@ -7,6 +7,7 @@ state: tx
 published: pending
 updated: pending
 author: editorial
+image: blog/09-commercial-tenants-texas-liability.webp
 image_alt: Texas business tenant accepting storefront keys from a property manager.
 seo_title: General Liability Insurance for Texas Commercial Tenants
 seo_description: What Texas businesses renting a commercial space should review about general liability, landlord requests, additional insureds, and property coverage.

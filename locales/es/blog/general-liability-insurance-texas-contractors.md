@@ -29,7 +29,7 @@ Una acusación no demuestra negligencia ni confirma cobertura o pago. La asegura
 
 ## No confunda responsabilidad civil con garantía de su trabajo
 
-La responsabilidad civil general normalmente no es una garantía de calidad del trabajo realizado. El costo de rehacer una instalación defectuosa puede tratarse de manera distinta a los daños que ese trabajo cause a **otros bienes**. La diferencia depende de hechos y palabras específicas de la póliza. Evite afirmaciones absolutas como “los errores de instalación siempre están cubiertos” o “nunca se cubren”.
+La responsabilidad civil general normalmente no es una garantía de calidad del trabajo realizado. El costo de rehacer una instalación defectuosa puede tratarse de manera distinta a los daños que ese trabajo cause a **otros bienes**. La diferencia exacta depende de los hechos y de la póliza; conviene revisar las exclusiones y sus excepciones en lugar de dar una respuesta general de sí o no.
 
 **Ejemplo hipotético:** Un instalador coloca incorrectamente una pieza. Reemplazarla podría ser un gasto por calidad del trabajo. Si después una fuga daña materiales existentes del cliente, surge otra cuestión de responsabilidad por propiedad ajena. Ninguna parte queda automáticamente cubierta: deben analizarse la causa, el tiempo, las condiciones y las exclusiones.
 

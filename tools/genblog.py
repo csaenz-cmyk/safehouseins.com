@@ -893,7 +893,9 @@ def post_page(p):
                    % (up, ('?type=' + qtype) if qtype else '', say(p, 'cta.quote')))
     out += ('<section class="cta"%s aria-labelledby="ctah"><h2 id="ctah">%s</h2><p>%s</p><div class="row">'
             '%s<a class="btn sec" href="tel:%s">%s</a></div></section>\n'
-            % ((' data-cta="%s"' % p['cta']) if p['cta'] else '', say(p, 'cta.h2'), say(p, 'cta.p'),
+            % ((' data-cta="%s"' % p['cta']) if p['cta'] else '',
+               say(p, ('cta.%s.h2' % p['category']) if blog_data.CATEGORIES[p['category']].get('cta_h2') else 'cta.h2'),
+               say(p, 'cta.p'),
                primary, nap.CALL_E164, say(p, 'cta.call', call=nap.CALL)))
     out += ('<p class="back"><a href="%sblog/"><span aria-hidden="true">&larr;</span> %s</a></p>\n'
             % (up, t('blog.post.back')))

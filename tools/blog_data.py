@@ -76,8 +76,9 @@ CATEGORIES = {
     'rv':         {'quote': None},
     # General liability and BOP are business policies the quote form does not
     # rate: its "commercial" type is work trucks and fleets. Their articles send
-    # the reader to an agent instead (`cta: contact`).
-    'general-liability': {'quote': None, 'cta': 'contact'},
+    # the reader to an agent instead (`cta: contact`), under a heading of its
+    # own for business owners (`cta_h2`: blog.cta.<category>.h2).
+    'general-liability': {'quote': None, 'cta': 'contact', 'cta_h2': True},
     'guides':     {'quote': None},
 }
 

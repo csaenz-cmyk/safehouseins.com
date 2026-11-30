@@ -46,7 +46,10 @@
     "p": "Our team can help you explore available coverage options based on your needs.",
     "quote": "Get a Quote",
     "call": "Call {call}",
-    "contact": "Talk to an Agent"
+    "contact": "Talk to an Agent",
+    "general-liability": {
+      "h2": "Have Questions About General Liability for Your Business?"
+    }
   },
   "ui": {
     "breadcrumb": "Breadcrumb",
@@ -105,7 +108,10 @@
       "p": "Our team can help you explore available coverage options based on your needs.",
       "quote": "Get a Quote",
       "call": "Call {call}",
-      "contact": "Talk to an Agent"
+      "contact": "Talk to an Agent",
+      "general-liability": {
+        "h2": "Have Questions About General Liability for Your Business?"
+      }
     },
     "guides": {
       "how-car-insurance-is-calculated": {

@@ -7,6 +7,7 @@ state: tx
 published: pending
 updated: pending
 author: editorial
+image: blog/10-general-liability-vs-bop.webp
 image_alt: Texas cafe owner arranging chairs before opening for customers.
 seo_title: General Liability vs. BOP Insurance for Texas Businesses
 seo_description: Learn how general liability differs from a Business Owners Policy (BOP) in Texas and which coverage questions to ask before comparing quotes.

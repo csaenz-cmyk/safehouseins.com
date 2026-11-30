@@ -7,6 +7,7 @@ state: tx
 published: pending
 updated: pending
 author: editorial
+image: blog/07-customer-injury-business-risk.webp
 image_alt: Cafe manager in Texas placing a caution sign on a recently cleaned floor.
 seo_title: Customer Injuries and General Liability Insurance in Texas
 seo_description: What Texas businesses should know about visitor injury claims, incident documentation, and general liability insurance limitations.
@@ -74,6 +75,6 @@ If the business receives a summons, demand, or notice of suit, ask the insurer p
 
 ## Have Questions About Customer-Related Liability Risks?
 
-**If an incident has already happened:** follow your current insurer's reporting instructions promptly. Safe House's [Claims Assistance page](/claims/) can help you find the insurer's claims contact; starting a new quote does not report an existing incident or change past coverage. **If you are reviewing future protection:** tell Safe House Insurance how customers use your premises so we can help you request general liability quotes appropriate to the business. The insurer evaluates coverage and manages claims; legal responsibility depends on the facts and applicable law.
+**If an incident has already happened:** follow your current insurer's reporting instructions promptly. Safe House's [Report a Claim page](/claims/) can help you find the insurer's claims contact; starting a new quote does not report an existing incident or change past coverage. **If you are reviewing future protection:** tell Safe House Insurance how customers use your premises so we can help you request general liability quotes appropriate to the business. The insurer evaluates coverage and manages claims; legal responsibility depends on the facts and applicable law.
 
 *This is general educational information, not incident-specific legal advice or a representation that a claim will be covered.*

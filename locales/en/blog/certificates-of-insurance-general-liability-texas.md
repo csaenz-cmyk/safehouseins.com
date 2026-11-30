@@ -7,11 +7,12 @@ state: tx
 published: pending
 updated: pending
 author: editorial
+image: blog/08-general-liability-certificate-insurance.webp
 image_alt: Two Texas business professionals reviewing an insurance document and clipboard.
 seo_title: Certificates of Insurance for Texas General Liability
 seo_description: Understand certificates of insurance, additional insured requests, and why a COI does not change a Texas business's general liability coverage.
 status: published
-related: is-general-liability-insurance-required-texas, general-liability-insurance-texas-commercial-tenants
+related: is-general-liability-insurance-required-texas, general-liability-insurance-texas-contractors, general-liability-insurance-texas-commercial-tenants
 sources:
   - Texas Department of Insurance — Certificates of insurance FAQs | https://www.tdi.texas.gov/certificates/faq.html
   - Texas Department of Insurance — Commercial general liability insurance | https://www.tdi.texas.gov/pubs/pc/pcgenliab.html

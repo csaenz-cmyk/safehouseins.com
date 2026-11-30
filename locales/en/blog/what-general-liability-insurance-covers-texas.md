@@ -7,6 +7,7 @@ state: tx
 published: pending
 updated: pending
 author: editorial
+image: blog/01-texas-general-liability-basics.webp
 image_alt: Small Texas retail business owner speaking with a visitor at the counter.
 seo_title: What Does General Liability Insurance Cover in Texas?
 seo_description: Learn what Texas commercial general liability insurance may cover, what it usually excludes, and which questions business owners should ask.

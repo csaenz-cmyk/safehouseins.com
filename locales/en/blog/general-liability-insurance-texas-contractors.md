@@ -7,10 +7,11 @@ state: tx
 published: pending
 updated: pending
 author: editorial
+image: blog/03-texas-contractors-general-liability.webp
 image_alt: Two Texas HVAC contractors reviewing a clipboard next to outdoor equipment.
 seo_title: General Liability Insurance for Texas Contractors
 seo_description: A practical guide to general liability insurance for Texas contractors, including completed operations, certificates, exclusions, and job requirements.
-status: draft
+status: published
 related: certificates-of-insurance-general-liability-texas, general-liability-insurance-exclusions-texas, general-vs-professional-liability-texas
 sources:
   - Texas Department of Insurance — Commercial general liability insurance | https://www.tdi.texas.gov/pubs/pc/pcgenliab.html
@@ -36,7 +37,7 @@ An allegation does not establish negligence, covered damage, or a duty to pay. T
 
 ## Beware of the “fix my work” misunderstanding
 
-General liability generally is not a warranty on a contractor's craftsmanship. Paying to redo faulty workmanship itself can be treated differently from covered damage to *other* property resulting from the work. Exactly where that boundary falls is highly fact- and policy-specific; exclusions and exceptions should be read rather than summarized as “bad workmanship is always covered” or “never covered.”
+General liability generally is not a warranty on a contractor's craftsmanship. Paying to redo faulty workmanship itself can be treated differently from covered damage to *other* property resulting from the work. Exactly where that boundary falls is highly fact- and policy-specific; exclusions and exceptions should be reviewed rather than reduced to a blanket yes-or-no answer.
 
 **Hypothetical example:** A contractor installs a fixture incorrectly. Replacing the defective fixture may raise a workmanship or warranty expense. If water then damages previously undamaged materials belonging to the customer, that creates a separate liability question. Neither part is automatically covered; the policy, timeline, cause of loss, and exclusions must be reviewed.
 

@@ -7,11 +7,12 @@ state: tx
 published: pending
 updated: pending
 author: editorial
+image: blog/04-general-vs-professional-liability.webp
 image_alt: Texas professional advisor reviewing documents with a small-business client.
 seo_title: General vs. Professional Liability Insurance in Texas
 seo_description: Compare general liability and professional liability insurance for Texas service businesses, consultants, and contractors with practical examples.
 status: published
-related: what-general-liability-insurance-covers-texas, general-liability-insurance-exclusions-texas
+related: what-general-liability-insurance-covers-texas, general-liability-insurance-exclusions-texas, general-liability-insurance-texas-contractors
 sources:
   - Texas Department of Insurance — FAQ: Professional liability insurance | https://www.tdi.texas.gov/commercial/pl-faq.html
   - U.S. Small Business Administration — Launch your business | https://www.sba.gov/counseling/launch-your-business/

@@ -7,6 +7,7 @@ state: tx
 published: pending
 updated: pending
 author: editorial
+image: blog/05-general-liability-cost-factors.webp
 image_alt: Texas workshop owner reviewing business information with a clipboard.
 seo_title: What Affects General Liability Insurance Costs in Texas?
 seo_description: See how business type, payroll, sales, limits, and claims can affect a Texas general liability quote—and what to prepare before comparing offers.
