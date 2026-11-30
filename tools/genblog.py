@@ -242,6 +242,9 @@ CSS = """
   .grid .card[hidden]{display:none}
   .nomatch{padding:40px 0;font-size:16px;font-weight:700;color:#5A6B85}
   .moreb{display:flex;justify-content:center;margin-top:48px}
+  /* The script hides the button while a filter or search is on (every match is
+     shown then); display:flex above would otherwise keep it on screen, dead. */
+  .moreb[hidden]{display:none}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;
       padding:0 26px;border-radius:99px;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;
       border:1.5px solid var(--pline);background:#fff;color:var(--pnavy);

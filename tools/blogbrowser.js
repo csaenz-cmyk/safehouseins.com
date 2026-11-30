@@ -110,6 +110,13 @@ function check(ok, what) { console.log((ok ? 'ok    ' : 'FAIL  ') + what); if (!
       const before = await p.locator('#grid .card:not([hidden])').count();
       await p.click('#more button');
       check((await p.locator('#grid .card:not([hidden])').count()) > before, lang + ': Show more shows more');
+      // With a topic chosen every match is listed, so the button steps aside.
+      if (await p.locator('.chip[data-cat]').count() > 1) {
+        await p.locator('.chip[data-cat]').nth(1).click();
+        check(await p.locator('#more').isHidden(), lang + ': Show more is not on screen while a topic is chosen');
+        await p.locator('.chip[data-cat="all"]').click();
+        check(await p.locator('#more').isVisible(), lang + ': Show more returns with all articles');
+      }
     }
   }
 
