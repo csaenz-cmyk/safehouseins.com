@@ -50,7 +50,7 @@
     "claims": {
       "h2": "Need to File a Homeowners Insurance Claim?",
       "button": "Find Your Insurer's Claims Contact",
-      "p": "If you need to report a homeowners insurance claim, use our Claims Assistance page to find your insurance company's claims contact information. Your insurer handles the claim and determines coverage under your policy."
+      "p": "If you need to report a homeowners insurance claim, use our Report a Claim page to find your insurance company's claims contact information. Your insurer handles the claim and determines coverage under your policy."
     }
   },
   "ui": {
@@ -114,7 +114,7 @@
       "claims": {
         "h2": "Need to File a Homeowners Insurance Claim?",
         "button": "Find Your Insurer's Claims Contact",
-        "p": "If you need to report a homeowners insurance claim, use our Claims Assistance page to find your insurance company's claims contact information. Your insurer handles the claim and determines coverage under your policy."
+        "p": "If you need to report a homeowners insurance claim, use our Report a Claim page to find your insurance company's claims contact information. Your insurer handles the claim and determines coverage under your policy."
       }
     },
     "guides": {
