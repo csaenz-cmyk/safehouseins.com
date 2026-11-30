@@ -87,6 +87,7 @@ GLYPH = {
     'commercial': '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>',
     'motorcycle': '<circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9 10h5l4.5 6.5"/><path d="M14 10l-1.5-3H10M15.5 7.5h2.5"/>',
     'rv': '<path d="M2 17V7a2 2 0 0 1 2-2h11l5 5v7"/><path d="M2 17h20"/><rect x="5" y="8" width="4" height="3" rx=".6"/><path d="M12 8h3v4h-3z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+    'general-liability': '<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><circle cx="12" cy="10" r="2.2"/><path d="M8.3 16.2c.8-1.8 2.1-2.7 3.7-2.7s2.9.9 3.7 2.7"/>',
     'guides': '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/>',
 }
 
@@ -172,6 +173,7 @@ CSS = """
   .cov-commercial{background:linear-gradient(140deg,#E9EEF9,#F6F8FD 55%,#E4ECFA)}
   .cov-motorcycle{background:linear-gradient(140deg,#E5F6FF,#F4FBFF 55%,#E8F1FF)}
   .cov-rv{background:linear-gradient(140deg,#EDF3FF,#F7FAFF 55%,#E0F5FF)}
+  .cov-general-liability{background:linear-gradient(140deg,#EAF0FB,#F7F9FE 55%,#E3EBFA)}
   .cov-guides{background:linear-gradient(140deg,#F0F3FA,#FAFBFE 55%,#E8EEF9)}
 
   .card{display:flex;flex-direction:column;gap:14px;color:var(--pnavy)}
@@ -883,11 +885,16 @@ def post_page(p):
             '<div><b>%s</b><p>%s</p></div></div>\n'
             % (up, author, t('blog.authors.%s.bio' % p['author'])))
     qtype = blog_data.CATEGORIES[p['category']]['quote']
-    out += ('<section class="cta" aria-labelledby="ctah"><h2 id="ctah">%s</h2><p>%s</p><div class="row">'
-            '<a class="btn pri" href="%squote.html%s">%s</a>'
-            '<a class="btn sec" href="tel:%s">%s</a></div></section>\n'
-            % (say(p, 'cta.h2'), say(p, 'cta.p'), up, ('?type=' + qtype) if qtype else '',
-               say(p, 'cta.quote'), nap.CALL_E164, say(p, 'cta.call', call=nap.CALL)))
+    if p['cta'] == 'contact':
+        # A product the quote form does not rate: the button goes to an agent.
+        primary = '<a class="btn pri" href="%scontact.html">%s</a>' % (up, say(p, 'cta.contact'))
+    else:
+        primary = ('<a class="btn pri" href="%squote.html%s">%s</a>'
+                   % (up, ('?type=' + qtype) if qtype else '', say(p, 'cta.quote')))
+    out += ('<section class="cta"%s aria-labelledby="ctah"><h2 id="ctah">%s</h2><p>%s</p><div class="row">'
+            '%s<a class="btn sec" href="tel:%s">%s</a></div></section>\n'
+            % ((' data-cta="%s"' % p['cta']) if p['cta'] else '', say(p, 'cta.h2'), say(p, 'cta.p'),
+               primary, nap.CALL_E164, say(p, 'cta.call', call=nap.CALL)))
     out += ('<p class="back"><a href="%sblog/"><span aria-hidden="true">&larr;</span> %s</a></p>\n'
             % (up, t('blog.post.back')))
     out += '</article>\n</div>\n'

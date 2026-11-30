@@ -114,7 +114,7 @@ function check(ok, what) { console.log((ok ? 'ok    ' : 'FAIL  ') + what); if (!
   }
 
   // ---- every article ----
-  let n = 0;
+  let n = 0, quoteAt = null, contactAt = null;
   for (const lang of ['en', 'es']) {
     for (const href of links[lang]) {
       const url = new URL(href, BASE + (lang === 'es' ? '/es' : '') + '/blog/').href;
@@ -131,8 +131,19 @@ function check(ok, what) { console.log((ok ? 'ok    ' : 'FAIL  ') + what); if (!
       const times = await p.locator('.byline time').evaluateAll((ts) => ts.map((t) => t.getAttribute('datetime')));
       check(post && post.datePublished === times[0] && post.dateModified === (times[1] || times[0]) && post.headline,
         tag + ': BlogPosting dates are the ones on the page');
-      check((await p.locator('.cta a[href*="quote.html"]').count()) === 1 && (await p.locator('.back a').count()) === 1,
-        tag + ': Get a Quote and Back to the Blog');
+      // A product the quote form does not rate (cta contact) goes to an agent;
+      // every other article opens the quote form for its product.
+      const back = (await p.locator('.back a').count()) === 1;
+      if (await p.locator('section.cta').getAttribute('data-cta') === 'contact') {
+        const pri = new URL(await p.locator('.cta a.pri').getAttribute('href'), url).pathname;
+        check(/\/contact(\.html)?$/.test(pri) && (await p.locator('.cta a[href*="quote.html"]').count()) === 0
+          && (await p.locator('.cta a[href^="tel:"]').count()) === 1 && back,
+          tag + ': Talk to an Agent (contact page), the phone, no quote form, Back to the Blog');
+        contactAt = contactAt || url;
+      } else {
+        check((await p.locator('.cta a[href*="quote.html"]').count()) === 1 && back, tag + ': Get a Quote and Back to the Blog');
+        quoteAt = quoteAt || url;
+      }
       const alts = await p.locator('link[rel=alternate][hreflang]').evaluateAll((l) => l.map((x) => x.hreflang));
       if (!isEs && !alts.includes('es')) {
         const sw = await p.locator('header > nav .lsw a[data-lang=es]').getAttribute('href');
@@ -146,8 +157,15 @@ function check(ok, what) { console.log((ok ? 'ok    ' : 'FAIL  ') + what); if (!
     'visited ' + n + ' article pages');
 
   // ---- the quote button and language preference ----
+  if (contactAt) {
+    await p.goto(contactAt);
+    await p.click('.cta a.pri');
+    await p.waitForLoadState('domcontentloaded');
+    check(/\/contact(\.html)?$/.test(new URL(p.url()).pathname) && (await p.locator('a[href^="tel:"]').count()) > 0,
+      'Talk to an Agent opens the contact page (' + new URL(p.url()).pathname + ')');
+  }
   if (links.en.length) {
-    const first = new URL(links.en[0], BASE + '/blog/').href;
+    const first = quoteAt || new URL(links.en[0], BASE + '/blog/').href;
     await p.goto(first);
     const want = await p.locator('.cta a.pri').getAttribute('href');
     await p.click('.cta a.pri');
