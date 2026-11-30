@@ -559,7 +559,8 @@ def card(p, up, cls='', heading='h3', code=None, lazy=True):
         tags += ' <span class="stag">%s</span>' % t('blog.post.sampleTag')
     if code != here:
         tags += ' <span class="entag">%s</span>' % t('blog.index.inEnglish')
-    state = ('<span class="stl">%s</span>' % t('blog.states.' + p['state'])) if p['state'] else ''
+    names = ' · '.join(t('blog.states.' + s) for s in p['states'])
+    state = ('<span class="stl">%s</span>' % names) if names else ''
     when = ('' if p['published'] == blog_data.PENDING else
             '<span class="dot"></span><time datetime="%s">%s</time>' % (p['published'], date(p['published'])))
     return ('<article class="card%s" data-cat="%s" data-state="%s" data-q="%s">'
@@ -567,9 +568,9 @@ def card(p, up, cls='', heading='h3', code=None, lazy=True):
             '<div class="meta"><span class="cat">%s</span>%s%s%s</div>'
             '<%s%s><a href="%s">%s</a></%s>'
             '<p%s>%s</p></div></article>\n'
-            % ((' ' + cls) if cls else '', p['category'], p['state'] or '',
+            % ((' ' + cls) if cls else '', p['category'], ' '.join(p['states']),
                a(plain(w['title'] + ' ' + w['description'] + ' ' + cat_name(p)
-                       + (' ' + t('blog.states.' + p['state']) if p['state'] else '')).lower()),
+                       + (' ' + names if names else '')).lower()),
                cover(p, up, lazy),
                cat_name(p, True), state, when, tags,
                heading, lang_attr, href_post(p, up, here), w['title'], heading,
@@ -596,7 +597,7 @@ INDEX_JS = """<script>
     var term=(q&&q.value||'').trim().toLowerCase(), active=cat!=='all'||st!=='all'||term, n=0, v=0;
     if(feat) feat.hidden=!!active;
     cards.forEach(function(c){
-      var ok=(cat==='all'||c.dataset.cat===cat)&&(st==='all'||c.dataset.state===st)
+      var ok=(cat==='all'||c.dataset.cat===cat)&&(st==='all'||(' '+c.dataset.state+' ').indexOf(' '+st+' ')>-1)
         &&(!term||c.dataset.q.indexOf(term)>-1)&&(active||!c.classList.contains('isf'));
       if(ok) n++;
       var vis=ok&&(active||n<=shown); if(vis) v++;
@@ -635,7 +636,7 @@ def index_page():
     # articles marked featured, or else the newest one.
     feats = ([p for p in mine if p['featured']][:3] or mine[:1]) if len(mine) >= 4 else []
     cats = [c for c in blog_data.CATEGORIES if any(p['category'] == c for p in mine)]
-    states = [s for s in blog_data.STATES if any(p['state'] == s for p in mine)]
+    states = [s for s in blog_data.STATES if any(s in p['states'] for p in mine)]
 
     out = head(up=up, path=path, link='blog/', title=plain(title), desc=plain(desc), og_type='website',
                image=None, robots=robots, sample=False, body_class='blog-page',
@@ -845,8 +846,8 @@ def post_page(p):
               '<meta property="article:modified_time" content="%s">\n' % (p['published'], updated))
              + '<meta property="article:section" content="%s">\n' % a(plain(cat_name(p))))
     kick = '<a href="%s">%s</a>' % (cat_href, cat_name(p))
-    if p['state']:
-        kick += ' <span aria-hidden="true">·</span> <a href="%sblog/?state=%s">%s</a>' % (up, p['state'], t('blog.states.' + p['state']))
+    for s in p['states']:
+        kick += ' <span aria-hidden="true">·</span> <a href="%sblog/?state=%s">%s</a>' % (up, s, t('blog.states.' + s))
     out = head(up=up, path=path, link=path, title=title, desc=desc, og_type='article', image=img_abs,
                extra_head=extra, body_class='post-page', langs=langs, sample=sample,
                robots='noindex, nofollow' if sample else None,
@@ -897,7 +898,8 @@ def post_page(p):
     out += ('<section class="cta"%s aria-labelledby="ctah"><h2 id="ctah">%s</h2><p>%s</p><div class="row">'
             '%s<a class="btn sec" href="tel:%s">%s</a></div></section>\n'
             % ((' data-cta="%s"' % p['cta']) if p['cta'] else '',
-               say(p, 'cta.claims.h2' if p['cta'] == 'claims' else 'cta.h2'), say(p, 'cta.p'),
+               say(p, 'cta.claims.h2' if p['cta'] == 'claims' else 'cta.h2'),
+               say(p, 'cta.claims.p' if p['cta'] == 'claims' else 'cta.p'),
                primary, nap.CALL_E164, say(p, 'cta.call', call=nap.CALL)))
     out += ('<p class="back"><a href="%sblog/"><span aria-hidden="true">&larr;</span> %s</a></p>\n'
             % (up, t('blog.post.back')))

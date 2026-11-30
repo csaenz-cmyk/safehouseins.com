@@ -3,7 +3,7 @@ id: specialized-01
 title: Live in El Paso, Work in New Mexico? Which State's Car Insurance Rules Apply?
 description: A cross-state commute raises practical questions about where your car is kept, how it is used and what to tell your insurer.
 category: auto
-state: tx
+state: tx, nm
 published: pending
 updated: pending
 author: editorial

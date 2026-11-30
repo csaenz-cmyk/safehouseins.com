@@ -66,7 +66,7 @@ function check(ok, what) { console.log((ok ? 'ok    ' : 'FAIL  ') + what); if (!
       for (const st of ['nm', 'tx']) {
         await p.locator('.chip[data-state="' + st + '"]').click();
         const vis = await p.locator('#grid .card:not([hidden])').evaluateAll((cs) => cs.map((c) => c.dataset.state));
-        check(vis.length > 0 && vis.every((x) => x === st), lang + ': state filter ' + st + ' shows only its articles (' + vis.length + ')');
+        check(vis.length > 0 && vis.every((x) => x.split(' ').includes(st)), lang + ': state filter ' + st + ' shows only its articles (' + vis.length + ')');
         check(new URL(p.url()).searchParams.get('state') === st, lang + ': the state is in the address');
         check(await p.locator('.chip[data-state="' + st + '"]').getAttribute('aria-pressed') === 'true', lang + ': the chosen state is marked pressed');
         check(await p.locator('#feat').isHidden(), lang + ': featured row steps aside while a state is chosen');
@@ -75,11 +75,23 @@ function check(ok, what) { console.log((ok ? 'ok    ' : 'FAIL  ') + what); if (!
       await p.keyboard.press('Enter');
       check(await p.locator('.chip[data-state="nm"]').getAttribute('aria-pressed') === 'true', lang + ': the state filter works from the keyboard');
       if (await p.locator('#q').count()) {
-        const word = (await p.locator('#grid .card[data-state="nm"]').first().getAttribute('data-q')).split(' ').find((w) => w.length > 6);
+        const word = (await p.locator('#grid .card[data-state~="nm"]').first().getAttribute('data-q')).split(' ').find((w) => w.length > 6);
         await p.fill('#q', word);
         const vis = await p.locator('#grid .card:not([hidden])').evaluateAll((cs) => cs.map((c) => c.dataset.state));
-        check(vis.length > 0 && vis.every((x) => x === 'nm'), lang + ': state filter and search combine ("' + word + '", ' + vis.length + ')');
+        check(vis.length > 0 && vis.every((x) => x.split(' ').includes('nm')), lang + ': state filter and search combine ("' + word + '", ' + vis.length + ')');
         await p.fill('#q', '');
+      }
+      // An article about both states is listed under each of them.
+      const multi = p.locator('#grid .card[data-state~="tx"][data-state~="nm"]');
+      if (await multi.count() && await p.locator('#q').count()) {
+        const title = (await multi.first().locator('h2 a, h3 a').first().innerText()).trim();
+        for (const st of ['tx', 'nm']) {
+          await p.locator('.chip[data-state="' + st + '"]').click();
+          await p.fill('#q', title);
+          check(await multi.first().isVisible() && (await multi.first().locator('.stl').innerText()).includes('·'),
+            lang + ': the article about both states shows under ' + st + ' and names both ("' + title + '")');
+          await p.fill('#q', '');
+        }
       }
       await p.locator('.chip[data-state="all"]').click();
       const shownAll = await p.locator('#grid .card:not([hidden])').count();

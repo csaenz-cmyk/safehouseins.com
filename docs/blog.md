@@ -174,7 +174,9 @@ the Spanish file.
 article is about. The blog page filters by it (All articles / Texas / New
 Mexico, kept in the address as `?state=nm`, combined with the search and Show
 more), every card carries the state's name, and the article's kicker links to
-the filtered blog. An article about neither state leaves it out.
+the filtered blog. An article that really treats both states says
+`state: tx, nm`: it is listed under each filter, its card reads "Texas · New
+Mexico" and its kicker links both. An article about neither state leaves it out.
 
 **`register: formal`** (Spanish file) is for an article written in *usted*.
 The site speaks *tú*; inside a formal article the blog's own words — the note

@@ -49,7 +49,8 @@
     "contact": "Habla con un agente",
     "claims": {
       "h2": "¿Necesitas presentar un reclamo de seguro de vivienda?",
-      "button": "Encuentra el contacto de reclamos de tu aseguradora"
+      "button": "Encuentra el contacto de reclamos de tu aseguradora",
+      "p": "Si necesitas reportar una reclamación de tu seguro de vivienda, visita nuestra página de Asistencia con Reclamaciones para encontrar los datos de contacto de tu aseguradora. La compañía atiende la reclamación y determina la cobertura conforme a tu póliza."
     }
   },
   "ui": {
@@ -112,7 +113,8 @@
       "contact": "Hable con un agente",
       "claims": {
         "h2": "¿Necesita presentar un reclamo de seguro de vivienda?",
-        "button": "Encuentre el contacto de reclamos de su aseguradora"
+        "button": "Encuentre el contacto de reclamos de su aseguradora",
+        "p": "Si necesita reportar una reclamación de su seguro de vivienda, visite nuestra página de Asistencia con Reclamaciones para encontrar los datos de contacto de su aseguradora. La compañía atiende la reclamación y determina la cobertura conforme a su póliza."
       }
     },
     "guides": {
