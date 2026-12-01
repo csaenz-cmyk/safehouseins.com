@@ -45,7 +45,8 @@
     "h2": "Have Questions About Your Insurance Options?",
     "p": "Our team can help you explore available coverage options based on your needs.",
     "quote": "Get a Quote",
-    "call": "Call {call}"
+    "call": "Call {call}",
+    "contact": "Talk to an Agent"
   },
   "ui": {
     "breadcrumb": "Breadcrumb",
@@ -64,8 +65,8 @@
       "short": "Home Insurance"
     },
     "commercial": {
-      "name": "Commercial Insurance",
-      "short": "Commercial"
+      "name": "Commercial Auto Insurance",
+      "short": "Commercial Auto"
     },
     "motorcycle": {
       "name": "Motorcycle Insurance",
@@ -99,7 +100,8 @@
       "h2": "Have Questions About Your Insurance Options?",
       "p": "Our team can help you explore available coverage options based on your needs.",
       "quote": "Get a Quote",
-      "call": "Call {call}"
+      "call": "Call {call}",
+      "contact": "Talk to an Agent"
     },
     "guides": {
       "how-car-insurance-is-calculated": {
