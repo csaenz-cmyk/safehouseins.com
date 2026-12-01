@@ -33,7 +33,8 @@ Póngase a salvo antes de revisar los daños. Informe al arrendador sobre proble
 
 El Programa Nacional de Seguro contra Inundaciones (NFIP) de FEMA ofrece cobertura de contenido a inquilinos cuyo edificio está en una comunidad que participa en el programa. Puntos que conviene revisar, tal como los describe FEMA:
 
-- **Límite.** En una unidad rentada situada por encima del piso elevado más bajo, la cobertura de contenido puede asegurar hasta $100,000 en bienes del inquilino. Se aplica un límite especial de $2,500 a obras de arte, objetos autografiados, joyas, pieles y bienes personales usados en un negocio.
+- **Límite.** En una unidad rentada situada por encima del piso elevado más bajo, la cobertura de contenido puede asegurar hasta $100,000 en bienes del inquilino.
+- **Límite especial para ciertos bienes.** Dentro de esa cobertura, FEMA fija un límite especial de $2,500 para obras de arte, objetos autografiados, joyas, pieles y bienes personales usados en un negocio. Se aplica a esos bienes, no a todas las pertenencias del inquilino.
 - **Pisos inferiores y sótanos.** Los bienes situados por debajo del piso elevado más bajo, o en un sótano o apartamento de sótano, se limitan a lavadora, secadora, congelador y los alimentos que contenga. Pregunte cómo se clasifica su unidad antes de contar con la cifra de $100,000.
 - **Periodo de espera.** Una póliza nueva del NFIP normalmente entra en vigor 30 días después de la solicitud y el pago de la prima; contratarla cuando ya se anuncia una tormenta puede ser demasiado tarde. FEMA enumera excepciones, como la cobertura contratada con motivo del cierre de un préstamo o tras ciertas revisiones de los mapas de inundación; su aplicación depende de cada caso, así que confírmela en lugar de darla por hecha.
 

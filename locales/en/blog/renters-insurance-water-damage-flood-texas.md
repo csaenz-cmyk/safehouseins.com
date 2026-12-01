@@ -41,7 +41,8 @@ Move to safety before examining damaged property. Tell the landlord about buildi
 
 FEMA's National Flood Insurance Program (NFIP) offers contents coverage to renters whose building is in a community that participates in the program. Points to check, as FEMA describes them:
 
-- **Limit.** In a rental unit above the lowest elevated floor, contents coverage can insure up to $100,000 of tenant-owned property. A special limit of $2,500 applies to artwork, autographed items, jewelry, furs and personal property used in business.
+- **Limit.** In a rental unit above the lowest elevated floor, contents coverage can insure up to $100,000 of tenant-owned property.
+- **Special limit for certain items.** Within that coverage, FEMA sets a special limit of $2,500 for artwork, autographed items, jewelry, furs and personal property used in business. It applies to those items, not to all of a tenant's belongings.
 - **Lower floors and basements.** Contents below the lowest elevated floor, or in a basement or basement apartment, are limited to a washer, a dryer, a freezer and the food in it. Ask how your unit is classified before relying on the $100,000 figure.
 - **Waiting period.** A new NFIP policy typically takes effect 30 days after the application and premium payment, so buying it when a storm is already forecast may be too late. FEMA lists exceptions, such as coverage bought in connection with a loan closing or after certain flood map revisions; whether one applies depends on the facts, so confirm it rather than count on it.
 

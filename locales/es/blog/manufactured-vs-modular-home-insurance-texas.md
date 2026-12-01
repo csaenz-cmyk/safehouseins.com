@@ -11,12 +11,13 @@ sources:
   - TDI — Seguro de casa manufacturada (en inglés) | https://tdi.texas.gov/tips/how-to-get-insurance-for-a-manufactured-home.html
   - Código de Ocupaciones de Texas, capítulo 1201 (en inglés) | https://tcss.legis.texas.gov/resources/OC/htm/OC.1201.htm
 ---
-**Respuesta breve:** *Casa manufacturada* y *casa modular* no son necesariamente lo mismo. Una casa manufacturada se construye bajo el código federal de viviendas manufacturadas del HUD; una modular suele sujetarse a los códigos de construcción estatales o locales aplicables. **La clasificación para el seguro depende de documentos y reglas de la aseguradora, no de cómo se ve la fachada.**
+**Respuesta breve:** *Casa manufacturada* y *casa modular* no son necesariamente lo mismo. Una casa manufacturada con código HUD se construye bajo el código federal de viviendas manufacturadas del HUD; una modular suele sujetarse a los códigos de construcción estatales o locales aplicables. **La clasificación para el seguro depende de documentos y reglas de la aseguradora, no de cómo se ve la fachada.**
 
 ## Casa móvil, manufacturada y modular: tres términos distintos
 
-- **Casa móvil (*mobile home*).** La ley de Texas (Código de Ocupaciones, §1201.003) usa este término para una estructura construida sobre un chasis permanente **antes del 15 de junio de 1976** y diseñada para usarse como vivienda.
-- **Casa manufacturada.** Una casa construida después del 15 de junio de 1976 debe estar certificada conforme a las normas federales de construcción y seguridad de casas manufacturadas del HUD y lleva una etiqueta HUD en cada sección transportable. La definición de casa manufacturada de la ley de Texas incluye tanto las casas con código HUD como las casas móviles más antiguas.
+- **Casa móvil (*mobile home*).** La ley de Texas (Código de Ocupaciones, §1201.003) usa este término para una estructura **construida antes del 15 de junio de 1976**, sobre un chasis permanente y diseñada para usarse como vivienda, entre las demás condiciones de esa definición.
+- **Casa manufacturada con código HUD (*HUD-code manufactured home*).** La ley de Texas toma este término de la definición federal. El HUD explica que toda casa manufacturada construida en EE. UU. después del 15 de junio de 1976 debe estar certificada por su fabricante conforme a las normas de construcción y seguridad de casas manufacturadas del HUD, y cada sección transportable lleva una etiqueta de certificación (la etiqueta HUD).
+- **Casa manufacturada o vivienda manufacturada (*manufactured home* o *manufactured housing*).** En el §1201.003 ambos términos significan *una casa manufacturada con código HUD o una casa móvil*. Por lo tanto, en la ley de Texas incluyen las casas móviles construidas antes del 15 de junio de 1976, no solo las más recientes.
 - **Casa modular.** TDHCA explica que una casa modular queda excluida de las normas federales de viviendas manufacturadas, y su fabricante certifica que no es una casa manufacturada sujeta a esa ley.
 
 Vendedores, anuncios y aseguradoras no siempre usan estas palabras de la misma manera; pregunte qué dicen los documentos de la casa y cómo la clasifica la aseguradora.
