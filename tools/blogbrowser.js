@@ -47,6 +47,10 @@ function check(ok, what) { console.log((ok ? 'ok    ' : 'FAIL  ') + what); if (!
     const r = await p.goto(BASE + pre + '/blog/');
     check(r.status() === 200, lang + ': /blog/ answers');
     check((await p.locator('h1').count()) === 1, lang + ': one h1');
+    // Show more is there on arrival exactly when the grid holds more than a page.
+    const gridAll = await p.locator('#grid .card').count(), gridShown = await p.locator('#grid .card:not([hidden])').count();
+    check((await p.locator('#more').count() > 0 && await p.locator('#more').isVisible()) === gridShown < gridAll,
+      lang + ': Show more on arrival only when there is more to show (' + gridShown + ' of ' + gridAll + ')');
     const cards = await p.locator('main .card h3 a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
     links[lang] = [...new Set(cards)];
     const robots = await p.locator('meta[name="robots"]').getAttribute('content').catch(() => null);
@@ -110,11 +114,24 @@ function check(ok, what) { console.log((ok ? 'ok    ' : 'FAIL  ') + what); if (!
       const before = await p.locator('#grid .card:not([hidden])').count();
       await p.click('#more button');
       check((await p.locator('#grid .card:not([hidden])').count()) > before, lang + ': Show more shows more');
+      // With a topic, a state or a search chosen every match is listed, so the
+      // button steps aside; it comes back with all articles.
+      for (const pick of ['.chip[data-cat]:not([data-cat="all"])', '.chip[data-state]:not([data-state="all"])']) {
+        if (!(await p.locator(pick).count())) continue;
+        await p.locator(pick).first().click();
+        check(await p.locator('#more').isHidden(), lang + ': Show more is not on screen while ' + pick + ' is chosen');
+        await p.locator(pick.split(':')[0] + '[data-' + (pick.includes('cat') ? 'cat' : 'state') + '="all"]').click();
+      }
+      if (await p.locator('#q').count()) {
+        await p.fill('#q', 'insurance'); check(await p.locator('#more').isHidden(), lang + ': Show more is not on screen during a search');
+        await p.fill('#q', '');
+      }
+      check(await p.locator('#more').isVisible(), lang + ': Show more returns with all articles');
     }
   }
 
   // ---- every article ----
-  let n = 0;
+  let n = 0, quoteAt = null, contactAt = null, claimsAt = null;
   for (const lang of ['en', 'es']) {
     for (const href of links[lang]) {
       const url = new URL(href, BASE + (lang === 'es' ? '/es' : '') + '/blog/').href;
@@ -131,8 +148,25 @@ function check(ok, what) { console.log((ok ? 'ok    ' : 'FAIL  ') + what); if (!
       const times = await p.locator('.byline time').evaluateAll((ts) => ts.map((t) => t.getAttribute('datetime')));
       check(post && post.datePublished === times[0] && post.dateModified === (times[1] || times[0]) && post.headline,
         tag + ': BlogPosting dates are the ones on the page');
-      check((await p.locator('.cta a[href*="quote.html"]').count()) === 1 && (await p.locator('.back a').count()) === 1,
-        tag + ': Get a Quote and Back to the Blog');
+      // A situation the quote form does not fit (cta contact) goes to an agent;
+      // every other article opens the quote form for its product.
+      const back = (await p.locator('.back a').count()) === 1;
+      if (await p.locator('section.cta').getAttribute('data-cta') === 'contact') {
+        const pri = new URL(await p.locator('.cta a.pri').getAttribute('href'), url).pathname;
+        check(/\/contact(\.html)?$/.test(pri) && (await p.locator('.cta a[href*="quote.html"]').count()) === 0
+          && (await p.locator('.cta a[href^="tel:"]').count()) === 1 && back,
+          tag + ': Talk to an Agent (contact page), the phone, no quote form, Back to the Blog');
+        contactAt = contactAt || url;
+      } else if (await p.locator('section.cta').getAttribute('data-cta') === 'claims') {
+        const pri = new URL(await p.locator('.cta a.pri').getAttribute('href'), url).pathname;
+        check(/\/claims\/$/.test(pri) && (await p.locator('.cta a[href*="quote.html"]').count()) === 0
+          && (await p.locator('.cta a[href^="tel:"]').count()) === 1 && back,
+          tag + ': the claims button (Report a Claim page), the phone, no quote form, Back to the Blog');
+        claimsAt = claimsAt || url;
+      } else {
+        check((await p.locator('.cta a[href*="quote.html"]').count()) === 1 && back, tag + ': Get a Quote and Back to the Blog');
+        quoteAt = quoteAt || url;
+      }
       const alts = await p.locator('link[rel=alternate][hreflang]').evaluateAll((l) => l.map((x) => x.hreflang));
       if (!isEs && !alts.includes('es')) {
         const sw = await p.locator('header > nav .lsw a[data-lang=es]').getAttribute('href');
@@ -146,8 +180,21 @@ function check(ok, what) { console.log((ok ? 'ok    ' : 'FAIL  ') + what); if (!
     'visited ' + n + ' article pages');
 
   // ---- the quote button and language preference ----
+  if (contactAt) {
+    await p.goto(contactAt);
+    await p.click('.cta a.pri');
+    await p.waitForLoadState('domcontentloaded');
+    check(/\/contact(\.html)?$/.test(new URL(p.url()).pathname) && (await p.locator('a[href^="tel:"]').count()) > 0,
+      'Talk to an Agent opens the contact page (' + new URL(p.url()).pathname + ')');
+  }
+  if (claimsAt) {
+    await p.goto(claimsAt);
+    await p.click('.cta a.pri');
+    await p.waitForLoadState('domcontentloaded');
+    check(/\/claims\/?$/.test(new URL(p.url()).pathname), 'The claims button opens the Report a Claim page (' + new URL(p.url()).pathname + ')');
+  }
   if (links.en.length) {
-    const first = new URL(links.en[0], BASE + '/blog/').href;
+    const first = quoteAt || new URL(links.en[0], BASE + '/blog/').href;
     await p.goto(first);
     const want = await p.locator('.cta a.pri').getAttribute('href');
     await p.click('.cta a.pri');

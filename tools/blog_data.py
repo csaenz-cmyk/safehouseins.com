@@ -71,6 +71,12 @@ LOCALES = os.path.join(ROOT, 'locales')
 CATEGORIES = {
     'auto':       {'quote': 'car'},
     'home':       {'quote': 'home'},
+    'renters':    {'quote': 'renters'},
+    # Manufactured and mobile homes: the quote form's "home" type is "Houses
+    # and mobile homes", asks whether the home is owned as a mobile home and
+    # offers "Manufactured or mobile home" as its construction, so it takes
+    # this product. Articles about something else set their own `cta`.
+    'manufactured': {'quote': 'home'},
     'commercial': {'quote': 'commercial'},
     'motorcycle': {'quote': 'moto'},
     'rv':         {'quote': None},
@@ -81,7 +87,14 @@ REQUIRED = ('id', 'title', 'description', 'category', 'published', 'author', 'st
 # What a translation may set. Anything else comes from the English file.
 LANGUAGE_FIELDS = {'title', 'description', 'seo_title', 'seo_description', 'image_alt',
                    'sources', 'updated', 'status', 'register'}
-KNOWN = set(REQUIRED) | LANGUAGE_FIELDS | {'image', 'featured', 'related', 'guides', 'state'}
+KNOWN = set(REQUIRED) | LANGUAGE_FIELDS | {'image', 'featured', 'related', 'guides', 'state', 'cta'}
+
+# Where an article's button goes when the quote form is not the place:
+# `contact` is the contact page (Talk to an Agent); `claims` is the Report a
+# Claim page, for an article about a loss, which the insurer handles (its box
+# speaks of claims: blog.cta.<category>.claims.*). Set on a category or on
+# one article. Every other article opens the quote form for its product.
+CTAS = ('contact', 'claims')
 STATUSES = ('published', 'draft', 'sample')
 
 # The state an article is about, for the blog's state filter and the label on
@@ -261,6 +274,7 @@ def posts():
             'updated': _date(meta.get('updated') or meta['published'], 'updated', where),
             'author': meta['author'], 'status': meta['status'],
             'state': meta.get('state') or None,
+            'cta': meta.get('cta') or CATEGORIES.get(meta['category'], {}).get('cta'),
             'featured': str(meta.get('featured', '')).lower() in ('yes', 'true', '1'),
             'related': _list(meta.get('related', [])),
             'guides': _list(meta.get('guides', [])),
@@ -270,6 +284,8 @@ def posts():
         for g in p['guides']:
             if not os.path.isfile(os.path.join(ROOT, 'learn', g, 'index.html')):
                 raise BlogError('%s: guide "%s" is not one of the guides under /learn/' % (where, g))
+        if p['cta'] and p['cta'] not in CTAS:
+            raise BlogError('%s: cta must be one of %s' % (where, ', '.join(CTAS)))
         if p['state'] and p['state'] not in STATES:
             raise BlogError('%s: state must be one of %s' % (where, ', '.join(STATES)))
         if (p['published'] == PENDING) != (p['updated'] == PENDING):
@@ -513,6 +529,8 @@ def selftest():
         ('a guide that does not exist', {'en': {'ok': good.replace('status:', 'guides: no-such-guide\nstatus:')}}, 'not one of the guides'),
         ('two articles with one title', {'en': {'ok': good, 'twin': good.replace('id: a', 'id: b')}}, 'the same title'),
         ('an unknown field', {'en': {'ok': good.replace('status:', 'price: 49\nstatus:')}}, 'unknown field'),
+        ('a button that goes nowhere known', {'en': {'ok': good.replace('status:', 'cta: elsewhere\nstatus:')}}, 'cta must be'),
+        ('a button to an agent', {'en': {'ok': good.replace('status:', 'cta: contact\nstatus:')}}, None),
         ('a bad file name', {'en': {'Bad_Name': good}}, 'file name'),
     ]
     saved, fails = LOCALES, 0

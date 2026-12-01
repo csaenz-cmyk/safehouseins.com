@@ -45,7 +45,15 @@
     "h2": "Have Questions About Your Insurance Options?",
     "p": "Our team can help you explore available coverage options based on your needs.",
     "quote": "Get a Quote",
-    "call": "Call {call}"
+    "call": "Call {call}",
+    "contact": "Talk to an Agent",
+    "manufactured": {
+      "claims": {
+        "h2": "Need to Report a Manufactured Home Claim?",
+        "p": "Use our Report a Claim page to find your insurance company's claims contact information. Your insurer handles the claim and determines coverage under your policy.",
+        "button": "Report a Claim"
+      }
+    }
   },
   "ui": {
     "breadcrumb": "Breadcrumb",
@@ -62,6 +70,14 @@
     "home": {
       "name": "Homeowners Insurance",
       "short": "Home Insurance"
+    },
+    "renters": {
+      "name": "Renters Insurance",
+      "short": "Renters"
+    },
+    "manufactured": {
+      "name": "Manufactured Home Insurance",
+      "short": "Manufactured Homes"
     },
     "commercial": {
       "name": "Commercial Insurance",
@@ -99,7 +115,15 @@
       "h2": "Have Questions About Your Insurance Options?",
       "p": "Our team can help you explore available coverage options based on your needs.",
       "quote": "Get a Quote",
-      "call": "Call {call}"
+      "call": "Call {call}",
+      "contact": "Talk to an Agent",
+      "manufactured": {
+        "claims": {
+          "h2": "Need to Report a Manufactured Home Claim?",
+          "p": "Use our Report a Claim page to find your insurance company's claims contact information. Your insurer handles the claim and determines coverage under your policy.",
+          "button": "Report a Claim"
+        }
+      }
     },
     "guides": {
       "how-car-insurance-is-calculated": {
