@@ -1336,7 +1336,7 @@
         [
           "Lo que tu póliza de Estados Unidos hace y lo que no",
           [
-            "México no reconoce las pólizas de auto de Estados Unidos. Algunas aseguradoras de Estados Unidos ofrecen endosos para viajes cortos a México, pero esa cobertura podría no cumplir los requisitos legales mexicanos. El Departamento de Seguros de Texas recomienda comprar una póliza mexicana de responsabilidad civil antes de manejar a México.",
+            "México no reconoce las pólizas de auto de Estados Unidos. Para viajes cortos a México, algunas aseguradoras de Estados Unidos ofrecen una cobertura que se puede agregar a la póliza, pero el Departamento de Seguros de Texas advierte que podría no cumplir los requisitos legales mexicanos. La recomendación del TDI: si vas a manejar a México, compra una póliza mexicana de responsabilidad civil.",
             "Revisa tu propia hoja de declaraciones (dec page) y pregúntale a tu aseguradora qué extiende a México, si es que extiende algo. Si no dice nada de México, no des por hecho que te cubre allá.",
             {
               "es": "México no reconoce tu póliza de Estados Unidos. Pregúntanos antes de cruzar."
@@ -1346,21 +1346,14 @@
         [
           "Lo que México exige de verdad",
           [
-            "La ley federal mexicana exige que todo vehículo que circule por caminos y puentes federales cuente con un seguro por los daños que pueda causar a otras personas y a sus bienes (Ley de Caminos, Puentes y Autotransporte Federal, artículo 63 Bis). La Embajada de Estados Unidos en México advierte que el seguro de Estados Unidos no es suficiente allá: necesitas una póliza mexicana aparte.",
-            "Esa cobertura obligatoria es la de responsabilidad civil — los daños y las lesiones que les causes a otras personas. Las pólizas mexicanas también pueden ofrecer cobertura para tu propio vehículo, asistencia legal y gastos médicos; lo que incluye cada una varía, así que compáralas antes de comprar."
+            "La ley federal mexicana exige que los vehículos que transiten por vías, caminos y puentes federales cuenten con un seguro que cubra los daños que, al manejarlos, puedan causar a otras personas y a sus bienes (Ley de Caminos, Puentes y Autotransporte Federal, artículo 63 Bis).",
+            "Una póliza mexicana de responsabilidad civil puede responder por determinados daños que causes a otras personas, según sus coberturas, límites, exclusiones y condiciones. Algunas pólizas también ofrecen cobertura para tu propio vehículo, gastos médicos o asistencia legal; lo que incluye cada una varía, así que compáralas antes de comprar."
           ]
         ],
         [
-          "Qué puede pasar si tienes un accidente sin seguro mexicano",
+          "Si tienes un accidente sin seguro mexicano",
           [
-            "El Departamento de Estado de Estados Unidos advierte que los conductores sin seguro mexicano que tengan un accidente, grave o menor, pueden ser arrestados, sin importar quién tuvo la culpa.",
-            {
-              "ul": [
-                "Allá, el seguro mexicano es lo que respalda la responsabilidad por los daños a otros; una póliza de Estados Unidos no.",
-                "La asistencia legal, cuando la póliza mexicana la incluye, puede ayudar después de un accidente. Revisa lo que ofrece cada póliza.",
-                "Tu aseguradora de Estados Unidos, tu agente o la Embajada no sustituyen la cobertura que exige México."
-              ]
-            }
+            "El Departamento de Estado de Estados Unidos advierte que los conductores sin seguro involucrados en un accidente en México podrían ser detenidos, incluso si no tuvieron la culpa. Tener la póliza mexicana antes de cruzar evita quedar en esa situación."
           ]
         ],
         [
@@ -1369,9 +1362,9 @@
             {
               "ul": [
                 "Un día en Ciudad Juárez. La distancia es corta, pero la frontera sigue siendo la frontera.",
-                "Un fin de semana en Chihuahua o en la costa — fuera de la zona fronteriza, un vehículo con placas de Estados Unidos por lo general también necesita un permiso de importación temporal, que no es un seguro.",
-                "Cruzar en un carro rentado o en el carro de otra persona. El Departamento de Estado indica que se necesita seguro mexicano para todos los vehículos, incluidos los rentados — y revisa que el contrato de renta permita el viaje.",
-                "Un viaje de trabajo en un vehículo de la empresa — el uso comercial tiene sus propios requisitos."
+                "Un fin de semana en Chihuahua o en la costa. Más allá de la zona fronteriza, un vehículo con placas de Estados Unidos podría necesitar además un permiso de importación temporal, que es un requisito distinto del seguro. Consulta con Banjercito lo que piden tu vehículo y tu destino.",
+                "Cruzar en un carro rentado o en el carro de otra persona. Confirma con la arrendadora o con el dueño que el vehículo puede ir a México, y asegúrate de que la póliza mexicana incluya ese vehículo.",
+                "Un viaje de trabajo en un vehículo de la empresa. Dinos que es por trabajo: el uso del vehículo importa al elegir la póliza."
               ]
             }
           ]
@@ -1393,8 +1386,8 @@
         [
           "Seguro de auto para turistas en México con Safe House",
           [
-            "Safe House ofrece seguro de auto para turistas en México con compañías de seguros mexicanas. Vale especialmente la pena consultarnos si cruzas con frecuencia, viajas más allá de la zona fronteriza o planeas un viaje de varios días.",
-            "Dinos las fechas, el vehículo y a dónde vas, y revisamos las opciones disponibles. El precio, la duración de la cobertura, los límites, los deducibles y lo que incluye la asistencia legal dependen de cada póliza y aseguradora, y toda póliza está sujeta a la aprobación de la compañía.",
+            "Safe House ofrece seguro de auto para turistas en México con compañías de seguros mexicanas. Podemos ayudarte especialmente si cruzas con frecuencia, viajas varios días o vas más allá de la zona fronteriza.",
+            "Llámanos o mándanos un mensaje con los botones al final de esta página, en español o en inglés. Dinos las fechas, el vehículo y a dónde vas, y revisamos las opciones disponibles. El precio, la duración de la cobertura, los límites, los deducibles y la asistencia legal, si la hay, dependen de cada póliza y aseguradora, y toda póliza está sujeta a la aprobación de la compañía.",
             {
               "es": "Ofrecemos seguro de auto para turistas en México con compañías mexicanas. Llámanos o mándanos un mensaje con las fechas y el vehículo."
             }
@@ -1402,9 +1395,9 @@
         ]
       ],
       "key": [
-        "México no reconoce una póliza de Estados Unidos; un endoso para viajes cortos podría no cumplir sus requisitos legales.",
-        "La ley federal mexicana exige un seguro por daños a terceros en caminos federales; la Embajada de Estados Unidos indica que necesitas una póliza mexicana aparte.",
-        "Sin seguro mexicano, un conductor que tenga un accidente puede ser arrestado sin importar la culpa, advierte el Departamento de Estado.",
+        "México no reconoce una póliza de Estados Unidos; el TDI advierte que un endoso para viajes cortos podría no cumplir sus requisitos legales y recomienda un seguro mexicano de responsabilidad civil.",
+        "La ley federal mexicana exige que los vehículos en vías, caminos y puentes federales cuenten con un seguro por daños a terceros.",
+        "Safe House ofrece seguro de auto para turistas en México con aseguradoras mexicanas. Llámanos o escríbenos antes de cruzar.",
         "Cómpralo antes de cruzar, tráelo impreso y revisa que las fechas cubran la ida y el regreso."
       ],
       "faq": [
@@ -1414,7 +1407,7 @@
         ],
         [
           "¿Y si es un carro rentado?",
-          "El Departamento de Estado indica que se necesita seguro mexicano para todos los vehículos, incluidos los rentados. Revisa primero que tu contrato de renta permita llevar el vehículo a México."
+          "Revisa primero que el contrato de renta permita llevar el vehículo a México, y asegúrate de que la póliza mexicana que compres incluya ese vehículo."
         ],
         [
           "¿Cuánto cuesta?",

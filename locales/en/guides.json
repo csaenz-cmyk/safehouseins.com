@@ -1318,7 +1318,7 @@
         [
           "What your US policy does and does not do",
           [
-            "Mexico does not recognise American auto policies. Some US insurers offer endorsements for short trips into Mexico, but that coverage might not meet Mexico’s legal requirements. The Texas Department of Insurance advises buying a Mexican liability insurance policy before you drive into Mexico.",
+            "Mexico does not recognise American auto policies. For short trips into Mexico, some US insurers offer coverage you can add to your policy, but the Texas Department of Insurance points out that it might not meet Mexico’s legal requirements. TDI’s recommendation: if you are driving into Mexico, buy a Mexican liability insurance policy.",
             "Check your own declarations page and ask your insurer what, if anything, it extends into Mexico. If it says nothing about Mexico, do not assume it covers you there.",
             {
               "es": "México no reconoce tu póliza de Estados Unidos. Pregúntanos antes de cruzar."
@@ -1328,21 +1328,14 @@
         [
           "What Mexico actually requires",
           [
-            "Mexican federal law requires every vehicle on federal roads and bridges to carry insurance for the damage it may cause to other people and their property (Ley de Caminos, Puentes y Autotransporte Federal, article 63 Bis). The U.S. Embassy in Mexico says US insurance is not sufficient there: you need a separate Mexican policy.",
-            "That required coverage is liability — damage and injury you cause to other people. Mexican policies can also offer coverage for your own vehicle, legal assistance and medical expenses; what is included varies by policy, so compare before you buy."
+            "Mexican federal law requires vehicles that travel on federal highways, roads and bridges to carry insurance that covers the damage driving the vehicle may cause to other people and their property (Ley de Caminos, Puentes y Autotransporte Federal, article 63 Bis).",
+            "A Mexican liability policy can respond to certain damage you cause to other people, according to its coverages, limits, exclusions and conditions. Some policies also offer coverage for your own vehicle, medical expenses or legal assistance; what each one includes varies, so compare before you buy."
           ]
         ],
         [
-          "What can happen after an accident without it",
+          "If you have an accident without Mexican insurance",
           [
-            "The U.S. Department of State warns that drivers without Mexican insurance who are involved in an accident, major or minor, may be arrested — regardless of who is at fault.",
-            {
-              "ul": [
-                "Mexican insurance is what shows responsibility for damage to others there; a US policy does not.",
-                "Legal assistance, where a Mexican policy includes it, can help after an accident. Read what each policy actually offers.",
-                "Your U.S. insurer, your agent and the U.S. Embassy are not substitutes for the coverage Mexico requires."
-              ]
-            }
+            "The U.S. Department of State warns that uninsured drivers involved in an accident in Mexico may be arrested, even if they were not at fault. Having the Mexican policy in place before you cross avoids being in that position."
           ]
         ],
         [
@@ -1350,10 +1343,10 @@
           [
             {
               "ul": [
-                "A day in Ciudad Ju&aacute;rez. The distance is short; the border is still the border.",
-                "A weekend in Chihuahua or on the coast — beyond the border zone, a US-registered vehicle generally also needs a temporary vehicle import permit, which is not insurance.",
-                "Driving a rental or somebody else’s car across. The State Department says Mexican insurance is needed for all vehicles, including rentals — and check that the rental agreement allows the trip.",
-                "A work trip in a company vehicle — commercial use has its own requirements."
+                "A day in Ciudad Juárez. The distance is short; the border is still the border.",
+                "A weekend in Chihuahua or on the coast. Beyond the border area, a US-registered vehicle may also need a temporary import permit, which is a separate requirement from insurance. Check with Banjercito what your vehicle and destination require.",
+                "Driving a rental or somebody else’s car across. Check with the rental company or the owner that the vehicle can be taken into Mexico, and make sure the Mexican policy lists that vehicle.",
+                "A work trip in a company vehicle. Tell us it is for work: how the vehicle is used matters when choosing a policy."
               ]
             }
           ]
@@ -1375,8 +1368,8 @@
         [
           "Mexican tourist auto insurance through Safe House",
           [
-            "Safe House offers Mexican tourist auto insurance through Mexican insurance companies. It is especially worth a conversation if you cross often, travel beyond the border zone, or plan a trip of several days.",
-            "Tell us the dates, the vehicle and where you are going, and we will review the options available. Price, length of coverage, limits, deductibles and what the legal assistance includes depend on each policy and insurer, and every policy is subject to the company’s approval.",
+            "Safe House offers Mexican tourist auto insurance through Mexican insurance companies. We can help especially if you cross often, travel for several days, or go beyond the border zone.",
+            "Call or text us with the buttons at the end of this page, in English or Spanish. Tell us the dates, the vehicle and where you are going, and we will review the options available. Price, length of coverage, limits, deductibles and any legal assistance depend on each policy and insurer, and every policy is subject to the company’s approval.",
             {
               "es": "Ofrecemos seguro de auto para turistas en México con compañías mexicanas. Llámanos o mándanos un mensaje con las fechas y el vehículo."
             }
@@ -1384,9 +1377,9 @@
         ]
       ],
       "key": [
-        "Mexico does not recognise a US policy; a short-trip endorsement might not meet its legal requirements.",
-        "Mexican federal law requires insurance for damage to others on federal roads; the U.S. Embassy says you need a separate Mexican policy.",
-        "Without Mexican insurance, a driver in an accident may be arrested regardless of fault, the State Department warns.",
+        "Mexico does not recognise a US policy; TDI says a short-trip endorsement might not meet Mexico’s legal requirements and recommends Mexican liability insurance.",
+        "Mexican federal law requires vehicles on federal highways, roads and bridges to carry insurance for damage to others.",
+        "Safe House offers Mexican tourist auto insurance through Mexican insurers. Call or text us before you cross.",
         "Buy before you cross, carry it printed, check the dates both ways."
       ],
       "faq": [
@@ -1396,7 +1389,7 @@
         ],
         [
           "What about a rental car?",
-          "The State Department says Mexican insurance is needed for all vehicles, including rentals. Check first that your rental agreement allows the vehicle to be taken into Mexico."
+          "Check first that the rental agreement allows the vehicle to be taken into Mexico, and make sure the Mexican policy you buy lists that vehicle."
         ],
         [
           "How much does it cost?",
