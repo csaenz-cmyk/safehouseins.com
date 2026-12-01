@@ -105,11 +105,11 @@
     ],
     [
       "We shop it",
-      "It goes to every carrier we represent at the same time. They price the same risk differently, and that spread is the whole reason an agency exists."
+      "A licensed agent takes it to the carriers we represent. They price the same risk differently, and that spread is the whole reason an agency exists."
     ],
     [
-      "You see what came back",
-      "The prices land in front of you side by side — monthly plans and pay-in-full, whatever each company actually offered."
+      "Your agent brings you the options",
+      "Monthly plans and pay-in-full, whatever each company actually offered &mdash; by phone, text message or email."
     ],
     [
       "An agent checks it",
@@ -144,7 +144,7 @@
     ],
     [
       "Form, every carrier",
-      "You fill it in once. It goes to every company we represent at the same time and the prices come back to you side by side."
+      "You fill it in once. A licensed agent takes it to the companies we represent and brings you back what each one offered."
     ],
     [
       "To get a quote",
@@ -153,7 +153,7 @@
   ],
   "final": {
     "h2": "Ready to see your {name} prices?",
-    "p": "One form, every carrier we represent, prices back in a few minutes. Nothing binds on a screen &mdash; a licensed agent reviews it with you first.",
+    "p": "One form, and a licensed agent shops the carriers we represent for you. Nothing binds on a screen &mdash; your agent reviews the options with you first.",
     "quoteMake": "Quote my {name} &rarr;",
     "quoteCity": "Quote my {name} &rarr;",
     "text": "Text us",

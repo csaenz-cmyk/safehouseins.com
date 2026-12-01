@@ -3,9 +3,9 @@
     "title": "Seguro de auto {name} en Texas y Nuevo México",
     "titleShort": "Seguro para {name} en Texas y Nuevo México",
     "desc": [
-      "Compara el seguro de tu {name} con las compañías que representa Safe House. Cotización gratis en minutos, agentes con licencia, Texas y Nuevo México.",
+      "Compara el seguro de tu {name} con las compañías que representa Safe House. Cotización gratis, agentes con licencia, Texas y Nuevo México.",
       "Asegura tu {name} con Safe House, agencia independiente de El Paso. Un solo formulario, varias aseguradoras y un agente que te explica lo que salió.",
-      "¿Vas a asegurar tu {name}? Safe House cotiza con varias aseguradoras a la vez, en español o inglés. Notas de cobertura por modelo y cotización gratis."
+      "¿Vas a asegurar tu {name}? Safe House cotiza por ti con varias aseguradoras, en español o inglés. Notas de cobertura por modelo y cotización gratis."
     ],
     "crumb": "Seguro de auto {name}"
   },
@@ -16,7 +16,7 @@
   "hero": {
     "sub": [
       "Compara varias compañías de seguros para tu {name} &mdash; y deja que un agente de Safe House con licencia te ayude a elegir.",
-      "Con un solo formulario, tu {name} llega a todas las aseguradoras que representamos. Un agente de Safe House con licencia revisa contigo lo que respondieron.",
+      "Con un solo formulario, un agente de Safe House con licencia lleva tu {name} a las aseguradoras que representamos y revisa contigo lo que respondieron.",
       "Mira lo que dicen varias compañías de seguros sobre tu {name}, lado a lado, con un agente de Safe House con licencia que te ayuda a entenderlo."
     ],
     "chips": {
@@ -276,7 +276,7 @@
     },
     "model": {
       "q": "¿Cuánto cuesta el seguro de un {name} {model}?",
-      "a": "<p>Nadie puede contestar eso solo con saber que es un {model}, y quien te dé una cifra sin preguntar quién lo maneja está adivinando. Tu historial, la dirección donde se queda de noche, las millas que manejas, el año del modelo y la versión lo mueven más que el nombre del modelo.</p><p>Lo que sí podemos hacer es cotizar tu {name} {model} con todas las aseguradoras que representamos al mismo tiempo y enseñarte lo que dijo cada una. Toma unos minutos y no cuesta nada.</p>"
+      "a": "<p>Nadie puede contestar eso solo con saber que es un {model}, y quien te dé una cifra sin preguntar quién lo maneja está adivinando. Tu historial, la dirección donde se queda de noche, las millas que manejas, el año del modelo y la versión lo mueven más que el nombre del modelo.</p><p>Lo que sí podemos hacer es cotizar tu {name} {model} con las aseguradoras que representamos y decirte lo que respondió cada una. Preguntar no cuesta nada.</p>"
     },
     "trim": {
       "q": "¿La versión o el motor cambian mi precio?",

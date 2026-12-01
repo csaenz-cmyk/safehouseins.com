@@ -105,11 +105,11 @@
     ],
     [
       "Lo comparamos",
-      "Llega al mismo tiempo a todas las aseguradoras que representamos. Cada una le pone un precio distinto al mismo riesgo, y esa diferencia es la razón de ser de una agencia."
+      "Un agente con licencia lo lleva a las aseguradoras que representamos. Cada una le pone un precio distinto al mismo riesgo, y esa diferencia es la razón de ser de una agencia."
     ],
     [
-      "Ves lo que salió",
-      "Los precios te aparecen lado a lado — planes mensuales y pago de contado, lo que cada compañía realmente ofreció."
+      "Tu agente te trae las opciones",
+      "Planes mensuales y pago de contado, lo que cada compañía realmente ofreció &mdash; por teléfono, mensaje de texto o correo electrónico."
     ],
     [
       "Un agente lo revisa",
@@ -144,7 +144,7 @@
     ],
     [
       "Formulario para todas",
-      "Lo llenas una sola vez. Llega al mismo tiempo a todas las compañías que representamos y los precios te regresan lado a lado."
+      "Lo llenas una sola vez. Un agente con licencia lo lleva a las compañías que representamos y te trae lo que ofreció cada una."
     ],
     [
       "Por cotizar",
@@ -153,7 +153,7 @@
   ],
   "final": {
     "h2": "¿Listo para ver los precios para tu {name}?",
-    "p": "Un solo formulario, todas las aseguradoras que representamos y precios en unos minutos. Nada queda contratado en una pantalla &mdash; primero lo revisa contigo un agente con licencia.",
+    "p": "Un solo formulario, y un agente con licencia compara por ti las aseguradoras que representamos. Nada queda contratado en una pantalla &mdash; primero tu agente revisa las opciones contigo.",
     "quoteMake": "Cotiza tu {name} &rarr;",
     "quoteCity": "Cotiza en {name} &rarr;",
     "text": "Mándanos un mensaje",

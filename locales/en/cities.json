@@ -2,7 +2,7 @@
   "meta": {
     "title": "Car insurance in {city}, {abbr}",
     "desc": [
-      "Compare car insurance in {city} across the companies Safe House represents. Free quote in minutes, licensed agents, English or Spanish.",
+      "Compare car insurance in {city} across the companies Safe House represents. Free quote, licensed agents, English or Spanish.",
       "Car insurance for {city} drivers from Safe House, an independent agency. Several carriers, one form, and an agent to go through it with you.",
       "Insurance in {city}, {abbr}? Safe House shops several companies at once and a licensed agent reviews it before anything is issued."
     ]
@@ -216,8 +216,8 @@
     "kick": "How it works",
     "h2": "Getting insured doesn&rsquo;t need to be complicated.",
     "lede": [
-      "Four steps. The quote happens online; the last mile happens with a person, because that is where discounts and coverage questions actually get sorted out.",
-      "The comparison is the easy part and it happens on this site. The part that needs a human is making sure the coverage is right before anything is issued."
+      "Four steps. The quote starts online; the rest happens with a person, because that is where discounts and coverage questions actually get sorted out.",
+      "Starting is the easy part and it happens on this site. The part that needs a human is the comparing, and making sure the coverage is right before anything is issued."
     ],
     "flows": [
       [
@@ -227,7 +227,7 @@
         ],
         [
           "Compare available options",
-          "We shop the insurance companies we represent and the prices come back to you side by side, monthly and paid-in-full."
+          "A licensed agent shops the insurance companies we represent and brings you the options, monthly and paid-in-full."
         ],
         [
           "Talk with Safe House",
@@ -245,11 +245,11 @@
         ],
         [
           "We put it to the market",
-          "The same details go to every company we hold an appointment with, at the same time, and their answers come back to one screen."
+          "A licensed agent takes the same details to the companies we hold an appointment with and brings their answers back to you."
         ],
         [
           "An agent checks the work",
-          "Discounts you qualify for, coverage that actually fits, and the final number. Prices online are marked subject to verification for a reason."
+          "Discounts you qualify for, coverage that actually fits, and the final number. No price is final until the insurer confirms it."
         ],
         [
           "Put it in force",
@@ -263,7 +263,7 @@
   "team": {
     "kick": "The office",
     "h2": "Insurance help from real people.",
-    "p": "Safe House Insurance is at 6065 Montana Ave, Suite C8. You can do the whole quote online and never come in &mdash; or you can walk through the door and sit down with somebody.",
+    "p": "Safe House Insurance is at 6065 Montana Ave, Suite C8. You can start your quote online and handle the rest by phone or text &mdash; or you can walk through the door and sit down with somebody.",
     "call": "Call {call}",
     "text": "Text {text}"
   },
@@ -300,8 +300,8 @@
     },
     "a": {
       "cost": [
-        "<p>Anyone quoting one figure for a whole city is guessing. Two households on the same street pay very differently depending on the vehicle, the record, the mileage and who else is on the policy &mdash; and carriers disagree with each other on all four.</p><p>What we can tell you is the spread. Running a quote in {city} through every carrier we represent, the gap between cheapest and dearest is routinely wide enough to matter. That is the number worth finding, and it takes a few minutes.</p>",
-        "<p>There is no average that helps you. A city-wide figure mixes a 19-year-old on a financed truck with a retiree on a paid-off sedan, and your quote will look like neither of them.</p><p>The number that matters is the range across carriers for <em>your</em> details, in {city}, today. We can have it back to you in a few minutes, and it costs nothing to find out.</p>"
+        "<p>Anyone quoting one figure for a whole city is guessing. Two households on the same street pay very differently depending on the vehicle, the record, the mileage and who else is on the policy &mdash; and carriers disagree with each other on all four.</p><p>What we can tell you is the spread. Running a quote in {city} through every carrier we represent, the gap between cheapest and dearest is routinely wide enough to matter. That is the number worth finding, and asking costs nothing.</p>",
+        "<p>There is no average that helps you. A city-wide figure mixes a 19-year-old on a financed truck with a retiree on a paid-off sedan, and your quote will look like neither of them.</p><p>The number that matters is the range across carriers for <em>your</em> details, in {city}, today. Most quotes come back the same day, and it costs nothing to find out.</p>"
       ],
       "cheapest": [
         "<p>No company is cheapest for everyone here, and any page that names one is selling you something. The cheapest carrier for a 45-year-old with a clean record and a paid-off sedan is frequently not the cheapest for a 22-year-old with a financed truck, or for a household with a recent claim.</p><p>The only honest answer is the one you get by asking all of them at once, which is what an independent agency is for.</p>",
@@ -1593,7 +1593,7 @@
         ],
         [
           "Do you have an actual office in El Paso?",
-          "<p>Yes. Safe House Insurance is at 6065 Montana Ave, Suite C8, El Paso, TX 79925. You can call 915-503-1207, text 915-594-3777, or come in.</p><p>The quote itself can be done entirely online if you prefer &mdash; but a licensed agent reviews it with you before anything is issued either way.</p>"
+          "<p>Yes. Safe House Insurance is at 6065 Montana Ave, Suite C8, El Paso, TX 79925. You can call 915-503-1207, text 915-594-3777, or come in.</p><p>You can start the quote online if you prefer &mdash; a licensed agent reviews it with you before anything is issued either way.</p>"
         ]
       ],
       "links": [

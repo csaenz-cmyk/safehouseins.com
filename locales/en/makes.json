@@ -3,9 +3,9 @@
     "title": "{name} car insurance in Texas &amp; New Mexico",
     "titleShort": "{name} insurance in Texas &amp; New Mexico",
     "desc": [
-      "Compare {name} car insurance across the carriers Safe House represents. Free quote in minutes, licensed agents, Texas and New Mexico.",
+      "Compare {name} car insurance across the carriers Safe House represents. Free quote, licensed agents, Texas and New Mexico.",
       "{name} insurance from Safe House, an independent El Paso agency. One form, several carriers, and an agent to walk you through what came back.",
-      "Insuring {article} {name}? Safe House shops several carriers at once, in English or Spanish. Coverage notes by model and a free quote."
+      "Insuring {article} {name}? Safe House shops several carriers for you, in English or Spanish. Coverage notes by model and a free quote."
     ],
     "crumb": "{name} car insurance"
   },
@@ -16,7 +16,7 @@
   "hero": {
     "sub": [
       "Compare multiple insurance companies for your {name} &mdash; then let a licensed Safe House agent help you choose.",
-      "One form puts your {name} in front of every carrier we represent. A licensed Safe House agent goes through what came back with you.",
+      "One form, and a licensed Safe House agent takes your {name} to the carriers we represent and goes through what came back with you.",
       "See what several insurance companies say about your {name}, side by side, with a licensed Safe House agent to help you read it."
     ],
     "chips": {
@@ -276,7 +276,7 @@
     },
     "model": {
       "q": "How much is insurance for {article} {name} {model}?",
-      "a": "<p>Nobody can answer that from the model alone, and anybody who gives you a figure without asking who is driving it is guessing. Your record, your overnight address, your mileage, the model year and the trim all move it further than the nameplate does.</p><p>What we can do is quote your actual {name} {model} at every carrier we represent at once and show you what each one said. That takes a few minutes and costs nothing.</p>"
+      "a": "<p>Nobody can answer that from the model alone, and anybody who gives you a figure without asking who is driving it is guessing. Your record, your overnight address, your mileage, the model year and the trim all move it further than the nameplate does.</p><p>What we can do is quote your actual {name} {model} with the carriers we represent and tell you what each one said. It costs nothing to ask.</p>"
     },
     "trim": {
       "q": "Does the trim or engine change my rate?",
