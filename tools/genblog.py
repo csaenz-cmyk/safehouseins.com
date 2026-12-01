@@ -240,6 +240,9 @@ CSS = """
   .grid .card[hidden]{display:none}
   .nomatch{padding:40px 0;font-size:16px;font-weight:700;color:#5A6B85}
   .moreb{display:flex;justify-content:center;margin-top:48px}
+  /* The script hides the button while a filter or search is on (every match is
+     shown then); display:flex above would otherwise keep it on screen, dead. */
+  .moreb[hidden]{display:none}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;
       padding:0 26px;border-radius:99px;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;
       border:1.5px solid var(--pline);background:#fff;color:var(--pnavy);
@@ -883,11 +886,16 @@ def post_page(p):
             '<div><b>%s</b><p>%s</p></div></div>\n'
             % (up, author, t('blog.authors.%s.bio' % p['author'])))
     qtype = blog_data.CATEGORIES[p['category']]['quote']
-    out += ('<section class="cta" aria-labelledby="ctah"><h2 id="ctah">%s</h2><p>%s</p><div class="row">'
-            '<a class="btn pri" href="%squote.html%s">%s</a>'
-            '<a class="btn sec" href="tel:%s">%s</a></div></section>\n'
-            % (say(p, 'cta.h2'), say(p, 'cta.p'), up, ('?type=' + qtype) if qtype else '',
-               say(p, 'cta.quote'), nap.CALL_E164, say(p, 'cta.call', call=nap.CALL)))
+    if p['cta'] == 'contact':
+        # A situation the quote form does not fit: the button goes to an agent.
+        primary = '<a class="btn pri" href="%scontact.html">%s</a>' % (up, say(p, 'cta.contact'))
+    else:
+        primary = ('<a class="btn pri" href="%squote.html%s">%s</a>'
+                   % (up, ('?type=' + qtype) if qtype else '', say(p, 'cta.quote')))
+    out += ('<section class="cta"%s aria-labelledby="ctah"><h2 id="ctah">%s</h2><p>%s</p><div class="row">'
+            '%s<a class="btn sec" href="tel:%s">%s</a></div></section>\n'
+            % ((' data-cta="%s"' % p['cta']) if p['cta'] else '', say(p, 'cta.h2'), say(p, 'cta.p'),
+               primary, nap.CALL_E164, say(p, 'cta.call', call=nap.CALL)))
     out += ('<p class="back"><a href="%sblog/"><span aria-hidden="true">&larr;</span> %s</a></p>\n'
             % (up, t('blog.post.back')))
     out += '</article>\n</div>\n'
