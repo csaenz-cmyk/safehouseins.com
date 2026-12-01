@@ -1,1 +1,1 @@
-{"version":1,"include":["/api/*","/agent","/agent/*","/team/*","/es/team/*","/admin","/admin/*"],"exclude":[]}
+{"version":1,"include":["/api/*","/agent","/agent/*","/team/*","/es/team/*","/admin","/admin/*","/blog/hired-non-owned-auto-business-insurance","/blog/hired-non-owned-auto-business-insurance/","/es/blog/hired-non-owned-auto-business-insurance","/es/blog/hired-non-owned-auto-business-insurance/"],"exclude":[]}
