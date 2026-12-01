@@ -1327,19 +1327,19 @@
     },
     "mexico-auto-insurance": {
       "nav": "Cruzar a México en carro",
-      "card": "Tu póliza de Estados Unidos no te cubre al sur de la frontera. Qué seguro se exige de verdad y qué pasa si no lo tienes.",
+      "card": "México no reconoce tu póliza de seguro de auto de Estados Unidos. Qué revisar antes de cruzar y por qué importa el seguro mexicano de responsabilidad civil.",
       "title": "Manejar a México: lo que tu seguro no cubre",
-      "desc": "Por qué tu seguro de auto de EE. UU. no te cubre en México, qué seguro mexicano de responsabilidad civil se exige y qué pasa si tienes un accidente sin él.",
+      "desc": "México no reconoce las pólizas de auto de EE. UU. Por qué un endoso para viajes cortos podría no bastar y por qué conviene comprar seguro mexicano antes.",
       "h1": "Cruzar a México en carro",
-      "lede": "De esto la mayoría se entera en el peor momento posible. Una póliza de seguro de auto de Estados Unidos no te cubre en México, y México no la reconoce.",
+      "lede": "De esto la mayoría se entera en el peor momento posible. México no reconoce una póliza de seguro de auto de Estados Unidos, y un endoso para viajes cortos, cuando una aseguradora lo ofrece, podría no cumplir los requisitos legales de México.",
       "body": [
         [
           "Lo que tu póliza de Estados Unidos hace y lo que no",
           [
-            "Casi todas las pólizas de auto de Estados Unidos terminan en la frontera. Algunas extienden la cobertura de daños a tu propio carro (physical damage) una distancia corta dentro de México — por lo común unas 25 millas — y aun esas no extienden la responsabilidad civil, que es la parte que importa.",
-            "Revisa tu propia hoja de declaraciones (dec page) antes de dar nada por hecho. Si no dice nada de México, no cubre nada en México.",
+            "México no reconoce las pólizas de auto de Estados Unidos. Algunas aseguradoras de Estados Unidos ofrecen endosos para viajes cortos a México, pero esa cobertura podría no cumplir los requisitos legales mexicanos. El Departamento de Seguros de Texas recomienda comprar una póliza mexicana de responsabilidad civil antes de manejar a México.",
+            "Revisa tu propia hoja de declaraciones (dec page) y pregúntale a tu aseguradora qué extiende a México, si es que extiende algo. Si no dice nada de México, no des por hecho que te cubre allá.",
             {
-              "es": "Tu póliza de Estados Unidos no te cubre en México. Pregúntanos antes de cruzar."
+              "es": "México no reconoce tu póliza de Estados Unidos. Pregúntanos antes de cruzar."
             }
           ]
         ],
@@ -1403,7 +1403,7 @@
         ]
       ],
       "key": [
-        "Una póliza de Estados Unidos no cubre la responsabilidad civil en México. México no la reconoce.",
+        "México no reconoce una póliza de Estados Unidos; un endoso para viajes cortos podría no cumplir sus requisitos legales.",
         "La ley mexicana exige un seguro de responsabilidad civil de una compañía autorizada en México.",
         "Allá, un accidente con lesionados es un asunto penal hasta que se define la culpa.",
         "Cómpralo antes de cruzar, tráelo impreso y revisa que las fechas cubran la ida y el regreso."
@@ -1411,7 +1411,7 @@
       "faq": [
         [
           "¿Mi póliza me cubre nada más cruzando el puente?",
-          "Algunas pólizas extienden la cobertura de daños a tu propio carro una distancia corta — muchas veces unas 25 millas — pero no la responsabilidad civil, que es la cobertura que exige México. Lee tu hoja de declaraciones y llámanos si no te queda claro."
+          "Algunas aseguradoras de Estados Unidos ofrecen endosos para viajes cortos a México, pero esa cobertura podría no cumplir los requisitos legales mexicanos. Lee tu hoja de declaraciones, pregúntale a tu aseguradora qué extiende y compra una póliza mexicana de responsabilidad civil antes de cruzar. Llámanos si no te queda claro."
         ],
         [
           "¿Y si es un carro rentado?",

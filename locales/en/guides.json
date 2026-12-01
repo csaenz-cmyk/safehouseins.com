@@ -1309,19 +1309,19 @@
     },
     "mexico-auto-insurance": {
       "nav": "Driving Into Mexico",
-      "card": "Your US policy does not cover you south of the border. What is actually required and what happens without it.",
+      "card": "Mexico does not recognize a US car insurance policy. What to check before you cross, and why Mexican liability insurance matters.",
       "title": "Driving Into Mexico: What Your US Car Insurance Does Not Cover",
-      "desc": "Why a US car insurance policy does not cover you in Mexico, what Mexican liability insurance is required, and what happens after an accident without it.",
+      "desc": "Mexico does not recognize US auto policies. Why a short-trip endorsement might not be enough, and why to buy Mexican liability insurance first.",
       "h1": "Driving into Mexico",
-      "lede": "This is the one people find out about at the worst possible moment. A US car insurance policy does not cover you in Mexico, and Mexico does not recognise it.",
+      "lede": "This is the one people find out about at the worst possible moment. Mexico does not recognise a US car insurance policy, and an endorsement for a short trip, where an insurer offers one, might not meet Mexico’s legal requirements.",
       "body": [
         [
           "What your US policy does and does not do",
           [
-            "Almost every US auto policy stops at the border. Some extend physical damage a short distance into Mexico — commonly around 25 miles — and even those do not extend liability, which is the part that matters.",
-            "Check your own declarations page before you assume anything. If it says nothing about Mexico, it covers nothing in Mexico.",
+            "Mexico does not recognise American auto policies. Some US insurers offer endorsements for short trips into Mexico, but that coverage might not meet Mexico’s legal requirements. The Texas Department of Insurance advises buying a Mexican liability insurance policy before you drive into Mexico.",
+            "Check your own declarations page and ask your insurer what, if anything, it extends into Mexico. If it says nothing about Mexico, do not assume it covers you there.",
             {
-              "es": "Tu póliza de Estados Unidos no te cubre en México. Pregúntanos antes de cruzar."
+              "es": "México no reconoce tu póliza de Estados Unidos. Pregúntanos antes de cruzar."
             }
           ]
         ],
@@ -1385,7 +1385,7 @@
         ]
       ],
       "key": [
-        "A US policy does not cover liability in Mexico. Mexico does not recognise it.",
+        "Mexico does not recognise a US policy; a short-trip endorsement might not meet its legal requirements.",
         "Mexican law requires liability from a company authorised in Mexico.",
         "An injury accident is a criminal matter there until fault is settled.",
         "Buy before you cross, carry it printed, check the dates both ways."
@@ -1393,7 +1393,7 @@
       "faq": [
         [
           "Does my policy cover me just across the bridge?",
-          "Some policies extend physical damage a short distance — often around 25 miles — but not liability, which is the coverage Mexico requires. Read your declarations page, and call us if it is not clear."
+          "Some US insurers offer endorsements for short trips into Mexico, but that coverage might not meet Mexico’s legal requirements. Read your declarations page, ask your insurer what it extends, and buy a Mexican liability policy before you cross. Call us if it is not clear."
         ],
         [
           "What about a rental car?",
