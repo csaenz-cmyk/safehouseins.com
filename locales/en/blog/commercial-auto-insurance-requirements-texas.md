@@ -9,7 +9,7 @@ updated: pending
 author: editorial
 image: blog/03-commercial-auto-insurance-requirements-texas.webp
 image_alt: A man in a safety vest talking with a woman holding a folder beside a white box truck.
-seo_title: Texas Commercial Auto Insurance Requirements: A Practical Guide
+seo_title: Texas Commercial Auto Insurance Requirements Explained
 seo_description: Understand which Texas vehicle insurance rules may apply to your business, and why motor carrier and contract requirements can differ.
 status: published
 related: commercial-auto-insurance-coverage-texas, commercial-auto-certificate-of-insurance-texas, personal-vs-commercial-auto-insurance-texas

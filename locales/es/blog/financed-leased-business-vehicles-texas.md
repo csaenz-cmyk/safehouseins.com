@@ -2,7 +2,7 @@
 register: formal
 title: Seguro para vehículos comerciales financiados o arrendados en Texas
 description: Una van de trabajo financiada o arrendada puede tener requisitos de seguro contractuales. Revise cobertura, deducible y prestamista en Texas.
-seo_title: Seguro de vehículos comerciales financiados o arrendados en Texas
+seo_title: Seguro comercial: autos financiados o arrendados en Texas
 seo_description: Una van de trabajo financiada o arrendada puede tener requisitos de seguro contractuales. Revise cobertura, deducible y prestamista en Texas.
 image_alt: Un hombre y una mujer revisan un portapapeles junto a una camioneta de trabajo blanca, con llaves y documentos sobre una caja de herramientas metálica.
 sources:
