@@ -4,7 +4,7 @@ title: ¿Cuánto cuesta el seguro de auto comercial en Texas?
 description: El costo del seguro de auto comercial en Texas depende del vehículo, uso, conductores, zona y coberturas. Conozca qué revisan las aseguradoras.
 seo_title: Costo del seguro de auto comercial en Texas: factores
 seo_description: El costo del seguro de auto comercial en Texas depende del vehículo, uso, conductores, zona y coberturas. Conozca qué revisan las aseguradoras.
-image_alt: Una empresaria y un colega revisan información en una computadora portátil en una mesa al aire libre, cerca de una camioneta blanca y una troca blanca.
+image_alt: Una mujer y un hombre conversan frente a una computadora portátil en una mesa al aire libre, cerca de una camioneta blanca y una troca de trabajo blanca.
 sources:
   - Texas Department of Insurance, Commercial Auto Biennial Report, noviembre de 2026 (en inglés), secciones de precios y primas promedio | https://www.tdi.texas.gov/reports/documents/commercial-auto-biennial-report-2026.pdf
   - Texas Department of Insurance, Guía sobre seguro de propiedad comercial: cobertura de auto (en inglés) | https://www.tdi.texas.gov/pubs/consumer/cb021.html

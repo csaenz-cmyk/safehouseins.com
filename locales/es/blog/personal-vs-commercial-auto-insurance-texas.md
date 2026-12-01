@@ -4,7 +4,7 @@ title: Seguro personal vs. comercial para negocios de Texas
 description: Compare el seguro de auto personal y comercial en Texas según el uso del vehículo, propietario, conductores y coberturas antes de decidir.
 seo_title: Seguro personal vs. comercial para negocios en Texas
 seo_description: Compare el seguro de auto personal y comercial en Texas según el uso del vehículo, propietario, conductores y coberturas antes de decidir.
-image_alt: Un hombre con un portapapeles entre una troca de trabajo blanca con portaescaleras y otra troca blanca.
+image_alt: Un hombre con un portapapeles entre una troca blanca con portaescaleras y otra troca blanca.
 sources:
   - Texas Department of Insurance, Información sobre seguros para entregas pagadas (en inglés) | https://www.tdi.texas.gov/tips/delivering-packages-what-to-know-about-auto-insurance.html
   - Texas Department of Insurance, Guía de seguro de auto (en inglés) | https://www.tdi.texas.gov/pubs/consumer/cb020.html

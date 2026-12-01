@@ -4,7 +4,7 @@ title: Qué hacer después de un choque en un vehículo de empresa en Texas
 description: Después de un choque en una troca de trabajo, priorice la seguridad y documente datos para el seguro y su negocio en Texas.
 seo_title: Choque en vehículo de empresa en Texas: qué hacer
 seo_description: Después de un choque en una troca de trabajo, priorice la seguridad y documente datos para el seguro y su negocio en Texas.
-image_alt: Un conductor habla por teléfono y una mujer con un portapapeles está junto a una troca de trabajo blanca y una troca gris con daños en el frente.
+image_alt: Un hombre habla por teléfono y una mujer con un portapapeles está junto a una troca de trabajo blanca y una troca gris con el frente dañado.
 sources:
   - Texas Department of Insurance, Consejos después de un choque (en inglés) | https://www.tdi.texas.gov/tips/what-to-do-after-a-wreck.html
   - Texas Department of Insurance, Derechos del consumidor de auto comercial (en inglés) | https://www.tdi.texas.gov/consumer/rights-commercial-auto-insurance.html

@@ -8,7 +8,7 @@ published: pending
 updated: pending
 author: editorial
 image: blog/09-commercial-auto-add-drivers-vehicles-texas.webp
-image_alt: A business owner hands keys and a folder to a new employee while a coworker in a safety vest looks on, with white work vehicles behind.
+image_alt: A man holds up a set of keys and an open folder while another man points to it and a woman in a safety vest looks on, with white work vehicles behind.
 seo_title: Adding Drivers and Vehicles to Commercial Auto Insurance
 seo_description: Hiring a driver or buying another work vehicle? Know what to report, verify and document before changing a Texas commercial auto policy.
 status: published

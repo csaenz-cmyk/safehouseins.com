@@ -8,7 +8,7 @@ published: pending
 updated: pending
 author: editorial
 image: blog/04-personal-vs-commercial-auto-insurance-texas.webp
-image_alt: A man holding a clipboard between a white work pickup with a ladder rack and another white pickup.
+image_alt: A man holding a clipboard between a white pickup with a ladder rack and another white pickup.
 seo_title: Personal vs. Commercial Auto Insurance for Texas Businesses
 seo_description: When does a Texas business need a commercial auto policy? Compare business use, ownership, drivers and coverage questions before choosing.
 status: published

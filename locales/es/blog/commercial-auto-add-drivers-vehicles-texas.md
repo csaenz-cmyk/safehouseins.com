@@ -4,7 +4,7 @@ title: Cómo agregar conductores y vehículos a una póliza de auto comercial
 description: ¿Contrató un conductor o compró otra camioneta? Conozca qué informar y verificar antes de modificar su póliza de auto comercial en Texas.
 seo_title: Cómo agregar conductores y vehículos al seguro comercial
 seo_description: ¿Contrató un conductor o compró otra camioneta? Conozca qué informar y verificar antes de modificar su póliza de auto comercial en Texas.
-image_alt: El dueño de un negocio entrega llaves y una carpeta a un nuevo empleado mientras una compañera con chaleco de seguridad observa, con vehículos de trabajo blancos detrás.
+image_alt: Un hombre muestra unas llaves y una carpeta abierta mientras otro hombre la señala y una mujer con chaleco de seguridad observa, con vehículos de trabajo blancos detrás.
 sources:
   - Texas Department of Insurance, Commercial Auto Biennial Report 2026 (en inglés), factores de suscripción | https://www.tdi.texas.gov/reports/documents/commercial-auto-biennial-report-2026.pdf
   - Texas Department of Insurance, Derechos del consumidor en auto comercial (en inglés) | https://www.tdi.texas.gov/consumer/rights-commercial-auto-insurance.html

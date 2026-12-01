@@ -8,7 +8,7 @@ published: pending
 updated: pending
 author: editorial
 image: blog/08-commercial-auto-collision-comprehensive-texas.webp
-image_alt: A man with a clipboard pointing to a dent on the hood of a white work pickup outside a repair shop.
+image_alt: A man with a clipboard touching the dented hood of a white work pickup outside a repair shop.
 seo_title: Collision vs. Comprehensive for Commercial Vehicles in Texas
 seo_description: See how collision and comprehensive differ for a Texas work truck or van, and why liability alone may not repair your business vehicle.
 status: published

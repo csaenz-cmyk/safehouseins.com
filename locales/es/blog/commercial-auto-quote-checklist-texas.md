@@ -4,7 +4,7 @@ title: ¿Qué necesita para cotizar un seguro de auto comercial en Texas?
 description: Prepare los datos para cotizar una troca, camioneta o flotilla en Texas: vehículos, conductores, actividad del negocio y coberturas.
 seo_title: Qué necesita para cotizar seguro de auto comercial en Texas
 seo_description: Prepare los datos para cotizar una troca, camioneta o flotilla en Texas: vehículos, conductores, actividad del negocio y coberturas.
-image_alt: Un dueño de negocio en su escritorio con las llaves de un vehículo y una lista de verificación, con una camioneta blanca estacionada afuera.
+image_alt: Un hombre en un escritorio sostiene unas llaves de vehículo y una tarjeta, con una lista de verificación enfrente y una camioneta blanca afuera.
 sources:
   - Texas Department of Insurance, Commercial Auto Biennial Report 2026 (en inglés), secciones sobre precios y requisitos | https://www.tdi.texas.gov/reports/documents/commercial-auto-biennial-report-2026.pdf
   - Texas Department of Motor Vehicles, Número TxDMV y requisitos de seguro (en inglés) | https://www.txdmv.gov/motor-carriers/txdmv-number

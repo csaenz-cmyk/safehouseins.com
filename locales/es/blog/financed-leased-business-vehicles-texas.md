@@ -4,7 +4,7 @@ title: Seguro para vehículos comerciales financiados o arrendados en Texas
 description: Una van de trabajo financiada o arrendada puede tener requisitos de seguro contractuales. Revise cobertura, deducible y prestamista en Texas.
 seo_title: Seguro de vehículos comerciales financiados o arrendados en Texas
 seo_description: Una van de trabajo financiada o arrendada puede tener requisitos de seguro contractuales. Revise cobertura, deducible y prestamista en Texas.
-image_alt: Un hombre y una mujer revisan un portapapeles junto a una camioneta de trabajo blanca, con llaves y documentos sobre la mesa.
+image_alt: Un hombre y una mujer revisan un portapapeles junto a una camioneta de trabajo blanca, con llaves y documentos sobre una caja de herramientas metálica.
 sources:
   - Texas Department of Insurance, Commercial Auto Biennial Report 2026 (en inglés), daños físicos y responsabilidad civil | https://www.tdi.texas.gov/reports/documents/commercial-auto-biennial-report-2026.pdf
   - Texas Department of Insurance, Guía de seguro de auto (en inglés), categorías de cobertura; no establece reglas universales de arrendamiento comercial | https://www.tdi.texas.gov/pubs/consumer/cb020.html

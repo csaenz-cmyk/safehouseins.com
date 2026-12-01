@@ -8,7 +8,7 @@ published: pending
 updated: pending
 author: editorial
 image: blog/20-el-paso-commercial-auto-coverage-checklist.webp
-image_alt: A business owner and a worker in an apron reviewing a clipboard beside a pickup truck, with mountains behind.
+image_alt: A man and a woman in an apron reviewing a clipboard beside a gray pickup truck, with mountains behind.
 seo_title: Commercial Auto Coverage in El Paso: 8 Business Questions
 seo_description: El Paso work trucks, vans or employee cars? Review garaging, routes, drivers and border trips before comparing commercial auto insurance.
 status: published
@@ -42,7 +42,7 @@ The Texas Department of Insurance's November 2026 commercial auto report describ
 
 **Trips to New Mexico.** A worker might travel from El Paso to a nearby New Mexico job site. The business should tell its insurer where the vehicle is principally garaged and which states it regularly operates in, then ask how the actual policy treats that travel and whether any additional arrangements are needed. Do not assume that crossing a state line automatically requires or eliminates a particular insurance policy.
 
-**Trips into Mexico.** A vehicle crossing the international border is a much bigger change than driving to another El Paso neighborhood. Do not assume a U.S. commercial auto policy provides the needed protection or meets Mexico's requirements. TDI warns in its general auto guide that Mexico does not recognize American auto policies. Discuss the planned trip, Mexican legal requirements and appropriate separate arrangements with qualified providers *before* the vehicle crosses. Safe House cannot promise Mexican coverage from a Texas quote.
+**Trips into Mexico.** A vehicle crossing the international border is a much bigger change than driving to another El Paso neighborhood. Do not assume a U.S. commercial auto policy provides the needed protection or meets Mexico's requirements. TDI warns in its general auto guide that Mexico does not recognize American auto policies. Some companies offer endorsements for short trips into Mexico, but that coverage might not meet Mexico's legal requirements; TDI advises buying a Mexican liability insurance policy before driving there. Discuss the planned trip, Mexican legal requirements and appropriate separate arrangements with qualified providers *before* the vehicle crosses. Safe House cannot promise Mexican coverage from a Texas quote.
 
 ## El Paso examples: same vehicle, different use
 
@@ -60,7 +60,7 @@ Bring a short business description, vehicle VINs, garaging address, driver infor
 
 ## Frequently asked questions
 
-**Does an El Paso business automatically need a special Mexico endorsement?** There is no safe one-size-fits-all answer. International trips require a separate review of policy territory and Mexican requirements before travel; do not assume an ordinary Texas policy is sufficient.
+**Does an El Paso business automatically need a special Mexico endorsement?** There is no safe one-size-fits-all answer. International trips require a separate review of policy territory and Mexican requirements before travel; do not assume an ordinary Texas policy is sufficient. An endorsement for short trips, where an insurer offers one, might not meet Mexico's legal requirements.
 
 **If my van is registered to the company, is every employee allowed to drive it?** No such guarantee follows from ownership. Provide the driver information the insurer requests and review who is authorized and covered under the issued terms.
 

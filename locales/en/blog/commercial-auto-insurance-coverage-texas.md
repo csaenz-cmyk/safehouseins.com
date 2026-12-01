@@ -8,7 +8,7 @@ published: pending
 updated: pending
 author: editorial
 image: blog/01-commercial-auto-insurance-coverage-texas.webp
-image_alt: Two men talking beside a white work van and a dark pickup truck outside a business garage, with mountains behind.
+image_alt: Two men talking beside a white work van and a dark pickup truck outside a garage, with mountains behind.
 seo_title: What Does Commercial Auto Insurance Cover in Texas?
 seo_description: Learn what commercial auto insurance may cover in Texas: liability, vehicle damage, drivers, and coverage gaps. Know what to ask before you quote.
 status: published

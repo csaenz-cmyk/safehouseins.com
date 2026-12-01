@@ -4,7 +4,7 @@ title: ¿Qué cubre el seguro de auto comercial en Texas?
 description: Guía para entender responsabilidad civil, daños a vehículos del negocio, conductores y coberturas que conviene revisar antes de cotizar.
 seo_title: ¿Qué cubre el seguro de auto comercial en Texas?
 seo_description: Conozca qué puede cubrir el seguro de auto comercial en Texas: responsabilidad civil, daños al vehículo, conductores y exclusiones antes de cotizar.
-image_alt: Dos hombres conversan junto a una camioneta de trabajo blanca y una troca oscura frente al taller de un negocio, con montañas al fondo.
+image_alt: Dos hombres conversan junto a una camioneta de trabajo blanca y una troca oscura frente a un taller, con montañas al fondo.
 sources:
   - Texas Department of Insurance, Commercial Auto Biennial Report 2026 (en inglés), especialmente la sección sobre coberturas de auto comercial | https://www.tdi.texas.gov/reports/documents/commercial-auto-biennial-report-2026.pdf
   - Texas Department of Insurance, Guía de seguro de propiedad comercial: cobertura de auto (en inglés) | https://www.tdi.texas.gov/pubs/consumer/cb021.html

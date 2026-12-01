@@ -4,7 +4,7 @@ title: Certificados de seguro de auto comercial en Texas
 description: Conozca qué demuestra un certificado de seguro de auto comercial en Texas, qué no puede modificar y cómo revisar requisitos contractuales.
 seo_title: Certificado de seguro de auto comercial en Texas: COI
 seo_description: Conozca qué demuestra un certificado de seguro de auto comercial en Texas, qué no puede modificar y cómo revisar requisitos contractuales.
-image_alt: Un contratista en su escritorio entrega un documento en un portapapeles a una mujer con chaleco de seguridad.
+image_alt: Un hombre en un escritorio entrega un portapapeles con un documento a una mujer con chaleco de seguridad.
 sources:
   - Texas Department of Insurance, Preguntas frecuentes sobre certificados de seguro (en inglés), asegurado adicional, destinatarios, contratos y avisos | https://www.tdi.texas.gov/certificates/faq.html
   - Texas Department of Insurance, Commercial Auto Biennial Report 2026 (en inglés), responsabilidad civil comercial | https://www.tdi.texas.gov/reports/documents/commercial-auto-biennial-report-2026.pdf

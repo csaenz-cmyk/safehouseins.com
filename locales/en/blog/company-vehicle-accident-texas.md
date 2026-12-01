@@ -8,7 +8,7 @@ published: pending
 updated: pending
 author: editorial
 image: blog/18-company-vehicle-accident-texas.webp
-image_alt: A driver on his phone and a woman with a clipboard beside a white work pickup and a gray pickup with front-end damage.
+image_alt: A man on a phone and a woman with a clipboard beside a white work pickup and a gray pickup with a damaged front end.
 seo_title: Accident in a Company Vehicle in Texas: Driver Checklist
 seo_description: A work-truck accident affects the driver and business. Follow a safety-first checklist for details, insurer notice and vehicle records in Texas.
 status: published

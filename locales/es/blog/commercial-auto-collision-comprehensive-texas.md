@@ -4,7 +4,7 @@ title: Colisión y cobertura integral para vehículos comerciales en Texas
 description: Conozca la diferencia entre colisión y cobertura integral en una troca comercial de Texas y por qué la responsabilidad civil no repara su unidad.
 seo_title: Colisión vs. cobertura integral en autos comerciales de Texas
 seo_description: Conozca la diferencia entre colisión y cobertura integral en una troca comercial de Texas y por qué la responsabilidad civil no repara su unidad.
-image_alt: Un hombre con un portapapeles señala una abolladura en el cofre de una troca de trabajo blanca frente a un taller.
+image_alt: Un hombre con un portapapeles toca el cofre abollado de una troca de trabajo blanca frente a un taller.
 sources:
   - Texas Department of Insurance, Commercial Auto Biennial Report 2026 (en inglés), daños físicos | https://www.tdi.texas.gov/reports/documents/commercial-auto-biennial-report-2026.pdf
   - Texas Department of Insurance, Guía de seguro de auto (en inglés) | https://www.tdi.texas.gov/pubs/consumer/cb020.html

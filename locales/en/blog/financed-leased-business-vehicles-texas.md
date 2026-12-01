@@ -8,7 +8,7 @@ published: pending
 updated: pending
 author: editorial
 image: blog/17-financed-leased-business-vehicles-texas.webp
-image_alt: A man and a woman reviewing a clipboard beside a white work van, with keys and papers on the table.
+image_alt: A man and a woman reviewing a clipboard beside a white work van, with keys and papers on a metal toolbox.
 seo_title: Insuring Financed or Leased Business Vehicles in Texas
 seo_description: Financed or leased work vans can carry lender and contract insurance requirements. Know what to review before choosing Texas commercial auto coverage.
 status: published

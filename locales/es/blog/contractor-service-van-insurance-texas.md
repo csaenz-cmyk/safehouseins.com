@@ -4,7 +4,7 @@ title: Seguro de auto comercial para camionetas de contratistas en Texas
 description: Las vans de contratistas llevan técnicos, herramientas y materiales. Conozca qué riesgos y coberturas revisar antes de cotizar en Texas.
 seo_title: Seguro de auto comercial para vans de contratistas en Texas
 seo_description: Las vans de contratistas llevan técnicos, herramientas y materiales. Conozca qué riesgos y coberturas revisar antes de cotizar en Texas.
-image_alt: Un técnico descarga una caja de herramientas y una escalera de una camioneta de servicio equipada con repisas.
+image_alt: Un hombre descarga una caja de herramientas y una escalera de una camioneta de servicio equipada con repisas.
 sources:
   - Texas Department of Insurance, Commercial Auto Biennial Report 2026 (en inglés) | https://www.tdi.texas.gov/reports/documents/commercial-auto-biennial-report-2026.pdf
   - Texas Department of Insurance, Guía de seguro de propiedad comercial (en inglés) | https://www.tdi.texas.gov/pubs/consumer/cb021.html

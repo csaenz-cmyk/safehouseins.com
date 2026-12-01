@@ -8,7 +8,7 @@ published: pending
 updated: pending
 author: editorial
 image: blog/16-cleaning-business-vehicle-insurance-texas.webp
-image_alt: A cleaning crew loading supplies into a minivan while one employee writes on a clipboard.
+image_alt: Three workers with cleaning supplies beside a minivan; one writes on a clipboard while another loads the back.
 seo_title: Auto Insurance for Cleaning Businesses in Texas: Checklist
 seo_description: Cleaning companies often send staff and supplies to several sites. Learn how to review owned vans, employee cars and coverage gaps in Texas.
 status: published

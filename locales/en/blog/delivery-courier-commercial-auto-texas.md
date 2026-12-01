@@ -8,7 +8,7 @@ published: pending
 updated: pending
 author: editorial
 image: blog/14-delivery-courier-commercial-auto-texas.webp
-image_alt: A courier loading boxes into a white cargo van outside a warehouse.
+image_alt: A man loading boxes into a white cargo van outside a warehouse.
 seo_title: Commercial Auto Insurance for Texas Delivery Businesses
 seo_description: Delivery and courier businesses in Texas should review drivers, business use, trip stages and goods carried before choosing auto coverage.
 status: published

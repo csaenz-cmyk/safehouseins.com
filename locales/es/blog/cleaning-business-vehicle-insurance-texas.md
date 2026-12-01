@@ -4,7 +4,7 @@ title: Seguro de auto para empresas de limpieza en Texas
 description: Las empresas de limpieza envían empleados y materiales a varios sitios. Revise vans propias, carros de empleados y riesgos de seguro en Texas.
 seo_title: Seguro de auto para empresas de limpieza en Texas
 seo_description: Las empresas de limpieza envían empleados y materiales a varios sitios. Revise vans propias, carros de empleados y riesgos de seguro en Texas.
-image_alt: Un equipo de limpieza carga sus productos en una minivan mientras una empleada anota en un portapapeles.
+image_alt: Tres trabajadores con productos de limpieza junto a una minivan; una anota en un portapapeles mientras otra carga la parte trasera.
 sources:
   - Texas Department of Insurance, Commercial Auto Biennial Report 2026 (en inglés) | https://www.tdi.texas.gov/reports/documents/commercial-auto-biennial-report-2026.pdf
   - Texas Department of Insurance, Información sobre vehículos usados para entregas (en inglés) | https://www.tdi.texas.gov/tips/delivering-packages-what-to-know-about-auto-insurance.html

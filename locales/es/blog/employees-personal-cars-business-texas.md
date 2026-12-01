@@ -4,7 +4,7 @@ title: Empleados que usan su propio carro para trabajar en Texas
 description: Si sus empleados utilizan carros propios para diligencias del negocio en Texas, revise uso, póliza personal, responsabilidad empresarial y procedimientos.
 seo_title: Empleados que usan su carro para trabajar en Texas: seguro
 seo_description: Si sus empleados utilizan carros propios para diligencias del negocio en Texas, revise uso, póliza personal, responsabilidad empresarial y procedimientos.
-image_alt: Una empleada con un paquete conversa con el dueño del negocio, que lleva delantal, junto a un auto personal gris frente a la tienda.
+image_alt: Una mujer con un paquete conversa con un hombre con delantal junto a un auto gris frente a un local.
 sources:
   - Texas Department of Insurance, Información sobre seguros para repartos (en inglés) | https://www.tdi.texas.gov/tips/delivering-packages-what-to-know-about-auto-insurance.html
   - Texas Department of Insurance, Commercial Auto Biennial Report 2026 (en inglés), autos no propios | https://www.tdi.texas.gov/reports/documents/commercial-auto-biennial-report-2026.pdf

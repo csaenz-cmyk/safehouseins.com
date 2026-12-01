@@ -4,7 +4,7 @@ title: Lista para renovar el seguro de auto comercial de su negocio en Texas
 description: Antes de renovar el seguro de auto comercial en Texas, revise vehículos, conductores, rutas, coberturas, deducibles y contratos de su negocio.
 seo_title: Lista para renovar seguro de auto comercial en Texas
 seo_description: Antes de renovar el seguro de auto comercial en Texas, revise vehículos, conductores, rutas, coberturas, deducibles y contratos de su negocio.
-image_alt: Una dueña de negocio revisa una carpeta en su escritorio, con una fila de camionetas de trabajo blancas afuera.
+image_alt: Una mujer revisa una carpeta en un escritorio, con una fila de camionetas de trabajo blancas afuera de la ventana.
 sources:
   - Texas Department of Insurance, Commercial Auto Biennial Report 2026 (en inglés), mercado de auto comercial y usos empresariales | https://www.tdi.texas.gov/reports/documents/commercial-auto-biennial-report-2026.pdf
   - Texas Department of Insurance, Derechos del consumidor de auto comercial (en inglés), cancelación, no renovación y comunicaciones | https://www.tdi.texas.gov/consumer/rights-commercial-auto-insurance.html

@@ -4,7 +4,7 @@ title: Seguro de auto comercial en El Paso: preguntas clave para negocios
 description: ¿Su negocio en El Paso usa trocas, vans o carros de empleados? Revise dónde los guarda, rutas, conductores, viajes fronterizos y cobertura antes de cotizar.
 seo_title: Seguro de auto comercial en El Paso: 8 preguntas clave
 seo_description: ¿Su negocio en El Paso usa trocas, vans o carros de empleados? Revise dónde los guarda, rutas, conductores, viajes fronterizos y cobertura antes de cotizar.
-image_alt: Un dueño de negocio y una trabajadora con delantal revisan un portapapeles junto a una troca, con montañas al fondo.
+image_alt: Un hombre y una mujer con delantal revisan un portapapeles junto a una troca gris, con montañas al fondo.
 sources:
   - Texas Department of Insurance, Commercial Auto Biennial Report 2026 (en inglés), vehículos, coberturas y factores del seguro comercial | https://www.tdi.texas.gov/reports/documents/commercial-auto-biennial-report-2026.pdf
   - Texas Department of Insurance, Guía de seguro de auto (en inglés), advertencia general sobre reconocimiento de pólizas en México (no sustituye una revisión de seguros comerciales fronterizos) | https://www.tdi.texas.gov/pubs/consumer/cb020.html
@@ -34,7 +34,7 @@ El informe de noviembre de 2026 del Texas Department of Insurance describe disti
 
 **Viajes a Nuevo México.** Un empleado quizá se traslade de El Paso a una obra cercana en Nuevo México. Su empresa debe indicar a la aseguradora dónde se guarda principalmente el vehículo, en qué estados circula regularmente y preguntar cómo trata esos viajes la póliza específica y si hace falta alguna medida adicional. No suponga que cruzar un límite estatal exige automáticamente una póliza distinta o elimina la necesidad de revisar su cobertura.
 
-**Viajes a México.** Cruzar la frontera internacional es una situación distinta de manejar a otro vecindario de El Paso. No suponga que una póliza comercial estadounidense proporciona la protección necesaria o cumple los requisitos mexicanos. En su guía general de auto, el TDI advierte que México no reconoce las pólizas de auto estadounidenses. Antes de cruzar, revise el viaje previsto, los requisitos de México y las alternativas pertinentes con profesionales autorizados. Safe House no promete cobertura mexicana por el simple hecho de ofrecer una cotización de Texas.
+**Viajes a México.** Cruzar la frontera internacional es una situación distinta de manejar a otro vecindario de El Paso. No suponga que una póliza comercial estadounidense proporciona la protección necesaria o cumple los requisitos mexicanos. En su guía general de auto, el TDI advierte que México no reconoce las pólizas de auto estadounidenses. Algunas compañías ofrecen endosos para viajes cortos a México, pero esa cobertura podría no cumplir los requisitos legales mexicanos; el TDI recomienda comprar una póliza mexicana de responsabilidad civil antes de manejar allá. Antes de cruzar, revise el viaje previsto, los requisitos de México y las alternativas pertinentes con profesionales autorizados. Safe House no promete cobertura mexicana por el simple hecho de ofrecer una cotización de Texas.
 
 ## Ejemplos de El Paso: el mismo tipo de vehículo, usos distintos
 
@@ -52,7 +52,7 @@ Tenga una descripción breve del negocio, VIN de las unidades, lugar donde se gu
 
 ## Preguntas frecuentes
 
-**¿Toda empresa de El Paso necesita un endoso especial para entrar a México?** No hay una respuesta universal. Los viajes internacionales requieren revisar por separado el territorio de la póliza y los requisitos mexicanos antes de manejar; no suponga que basta una póliza común de Texas.
+**¿Toda empresa de El Paso necesita un endoso especial para entrar a México?** No hay una respuesta universal. Los viajes internacionales requieren revisar por separado el territorio de la póliza y los requisitos mexicanos antes de manejar; no suponga que basta una póliza común de Texas. Un endoso para viajes cortos, cuando una aseguradora lo ofrece, podría no cumplir los requisitos legales mexicanos.
 
 **¿Si la van está a nombre de la empresa, puede manejarla cualquier empleado?** La propiedad no ofrece tal garantía. Entregue la información de los conductores que solicite la aseguradora y verifique quiénes están autorizados y amparados por las condiciones emitidas.
 

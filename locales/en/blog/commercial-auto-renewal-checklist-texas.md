@@ -8,7 +8,7 @@ published: pending
 updated: pending
 author: editorial
 image: blog/19-commercial-auto-renewal-checklist-texas.webp
-image_alt: A business owner reviewing a folder at her desk, with a row of white work vans outside the window.
+image_alt: A woman reviewing a folder at a desk, with a row of white work vans outside the window.
 seo_title: Texas Commercial Auto Renewal Checklist for Small Businesses
 seo_description: Renewing a Texas business auto policy? Review work vehicles, drivers, routes, coverages, deductibles and customer contracts before the new term.
 status: published

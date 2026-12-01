@@ -8,7 +8,7 @@ published: pending
 updated: pending
 author: editorial
 image: blog/10-commercial-auto-certificate-of-insurance-texas.webp
-image_alt: A contractor at his desk hands a document on a clipboard to a woman in a safety vest.
+image_alt: A man at a desk hands a clipboard with a document to a woman in a safety vest.
 seo_title: Commercial Auto Certificate of Insurance in Texas: COI Guide
 seo_description: Understand what a Texas commercial auto certificate of insurance shows, what it cannot change, and what contracts may require.
 status: published

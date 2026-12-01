@@ -8,7 +8,7 @@ published: pending
 updated: pending
 author: editorial
 image: blog/13-landscaping-truck-trailer-insurance-texas.webp
-image_alt: A landscaping crew hitching a trailer loaded with a riding mower and tools to a pickup truck.
+image_alt: Workers hitching a trailer loaded with a riding mower and tools to a pickup truck.
 seo_title: Landscaping Trucks and Trailers: Texas Insurance Guide
 seo_description: Landscaping businesses move pickups, trailers, mowers and tools. See what commercial auto may cover and what needs separate review in Texas.
 status: published

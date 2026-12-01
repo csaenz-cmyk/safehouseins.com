@@ -8,7 +8,7 @@ published: pending
 updated: pending
 author: editorial
 image: blog/02-commercial-auto-insurance-cost-texas.webp
-image_alt: A business owner and a colleague reviewing information on a laptop at an outdoor table, near a small white van and a white pickup.
+image_alt: A woman and a man talking over a laptop at an outdoor table, near a small white van and a white work pickup.
 seo_title: Commercial Auto Insurance Cost in Texas: What Changes It
 seo_description: Commercial auto prices in Texas depend on vehicles, use, drivers, territory and coverage. Learn what insurers review before requesting a quote.
 status: published

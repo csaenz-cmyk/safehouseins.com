@@ -4,7 +4,7 @@ title: Trocas y remolques de jardinería: qué seguro revisar en Texas
 description: Su negocio de jardinería utiliza trocas, remolques, podadoras y herramientas. Sepa qué seguro revisar por separado en Texas.
 seo_title: Seguro de trocas y remolques de jardinería en Texas
 seo_description: Su negocio de jardinería utiliza trocas, remolques, podadoras y herramientas. Sepa qué seguro revisar por separado en Texas.
-image_alt: Un equipo de jardinería engancha a una troca un remolque cargado con una podadora y herramientas.
+image_alt: Trabajadores enganchan a una troca un remolque cargado con una podadora y herramientas.
 sources:
   - Texas Department of Insurance, Commercial Auto Biennial Report 2026 (en inglés), categorías de trocas, remolques y contratistas | https://www.tdi.texas.gov/reports/documents/commercial-auto-biennial-report-2026.pdf
   - Texas Department of Insurance, Guía de seguro de propiedad comercial (en inglés) | https://www.tdi.texas.gov/pubs/consumer/cb021.html

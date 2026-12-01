@@ -8,11 +8,11 @@ published: pending
 updated: pending
 author: editorial
 image: blog/05-commercial-auto-quote-checklist-texas.webp
-image_alt: A business owner at his desk holding vehicle keys and a checklist, with a white van parked outside the window.
+image_alt: A man at a desk holding a set of vehicle keys and a card, with a checklist in front of him and a white van outside the window.
 seo_title: Commercial Auto Quote Checklist for Texas Business Owners
 seo_description: Get ready to quote a work truck, van or small fleet in Texas. Organize vehicle, driver, business use and coverage information before you call.
 status: published
-related: commercial-auto-insurance-cost-texas, commercial-auto-insurance-coverage-texas, commercial-auto-add-drivers-vehicles-texas
+related: commercial-auto-insurance-cost-texas, el-paso-commercial-auto-coverage-checklist, commercial-auto-insurance-coverage-texas
 sources:
   - Texas Department of Insurance, Commercial Auto Biennial Report 2026, “Pricing” and “Commercial auto insurance requirements.” | https://www.tdi.texas.gov/reports/documents/commercial-auto-biennial-report-2026.pdf
   - Texas Department of Motor Vehicles, TxDMV Number / Insurance Requirements | https://www.txdmv.gov/motor-carriers/txdmv-number

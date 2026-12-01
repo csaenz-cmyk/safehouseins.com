@@ -4,7 +4,7 @@ title: Requisitos del seguro de auto comercial en Texas
 description: Conozca los requisitos de seguro para vehículos comerciales en Texas y por qué las reglas para transportistas y contratos pueden ser distintas.
 seo_title: Requisitos del seguro de auto comercial en Texas
 seo_description: Conozca los requisitos de seguro para vehículos comerciales en Texas y por qué las reglas para transportistas y contratos pueden ser distintas.
-image_alt: Un conductor con chaleco de seguridad conversa con una mujer que sostiene una carpeta junto a un camión de caja blanco.
+image_alt: Un hombre con chaleco de seguridad conversa con una mujer que sostiene una carpeta junto a un camión de caja blanco.
 sources:
   - Texas Department of Insurance, Commercial Auto Biennial Report 2026 (en inglés), sección de requisitos de seguro comercial | https://www.tdi.texas.gov/reports/documents/commercial-auto-biennial-report-2026.pdf
   - Texas Department of Motor Vehicles, Número TxDMV y requisitos de seguro (en inglés) | https://www.txdmv.gov/motor-carriers/txdmv-number

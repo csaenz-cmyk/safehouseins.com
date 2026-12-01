@@ -4,7 +4,7 @@ title: Seguro de vehículos comerciales para food trucks en Texas
 description: Un food truck es vehículo y negocio de comida. Sepa qué puede cubrir el seguro comercial y qué riesgos deben revisarse por separado.
 seo_title: Seguro de auto comercial para food trucks en Texas
 seo_description: Un food truck es vehículo y negocio de comida. Sepa qué puede cubrir el seguro comercial y qué riesgos deben revisarse por separado.
-image_alt: Un food truck atiende a clientes en un evento al aire libre, con una mujer que sostiene un portapapeles a un lado.
+image_alt: Un food truck atiende a personas en un evento al aire libre, con una mujer que sostiene un portapapeles a un lado.
 sources:
   - Texas Department of Insurance, Guía de seguro de propiedad comercial: auto (en inglés), que incluye los food trucks entre vehículos asegurables según la póliza | https://www.tdi.texas.gov/pubs/consumer/cb021.html
   - Texas Department of Insurance, Commercial Auto Biennial Report 2026 (en inglés) | https://www.tdi.texas.gov/reports/documents/commercial-auto-biennial-report-2026.pdf

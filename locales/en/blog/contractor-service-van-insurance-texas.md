@@ -8,7 +8,7 @@ published: pending
 updated: pending
 author: editorial
 image: blog/12-contractor-service-van-insurance-texas.webp
-image_alt: A technician unloading a toolbox and a ladder from a service van fitted with shelves of equipment.
+image_alt: A man unloading a toolbox and a ladder from a service van fitted with shelves of equipment.
 seo_title: Commercial Auto Insurance for Contractors' Service Vans in TX
 seo_description: Texas contractors use service vans for tools, supply runs and customer visits. Learn which commercial auto questions matter before quoting.
 status: published

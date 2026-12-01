@@ -4,7 +4,7 @@ title: Seguro de auto comercial para negocios de reparto y mensajería en Texas
 description: Los negocios de reparto en Texas deben revisar conductores, uso, etapas del viaje y mercancía antes de elegir un seguro de vehículos.
 seo_title: Seguro de auto comercial para repartos y mensajería en Texas
 seo_description: Los negocios de reparto en Texas deben revisar conductores, uso, etapas del viaje y mercancía antes de elegir un seguro de vehículos.
-image_alt: Un repartidor carga cajas en una camioneta de carga blanca frente a una bodega.
+image_alt: Un hombre carga cajas en una camioneta de carga blanca frente a una bodega.
 sources:
   - Texas Department of Insurance, Información sobre entregas y seguro de auto (en inglés) | https://www.tdi.texas.gov/tips/delivering-packages-what-to-know-about-auto-insurance.html
   - Texas Department of Insurance, Commercial Auto Biennial Report 2026 (en inglés) | https://www.tdi.texas.gov/reports/documents/commercial-auto-biennial-report-2026.pdf

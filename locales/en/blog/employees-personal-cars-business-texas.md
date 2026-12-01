@@ -8,7 +8,7 @@ published: pending
 updated: pending
 author: editorial
 image: blog/07-employees-personal-cars-business-texas.webp
-image_alt: An employee holding a package talks with a business owner in an apron beside a gray personal car outside a shop.
+image_alt: A woman holding a package talks with a man in an apron beside a gray car outside a shop.
 seo_title: Employees Using Personal Cars for Work in Texas: Insurance
 seo_description: If Texas employees use their own cars for business errands, review vehicle use, driver insurance, employer liability and simple procedures.
 status: published

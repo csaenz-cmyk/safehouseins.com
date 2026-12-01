@@ -8,7 +8,7 @@ published: pending
 updated: pending
 author: editorial
 image: blog/15-food-truck-commercial-auto-insurance-texas.webp
-image_alt: A food truck serving customers at an outdoor event, with a woman holding a clipboard beside it.
+image_alt: A food truck serving people at an outdoor event, with a woman holding a clipboard beside it.
 seo_title: Food Truck Commercial Auto Insurance in Texas: Key Questions
 seo_description: A food truck combines a vehicle and food business. Learn what commercial auto may address and what needs separate insurance review in Texas.
 status: published
