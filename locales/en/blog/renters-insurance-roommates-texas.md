@@ -7,6 +7,8 @@ state: tx
 published: pending
 updated: pending
 author: editorial
+image: blog/03-renters-insurance-roommates-texas-v2.webp
+image_alt: Two roommates unpacking plants and books in a rental apartment with cardboard moving boxes.
 seo_title: Roommates and Renters Insurance in Texas: Who Is Covered?
 seo_description: Sharing an apartment does not automatically make you insured under your roommate's renters policy. Learn what names, property and limits to check.
 status: published

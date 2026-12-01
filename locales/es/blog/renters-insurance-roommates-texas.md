@@ -4,6 +4,7 @@ title: ¿El seguro de su compañero de vivienda cubre sus pertenencias?
 description: Compartir apartamento no significa estar asegurado en la póliza de su compañero. Revise nombres, propiedad de los bienes y límites en Texas.
 seo_title: Inquilinos y compañeros de vivienda: ¿quién está cubierto?
 seo_description: Compartir apartamento no significa estar asegurado en la póliza de su compañero. Revise nombres, propiedad de los bienes y límites en Texas.
+image_alt: Dos compañeros de vivienda acomodan plantas y libros en un apartamento rentado junto a cajas de mudanza.
 sources:
   - TDI — ¿Cubre mis cosas el seguro de mi compañero? (en inglés) | https://www.tdi.texas.gov/blog/does-my-roommates-renters-insurance-cover-my-stuff.html
 ---
