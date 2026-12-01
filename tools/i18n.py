@@ -282,8 +282,31 @@ def write(rel, doc):
     path = out_path(rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w', encoding='utf-8') as fh:
-        fh.write(localize_paths(nobreak(doc)))
+        fh.write(clean_links(localize_paths(nobreak(doc))))
     return path
+
+
+# Every page links its neighbours by file name - "../../quote.html",
+# "../index.html" - because that is what works from the file on disk. The
+# live host answers each of those with a redirect to the address the page
+# actually lives at (/quote, /, /about): some 17,000 links on the site, so a
+# click on "Get my quote" waited for a 301 before the form began to load, and
+# a crawler spent a request on every hop. The written page links the final
+# address instead: "X.html" becomes "X", "dir/index.html" becomes "dir/".
+# Only relative href="...html" values are touched - never an absolute URL,
+# a root-relative /path, a tel:/sms:/mailto: link or a bare fragment. Markup a
+# script builds with href="x.html" in it is rewritten too, which is just as
+# valid there. tools/devserver.mjs and tools/linkcheck.py resolve these forms
+# the same way the host does.
+_HTML_HREF = re.compile(r'href="((?:\.\.?/)*(?:[A-Za-z0-9_-]+/)*)([A-Za-z0-9_-]+)\.html((?:[?#][^"]*)?)"')
+
+
+def clean_links(doc):
+    def fix(m):
+        prefix, name, rest = m.group(1), m.group(2), m.group(3)
+        target = prefix if name == 'index' else prefix + name
+        return 'href="' + (target or './') + rest + '"'
+    return _HTML_HREF.sub(fix, doc)
 
 
 # A phone number is one word to the person reading it, but not to a browser,

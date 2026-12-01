@@ -20,6 +20,9 @@ the image (see CLAUDE.md); it is not a dependency of this project.
 Exits 1 if anything fails.
 */
 const http = require('http'), fs = require('fs'), path = require('path');
+// Pages link the address the host serves (/about), not the file (about.html):
+// see clean_links() in tools/i18n.py. Either form is the same page.
+const samePage = (path, file) => path === file || path === file.replace(/\.html$/, '');
 const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -130,7 +133,7 @@ function check(ok, what) {
     await p.goto(BASE + '/about.html?ref=mail#team');
     await Promise.all([p.waitForNavigation(), p.click('header .lsw a[data-lang=es], nav .lsw a[data-lang=es]')]);
     const u = new URL(p.url());
-    check(u.pathname === '/es/about.html' && u.search === '?ref=mail' && u.hash === '#team',
+    check(samePage(u.pathname, '/es/about.html') && u.search === '?ref=mail' && u.hash === '#team',
           'switch keeps the page, the query string and the fragment (' + u.pathname + u.search + u.hash + ')');
     check(await p.evaluate(() => document.documentElement.lang) === 'es-MX', 'Spanish page declares lang="es-MX"');
     check(await p.evaluate(() => localStorage.getItem('shi-lang')) === 'es', 'the choice is stored');
@@ -139,7 +142,7 @@ function check(ok, what) {
     await p.waitForLoadState('load');
     check(new URL(p.url()).pathname === '/es/careers.html', 'a stored choice brings the visitor back to Spanish');
     await Promise.all([p.waitForNavigation(), p.click('header .lsw a[data-lang=en], nav .lsw a[data-lang=en]')]);
-    check(new URL(p.url()).pathname === '/careers.html', 'switching back lands on the same English page');
+    check(samePage(new URL(p.url()).pathname, '/careers.html'), 'switching back lands on the same English page');
     await p.goto(BASE + '/es/investors.html');
     await p.waitForLoadState('load');
     check(new URL(p.url()).pathname === '/investors.html', 'and the new choice sticks');
@@ -157,7 +160,7 @@ function check(ok, what) {
     await p.click('#burger');
     await p.waitForTimeout(300);
     await Promise.all([p.waitForNavigation(), p.click('.dtop .lsw a[data-lang=es]')]);
-    check(new URL(p.url()).pathname === '/es/auto-insurance.html', 'the switch in the phone menu works too');
+    check(samePage(new URL(p.url()).pathname, '/es/auto-insurance.html'), 'the switch in the phone menu works too');
     check(await p.evaluate(() => document.getElementById('burger').getAttribute('aria-label')) === 'Abrir menú',
           'and the menu button speaks Spanish on the Spanish page');
     await ctx.close();

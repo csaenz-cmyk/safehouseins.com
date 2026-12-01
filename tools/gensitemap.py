@@ -74,7 +74,11 @@ def urls():
         if noindex(os.path.join(dirpath, 'index.html')):
             continue
         rel = os.path.relpath(dirpath, ROOT).replace(os.sep, '/')
-        out.append(SITE + '/' + rel + '/')
+        # A directory page can name another address as its canonical, as
+        # privacy/ and sms-terms/ do (/privacy, /sms-terms): list that one,
+        # the same rule as the root pages above.
+        c = canonical_of(os.path.join(dirpath, 'index.html'))
+        out.append(c if c else SITE + '/' + rel + '/')
     return sorted(set(out))
 
 if __name__ == '__main__':

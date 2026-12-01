@@ -36,6 +36,12 @@
 /jerry-1.html            /                    301
 /jerry-2.html            /                    301
 /option-*                /                    301
+# The host also answers a page without its .html, so the lines above alone
+# left /index-b, /jerry-1 and /jerry-2 serving a full copy of an old homepage
+# draft with a 200 and no noindex: duplicate homepages a crawler could index.
+/index-b                 /                    301
+/jerry-1                 /                    301
+/jerry-2                 /                    301
 
 # --- pages the old site had, so inbound links and printed material keep working
 /pay.html                /pay/                301
