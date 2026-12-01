@@ -47,6 +47,10 @@ function check(ok, what) { console.log((ok ? 'ok    ' : 'FAIL  ') + what); if (!
     const r = await p.goto(BASE + pre + '/blog/');
     check(r.status() === 200, lang + ': /blog/ answers');
     check((await p.locator('h1').count()) === 1, lang + ': one h1');
+    // Show more is there on arrival exactly when the grid holds more than a page.
+    const gridAll = await p.locator('#grid .card').count(), gridShown = await p.locator('#grid .card:not([hidden])').count();
+    check((await p.locator('#more').count() > 0 && await p.locator('#more').isVisible()) === gridShown < gridAll,
+      lang + ': Show more on arrival only when there is more to show (' + gridShown + ' of ' + gridAll + ')');
     const cards = await p.locator('main .card h3 a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
     links[lang] = [...new Set(cards)];
     const robots = await p.locator('meta[name="robots"]').getAttribute('content').catch(() => null);
@@ -122,6 +126,19 @@ function check(ok, what) { console.log((ok ? 'ok    ' : 'FAIL  ') + what); if (!
       const before = await p.locator('#grid .card:not([hidden])').count();
       await p.click('#more button');
       check((await p.locator('#grid .card:not([hidden])').count()) > before, lang + ': Show more shows more');
+      // With a topic, a state or a search chosen every match is listed, so the
+      // button steps aside; it comes back with all articles.
+      for (const pick of ['.chip[data-cat]:not([data-cat="all"])', '.chip[data-state]:not([data-state="all"])']) {
+        if (!(await p.locator(pick).count())) continue;
+        await p.locator(pick).first().click();
+        check(await p.locator('#more').isHidden(), lang + ': Show more is not on screen while ' + pick + ' is chosen');
+        await p.locator(pick.split(':')[0] + '[data-' + (pick.includes('cat') ? 'cat' : 'state') + '="all"]').click();
+      }
+      if (await p.locator('#q').count()) {
+        await p.fill('#q', 'insurance'); check(await p.locator('#more').isHidden(), lang + ': Show more is not on screen during a search');
+        await p.fill('#q', '');
+      }
+      check(await p.locator('#more').isVisible(), lang + ': Show more returns with all articles');
     }
   }
 
