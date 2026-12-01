@@ -10,7 +10,7 @@ author: editorial
 seo_title: Hired and Non-Owned Auto Insurance for Businesses
 seo_description: Learn when hired and non-owned auto (HNOA) coverage may matter for businesses using rentals or employees' personal vehicles for work.
 image_alt: Business employee reviewing a vehicle rental agreement beside a parked car in a professional setting.
-status: published
+status: draft
 related: texas-motor-carrier-form-e-insurance, does-car-insurance-cover-someone-else-driving
 guides: rideshare-and-delivery-insurance
 cta: contact
