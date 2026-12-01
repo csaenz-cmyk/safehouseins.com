@@ -749,7 +749,7 @@
         ],
         [
           "<span lang=\"es\">&iquest;Atienden a clientes en espa&ntilde;ol en el Valle?</span>",
-          "<p lang=\"es\">S&iacute;, por tel&eacute;fono y por mensaje de texto. Somos una agencia independiente con licencia en Texas y Nuevo M&eacute;xico, con oficina en El Paso.</p><p lang=\"es\">Repasamos la p&oacute;liza completa con usted, no solo la cifra final.</p>"
+          "<p lang=\"es\">S&iacute;, por tel&eacute;fono y por mensaje de texto. Somos una agencia independiente con oficina en El Paso y atendemos clientes en Texas y Nuevo M&eacute;xico.</p><p lang=\"es\">Repasamos la p&oacute;liza completa con usted, no solo la cifra final.</p>"
         ]
       ],
       "links": [
@@ -1201,7 +1201,7 @@
       ]
     },
     "new-mexico-albuquerque": {
-      "blurb": "Compare options from several insurance companies with a licensed Safe House agent, licensed in New Mexico and next door in Texas.",
+      "blurb": "Compare options from several insurance companies with a Safe House agent.",
       "chips": [
         "Multiple carriers",
         "English &amp; Spanish",
@@ -1337,7 +1337,7 @@
       ]
     },
     "new-mexico-santa-fe": {
-      "blurb": "Compare options from several insurance companies with a licensed Safe House agent, licensed across New Mexico.",
+      "blurb": "Compare options from several insurance companies with a Safe House agent.",
       "chips": [
         "Multiple carriers",
         "English &amp; Spanish",
@@ -1610,7 +1610,7 @@
     "title": "Car insurance in {state}",
     "desc": "Car insurance across {state} from Safe House Insurance — independent, licensed and bilingual. Compare carriers and get a free quote.",
     "h1": "Car insurance across {state}.",
-    "lede": "Safe House Insurance is licensed in {state} and shops a shelf of carriers on your\n     behalf. Pick your city, or just start the quote &mdash; it is the same form either way.",
+    "lede": "Safe House Insurance works with drivers across {state} and shops a shelf of carriers on your\n     behalf. Pick your city, or just start the quote &mdash; it is the same form either way.",
     "cta": "Get my free quote",
     "h2": "Cities we write in {state}",
     "lead": "The state minimum here is <strong>{min}</strong> in liability.\n     Every page below explains what that covers and what it does not."
@@ -1620,7 +1620,7 @@
     "desc": "Car insurance in Texas and New Mexico from Safe House Insurance — independent, licensed, bilingual. Find your city and compare carriers.",
     "kick": "By city",
     "h1": "Car insurance,<br>city by city.",
-    "lede": "We are licensed in Texas and New Mexico, and those two licenses are the honest boundary of\n     what we can sell. Find your city below &mdash; or skip it and start the quote.",
+    "lede": "We work with drivers in Texas and New Mexico. Find your city below &mdash; or skip it and start the quote.",
     "cta": "Get my free quote",
     "lead": "State minimum liability: <strong>{min}</strong>",
     "makesH2": "Or look it up by what you drive",

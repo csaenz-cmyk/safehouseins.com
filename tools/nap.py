@@ -83,22 +83,20 @@ def tel_link(kind='call'):
 
 
 def license_line():
-    """The licensing sentence, or the honest short version.
+    """The licensing sentence: only what a recorded number supports.
 
-    With no confirmed number this states what is true — an independent agency
-    licensed in two states — and omits the identifier entirely. A disclosure
-    with a blank in it is worse than one that does not claim a number.
+    The agency (Safe House Insurance LLC) and the people in it hold different
+    licenses. A state is named here only when the agency's own license number
+    for it is filled in above; with none, the sentence says what is certain -
+    an independent agency based in El Paso - and claims no license at all.
+    See docs/el-paso-seo.md, section 1.
     """
-    parts = []
-    if LICENSE_TX:
-        parts.append('Texas license #' + LICENSE_TX)
-    if LICENSE_NM:
-        parts.append('New Mexico license #' + LICENSE_NM)
-    if parts:
-        return (LEGAL_NAME + ' is an independent insurance agency licensed in Texas and '
-                'New Mexico (' + '; '.join(parts) + ').')
-    return (LEGAL_NAME + ' is an independent insurance agency licensed in Texas and '
-            'New Mexico.')
+    held = [(st, n) for st, n in (('Texas', LICENSE_TX), ('New Mexico', LICENSE_NM)) if n]
+    if held:
+        return (LEGAL_NAME + ' is an independent insurance agency licensed in '
+                + ' and '.join(st for st, _ in held) + ' ('
+                + '; '.join(st + ' license #' + n for st, n in held) + ').')
+    return LEGAL_NAME + ' is an independent insurance agency based in El Paso, Texas.'
 
 
 def postal_address_schema(indent=''):

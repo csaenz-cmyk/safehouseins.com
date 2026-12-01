@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Quiénes somos: agencia de seguros en El Paso",
-    "desc": "Safe House Insurance es una agencia independiente y bilingüe en El Paso, Texas, con licencia en Texas y Nuevo México. Cómo trabajamos y por qué."
+    "desc": "Safe House Insurance es una agencia independiente y bilingüe en El Paso, Texas, que atiende clientes en Texas y Nuevo México. Cómo trabajamos y por qué."
   },
   "hero": {
     "kick": "Quiénes somos",
@@ -55,9 +55,9 @@
   },
   "where": {
     "h2": "Dónde estamos y a quién podemos ayudar",
-    "p1": "Estamos en <strong>6065 Montana Ave Ste C8, El Paso, Texas</strong>, y tenemos licencia en\n     <strong>Texas y Nuevo México</strong>. Esas dos licencias son el límite real de lo que podemos\n     vender &mdash; no una región de mercadotecnia. Si estás fuera de esos dos estados, te lo diremos\n     en lugar de pedirte tus datos.",
-    "p2": "Dentro de ellos, la distancia no importa. Hacemos pólizas en El Paso y Las Cruces porque aquí es\n     nuestra casa, y en Houston, Austin y Albuquerque porque el teléfono funciona igual en todos lados.",
-    "chips": "<span>Auto</span><span>Casa</span><span>Inquilinos</span><span>Motocicleta</span>\n    <span>Vehículos comerciales</span><span>Camionetas de trabajo y flotillas</span><span>Vida</span><span>Fianzas</span>"
+    "p1": "Estamos en <strong>6065 Montana Ave Ste C8, El Paso, Texas</strong>, y atendemos clientes en\n     <strong>Texas y Nuevo México</strong>. Si estás fuera de esos dos estados, te lo diremos\n     en lugar de pedirte tus datos.",
+    "p2": "Dentro de ellos, la distancia no importa: una llamada, un mensaje y el formulario en línea funcionan\n     igual en Houston que en la Montana Ave.",
+    "chips": "<span>Auto</span><span>Casa</span><span>Inquilinos</span><span>Motocicleta</span>\n    <span>Vehículos comerciales</span><span>Camionetas de trabajo y flotillas</span>"
   },
   "carriers": {
     "h2": "Más opciones. Más posibilidades de encontrar la que te queda.",

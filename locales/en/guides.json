@@ -2,7 +2,7 @@
   "hub": {
     "title": "Car insurance, explained",
     "lede": "How the product works, and what to do when your situation is the one everybody says is a problem. No sales pitch, no invented numbers &mdash; written by the agents who place this business every day.",
-    "desc": "Plain answers about car insurance from a licensed independent agency in El Paso: how to compare quotes, how rates are calculated, how much coverage you need, and what Texas and New Mexico require."
+    "desc": "Plain answers about car insurance from an independent insurance agency in El Paso: how to compare quotes, how rates are calculated, how much coverage you need, and what Texas and New Mexico require."
   },
   "groups": {
     "101": {
@@ -1115,7 +1115,7 @@
           "Quotes for New Mexico take a person",
           [
             "A rating engine set up for one state does not produce a New Mexico policy by changing the ZIP code. Limits, required offers and available carriers are all different.",
-            "We are licensed in both states, and every quote here is prepared by a licensed agent — so what comes back is a real New Mexico policy at real New Mexico limits, not a Texas price with a different address on it."
+            "We work with drivers in both states, and every quote here is prepared by an agent — so what comes back is a real New Mexico policy at real New Mexico limits, not a Texas price with a different address on it."
           ]
         ]
       ],

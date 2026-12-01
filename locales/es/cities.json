@@ -749,7 +749,7 @@
         ],
         [
           "¿Atienden a clientes en español en el Valle?",
-          "<p>Sí, por teléfono y por mensaje de texto. Somos una agencia independiente con licencia en Texas y Nuevo México, con oficina en El Paso.</p><p>Repasamos la póliza completa contigo, no solo la cifra final.</p>"
+          "<p>Sí, por teléfono y por mensaje de texto. Somos una agencia independiente con oficina en El Paso y atendemos clientes en Texas y Nuevo México.</p><p>Repasamos la póliza completa contigo, no solo la cifra final.</p>"
         ]
       ],
       "links": [
@@ -1201,7 +1201,7 @@
       ]
     },
     "new-mexico-albuquerque": {
-      "blurb": "Compara opciones de varias compañías de seguros con un agente de Safe House, con licencia en Nuevo México y aquí al lado, en Texas.",
+      "blurb": "Compara opciones de varias compañías de seguros con un agente de Safe House.",
       "chips": [
         "Varias aseguradoras",
         "Español e inglés",
@@ -1337,7 +1337,7 @@
       ]
     },
     "new-mexico-santa-fe": {
-      "blurb": "Compara opciones de varias compañías de seguros con un agente de Safe House con licencia en todo Nuevo México.",
+      "blurb": "Compara opciones de varias compañías de seguros con un agente de Safe House.",
       "chips": [
         "Varias aseguradoras",
         "Español e inglés",
@@ -1610,7 +1610,7 @@
     "title": "Seguro de auto en {state}",
     "desc": "Seguro de auto en todo {state} con Safe House Insurance — agencia independiente, con licencia y bilingüe. Compara aseguradoras y cotiza gratis.",
     "h1": "Seguro de auto en todo {state}.",
-    "lede": "Safe House Insurance tiene licencia en {state} y compara varias aseguradoras por ti. Escoge tu ciudad, o empieza la cotización de una vez &mdash; es el mismo formulario de todos modos.",
+    "lede": "Safe House Insurance atiende a conductores en {state} y compara varias aseguradoras por ti. Escoge tu ciudad, o empieza la cotización de una vez &mdash; es el mismo formulario de todos modos.",
     "cta": "Obtén tu cotización gratis",
     "h2": "Ciudades donde aseguramos en {state}",
     "lead": "Aquí el mínimo del estado es <strong>{min}</strong> de responsabilidad civil. Cada página de abajo explica qué cubre eso y qué no."
@@ -1620,7 +1620,7 @@
     "desc": "Seguro de auto en Texas y Nuevo México con Safe House Insurance — agencia independiente, con licencia y bilingüe. Busca tu ciudad y compara aseguradoras.",
     "kick": "Por ciudad",
     "h1": "Seguro de auto,<br>ciudad por ciudad.",
-    "lede": "Tenemos licencia en Texas y Nuevo México, y esas dos licencias son el límite honesto de lo que podemos vender. Busca tu ciudad abajo &mdash; o sáltate ese paso y empieza la cotización.",
+    "lede": "Atendemos a conductores en Texas y Nuevo México. Busca tu ciudad abajo &mdash; o sáltate ese paso y empieza la cotización.",
     "cta": "Obtén tu cotización gratis",
     "lead": "Responsabilidad civil mínima del estado: <strong>{min}</strong>",
     "makesH2": "O búscalo por lo que manejas",

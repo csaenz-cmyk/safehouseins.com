@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "About Our Insurance Agency in El Paso",
-    "desc": "Safe House Insurance is an independent, bilingual agency in El Paso, Texas, licensed in Texas and New Mexico. How we work and why."
+    "desc": "Safe House Insurance is an independent, bilingual agency in El Paso, Texas, working with clients in Texas and New Mexico. How we work and why."
   },
   "hero": {
     "kick": "About us",
@@ -55,9 +55,9 @@
   },
   "where": {
     "h2": "Where we are, and who we can help",
-    "p1": "We are at <strong>6065 Montana Ave Ste C8, El Paso, Texas</strong>, and we are licensed in\n     <strong>Texas and New Mexico</strong>. Those two licenses are the honest boundary of what we can\n     sell &mdash; not a marketing region. If you are outside them, we will tell you so rather than\n     take your information.",
-    "p2": "Inside them, distance does not matter. We write policies in El Paso and Las Cruces because that\n     is home, and in Houston, Austin and Albuquerque because a phone works the same everywhere.",
-    "chips": "<span>Car</span><span>Home</span><span>Renters</span><span>Motorcycle</span>\n    <span>Commercial vehicles</span><span>Work trucks and fleets</span><span>Life</span><span>Bonds</span>"
+    "p1": "We are at <strong>6065 Montana Ave Ste C8, El Paso, Texas</strong>, and we work with clients in\n     <strong>Texas and New Mexico</strong>. If you are outside those two states, we will tell you so rather than\n     take your information.",
+    "p2": "Inside them, distance does not matter: a phone call, a text and the online form work the same in\n     Houston as they do on Montana Ave.",
+    "chips": "<span>Car</span><span>Home</span><span>Renters</span><span>Motorcycle</span>\n    <span>Commercial vehicles</span><span>Work trucks and fleets</span>"
   },
   "carriers": {
     "h2": "More options. Better chances of finding the right fit.",

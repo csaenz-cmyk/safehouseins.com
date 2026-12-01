@@ -1320,7 +1320,7 @@
       "past": "Coverage cannot start in the past — pick today or a day after it.",
       "street": "We need the street address — rates change block by block.",
       "city": "Please add the city.",
-      "state": "Please pick the state — we are licensed in Texas and New Mexico.",
+      "state": "Please pick the state — we quote in Texas and New Mexico.",
       "zip": "Please enter a 5-digit ZIP code.",
       "res": "Let us know if you own or rent — it changes the price.",
       "insured": "Let us know if you are insured right now.",

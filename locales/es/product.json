@@ -2,7 +2,7 @@
   "ui": {
     "start": "Empieza tu cotización &rarr;",
     "call": "Llama al {call}",
-    "pnote": "Gratis y sin compromiso &middot; En español o inglés &middot; Con licencia en Texas y Nuevo México",
+    "pnote": "Gratis y sin compromiso &middot; En español o inglés &middot; Texas y Nuevo México",
     "compare": {
       "h2": "Compara entre compañías",
       "p": "El mismo conductor, el mismo carro, la misma cobertura &mdash; y las compañías no se\n           ponen de acuerdo, muchas veces por cientos de dólares. Una sola cotización no te dice si\n           te están cobrando de más, porque no hay con qué compararla. Llevamos tus datos a\n           las compañías que representamos y te decimos lo que respondió cada una."
@@ -321,7 +321,7 @@
         ],
         [
           "¿También aseguran en Nuevo México?",
-          "Sí — tenemos licencia en los dos estados. Las cotizaciones de Nuevo México las prepara un agente, no el cotizador en línea, para que recibas límites reales de Nuevo México y no un precio de Texas."
+          "Sí &mdash; atendemos a conductores en Nuevo México además de Texas. Las cotizaciones las prepara un agente, para que recibas límites reales de Nuevo México y no un precio de Texas."
         ]
       ],
       "panels": [
@@ -834,7 +834,7 @@
         ],
         [
           "¿Aseguran negocios en Nuevo México?",
-          "Sí — tenemos licencia en los dos estados. En cualquiera de los dos, las cotizaciones comerciales las prepara un agente, porque este no es un producto que se deba comprar llenando un formulario."
+          "Sí — atendemos negocios en los dos estados. En cualquiera de los dos, las cotizaciones comerciales las prepara un agente, porque este no es un producto que se deba comprar llenando un formulario."
         ]
       ],
       "panels": [

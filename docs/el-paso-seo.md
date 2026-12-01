@@ -6,49 +6,76 @@ the agency can confirm, profiles outside the site, and the city-page question.
 
 ## 1. Licensing statements on the site
 
-Nothing in this repository documents a license. `tools/nap.py` has
-`LICENSE_TX = None` and `LICENSE_NM = None`, and no license number appears on any
-page. The site nevertheless states, about the **agency**, that it is licensed in
-both states. A personal agent license and an agency (entity) license are
-different things: states generally license a business entity separately from
-the people in it, and New Mexico licenses nonresident producers on its own. Which
-licenses Safe House needs and holds is for TDI and New Mexico's OSI to confirm;
-this file does not settle it. Until they are confirmed, these statements are
-unverified.
+The owner holds an individual producer license. Safe House Insurance LLC's own
+licenses are not documented here, and the LLC's New Mexico authorization needs
+current verification (owner, 1 December 2026). An individual producer license
+and the LLC's license are different authorizations, so the site no longer says
+the **agency** is licensed anywhere. `tools/nap.py` keeps `LICENSE_TX = None`
+and `LICENSE_NM = None`; `license_line()` names a state only once its number is
+filled in.
 
-| Where (catalog key) | Says | Kind | Risk |
-|---|---|---|---|
-| `common.footer.disclaimer` (every page) | "Safe House Insurance LLC is an independent insurance agency licensed in Texas and New Mexico." | **Entity**, both states | Highest: names the LLC |
-| `home.faq.a1`, `blog.authors.editorial.bio`, `about.meta.desc` | "...independent insurance agency in El Paso, Texas, licensed in Texas and New Mexico" | Entity | High |
-| `about.where.p1`, `cities.hub.lede` | "we are licensed in Texas and New Mexico. Those two licenses are the honest boundary of what we can sell" | Entity | High |
-| `cities.statePage.lede` | "Safe House Insurance is licensed in {state}" | Entity, per state | High for New Mexico |
-| `cards.licensed`, `cards.licensedShort`, `lienholder.facts.agencyNote`, `product.ui.pnote`, `kit.trust`, `kit.proof` ("States licensed"), `investors.built.states`, `investors.market.p2`, `makes.sec.why.p` | "Licensed in Texas and New Mexico" / "Licensed in TX & NM" | Entity (implied) | Medium |
-| `product.items.auto-insurance.faq[5]`, `product.items.commercial-insurance.faq[5]`, `guides...new-mexico-car-insurance-requirements` | "Yes — we are licensed in both states." | Entity | Medium |
-| `quote.js.err.state` | "Please pick the state — we are licensed in Texas and New Mexico." | Entity | Low (form message) |
-| `cities.places.new-mexico-albuquerque.blurb` | "a licensed Safe House agent, licensed in New Mexico and next door in Texas" | **Personal** | Low if any agent holds an NM license |
-| `common.footer.tagline`, `home.meta.ogDesc`, `guides.hub.desc` | "Licensed independent agency in El Paso" | Entity, no state | Medium |
-| Many pages | "a licensed agent reviews your quote" | Personal | Low: whoever quotes must be licensed |
+**Changed in Staging** (EN and ES, commit "No agency-license claim..."):
 
-**Possibly incorrect:** any New Mexico statement about the *agency*, if only
-individual agents hold New Mexico licenses, or if the LLC holds a Texas agency
-license but no New Mexico nonresident agency license.
+| Catalog key | Said | Says now |
+|---|---|---|
+| `common.footer.disclaimer` (every page) | "...LLC is an independent insurance agency licensed in Texas and New Mexico." | "...LLC is an independent insurance agency based in El Paso, Texas." |
+| `common.footer.tagline` | "Licensed independent agency in El Paso, Texas" | "Independent insurance agency in El Paso, Texas" |
+| `home.faq.a1`, `blog.authors.editorial.bio`, `about.meta.desc` | "...licensed in Texas and New Mexico" | "...working with clients in Texas and New Mexico" |
+| `home.meta.ogDesc`, `guides.hub.desc` | "A licensed independent agency in El Paso" | "An independent insurance agency in El Paso" |
+| `about.where.p1`, `cities.hub.lede` | "we are licensed in Texas and New Mexico. Those two licenses are the honest boundary of what we can sell" | "we work with clients in Texas and New Mexico" |
+| `about.where.p2` | "We write policies in ... Houston, Austin and Albuquerque" (unconfirmed) | "a phone call, a text and the online form work the same in Houston as on Montana Ave" |
+| `cities.statePage.lede` | "Safe House Insurance is licensed in {state}" | "Safe House Insurance works with drivers across {state}" |
+| `cities.places.*` (Albuquerque, Santa Fe blurbs; McAllen FAQ) | "a licensed Safe House agent, licensed in/across New Mexico"; "agencia independiente con licencia en Texas y Nuevo México" | "a Safe House agent"; "agencia independiente con oficina en El Paso" |
+| `guides...new-mexico-car-insurance-requirements` | "We are licensed in both states" | "We work with drivers in both states" |
+| `product...auto-insurance.faq[5]`, `...commercial-insurance.faq[5]` | "Yes — we are licensed in both states." | "Yes — we work with drivers/businesses in both states." |
+| `product.ui.pnote` | "· Licensed in Texas and New Mexico" | "· Texas and New Mexico" |
+| `kit.trust[3]`, `kit.proof[0]`, `investors.built.states` | "Licensed in both states" / "States licensed" | "Serving both states from our office in El Paso" / "States we serve" / "states served" |
+| `lienholder.facts.agencyNote` | "Independent agency licensed in Texas and New Mexico." | "Independent insurance agency in El Paso, Texas." |
+| `makes.sec.why.p` | "we are licensed in Texas and New Mexico" | "we work with drivers across Texas and New Mexico" |
+| `quote.js.err.state` (form message, words only) | "we are licensed in Texas and New Mexico" | "we quote in Texas and New Mexico" |
+| `cards.licensed`, `cards.licensedShort` (each agent's digital card) | "Licensed in Texas and New Mexico" / "Licensed in TX & NM" | "Independent agency · El Paso, TX" / "Independent agency" |
 
-**Needed to settle it:** the LLC's Texas agency license number and status
-(TDI), the LLC's New Mexico license if any (OSI), and the personal licenses of
-the agents who quote. Then either fill `LICENSE_TX` / `LICENSE_NM` in
-`tools/nap.py` (which prints the disclosure line) or reword each row above to
-what is true. Nothing here was changed: changing a regulatory statement needs
-the facts first.
+**Not changed, needs a decision:**
 
-## 2. Products the site names that need confirmation
+- **Privacy policy** (`locales/*/docs/privacy.html`): "Safe House Insurance
+  ({{ENTITY}}) is an independent insurance agency licensed in the State of
+  Texas." A legal text; change it only with the lawyer, once the LLC's Texas
+  license is confirmed or not.
+- **"Licensed agents", plural** — e.g. `home.agents.p` ("Licensed agents who
+  quote your policy"), `quote.done.p` ("One of our licensed insurance agents"),
+  the claims and payment guides ("Escrito por agentes con licencia"). True only
+  if more than one person holding a license does that work. Singular "a licensed
+  agent reviews your quote" is fine with the owner's license.
+- `investors.market.p2` ("It takes ... licenses in two states") describes what
+  the market requires, not what Safe House holds; left as is.
 
-`about.where.chips` lists **Life** and **Bonds** among what the agency writes.
-The Google Business Profile dropped Health and Disability; Life was not
-mentioned. If the agency does not sell life insurance or bonds, remove both
-chips; if it does, the 1-800-INSURANCE listing below is right about life.
+**What depends on the New Mexico verification.** Saying the agency works with
+clients in New Mexico is a statement that it sells there. These pages exist on
+that basis and stand or fall with the LLC's (or its producers') New Mexico
+authorization:
 
-`about.where.p2` says the agency writes policies "in Houston, Austin and
-Albuquerque". Keep it only if that is so.
+- 44 New Mexico city pages, `/car-insurance/new-mexico/*` (and Spanish);
+- `/car-insurance/new-mexico/` state page and `/learn/new-mexico-car-insurance-requirements/`;
+- 10 New Mexico blog articles (`state: nm`);
+- the "Texas and New Mexico" wording in the statements above, the
+  quote form's New Mexico option, and the auto and commercial FAQs "Do you
+  cover New Mexico?".
+
+Once the authorization is confirmed: fill `LICENSE_NM` (and `LICENSE_TX`) in
+`tools/nap.py` and, if wanted, bring back a precise licensing line. If it is
+not in force: the New Mexico pages and the form's New Mexico option need a
+decision before anything is published.
+
+## 2. Products
+
+The agency does **not** sell life, health or disability insurance (owner,
+1 December 2026). **Life** was removed from the About page's product list (EN
+"Life", ES "Vida"). No other page offers those lines; the remaining mentions of
+health insurance explain how MedPay/PIP sit beside a customer's own health plan.
+
+**Bonds / surety bonds: pending.** Removed from the About list ("Bonds",
+"Fianzas") until the owner confirms the agency offers them. Nothing else on the
+site advertises them.
 
 ## 3. Directory listing: 1-800-INSURANCE (read 1 December 2026)
 
@@ -60,10 +87,31 @@ business, and life insurance through multiple carriers, providing customized
 coverage options including for high-risk drivers."* Address 6065 Montana Ave Ste
 C8, El Paso, TX 79925. Service area: El Paso, Texas.
 
+- Says the agency offers **life insurance**: wrong.
 - No phone number and no link to safehouseins.com.
 - Its "Get a Quote" buttons go to 1-800-INSURANCE's own form, not to the agency.
-- "Own this agency? Claim this listing" — claiming it is how to add the phone and
-  website and correct the product list (life, depending on section 2).
+
+**Proposed description** (New Mexico left out until it is verified):
+
+> Safe House Insurance is an independent insurance agency based in El Paso,
+> Texas. We help customers with car, home, renters, motorcycle and commercial
+> vehicle insurance through the insurance companies we represent, in English or
+> Spanish. We do not sell life, health or disability insurance.
+> Call 915-503-1207 · Text 915-594-3777 · https://www.safehouseins.com/
+
+**How to correct it (the owner does this; nothing was changed from here):**
+
+1. Open the listing URL above.
+2. At the bottom of the agency section: "Own this agency? **Claim this
+   listing**". Claim it with the agency's email or phone, as the site asks.
+3. Once claimed: replace the description with the text above; remove life from
+   the products; add the phone (915-503-1207), the text line if the form allows
+   one, and the website `https://www.safehouseins.com/`; keep the address exactly
+   as on the Google profile.
+4. If claiming does not work, write to the address the page gives,
+   hello@1800insurance.com, from the agency's address: ask them to remove life
+   insurance from the listing for Safe House Insurance (6065 Montana Ave Ste C8,
+   El Paso, TX 79925) and to add the phone and website, quoting the URL.
 
 ## 4. Profiles to keep identical
 
@@ -76,7 +124,7 @@ the owner's logins.
 | Profile | Status |
 |---|---|
 | Google Business Profile | Updated by the owner (do not change from here) |
-| 1-800-INSURANCE | Read: no phone, no website, lists life — claim it |
+| 1-800-INSURANCE | Read: no phone, no website, lists life — claim it (section 3) |
 | Bing Places for Business | To check |
 | Apple Business Connect (Apple Maps) | To check |
 | Yelp | To check |
@@ -107,10 +155,10 @@ the expansion starts (nothing deleted or noindexed now):
    each real local substance: the work that is done there, the roads, the
    vehicles, the questions customers from there actually ask, reviews from
    customers there once they exist.
-2. For small places inside El Paso County (Socorro, Horizon City, San Elizario,
-   Fabens, Anthony, Canutillo, Vinton, Clint), consider one El Paso County
-   section on the El Paso page instead of a page each; redirect only after the
-   owner decides.
+2. For the El Paso area (Socorro, Horizon City, San Elizario, Fabens, Anthony
+   TX and NM, Sunland Park, Chaparral), consider one El Paso area section on the
+   El Paso page instead of a page each; redirect only after the owner decides.
+   Full page-by-page audit: docs/city-pages-audit.md.
 3. Stop counting on phrase variation to stay under a similarity threshold.
 4. A city without an office says so plainly, as the pages already do ("based
    in El Paso"); never an address there.

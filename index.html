@@ -15,7 +15,7 @@
 <script>(function(){try{var p=localStorage.getItem("shi-lang")||(document.cookie.match(/(?:^|; )shi-lang=(en|es)/)||[])[1];if(p&&p!=="en")location.replace("es/index.html"+location.search+location.hash)}catch(e){}})()</script><!--/block:langhead-->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Safe House Insurance | El Paso, TX" data-t-content="home.meta.ogTitle">
-<meta property="og:description" content="A licensed independent agency in El Paso. We shop our carriers and a bilingual agent calls you with real options. Se habla español." data-t-content="home.meta.ogDesc">
+<meta property="og:description" content="An independent insurance agency in El Paso. We shop our carriers and a bilingual agent calls you with real options. Se habla español." data-t-content="home.meta.ogDesc">
 <meta property="og:image" content="https://www.safehouseins.com/assets/hero-photo.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/safehouse-heart.png">
@@ -933,13 +933,30 @@
      the section is the five steps as one open list. .solo overrides the
      carousel rules above by specificity, at every width. */
   .fwrap.solo{display:block}
-  .fwrap.solo .fright{max-width:640px}
-  .fwrap.solo .fitem{display:block}
+  .fwrap.solo .fright{max-width:none}
+  .fwrap.solo .flist{display:grid;grid-template-columns:1fr;gap:12px;counter-reset:fstep}
+  .fwrap.solo .fitem,.fwrap.solo .fitem.on{display:flex;flex-direction:column;position:relative;
+      background:#fff;border:1px solid #E4ECF9;border-radius:22px;padding:20px 20px 6px 20px;
+      box-shadow:0 18px 34px -30px rgba(10,33,72,.55);border-left:1px solid #E4ECF9}
+  .fwrap.solo .fitem::before{display:none}
+  /* the step number as a badge, so the list still reads as a sequence at a glance */
+  .fwrap.solo .fitem::after{counter-increment:fstep;content:counter(fstep);position:absolute;
+      top:18px;right:18px;width:34px;height:34px;border-radius:11px;background:var(--grad);
+      color:#fff;display:grid;place-items:center;font-size:14px;font-weight:900;
+      box-shadow:0 10px 18px -10px rgba(22,102,237,.7)}
   .fwrap.solo .fdesc{grid-template-rows:1fr}
-  .fwrap.solo .fbtn{margin:0;cursor:default}
-  .fwrap.solo .fbtn b{color:var(--navy)}
-  .fwrap.solo .fbtn .ix{color:var(--blue-d)}
+  .fwrap.solo .fbtn{margin:0;padding:4px 46px 8px 0;cursor:default}
+  .fwrap.solo .fbtn b{color:var(--navy);font-size:17px}
+  /* the badge carries the number; the <ol> carries it for screen readers */
+  .fwrap.solo .fbtn .ix{display:none}
   .fwrap.solo .fbtn:hover b{color:var(--navy)}
+  .fwrap.solo .fdesc p{font-size:15px;line-height:1.55;padding-bottom:14px}
+  @media(min-width:760px){ .fwrap.solo .flist{grid-template-columns:1fr 1fr} }
+  @media(min-width:1100px){
+    .fwrap.solo .flist{grid-template-columns:repeat(5,1fr);gap:14px}
+    .fwrap.solo .fbtn{padding-right:0;padding-top:50px}
+    .fwrap.solo .fitem::after{left:20px;right:auto}
+  }
 
   /* ---- petals ----
      Very soft blooms of brand colour in the background of the quiet sections,
@@ -1389,7 +1406,7 @@
   <div class="qalist" id="qalist">
       <div class="qa open">
         <button class="qq" type="button" aria-expanded="true" aria-controls="qa1"><!--t:home.faq.q1-->What is Safe House Insurance?<!--/t--><span class="pm" aria-hidden="true"></span></button>
-        <div class="qbody" id="qa1"><div><p><!--t:home.faq.a1-->We are an independent insurance agency based in El Paso, Texas, licensed in Texas and New Mexico. Independent means we do not work for one company &mdash; we shop the carriers we represent and bring you the options.<!--/t--></p></div></div>
+        <div class="qbody" id="qa1"><div><p><!--t:home.faq.a1-->We are an independent insurance agency based in El Paso, Texas, working with clients in Texas and New Mexico. Independent means we do not work for one company &mdash; we shop the carriers we represent and bring you the options.<!--/t--></p></div></div>
       </div>
       <div class="qa">
         <button class="qq" type="button" aria-expanded="false" aria-controls="qa2"><!--t:home.faq.q2-->Can I buy a policy right here on the website?<!--/t--><span class="pm" aria-hidden="true"></span></button>
@@ -1432,7 +1449,7 @@
      number, no hours and no social profiles until they are confirmed, because
      schema that contradicts the page is worse than no schema. -->
 <!--block:ld-home--><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"InsuranceAgency","@id":"https://www.safehouseins.com/#agency","name":"Safe House Insurance","legalName":"Safe House Insurance LLC","url":"https://www.safehouseins.com/","logo":"https://www.safehouseins.com/assets/safehouse-logo.png","image":"https://www.safehouseins.com/assets/safehouse-logo.png","telephone":"+19155031207","email":"contact@safehouseins.com","address":{"@type":"PostalAddress","streetAddress":"6065 Montana Ave Ste C8","addressLocality":"El Paso","addressRegion":"TX","postalCode":"79925","addressCountry":"US"},"areaServed":[{"@type":"State","name":"Texas"},{"@type":"State","name":"New Mexico"}],"knowsLanguage":["en","es"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Mo","Tu","We","Th","Fr"],"opens":"11:00","closes":"17:00"}],"sameAs":["https://maps.google.com/?cid=9791616154088810738"]},{"@type":"WebSite","@id":"https://www.safehouseins.com/#website","url":"https://www.safehouseins.com/","name":"Safe House Insurance","publisher":{"@id":"https://www.safehouseins.com/#agency"},"inLanguage":"en-US"},{"@type":"WebPage","@id":"https://www.safehouseins.com/#webpage","url":"https://www.safehouseins.com/","name":"Safe House Insurance — Independent Insurance Agency in El Paso, TX","isPartOf":{"@id":"https://www.safehouseins.com/#website"},"about":{"@id":"https://www.safehouseins.com/#agency"},"inLanguage":"en-US"}]}</script><!--/block:ld-home-->
-<!--block:ld-faq home.faq 9--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Safe House Insurance?", "acceptedAnswer": {"@type": "Answer", "text": "We are an independent insurance agency based in El Paso, Texas, licensed in Texas and New Mexico. Independent means we do not work for one company — we shop the carriers we represent and bring you the options."}}, {"@type": "Question", "name": "Can I buy a policy right here on the website?", "acceptedAnswer": {"@type": "Answer", "text": "Not quite — and that’s intentional. You can start your quote online, and one of our licensed agents prepares your options with the companies we represent, then reviews them with you before you buy. Online forms can miss discounts or savings you may qualify for. Once we’ve reviewed everything with you and you’re happy with your coverage and price, we can activate your policy."}}, {"@type": "Question", "name": "Will I see prices on the website?", "acceptedAnswer": {"@type": "Answer", "text": "Not on the screen. Your online request goes to a licensed agent, who checks the options with the companies we represent and contacts you by phone, text message or email. Before you decide, we run the required verifications and make sure every discount you qualify for is applied. The final price is the one the insurance company confirms."}}, {"@type": "Question", "name": "Which insurance companies do you shop?", "acceptedAnswer": {"@type": "Answer", "text": "Progressive, GEICO, Root, Lemonade, GAINSCO and more. Carrier availability and eligibility vary by state, by product and by applicant — not every company writes every risk, and the right one for you is whichever comes back best on the day we shop it."}}, {"@type": "Question", "name": "What can you insure for me?", "acceptedAnswer": {"@type": "Answer", "text": "From your car to your home, business, and more — we’ve got you covered. We offer auto, homeowners, renters, mobile home, commercial, work truck insurance, and more. Need more than one type of coverage? We can help bring it all together and look for every opportunity to save."}}, {"@type": "Question", "name": "Do you write SR-22 and high-risk policies?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tickets, accidents, a lapse in coverage or an SR-22 requirement are all things we work with regularly. Tell your agent up front so they shop the right carriers the first time."}}, {"@type": "Question", "name": "¿Hablan español?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Todo el equipo es bilingüe. Puedes cotizar, preguntar y resolver en español, por teléfono o por mensaje, con una persona de verdad aquí en El Paso."}}, {"@type": "Question", "name": "Does it cost anything to get a quote?", "acceptedAnswer": {"@type": "Answer", "text": "No. Quoting is free and there is no obligation. If nothing we find fits you better than what you have, we will tell you that."}}, {"@type": "Question", "name": "How soon can my coverage start?", "acceptedAnswer": {"@type": "Answer", "text": "Most quotes come back the same day. When coverage actually starts depends on the carrier and on what they need from you — your agent tells you exactly what is missing and how soon it can be active."}}]}</script><!--/block:ld-faq-->
+<!--block:ld-faq home.faq 9--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Safe House Insurance?", "acceptedAnswer": {"@type": "Answer", "text": "We are an independent insurance agency based in El Paso, Texas, working with clients in Texas and New Mexico. Independent means we do not work for one company — we shop the carriers we represent and bring you the options."}}, {"@type": "Question", "name": "Can I buy a policy right here on the website?", "acceptedAnswer": {"@type": "Answer", "text": "Not quite — and that’s intentional. You can start your quote online, and one of our licensed agents prepares your options with the companies we represent, then reviews them with you before you buy. Online forms can miss discounts or savings you may qualify for. Once we’ve reviewed everything with you and you’re happy with your coverage and price, we can activate your policy."}}, {"@type": "Question", "name": "Will I see prices on the website?", "acceptedAnswer": {"@type": "Answer", "text": "Not on the screen. Your online request goes to a licensed agent, who checks the options with the companies we represent and contacts you by phone, text message or email. Before you decide, we run the required verifications and make sure every discount you qualify for is applied. The final price is the one the insurance company confirms."}}, {"@type": "Question", "name": "Which insurance companies do you shop?", "acceptedAnswer": {"@type": "Answer", "text": "Progressive, GEICO, Root, Lemonade, GAINSCO and more. Carrier availability and eligibility vary by state, by product and by applicant — not every company writes every risk, and the right one for you is whichever comes back best on the day we shop it."}}, {"@type": "Question", "name": "What can you insure for me?", "acceptedAnswer": {"@type": "Answer", "text": "From your car to your home, business, and more — we’ve got you covered. We offer auto, homeowners, renters, mobile home, commercial, work truck insurance, and more. Need more than one type of coverage? We can help bring it all together and look for every opportunity to save."}}, {"@type": "Question", "name": "Do you write SR-22 and high-risk policies?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tickets, accidents, a lapse in coverage or an SR-22 requirement are all things we work with regularly. Tell your agent up front so they shop the right carriers the first time."}}, {"@type": "Question", "name": "¿Hablan español?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Todo el equipo es bilingüe. Puedes cotizar, preguntar y resolver en español, por teléfono o por mensaje, con una persona de verdad aquí en El Paso."}}, {"@type": "Question", "name": "Does it cost anything to get a quote?", "acceptedAnswer": {"@type": "Answer", "text": "No. Quoting is free and there is no obligation. If nothing we find fits you better than what you have, we will tell you that."}}, {"@type": "Question", "name": "How soon can my coverage start?", "acceptedAnswer": {"@type": "Answer", "text": "Most quotes come back the same day. When coverage actually starts depends on the carrier and on what they need from you — your agent tells you exactly what is missing and how soon it can be active."}}]}</script><!--/block:ld-faq-->
 
 <!-- ================= START BAND ================= -->
 <section class="start" aria-label="Start your quote" data-t-aria-label="home.start.aria"><div class="wrap">
@@ -1520,8 +1537,8 @@
   <!-- Band 3 — the sign-off. -->
   <div class="fend">
    <img class="logo" src="assets/safehouse-logo.png" alt="Safe House Insurance">
-   <p class="es">Licensed independent agency in El Paso, Texas &middot; 🇲🇽 <span lang="es">Se habla español</span></p>
-   <p class="disc">Safe House Insurance LLC is an independent insurance agency licensed in Texas and New Mexico. Coverage is subject to carrier approval, underwriting guidelines and the terms, conditions and exclusions of the issued policy. Quotes are estimates and are not a guarantee of coverage or price. Carrier availability and eligibility vary by state and by applicant. &copy; 2026 Safe House Insurance.</p>
+   <p class="es">Independent insurance agency in El Paso, Texas &middot; 🇲🇽 <span lang="es">Se habla español</span></p>
+   <p class="disc">Safe House Insurance LLC is an independent insurance agency based in El Paso, Texas. Coverage is subject to carrier approval, underwriting guidelines and the terms, conditions and exclusions of the issued policy. Quotes are estimates and are not a guarantee of coverage or price. Carrier availability and eligibility vary by state and by applicant. &copy; 2026 Safe House Insurance.</p>
    <p class="legal"><a href="privacy">Privacy Policy</a> &middot; <a href="sms-terms">SMS Terms</a> &middot; <a href="client-center/terms/">Client Center terms</a> &middot; <a href="quote">Get a quote</a></p>
   </div>
 

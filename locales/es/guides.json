@@ -20,7 +20,7 @@
   "hub": {
     "title": "El seguro de auto, explicado",
     "lede": "Cómo funciona el seguro de auto y qué hacer cuando tu situación es de esas que todos dicen que son un problema. Sin discursos de venta y sin números inventados &mdash; escrito por los agentes que colocan estas pólizas todos los días.",
-    "desc": "Respuestas claras de una agencia independiente con licencia en El Paso: cotizaciones, tarifas, cuánta cobertura necesitas y qué exigen Texas y Nuevo México."
+    "desc": "Respuestas claras de una agencia de seguros independiente en El Paso: cotizaciones, tarifas, cuánta cobertura necesitas y qué exigen Texas y Nuevo México."
   },
   "groups": {
     "101": {
@@ -1133,7 +1133,7 @@
           "Las cotizaciones para Nuevo México las hace una persona",
           [
             "Un cotizador configurado para un estado no produce una póliza de Nuevo México nada más cambiando el código postal. Todo es distinto: los límites, las coberturas que se tienen que ofrecer y las aseguradoras disponibles.",
-            "Tenemos licencia en los dos estados, y aquí cada cotización la prepara un agente con licencia — así que lo que te llega es una póliza real de Nuevo México, con límites reales de Nuevo México, y no un precio de Texas con otra dirección."
+            "Atendemos a conductores en los dos estados, y aquí cada cotización la prepara un agente — así que lo que te llega es una póliza real de Nuevo México, con límites reales de Nuevo México, y no un precio de Texas con otra dirección."
           ]
         ]
       ],

@@ -246,7 +246,7 @@
         ],
         [
           "Do you cover New Mexico?",
-          "Yes — we are licensed in both states. New Mexico quotes are prepared by an agent rather than by the online rater, so you get real New Mexico limits instead of a Texas price."
+          "Yes &mdash; we work with drivers in New Mexico as well as Texas. Quotes are prepared by an agent, so you get real New Mexico limits instead of a Texas price."
         ]
       ],
       "panels": [
@@ -759,7 +759,7 @@
         ],
         [
           "Do you cover businesses in New Mexico?",
-          "Yes — we are licensed in both states. Commercial quotes are prepared by an agent either way, because this is not a product that should be bought off a form."
+          "Yes — we work with businesses in both states. Commercial quotes are prepared by an agent either way, because this is not a product that should be bought off a form."
         ]
       ],
       "panels": [
@@ -877,7 +877,7 @@
   "ui": {
     "start": "Start my quote &rarr;",
     "call": "Call {call}",
-    "pnote": "Free, no obligation &middot; English or Spanish &middot; Licensed in Texas and New Mexico",
+    "pnote": "Free, no obligation &middot; English or Spanish &middot; Texas and New Mexico",
     "compare": {
       "h2": "Compare between companies",
       "p": "The same driver, the same car, the same coverage &mdash; and the companies\n           disagree, often by hundreds. One quote cannot tell you whether you are being\n           charged too much, because there is nothing to compare it against. We take your\n           details to the companies we represent and tell you what each one said."
