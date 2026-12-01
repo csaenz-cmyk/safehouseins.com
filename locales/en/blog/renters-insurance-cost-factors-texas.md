@@ -23,7 +23,7 @@ sources:
 
 1. **Personal property limit.** Estimate the cost to replace clothing, furniture, electronics and kitchen items. A quick phone video and an itemized list are more useful than guessing.
 2. **Deductible.** A higher deductible may change the premium but leaves you responsible for a larger share of a covered property loss. Liability coverage may work differently.
-3. **Replacement cost or actual cash value.** The valuation basis can materially change a belongings claim. Do not compare premiums as if both options provided the same settlement.
+3. **Replacement cost or actual cash value.** The [valuation basis](/blog/renters-insurance-replacement-cost-vs-acv-texas) can materially change a belongings claim. Do not compare premiums as if both options provided the same settlement.
 4. **Personal liability limit.** Ask how the policy would respond to a claim alleging accidental injury or property damage for which you are legally responsible.
 5. **Additional living expenses.** Ask whether and when the insurer would contribute to extra lodging or food expenses after a qualifying covered loss.
 

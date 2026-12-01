@@ -17,8 +17,17 @@ sources:
   - HUD — Manufactured housing homeowner resources | https://www.hud.gov/hud-partners/manufactured-home-resources
   - TDHCA — Statement of Ownership FAQs | https://www.tdhca.texas.gov/frequently-asked-questions-statement-ownership
   - TDI — Manufactured home insurance | https://tdi.texas.gov/tips/how-to-get-insurance-for-a-manufactured-home.html
+  - Texas Occupations Code, chapter 1201 | https://tcss.legis.texas.gov/resources/OC/htm/OC.1201.htm
 ---
 **Short answer:** The terms *manufactured home* and *modular home* are not automatically interchangeable. A manufactured home is built under the federal HUD manufactured-housing code; a modular home generally follows the applicable state or local building codes. **Insurance classification depends on documentation and the insurer's rules, not how the house looks in a photo.**
+
+## Mobile, manufactured and modular: three different terms
+
+- **Mobile home.** Texas law (Occupations Code §1201.003) uses this term for a structure built on a permanent chassis **before June 15, 1976** and designed for use as a dwelling.
+- **Manufactured home.** A home built after June 15, 1976 must be certified to HUD's Manufactured Home Construction and Safety Standards and carries a HUD label on each transportable section. Texas law's definition of manufactured home covers both HUD-code homes and the older mobile homes.
+- **Modular home.** TDHCA explains that a modular home is excluded from the federal manufactured-housing standards, and its manufacturer certifies that it is not a manufactured home under that law.
+
+Sellers, listings and insurers do not always use these words the same way, so ask what the home's documents say and how the insurer classifies it.
 
 ## Start with the structure's identity
 

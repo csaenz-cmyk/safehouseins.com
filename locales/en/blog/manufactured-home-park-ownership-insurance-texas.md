@@ -41,7 +41,7 @@ Before requesting a quote, gather the actual home owner's name, lot address, lan
 
 **Does lot rent include home insurance?** Do not assume it. Ask what any fee covers and request written terms.
 
-**Should a tenant buy homeowners insurance on a home they do not own?** Their needs are usually different; ask about appropriate renters coverage.
+**Should a tenant buy homeowners insurance on a home they do not own?** Their needs are usually different; ask about appropriate [renters coverage](/renters-insurance).
 
 **Is the park responsible for a resident's personal property?** Not simply because the property is located in the park.
 

@@ -13,7 +13,7 @@ sources:
 
 ## La causa debe reunir los requisitos
 
-Primero pregunte: ¿un riesgo cubierto por la póliza dañó la vivienda y se cumplen las condiciones para estos gastos? Si decide mudarse por comodidad, se corta la electricidad sin daño material que reúna las condiciones o se marcha por una inundación excluida, la respuesta puede cambiar.
+Primero pregunte: ¿un riesgo cubierto por la póliza dañó la vivienda y se cumplen las condiciones para estos gastos? Si decide mudarse por comodidad, se corta la electricidad sin daño material que reúna las condiciones o se marcha por una [inundación excluida](/blog/renters-insurance-water-damage-flood-texas), la respuesta puede cambiar.
 
 El TDI explica que esta protección puede ayudar con renta adicional, alimentos u otros gastos que no habría tenido si siguiera en casa. La póliza indica límites y condiciones. Conserve su página de declaraciones antes de necesitarla.
 

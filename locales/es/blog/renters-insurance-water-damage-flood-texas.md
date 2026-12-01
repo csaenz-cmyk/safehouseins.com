@@ -8,6 +8,7 @@ image_alt: Una mujer señala el agua que gotea de la tubería bajo el fregadero 
 sources:
   - TDI — Seguro para inquilinos (en inglés) | https://www.tdi.texas.gov/tips/renters-insurance.html
   - FEMA/NFIP — Seguro contra inundaciones para inquilinos (en inglés) | https://agents.floodsmart.gov/sites/default/files/media/document/2025-08/FEMA_NFIP_TEXT-ONLY-fema_nfip-flood-insurance-renters_brochure_20251.pdf
+  - FEMA — Preguntas y respuestas sobre el NFIP (en inglés) | https://agents.floodsmart.gov/sites/default/files/media/document/2025-07/fema-answers-to-questions-about-nfip-brochure-06-2023.pdf
 ---
 **Respuesta breve:** Ciertos daños repentinos y accidentales por agua pueden estar incluidos en la protección de pertenencias de una póliza para inquilinos. **Las inundaciones por agua que sube desde el exterior normalmente no.** Una persona que renta puede considerar un seguro de inundación separado que proteja sus bienes, sujeto a requisitos y condiciones.
 
@@ -28,11 +29,19 @@ La causa concreta y la definición contractual importan más que ver una alfombr
 
 Póngase a salvo antes de revisar los daños. Informe al arrendador sobre problemas del edificio, tome fotografías cuando sea seguro, conserve recibos y avise a la aseguradora siguiendo el contrato. No descarte objetos dañados sin conocer los requisitos de evidencia, excepto por razones de seguridad.
 
+## Si considera el seguro de inundación del NFIP para sus pertenencias
+
+El Programa Nacional de Seguro contra Inundaciones (NFIP) de FEMA ofrece cobertura de contenido a inquilinos cuyo edificio está en una comunidad que participa en el programa. Puntos que conviene revisar, tal como los describe FEMA:
+
+- **Límite.** En una unidad rentada situada por encima del piso elevado más bajo, la cobertura de contenido puede asegurar hasta $100,000 en bienes del inquilino. Se aplica un límite especial de $2,500 a obras de arte, objetos autografiados, joyas, pieles y bienes personales usados en un negocio.
+- **Pisos inferiores y sótanos.** Los bienes situados por debajo del piso elevado más bajo, o en un sótano o apartamento de sótano, se limitan a lavadora, secadora, congelador y los alimentos que contenga. Pregunte cómo se clasifica su unidad antes de contar con la cifra de $100,000.
+- **Periodo de espera.** Una póliza nueva del NFIP normalmente entra en vigor 30 días después de la solicitud y el pago de la prima; contratarla cuando ya se anuncia una tormenta puede ser demasiado tarde. FEMA enumera excepciones, como la cobertura contratada con motivo del cierre de un préstamo o tras ciertas revisiones de los mapas de inundación; su aplicación depende de cada caso, así que confírmela en lugar de darla por hecha.
+
 ### Preguntas frecuentes
 
 **¿El seguro de inundación del propietario cubre mis muebles?** Generalmente no: la protección del edificio no asegura automáticamente los bienes del inquilino.
 
-**¿Puede una persona que renta contratar seguro de inundación para sus cosas?** El NFIP ofrece una opción de solo contenido a inquilinos elegibles; revise límites, exclusiones y periodos de espera.
+**¿Puede una persona que renta contratar seguro de inundación para sus cosas?** El NFIP ofrece cobertura de contenido a inquilinos elegibles, como se explica arriba; revise sus límites, exclusiones y periodo de espera antes de contar con ella.
 
 **¿Mi seguro para inquilinos repara las paredes?** Normalmente no es la póliza que asegura el edificio.
 

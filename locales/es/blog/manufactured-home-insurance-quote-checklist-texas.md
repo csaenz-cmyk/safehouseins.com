@@ -18,7 +18,7 @@ sources:
 |---|---|
 | Dirección y ubicación de instalación | Identifica la vivienda y el lugar del riesgo |
 | Año de construcción, tamaño y secciones | Describe construcción y posibles necesidades de reposición |
-| Etiqueta HUD o número de serie | Ayuda a identificar una casa manufacturada bajo código HUD |
+| Etiqueta HUD o número de serie | Ayuda a identificar una [casa manufacturada bajo código HUD](/blog/manufactured-vs-modular-home-insurance-texas) |
 | Constancia de propiedad o documentos del vendedor | Aclara propietario y gravámenes, cuando corresponde |
 | Edad del techo, materiales y reparaciones | Describe el estado actual |
 | Uso: propio, rentado, desocupado o temporal | Puede cambiar producto y elegibilidad |

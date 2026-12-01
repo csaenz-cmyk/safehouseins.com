@@ -26,7 +26,7 @@ Importan la fuente, duración y secuencia de los hechos. No se puede decidir cob
 
 Si hay posibles inundaciones o riesgos eléctricos, proteja primero a las personas. Tome fotos cuando sea seguro, informe de problemas de tuberías o techo, evite daños adicionales solo si puede hacerlo sin peligro, guarde recibos y pregunte los pasos de limpieza e inspección. La aseguradora evalúa la reclamación bajo la póliza.
 
-*Ejemplo hipotético:* Una persona encuentra una pared mojada tras romperse de pronto una tubería. Meses después, una tormenta provoca agua superficial sobre el terreno. Ambos eventos involucran agua, pero uno plantea una cobertura por fuga repentina y el otro una posible exclusión por inundación. Para el segundo quizá haga falta seguro separado.
+*Ejemplo hipotético:* Una persona encuentra una pared mojada tras romperse de pronto una tubería. Meses después, una tormenta provoca agua superficial sobre el terreno. Ambos eventos involucran agua, pero uno plantea una cobertura por fuga repentina y el otro una posible exclusión por inundación. Para el segundo quizá haga falta un [seguro separado de inundación](/blog/flood-vs-homeowners-insurance-texas).
 
 ### Preguntas frecuentes
 

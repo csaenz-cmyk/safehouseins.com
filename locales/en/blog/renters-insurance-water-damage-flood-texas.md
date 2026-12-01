@@ -16,6 +16,7 @@ related: renters-insurance-temporary-housing-texas, renters-insurance-replacemen
 sources:
   - TDI — Renters insurance basics | https://www.tdi.texas.gov/tips/renters-insurance.html
   - FEMA/NFIP — Flood insurance for renters | https://agents.floodsmart.gov/sites/default/files/media/document/2025-08/FEMA_NFIP_TEXT-ONLY-fema_nfip-flood-insurance-renters_brochure_20251.pdf
+  - FEMA — Answers to questions about the NFIP | https://agents.floodsmart.gov/sites/default/files/media/document/2025-07/fema-answers-to-questions-about-nfip-brochure-06-2023.pdf
 ---
 **Short answer:** Certain sudden, accidental water losses may fall within a renters policy's personal property protection. **Flooding from rising water generally does not.** Renters seeking flood protection for their belongings can consider a separate contents-only flood policy, subject to eligibility and terms.
 
@@ -36,11 +37,19 @@ The exact cause and the policy definition matter more than whether the carpet si
 
 Move to safety before examining damaged property. Tell the landlord about building problems, photograph damage when safe, preserve receipts and report potential insurance losses under the contract. Do not discard damaged items until you understand the insurer's documentation instructions, unless safety requires it.
 
+## If you consider NFIP flood insurance for your belongings
+
+FEMA's National Flood Insurance Program (NFIP) offers contents coverage to renters whose building is in a community that participates in the program. Points to check, as FEMA describes them:
+
+- **Limit.** In a rental unit above the lowest elevated floor, contents coverage can insure up to $100,000 of tenant-owned property. A special limit of $2,500 applies to artwork, autographed items, jewelry, furs and personal property used in business.
+- **Lower floors and basements.** Contents below the lowest elevated floor, or in a basement or basement apartment, are limited to a washer, a dryer, a freezer and the food in it. Ask how your unit is classified before relying on the $100,000 figure.
+- **Waiting period.** A new NFIP policy typically takes effect 30 days after the application and premium payment, so buying it when a storm is already forecast may be too late. FEMA lists exceptions, such as coverage bought in connection with a loan closing or after certain flood map revisions; whether one applies depends on the facts, so confirm it rather than count on it.
+
 ### Common questions
 
 **Does my landlord's flood policy cover my furniture?** Generally not. Building coverage does not automatically insure a tenant's contents.
 
-**Can renters purchase flood insurance for belongings?** NFIP has a contents-only option for eligible tenants; review limits, exclusions and any waiting period.
+**Can renters purchase flood insurance for belongings?** NFIP offers contents coverage to eligible tenants, as described above; review its limits, exclusions and waiting period before relying on it.
 
 **Does a renters policy fix the damaged apartment walls?** Typically the tenant's policy is not the building's property policy.
 

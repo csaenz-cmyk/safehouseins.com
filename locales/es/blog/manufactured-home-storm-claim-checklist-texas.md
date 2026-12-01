@@ -23,7 +23,7 @@ No renuncie a derechos ni autorice reparaciones importantes que no comprende sol
 
 ## Preguntas para el ajustador
 
-¿Cubre esta póliza viento o granizo? ¿Qué deducible especial corresponde? ¿Hay reglas de valoración del techo? ¿Debe conservarse material dañado para inspección? ¿Ayudan fotos del estado previo? ¿Existen gastos adicionales de manutención si no es seguro quedarse en la vivienda?
+¿Cubre esta póliza viento o granizo? ¿Qué [deducible especial](/blog/manufactured-home-wind-hail-insurance-texas) corresponde? ¿Hay reglas de valoración del techo? ¿Debe conservarse material dañado para inspección? ¿Ayudan fotos del estado previo? ¿Existen gastos adicionales de manutención si no es seguro quedarse en la vivienda?
 
 *Ejemplo hipotético:* Tras una tormenta de viento y granizo, una propietaria de El Paso detecta daños en un panel exterior. Lo fotografía desde el suelo, avisa a la aseguradora, guarda un presupuesto y consulta antes de una reparación grande. Eso ayuda a documentar, pero no anticipa la aprobación.
 

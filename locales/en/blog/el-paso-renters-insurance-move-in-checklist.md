@@ -31,6 +31,17 @@ sources:
 
 El Paso renters may be moving across town, arriving from New Mexico or renting their first place. The coverage conversation is about the **Texas rental address and actual policy terms**. Do not assume an existing policy, a car policy or the landlord's building policy satisfies a new lease.
 
+## Moving from New Mexico to El Paso
+
+Some people renting in El Paso arrive from Las Cruces, Sunland Park or elsewhere in New Mexico. If you already have a renters policy at a New Mexico address, call that insurer before the move rather than after:
+
+- Give the insurer the new Texas address and your moving date.
+- Ask whether the policy can be changed to the new address or whether you need a new Texas policy, and when the old coverage ends, so there is no gap between the two.
+- Review the limits again: a new apartment, new furniture or a roommate can change what you need.
+- Give the landlord proof that shows the El Paso address if the lease requires it.
+
+The same applies when you move within El Paso: ask the insurer to update the address, because proof that shows the old one may not satisfy the new lease. Our guide to [moving between apartments](/blog/moving-apartments-renters-insurance-texas) has the rest of the checklist.
+
 ## A local example
 
 *Hypothetical example:* Ana moves into an apartment near the East Side of El Paso. The lease asks for proof of personal liability insurance before move-in. She also owns a computer and furniture. She checks the lease, asks whether the policy includes belongings protection, and sets its start date before receiving keys. No named insurer or particular price is assumed.
@@ -41,7 +52,7 @@ New apartment address and unit number; move-in date; any minimum lease liability
 
 ### Common questions
 
-**Is renters insurance required everywhere in El Paso?** Texas does not generally mandate renters insurance by law, but individual leases may require it.
+**Is renters insurance required everywhere in El Paso?** Texas does not generally [mandate renters insurance by law](/blog/is-renters-insurance-required-texas), but individual leases may require it.
 
 **Does proof of liability coverage insure my possessions?** Only if the policy includes personal property coverage with suitable terms.
 

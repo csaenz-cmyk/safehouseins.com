@@ -16,7 +16,7 @@ sources:
 1. **¿Dónde ocurrió?** Consulte qué sucede dentro de un automóvil, en el trabajo, una cafetería o durante un viaje.
 2. **¿Qué objeto desapareció?** Las computadoras, bicicletas, joyas, dinero y equipo profesional pueden tener límites especiales distintos.
 3. **¿Qué deducible corresponde?** Una pérdida pequeña podría no superar el deducible aunque la causa esté cubierta.
-4. **¿Cómo se calcula su valor?** Las condiciones de costo de reemplazo y valor real pueden producir cantidades diferentes.
+4. **¿Cómo se calcula su valor?** Las [condiciones de costo de reemplazo y valor real](/blog/renters-insurance-replacement-cost-vs-acv-texas) pueden producir cantidades diferentes.
 
 El seguro de pertenencias no es igual al seguro del vehículo. Una póliza para inquilinos no reemplaza la protección de un automóvil.
 

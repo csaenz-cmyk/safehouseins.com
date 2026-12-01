@@ -23,7 +23,11 @@ sources:
 
 Personal property coverage addresses eligible losses to belongings. Liability coverage addresses qualifying claims **against** an insured. Some policies also provide limited medical payments to others, but don't assume that is a substitute for liability coverage or that every person in the home qualifies.
 
-For guests, ask about accidental injury claims and the insurer's handling of defense costs. For pets, describe the actual species, breed if relevant, prior incidents and any insurer questions truthfully. Some contracts restrict animal liability or exclude particular circumstances. Landlord requirements do not override carrier exclusions.
+For guests, ask about accidental injury claims and the insurer's handling of defense costs. For pets, describe the actual species, breed if relevant, prior incidents and any insurer questions truthfully. Conditions for animals vary by insurer and policy, so ask about them directly; the questions below are a start. Landlord requirements do not change what the policy says.
+
+## Medical payments: the Texas Department of Insurance's pet example
+
+TDI's home insurance guide explains that medical payments coverage pays the medical bills of people hurt on your property, and also pays for some injuries that happen away from home. Its example: your dog bites someone at the park. Ask whether your renters policy includes medical payments coverage, what its limit is, and whether it would apply to an injury involving your pet away from the apartment.
 
 ## Questions to ask your agent
 
@@ -39,7 +43,7 @@ For guests, ask about accidental injury claims and the insurer's handling of def
 
 **Does renters insurance pay for my own injury?** Personal liability coverage is not designed to replace your medical insurance for your own injuries.
 
-**Is every dog bite covered?** No. Check animal-related exclusions, conditions and claims facts.
+**Is every dog bite covered?** Do not assume so. Ask the insurer whether your policy has conditions, limits or exclusions for animal-related injuries, and how medical payments and liability would each apply.
 
 **If the apartment requires liability coverage, is my property also protected?** Only if the purchased policy actually includes the relevant property coverage and limits.
 

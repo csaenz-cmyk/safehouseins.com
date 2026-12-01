@@ -23,6 +23,17 @@ sources:
 
 Algunas personas se mudan dentro de El Paso; otras llegan de Nuevo México o rentan por primera vez. La decisión se refiere a **la dirección de la vivienda en Texas y las condiciones reales del contrato**. No suponga que una póliza anterior, un seguro de auto o la póliza del edificio satisfacen el nuevo contrato.
 
+## Si se muda de Nuevo México a El Paso
+
+Algunas personas que rentan en El Paso llegan de Las Cruces, Sunland Park u otra parte de Nuevo México. Si ya tiene una póliza para inquilinos en una dirección de Nuevo México, llame a esa aseguradora antes de la mudanza, no después:
+
+- Informe la nueva dirección en Texas y la fecha de la mudanza.
+- Pregunte si la póliza puede cambiarse a la nueva dirección o si necesita una póliza nueva de Texas, y cuándo termina la cobertura anterior, para que no quede un periodo sin protección.
+- Vuelva a revisar los límites: un apartamento nuevo, muebles nuevos o un compañero de vivienda pueden cambiar lo que necesita.
+- Entregue al arrendador un comprobante con la dirección de El Paso si el contrato lo exige.
+
+Lo mismo aplica si se muda dentro de El Paso: pida a la aseguradora que actualice la dirección, porque un comprobante con la dirección anterior podría no satisfacer el nuevo contrato. Nuestra guía sobre [mudanzas entre apartamentos](/blog/moving-apartments-renters-insurance-texas) completa la lista.
+
 ## Un ejemplo local
 
 *Ejemplo hipotético:* Ana se muda a un apartamento en el este de El Paso. El contrato pide comprobante de responsabilidad civil antes de la entrada. Ana también tiene una computadora y muebles. Revisa la cláusula, pregunta si la póliza protege sus pertenencias y solicita una fecha de inicio anterior a la entrega de llaves. No suponemos una compañía ni una prima concreta.
@@ -33,7 +44,7 @@ Dirección y número de apartamento; fecha de entrada; límite mínimo de respon
 
 ### Preguntas frecuentes
 
-**¿Todos los apartamentos de El Paso exigen seguro?** Texas no lo exige generalmente por ley, pero cada contrato puede establecerlo.
+**¿Todos los apartamentos de El Paso exigen seguro?** Texas [no lo exige generalmente por ley](/blog/is-renters-insurance-required-texas), pero cada contrato puede establecerlo.
 
 **¿El comprobante de responsabilidad protege mis pertenencias?** Solo cuando la póliza incluye bienes personales con condiciones apropiadas.
 

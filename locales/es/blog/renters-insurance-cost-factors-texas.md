@@ -15,7 +15,7 @@ sources:
 
 1. **Límite de bienes personales.** Calcule cuánto costaría reemplazar ropa, muebles, aparatos electrónicos y artículos de cocina. Un video de las habitaciones y una lista son mejores que adivinar.
 2. **Deducible.** Uno mayor puede cambiar la prima, pero también deja una parte más alta de un daño cubierto a su cargo. La cobertura de responsabilidad civil puede funcionar de otra forma.
-3. **Costo de reemplazo o valor real en efectivo.** El método de valoración puede modificar considerablemente la indemnización por pertenencias.
+3. **Costo de reemplazo o valor real en efectivo.** El [método de valoración](/blog/renters-insurance-replacement-cost-vs-acv-texas) puede modificar considerablemente la indemnización por pertenencias.
 4. **Límite de responsabilidad civil.** Pregunte cómo respondería la póliza ante una reclamación que alegue lesiones o daños a otras personas de los que usted sea legalmente responsable.
 5. **Gastos adicionales de manutención.** Pregunte cuándo contribuiría a pagar alojamiento u otros gastos extraordinarios tras un siniestro cubierto que reúna las condiciones.
 

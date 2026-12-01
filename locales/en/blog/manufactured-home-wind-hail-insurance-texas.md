@@ -23,7 +23,7 @@ sources:
 
 Start by identifying whether wind and hail are covered perils under this specific form or require separate coverage. Texas coastal areas can have different windstorm-insurance arrangements; El Paso owners should still check the written form instead of assuming statewide consistency.
 
-Ask whether there is a separate wind/hail deductible and whether it is a dollar amount or a percentage of an insured value. A percentage deductible may have a substantial out-of-pocket effect. Review any roof-surface valuation, cosmetic damage limitations or age-related conditions.
+Ask whether there is a [separate wind/hail deductible](/blog/how-home-insurance-deductibles-work-texas) and whether it is a dollar amount or a percentage of an insured value. A percentage deductible may have a substantial out-of-pocket effect. Review any roof-surface valuation, cosmetic damage limitations or age-related conditions.
 
 ## Check the property before a storm
 

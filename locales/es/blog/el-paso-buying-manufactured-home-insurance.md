@@ -14,8 +14,8 @@ sources:
 
 ## Siete pasos antes del cierre
 
-1. **Identifique la casa.** Solicite clasificación de construcción, año, número de serie y datos de etiqueta HUD cuando corresponda.
-2. **Compruebe propiedad y gravámenes.** TDHCA publica orientación sobre constancias y registros de casas manufacturadas de Texas. Pregunte qué documentación aplica a su operación.
+1. **Identifique la casa.** Solicite la clasificación de construcción ([manufacturada, móvil o modular](/blog/manufactured-vs-modular-home-insurance-texas)), año, número de serie y datos de etiqueta HUD cuando corresponda.
+2. **Compruebe propiedad y gravámenes.** Antes de comprar una casa manufacturada usada, TDHCA pide revisar sus registros de propiedad actual, gravámenes hipotecarios y gravámenes fiscales, en su base de datos en línea o por teléfono. Tenga a mano el número de serie completo y el número de etiqueta HUD o del sello de Texas (*Texas Seal*). Pregunte qué documentación aplica a su operación.
 3. **Separe casa y terreno.** ¿Compra solo la casa, también el terreno, o rentará un lote? Pida las condiciones por escrito.
 4. **Entienda la instalación.** Confirme si la casa permanecerá donde está o se trasladará, quién realiza la instalación autorizada y qué documentos existen.
 5. **Revise el financiamiento.** Pregunte al prestamista qué cobertura y comprobante exige, y cuándo.

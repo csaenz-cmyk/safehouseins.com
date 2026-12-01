@@ -34,7 +34,7 @@ The water's source, timing and causal sequence matter. Do not make coverage clai
 
 If flooding or electrical hazards are possible, protect people before property. Photograph damage only when safe, report plumbing or roof issues promptly, prevent further harm if it can be done safely, retain receipts and ask the carrier about cleanup or inspection steps. The insurer evaluates the claim under the contract.
 
-*Hypothetical example:* A resident finds a wet wall after a sudden pipe failure. Months later, a heavy storm produces surface flooding across the lot. Both involve water, but one may raise a sudden-leak question and the other a flood exclusion. A separate flood policy may be needed for the latter.
+*Hypothetical example:* A resident finds a wet wall after a sudden pipe failure. Months later, a heavy storm produces surface flooding across the lot. Both involve water, but one may raise a sudden-leak question and the other a flood exclusion. A [separate flood policy](/blog/flood-vs-homeowners-insurance-texas) may be needed for the latter.
 
 ### Common questions
 

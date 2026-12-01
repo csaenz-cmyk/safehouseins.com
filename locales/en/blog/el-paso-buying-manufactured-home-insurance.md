@@ -22,8 +22,8 @@ sources:
 
 ## Seven steps before closing
 
-1. **Identify the home.** Ask for the construction classification, year, serial number and HUD label details if applicable.
-2. **Verify ownership and liens.** TDHCA publishes Statement of Ownership and ownership-record guidance for Texas manufactured homes. Ask what documents apply to your transaction.
+1. **Identify the home.** Ask for the construction classification ([manufactured, mobile or modular](/blog/manufactured-vs-modular-home-insurance-texas)), year, serial number and HUD label details if applicable.
+2. **Verify ownership and liens.** Before you buy a used manufactured home, TDHCA asks you to check its records for current ownership, mortgage liens and tax liens, in its online database or by phone. Have the complete serial number and the HUD label or Texas Seal number ready. Ask what documents apply to your transaction.
 3. **Separate home from land.** Are you buying only the home, buying land too, or renting a park lot? Get written terms.
 4. **Understand installation.** Clarify whether the home is staying in place or moving, who is responsible for permitted installation and what documentation exists.
 5. **Review financing requirements.** Ask the lender what insurance and proof it needs, and by what date.

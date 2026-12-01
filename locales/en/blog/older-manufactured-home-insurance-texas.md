@@ -36,7 +36,7 @@ For manufactured homes, the HUD label or serial number and Texas Statement of Ow
 
 *Hypothetical example:* A Texas resident owns a manufactured home that has been carefully maintained for decades. The roof was replaced with records, and the home is occupied year-round. One company may ask for additional documents; another may use different underwriting. Neither a denial nor approval can be predicted from the building year alone.
 
-If standard markets are difficult to access, Texas's regulator describes a FAIR Plan pathway subject to eligibility criteria. It is **not** automatic acceptance.
+If standard markets are difficult to access, the Texas FAIR Plan Association is a possible path. The Texas Department of Insurance says owners of manufactured homes can apply for coverage through it, but to get a policy you must have been turned down by two insurance companies, and you won't qualify if a company has offered you a policy or renewal. Meeting those conditions lets you apply; it is **not** a promise of acceptance. Ask how the FAIR Plan's coverage and terms compare before deciding.
 
 ### Common questions
 

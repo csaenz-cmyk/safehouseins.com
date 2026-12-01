@@ -15,7 +15,7 @@ sources:
 
 Empiece por comprobar si esos riesgos están incluidos en su póliza o requieren protección separada. En zonas costeras de Texas existen arreglos distintos para el seguro de viento. Un propietario de El Paso también debe revisar su documento, sin suponer que todo el estado utiliza la misma cobertura.
 
-Pregunte si hay un deducible especial por viento o granizo y si se expresa como cantidad fija o porcentaje del valor asegurado. Un deducible porcentual puede significar un gasto propio importante. Revise las condiciones de valoración del techo, daños estéticos y antigüedad.
+Pregunte si hay un [deducible especial por viento o granizo](/blog/how-home-insurance-deductibles-work-texas) y si se expresa como cantidad fija o porcentaje del valor asegurado. Un deducible porcentual puede significar un gasto propio importante. Revise las condiciones de valoración del techo, daños estéticos y antigüedad.
 
 ## Antes de que llegue la tormenta
 

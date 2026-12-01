@@ -15,7 +15,11 @@ sources:
 
 La cobertura de bienes personales protege determinadas pérdidas de sus pertenencias. La responsabilidad civil atiende ciertas reclamaciones **contra** una persona asegurada. Algunas pólizas también ofrecen pagos médicos limitados a terceros, pero no debe suponerse que eso sustituye la responsabilidad civil o que toda persona de la vivienda sea elegible.
 
-En cuanto a visitas, pregunte por lesiones accidentales y cómo se pagan los gastos de defensa. Si tiene mascotas, describa honestamente el animal, su raza cuando se pregunte, antecedentes y cualquier dato requerido. Algunos contratos restringen la responsabilidad por animales o excluyen circunstancias concretas. El requisito del arrendador no elimina las exclusiones de la aseguradora.
+En cuanto a visitas, pregunte por lesiones accidentales y cómo se pagan los gastos de defensa. Si tiene mascotas, describa honestamente el animal, su raza cuando se pregunte, antecedentes y cualquier dato requerido. Las condiciones relativas a animales varían según la aseguradora y la póliza; pregúntelas directamente, y las preguntas de más abajo son un buen comienzo. El requisito del arrendador no cambia lo que dice la póliza.
+
+## Pagos médicos: el ejemplo del Departamento de Seguros de Texas
+
+La guía de seguros de vivienda del TDI explica que la cobertura de pagos médicos paga las facturas médicas de personas lesionadas en su propiedad y también algunas lesiones que ocurren fuera de casa. Su ejemplo: su perro muerde a alguien en el parque. Pregunte si su póliza para inquilinos incluye pagos médicos, cuál es el límite y si se aplicaría a una lesión relacionada con su mascota fuera del apartamento.
 
 ## Preguntas útiles para el agente
 
@@ -31,7 +35,7 @@ En cuanto a visitas, pregunte por lesiones accidentales y cómo se pagan los gas
 
 **¿Esta cobertura paga mis propias lesiones?** La responsabilidad civil personal no sustituye el seguro médico del asegurado.
 
-**¿Queda cubierta cualquier mordedura de perro?** No. Revise exclusiones y condiciones relativas a animales.
+**¿Queda cubierta cualquier mordedura de perro?** No lo suponga. Pregunte a la aseguradora si su póliza tiene condiciones, límites o exclusiones para lesiones relacionadas con animales, y cómo se aplicarían los pagos médicos y la responsabilidad civil.
 
 **¿Cumplir el requisito del apartamento asegura también mis pertenencias?** Solo si la póliza contratada incluye esa cobertura con límites adecuados.
 

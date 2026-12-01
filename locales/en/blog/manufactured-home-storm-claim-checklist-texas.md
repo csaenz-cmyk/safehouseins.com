@@ -32,7 +32,7 @@ Never sign away claim rights or approve major repairs you do not understand simp
 
 ## What to ask the adjuster
 
-Is wind or hail a covered peril here? What is the storm deductible? Does the policy have special roof valuation? Should damaged materials be saved for inspection? What evidence of the home's prior condition would help? Are there additional living expense provisions if staying inside is unsafe?
+Is wind or hail a covered peril here? What is the [storm deductible](/blog/manufactured-home-wind-hail-insurance-texas)? Does the policy have special roof valuation? Should damaged materials be saved for inspection? What evidence of the home's prior condition would help? Are there additional living expense provisions if staying inside is unsafe?
 
 *Hypothetical example:* After hail and wind, an El Paso manufactured-home owner notices damage to an exterior panel. She photographs it from the ground, contacts the insurer, keeps an estimate and asks before paying for major repairs. This helps document the event; it does not predetermine an approved claim.
 

@@ -32,7 +32,7 @@ Antes de cotizar, prepare el nombre del dueño real, dirección y número del lo
 
 **¿La renta del lote incluye seguro de la casa?** No lo suponga. Pida por escrito qué cubre cualquier cuota.
 
-**¿Un inquilino debe comprar seguro de propietario para una casa ajena?** Sus necesidades suelen ser diferentes; pregunte por protección adecuada para inquilinos.
+**¿Un inquilino debe comprar seguro de propietario para una casa ajena?** Sus necesidades suelen ser diferentes; pregunte por [protección adecuada para inquilinos](/renters-insurance).
 
 **¿El parque responde automáticamente por mis cosas?** No solo porque estén situadas dentro del parque.
 

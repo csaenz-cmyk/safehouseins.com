@@ -28,7 +28,7 @@ En una vivienda manufacturada, la etiqueta HUD, número de serie y constancia de
 
 *Ejemplo hipotético:* Una persona posee una casa de varias décadas que mantiene cuidadosamente. Tiene comprobantes del cambio de techo y vive ahí todo el año. Una aseguradora puede pedir más documentos y otra evaluar el riesgo de forma distinta. Ni la negación ni la aprobación se deducen solo del año.
 
-Cuando resulta difícil conseguir una oferta en el mercado habitual, TDI describe una opción mediante el FAIR Plan de Texas, sujeta a requisitos. **No es aceptación automática.**
+Cuando resulta difícil conseguir una oferta en el mercado habitual, el FAIR Plan de Texas (Texas FAIR Plan Association) es una vía posible. Según el TDI, los dueños de casas manufacturadas pueden solicitar cobertura a través de esa asociación, pero para obtener una póliza deben haber sido rechazados por dos compañías de seguros, y no califican si una compañía les ofreció una póliza o una renovación. Cumplir esas condiciones permite solicitarla; **no garantiza la aceptación**. Antes de decidir, pregunte cómo se comparan su cobertura y sus condiciones.
 
 ### Preguntas frecuentes
 

@@ -24,7 +24,7 @@ sources:
 1. **Where did the theft happen?** Ask about coverage in a car, at work, at a café or while traveling.
 2. **Which item was taken?** Laptops, bicycles, jewelry, cash and work equipment may have different special limits.
 3. **What deductible applies?** A small loss may be below the deductible even if the cause is covered.
-4. **How is the item valued?** Replacement-cost and actual-cash-value terms can produce different amounts.
+4. **How is the item valued?** [Replacement-cost and actual-cash-value terms](/blog/renters-insurance-replacement-cost-vs-acv-texas) can produce different amounts.
 
 Personal belongings coverage is different from insurance for the vehicle itself. A renters policy should not be presented as a replacement for auto insurance.
 

@@ -26,7 +26,7 @@ sources:
 |---|---|
 | Street address and placement location | Helps identify the home and its risk location |
 | Construction year, approximate size and sections | Describes construction and replacement considerations |
-| HUD label or serial number | Helps identify a HUD-code manufactured home |
+| HUD label or serial number | Helps identify a [HUD-code manufactured home](/blog/manufactured-vs-modular-home-insurance-texas) |
 | Statement of Ownership or seller documents | Clarifies ownership and recorded liens where applicable |
 | Roof age, materials and recent repairs | Helps describe present condition |
 | Owner-occupied, rented, vacant or seasonal use | Can change the appropriate product and eligibility |

@@ -7,8 +7,6 @@ state: tx
 published: pending
 updated: pending
 author: editorial
-image: blog/03-renters-insurance-roommates-texas.webp
-image_alt: Roommates organizing their belongings in a shared Texas apartment
 seo_title: Roommates and Renters Insurance in Texas: Who Is Covered?
 seo_description: Sharing an apartment does not automatically make you insured under your roommate's renters policy. Learn what names, property and limits to check.
 status: published
@@ -30,7 +28,7 @@ sources:
 
 *Hypothetical example:* Maya and Daniel share an El Paso apartment. Maya bought a renters policy in her name. Daniel owns a laptop and a bicycle. A theft occurs. Daniel should not assume Maya's insurer owes him for those items. He needs to check actual policy wording or maintain his own appropriate coverage.
 
-Ask about separate policies if each roommate owns meaningful belongings. If an insurer offers a way to list both people, request an explanation of how claim payments, shared limits and policy cancellations would work. Avoid buying duplicate coverage without checking the details.
+The Texas Department of Insurance's advice is direct: if you lease with a roommate, you should each buy your own renters insurance, because a roommate's policy covers only that roommate's belongings. If an insurer offers a way to list both people on one policy, request an explanation of how claim payments, shared limits and policy cancellations would work. Avoid buying duplicate coverage without checking the details.
 
 ### Quick roommate checklist
 
@@ -44,7 +42,7 @@ Ask about separate policies if each roommate owns meaningful belongings. If an i
 
 **Does being listed on the lease make me insured?** Not necessarily. The lease and insurance contract are separate documents.
 
-**Can roommates share one policy?** Ask the carrier whether and how it can insure both adults; products and terms vary.
+**Can roommates share one policy?** TDI recommends separate policies. Some carriers may offer a way to insure both adults; ask how it would work, because products and terms vary.
 
 **Can two policies cover the same apartment?** Different people may have separate policies for their interests. Confirm there is no unintended overlap or gap.
 

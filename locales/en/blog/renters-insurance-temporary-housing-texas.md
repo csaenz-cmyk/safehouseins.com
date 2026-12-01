@@ -21,7 +21,7 @@ sources:
 
 ## The trigger matters
 
-Ask two things first: Did a cause insured by your policy damage the rental, and do the policy's conditions for ALE apply? If you voluntarily move for convenience, lose electricity without qualifying property damage, or leave for an excluded flood, the answer may be different.
+Ask two things first: Did a cause insured by your policy damage the rental, and do the policy's conditions for ALE apply? If you voluntarily move for convenience, lose electricity without qualifying property damage, or leave for an [excluded flood](/blog/renters-insurance-water-damage-flood-texas), the answer may be different.
 
 TDI describes ALE as potentially paying extra rent, food or other expenses you would not have incurred while living at home. The policy lists limits and terms. Save your declarations page now, not during an emergency.
 
