@@ -81,6 +81,11 @@ def cat_name(p, short=False):
 # One line drawing per topic, for the cover of an article that has no
 # photograph. Drawn, not stock: a card without a picture should look designed,
 # not like a picture failed to load.
+# Categories whose kicker is balanced text rather than a flex row: a name long
+# enough to wrap on a phone ("Commercial Property Insurance · Texas"). Approved
+# with that collection; every other article keeps the published kicker.
+BALANCED_KICK = {'commercial-property'}
+
 GLYPH = {
     'auto': '<path d="M5 17h14M3 17v-4l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v4"/><path d="M3 13h18"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/>',
     'home': '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/>',
@@ -145,14 +150,17 @@ CSS = """
   .crumbs a{color:var(--pblue)}
   .crumbs a:hover{text-decoration:underline}
   .crumbs i{font-style:normal;color:#C4D2E6;letter-spacing:0}
-  /* Text, not a flex row: a long category ("Commercial Property Insurance")
-     wraps in balanced lines with "· Texas" kept whole, instead of breaking
-     inside its own box with the state left alone at the right. */
-  .kick{display:block;font-size:11.5px;letter-spacing:.13em;line-height:1.6;text-wrap:balance;
+  .kick{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.13em;
       text-transform:uppercase;font-weight:900;color:var(--pblue)}
-  .kick::before{content:"";display:inline-block;vertical-align:middle;margin:-2px 8px 0 0;
-      width:22px;height:2px;border-radius:2px;
+  .kick::before{content:"";width:22px;height:2px;border-radius:2px;
       background:linear-gradient(90deg,var(--pblue),var(--pcyan))}
+  /* Balanced kicker, for a category whose name is long enough to wrap
+     (BALANCED_KICK): text, not a flex row, so "Commercial Property Insurance"
+     wraps in balanced lines with "· Texas" kept whole, instead of breaking
+     inside its own box with the state left alone at the right. Every other
+     article keeps the flex kicker above, exactly as published. */
+  .kick.kbal{display:block;line-height:1.6;text-wrap:balance}
+  .kick.kbal::before{display:inline-block;vertical-align:middle;margin:-2px 8px 0 0}
   .kick .kst{white-space:nowrap}
   h1{margin-top:14px;font-size:clamp(32px,5.4vw,58px);line-height:1.04;font-weight:900;
       letter-spacing:-.038em;color:var(--pnavy);text-wrap:balance;max-width:18ch}
@@ -428,7 +436,7 @@ SEARCH_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="1
 
 
 # ------------------------------------------------------------------ head ---
-def head(*, up, path, link, title, desc, og_type, image, kick_html, extra_head='',
+def head(*, up, path, link, title, desc, og_type, image, kick_html, kick_class='', extra_head='',
          body_class='', crumbs='', header_inner='', robots=None, langs=None, sample=False):
     """The document head and the header band, shared by the blog and its
     articles. `langs` is the languages this page exists in; a page that exists
@@ -485,7 +493,7 @@ def head(*, up, path, link, title, desc, og_type, image, kick_html, extra_head='
     </nav>
 %(panel)s
     <div class="bin%(narrow)s">
-%(crumbs)s      <span class="kick">%(kick)s</span>
+%(crumbs)s      <span class="kick%(kickcls)s">%(kick)s</span>
 %(inner)s
     </div>
   </header>
@@ -495,7 +503,7 @@ def head(*, up, path, link, title, desc, og_type, image, kick_html, extra_head='
            skip=t('common.skip'), logohome=t('common.logoHome'), logoalt=t('common.logoAlt'),
            switch=switch, burger=menu.burger(), panel=rewrite(panel, 0),
            narrow=' narrow' if 'post-page' in body_class else '',
-           crumbs=crumbs, kick=kick_html, inner=header_inner,
+           crumbs=crumbs, kick=kick_html, kickcls=(' ' + kick_class) if kick_class else '', inner=header_inner,
            sample=('  <p class="sample" role="note">%s</p>\n' % t('blog.post.sample')) if sample else ''))
 
 
@@ -878,15 +886,19 @@ def post_page(p):
               '<meta property="article:modified_time" content="%s">\n' % (p['published'], updated))
              + '<meta property="article:section" content="%s">\n' % a(plain(cat_name(p))))
     kick = '<a href="%s">%s</a>' % (cat_href, cat_name(p))
-    # One label per state the article covers; each kept whole on one line
-    # (.kst), so the kicker never breaks between the dot and the state.
+    # One label per state the article covers. In a balanced kicker each is
+    # kept whole on one line (.kst); elsewhere each is its own flex item, as
+    # the published articles have it.
     for s in p['states']:
-        kick += (' <span class="kst"><span aria-hidden="true">·</span> <a href="%sblog/?state=%s">%s</a></span>'
-                 % (up, s, t('blog.states.' + s)))
+        if p['category'] in BALANCED_KICK:
+            kick += (' <span class="kst"><span aria-hidden="true">·</span> <a href="%sblog/?state=%s">%s</a></span>'
+                     % (up, s, t('blog.states.' + s)))
+        else:
+            kick += ' <span aria-hidden="true">·</span> <a href="%sblog/?state=%s">%s</a>' % (up, s, t('blog.states.' + s))
     out = head(up=up, path=path, link=path, title=title, desc=desc, og_type='article', image=img_abs,
                extra_head=extra, body_class='post-page', langs=langs, sample=sample,
                robots='noindex, nofollow' if sample else None,
-               kick_html=kick,
+               kick_html=kick, kick_class='kbal' if p['category'] in BALANCED_KICK else '',
                crumbs=crumbs(up, [(up + 'index.html', t('blog.ui.home')), (up + 'blog/', t('blog.ui.blog')),
                                   (cat_href, cat_name(p, True))]),
                header_inner='      <h1>%s</h1>\n      <p class="lede">%s</p>\n%s' % (w['title'], w['description'], byline))
