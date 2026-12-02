@@ -185,49 +185,21 @@ the expansion starts (nothing deleted or noindexed now):
 4. A city without an office says so plainly, as the pages already do ("based
    in El Paso"); never an address there.
 
-## 6. El Paso photograph — brief (owner chose option A, 2 December 2026)
+## 6. City-page images — keep the current ones (owner, 2 December 2026)
 
-A real, professional photograph made for Safe House: the city from Scenic Drive,
-or the office at 6065 Montana Ave presented as the office. Nothing is added to
-the site until the agency owns the image or holds a written commercial license.
-No third-party photograph is shown as the agency's own.
+The photograph proposal (Scenic Drive, Franklin Mountains, the office or any
+other location) is **cancelled**. The Texas illustrations on the city pages
+were chosen on purpose: one uniform, professional look that scales to every
+city without a photograph per city. They stay exactly as they are, on Staging
+and on Live, for El Paso, Midland, Odessa and every other city.
 
-**How the existing design uses it** (the Dallas page is the working example):
-the photo fills the hero behind the headline; the left side fades to white
-under the text, and on a phone only the middle of the frame shows, behind the
-text. A composition mock with a labelled placeholder (no third-party image)
-was rendered for review at 1440 and 390 px.
+- Do not look for, generate or propose a photograph for a city.
+- The lack of a local photograph is not an SEO problem to fix.
+- No image is changed without the owner's express authorization.
 
-**Shot list for the photographer**
-
-- Panorama from Scenic Drive at golden hour or blue hour: downtown and the
-  Franklin Mountains, wide.
-- Subject in the **right half** of the frame; the left 40–45% calm (sky,
-  soft ground) so the headline stays legible over it.
-- Deliver the full-resolution original (landscape, at least 3200 px wide).
-  The site crops it to 1600×560 (`tools/photos.py`); keep the important part
-  inside the middle third vertically.
-- A second, quieter frame of the same view for the phone crop: nothing
-  essential near the edges.
-- No identifiable people, license plates or third-party logos in frame.
-- Optional: the office exterior with its sign, captioned as the Safe House
-  office, if the building owner allows it.
-
-**Rights checklist before it goes on the page**
-
-1. Written agreement: work made for hire or an assignment of copyright, or at
-   least a perpetual, worldwide, commercial license for web, social and print.
-2. Model or property releases if any person or private building is
-   identifiable (the office building may need the landlord's permission).
-3. Keep the original file and the agreement with the agency's records.
-4. Credit line, if the agreement requires one, goes in `places.py`
-   (`photo_credit`) and prints under the hero.
-5. Put the file at `assets/cities/_incoming/texas-el-paso.jpg`, run
-   `python3 tools/photos.py`, rebuild, and look at it at 1440, 960 and 390 px.
-
-**Also to confirm:** where the Dallas and Austin hero photos
-(`assets/cities/texas-dallas.webp`, `texas-austin.webp`) came from and under
-what license. The repository does not record it.
+Improvements to the city pages go into useful content, internal links and
+search metadata (titles, descriptions, structured data), within the scope the
+owner has agreed.
 
 ## 7. New Mexico — corrections prepared, not applied
 
