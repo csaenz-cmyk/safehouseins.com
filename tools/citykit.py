@@ -224,6 +224,25 @@ CSS = """
   .grnote{margin-top:18px;font-size:14.5px;font-weight:700}
   .grnote a{color:var(--blue-d,#0b4da2)}
 
+  /* ---- the office at a glance (the office city only) ---- */
+  .obar{padding:0 0 8px}
+  .obox{display:grid;gap:14px 22px;grid-template-columns:1fr 1fr;background:#fff;
+      border:1.5px solid var(--line);border-radius:22px;padding:18px 20px;
+      box-shadow:0 18px 34px -30px rgba(10,33,72,.5)}
+  .oi{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .oi b{font-size:11.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .oi a{font-size:15.5px;font-weight:800;color:var(--navy);text-decoration:none}
+  .oi a:hover{color:var(--blue-d)}
+  .oi small{font-size:13px;color:var(--muted);font-weight:600}
+  .oi:first-child,.oall{grid-column:1/-1}
+  .oall span{display:flex;flex-wrap:wrap;gap:8px}
+  .oall a{font-size:14px;font-weight:800;padding:7px 12px;border-radius:99px;background:var(--ice);
+      color:var(--blue-d)}
+  @media(min-width:900px){
+    .obox{grid-template-columns:1.6fr 1fr 1fr 2.2fr;align-items:start;padding:20px 26px}
+    .oi:first-child,.oall{grid-column:auto}
+  }
+
   /* ---- team ---- */
   .team{display:grid;gap:12px;margin-top:28px}
   @media(min-width:640px){ .team{grid-template-columns:1fr 1fr} }
@@ -532,6 +551,37 @@ def reviews(city, seed='', presence='serving'):
       '<h2>' + _t('reviews.h2') + '</h2></div>'
       '<div class="revs rv"><b>' + b + '</b><p>' + i18n.fill(p, {'city': _e(city)}) + '</p></div>'
       '</div></section>')
+
+def officebar(presence, up):
+    """The office at a glance, right under the hero - only where there is one.
+
+    Someone who searched "insurance near me" or "aseguranza" from El Paso wants
+    the address, the hours and a way to reach a person before anything else,
+    and may want something other than car insurance: the other lines link to
+    their own pages, so this page does not have to answer for them. Facts and
+    words are the footer's own (nap.py and common.footer.*), nothing new.
+    """
+    if presence != 'office':
+        return ''
+    import nap
+    t = i18n.t
+    lines = [('home-insurance.html', 'common.footer.insure.home'),
+             ('renters-insurance.html', 'common.footer.insure.renters'),
+             ('motorcycle-insurance.html', 'common.footer.insure.moto'),
+             ('commercial-insurance.html', 'common.footer.insure.commercial')]
+    return ('<section class="obar"><div class="wrap"><div class="obox">'
+      '<div class="oi"><b>' + t('common.footer.reach.visit') + '</b>'
+        '<a href="' + nap.GOOGLE_MAPS_URL + '" target="_blank" rel="noopener">' + _e(nap.ADDRESS_ONE_LINE) + '</a>'
+        '<small>' + t('common.hours') + '</small></div>'
+      '<div class="oi"><b>' + t('common.footer.reach.call') + '</b>'
+        '<a href="tel:+1' + CALL.replace('-', '') + '">' + CALL + '</a></div>'
+      '<div class="oi"><b>' + t('common.footer.reach.text') + '</b>'
+        '<a href="sms:+1' + TEXT.replace('-', '') + '">' + TEXT + '</a></div>'
+      '<div class="oi oall"><b>' + t('common.footer.insure.head') + '</b><span>'
+        + ''.join('<a href="' + up + h + '">' + t(k) + '</a>' for h, k in lines) +
+      '</span></div>'
+      '</div></div></section>')
+
 
 def localteam(city, presence, up):
     """Only rendered where there is a real local team to show."""

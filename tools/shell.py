@@ -451,7 +451,7 @@ def footer():
     <div><h5>""" + t('common.footer.insure.head') + """</h5>
       <a href="quote.html?type=car">""" + t('common.footer.insure.car') + """</a>
       <a href="quote.html?type=home">""" + t('common.footer.insure.home') + """</a>
-      <a href="quote.html?type=home">""" + t('common.footer.insure.renters') + """</a>
+      <a href="quote.html?type=renters">""" + t('common.footer.insure.renters') + """</a>
       <a href="quote.html?type=moto">""" + t('common.footer.insure.moto') + """</a>
       <a href="quote.html?type=commercial">""" + t('common.footer.insure.commercial') + """</a>
       <a href="quote.html?type=commercial">""" + t('common.footer.insure.trucks') + """</a>

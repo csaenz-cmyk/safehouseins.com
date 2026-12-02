@@ -1608,7 +1608,7 @@
   },
   "statePage": {
     "title": "Car insurance in {state}",
-    "desc": "Car insurance across {state} from Safe House Insurance — independent, licensed and bilingual. Compare carriers and get a free quote.",
+    "desc": "Car insurance across {state} from Safe House Insurance — an independent, bilingual agency. Compare carriers and get a free quote.",
     "h1": "Car insurance across {state}.",
     "lede": "Safe House Insurance works with drivers across {state} and shops a shelf of carriers on your\n     behalf. Pick your city, or just start the quote &mdash; it is the same form either way.",
     "cta": "Get my free quote",
@@ -1617,7 +1617,7 @@
   },
   "hub": {
     "title": "Car insurance by city",
-    "desc": "Car insurance in Texas and New Mexico from Safe House Insurance — independent, licensed, bilingual. Find your city and compare carriers.",
+    "desc": "Car insurance in Texas and New Mexico from Safe House Insurance — an independent, bilingual agency. Find your city and compare carriers.",
     "kick": "By city",
     "h1": "Car insurance,<br>city by city.",
     "lede": "We work with drivers in Texas and New Mexico. Find your city below &mdash; or skip it and start the quote.",

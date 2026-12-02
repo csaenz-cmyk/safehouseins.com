@@ -1608,7 +1608,7 @@
   },
   "statePage": {
     "title": "Seguro de auto en {state}",
-    "desc": "Seguro de auto en todo {state} con Safe House Insurance — agencia independiente, con licencia y bilingüe. Compara aseguradoras y cotiza gratis.",
+    "desc": "Seguro de auto en todo {state} con Safe House Insurance — agencia independiente y bilingüe. Compara aseguradoras y cotiza gratis.",
     "h1": "Seguro de auto en todo {state}.",
     "lede": "Safe House Insurance atiende a conductores en {state} y compara varias aseguradoras por ti. Escoge tu ciudad, o empieza la cotización de una vez &mdash; es el mismo formulario de todos modos.",
     "cta": "Obtén tu cotización gratis",
@@ -1617,7 +1617,7 @@
   },
   "hub": {
     "title": "Seguro de auto por ciudad",
-    "desc": "Seguro de auto en Texas y Nuevo México con Safe House Insurance — agencia independiente, con licencia y bilingüe. Busca tu ciudad y compara aseguradoras.",
+    "desc": "Seguro de auto en Texas y Nuevo México con Safe House Insurance — agencia independiente y bilingüe. Busca tu ciudad y compara aseguradoras.",
     "kick": "Por ciudad",
     "h1": "Seguro de auto,<br>ciudad por ciudad.",
     "lede": "Atendemos a conductores en Texas y Nuevo México. Busca tu ciudad abajo &mdash; o sáltate ese paso y empieza la cotización.",

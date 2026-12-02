@@ -49,8 +49,12 @@ filled in.
 - `investors.market.p2` ("It takes ... licenses in two states") describes what
   the market requires, not what Safe House holds; left as is.
 
-**What depends on the New Mexico verification.** Saying the agency works with
-clients in New Mexico is a statement that it sells there. These pages exist on
+**What depends on the New Mexico verification.** Removing the word "licensed"
+does not settle the regulatory question. "We work with clients in New Mexico"
+still tells a reader the agency sells there, and that is only proper once the
+LLC's authorization, the producers' licenses and the carrier appointments for
+New Mexico are confirmed. Those sentences were left in place (owner's
+instruction: correct once the official information is verified), listed here: These pages exist on
 that basis and stand or fall with the LLC's (or its producers') New Mexico
 authorization:
 
@@ -59,7 +63,20 @@ authorization:
 - 10 New Mexico blog articles (`state: nm`);
 - the "Texas and New Mexico" wording in the statements above, the
   quote form's New Mexico option, and the auto and commercial FAQs "Do you
-  cover New Mexico?".
+  cover New Mexico?";
+- sentences that say "we" serve New Mexico, by catalog key: `about.where.p1`,
+  `home.faq.a1`, `blog.authors.editorial.bio`, `blog.index.desc`,
+  `about.meta.desc`, `cities.hub.desc`, `cities.hub.lede`,
+  `cities.statePage.lede` (New Mexico state page), `cities.places.texas-mcallen`
+  (Spanish FAQ), `guides...new-mexico-car-insurance-requirements`,
+  `kit.trust[3]`, `kit.proof[0]`, `makes.sec.why.p`,
+  `product.items.*.title` (five product titles "... in Texas & New Mexico"),
+  `product.items.auto-insurance.faq[5]`, `product.items.commercial-insurance.faq[5]`,
+  `product.ui.pnote`, `investors.meta.desc`, `investors.hero.lede`,
+  `investors.built.states`, `payguide.meta.title`, `quote.js.err.state`,
+  `quote.js.agent.pNM` (form text for New Mexico; also still mentions the
+  "online rater"), and the New Mexico blog articles' closing lines ("Request a
+  New Mexico auto insurance quote through Safe House Insurance").
 
 Once the authorization is confirmed: fill `LICENSE_NM` (and `LICENSE_TX`) in
 `tools/nap.py` and, if wanted, bring back a precise licensing line. If it is
@@ -73,9 +90,13 @@ The agency does **not** sell life, health or disability insurance (owner,
 "Life", ES "Vida"). No other page offers those lines; the remaining mentions of
 health insurance explain how MedPay/PIP sit beside a customer's own health plan.
 
-**Bonds / surety bonds: pending.** Removed from the About list ("Bonds",
-"Fianzas") until the owner confirms the agency offers them. Nothing else on the
-site advertises them.
+**Surety bonds: offered** (owner, 2 December 2026). Back on the About list as
+"Surety Bonds" / "Fianzas (surety bonds)". The quote form has no bond option
+(its product types are car, home, renters, motorcycle and commercial), so any
+future "ask about bonds" button goes to the contact page, never to the form.
+Nothing on the site may say the agency issues every kind of bond or that a bond
+will be approved: availability depends on the bond type and on the surety
+companies the agency actually works with.
 
 ## 3. Directory listing: 1-800-INSURANCE (read 1 December 2026)
 
@@ -155,10 +176,11 @@ the expansion starts (nothing deleted or noindexed now):
    each real local substance: the work that is done there, the roads, the
    vehicles, the questions customers from there actually ask, reviews from
    customers there once they exist.
-2. For the El Paso area (Socorro, Horizon City, San Elizario, Fabens, Anthony
-   TX and NM, Sunland Park, Chaparral), consider one El Paso area section on the
-   El Paso page instead of a page each; redirect only after the owner decides.
-   Full page-by-page audit: docs/city-pages-audit.md.
+2. Texas towns in El Paso County (Socorro, Horizon City, San Elizario, Fabens,
+   Anthony TX) could become an "El Paso area" section of the El Paso page; New
+   Mexico towns (Sunland Park, Anthony NM, Chaparral, Hatch) are never folded
+   into a Texas page. Nothing is redirected or noindexed until the owner decides
+   page by page. Full audit: docs/city-pages-audit.md.
 3. Stop counting on phrase variation to stay under a similarity threshold.
 4. A city without an office says so plainly, as the pages already do ("based
    in El Paso"); never an address there.

@@ -694,6 +694,7 @@ def city_page_v2(slug, name, county, tags, nb, st, place):
     parts = [
       CK.hero(name, d['abbr'], st, state, place, up, ident, find_photo(ident, st),
               own_photo=bool(_photo_at(ident))),
+      CK.officebar(presence, up),
       BK.trustbar(),
       CK.intents(place, name, up, seed),
       CK.factors(place, name),
