@@ -85,6 +85,7 @@ GLYPH = {
     'auto': '<path d="M5 17h14M3 17v-4l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v4"/><path d="M3 13h18"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/>',
     'home': '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/>',
     'renters': '<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/><path d="M10.5 21v-3h3v3"/>',
+    'manufactured': '<path d="M2 20h20"/><rect x="3.5" y="9" width="17" height="8" rx="1"/><path d="M3.5 9 12 5l8.5 4"/><path d="M7 12h3M14 17v-3.5h3V17"/><path d="M6 17v3M18 17v3"/>',
     'commercial': '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>',
     'commercial-property': '<path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-5h6v5"/><path d="M9 10h2M13 10h2M9 13h2M13 13h2"/>',
     'motorcycle': '<circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9 10h5l4.5 6.5"/><path d="M14 10l-1.5-3H10M15.5 7.5h2.5"/>',
@@ -177,6 +178,7 @@ CSS = """
   .cov::after{content:"";position:absolute;inset:0;border-radius:inherit;
       box-shadow:inset 0 0 0 1px rgba(10,33,72,.06);pointer-events:none}
   .cov-home{background:linear-gradient(140deg,#EEF4FF,#F8FBFF 55%,#E9F0FF)}
+  .cov-manufactured{background:linear-gradient(140deg,#EEF3FB,#F8FAFE 55%,#E6EEFA)}
   .cov-commercial{background:linear-gradient(140deg,#E9EEF9,#F6F8FD 55%,#E4ECFA)}
   .cov-motorcycle{background:linear-gradient(140deg,#E5F6FF,#F4FBFF 55%,#E8F1FF)}
   .cov-rv{background:linear-gradient(140deg,#EDF3FF,#F7FAFF 55%,#E0F5FF)}

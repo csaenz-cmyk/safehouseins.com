@@ -53,6 +53,13 @@
     },
     "general-liability": {
       "h2": "Have Questions About General Liability for Your Business?"
+    },
+    "manufactured": {
+      "claims": {
+        "h2": "Need to Report a Manufactured Home Claim?",
+        "p": "Use our Report a Claim page to find your insurance company's claims contact information. Your insurer handles the claim and determines coverage under your policy.",
+        "button": "Report a Claim"
+      }
     }
   },
   "ui": {
@@ -98,6 +105,10 @@
     "general-liability": {
       "name": "General Liability Insurance",
       "short": "General Liability"
+    },
+    "manufactured": {
+      "name": "Manufactured Home Insurance",
+      "short": "Manufactured Homes"
     }
   },
   "states": {
@@ -127,6 +138,13 @@
       },
       "general-liability": {
         "h2": "Have Questions About General Liability for Your Business?"
+      },
+      "manufactured": {
+        "claims": {
+          "h2": "Need to Report a Manufactured Home Claim?",
+          "p": "Use our Report a Claim page to find your insurance company's claims contact information. Your insurer handles the claim and determines coverage under your policy.",
+          "button": "Report a Claim"
+        }
       }
     },
     "guides": {

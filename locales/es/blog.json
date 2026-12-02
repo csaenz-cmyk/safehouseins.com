@@ -53,6 +53,13 @@
     },
     "general-liability": {
       "h2": "¿Tienes preguntas sobre el seguro de responsabilidad civil de tu negocio?"
+    },
+    "manufactured": {
+      "claims": {
+        "h2": "¿Necesitas reportar un reclamo de tu casa manufacturada?",
+        "p": "Usa nuestra página “Reporta un reclamo” para encontrar los datos de contacto de reclamos de tu aseguradora. La compañía atiende la reclamación y determina la cobertura conforme a tu póliza.",
+        "button": "Reporta un reclamo"
+      }
     }
   },
   "ui": {
@@ -98,6 +105,10 @@
     "general-liability": {
       "name": "Seguro de responsabilidad civil general",
       "short": "Responsabilidad civil general"
+    },
+    "manufactured": {
+      "name": "Seguro de casa manufacturada",
+      "short": "Casas manufacturadas"
     }
   },
   "states": {
@@ -127,6 +138,13 @@
       },
       "general-liability": {
         "h2": "¿Tiene preguntas sobre el seguro de responsabilidad civil de su negocio?"
+      },
+      "manufactured": {
+        "claims": {
+          "h2": "¿Necesita reportar un reclamo de su casa manufacturada?",
+          "p": "Use nuestra página “Reporta un reclamo” para encontrar los datos de contacto de reclamos de su aseguradora. La compañía atiende la reclamación y determina la cobertura conforme a su póliza.",
+          "button": "Reporta un reclamo"
+        }
       }
     },
     "guides": {

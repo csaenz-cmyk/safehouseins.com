@@ -73,6 +73,11 @@ CATEGORIES = {
     'auto':       {'quote': 'car'},
     'home':       {'quote': 'home'},
     'renters':    {'quote': 'renters'},
+    # Manufactured and mobile homes: the quote form's "home" type is "Houses
+    # and mobile homes", asks whether the home is owned as a mobile home and
+    # offers "Manufactured or mobile home" as its construction, so it takes
+    # this product. Articles about something else set their own `cta`.
+    'manufactured': {'quote': 'home'},
     # Commercial auto: work trucks and fleets, the form's "commercial" type.
     'commercial': {'quote': 'commercial'},
     # Commercial property is not commercial auto: the quote form's
@@ -95,10 +100,13 @@ LANGUAGE_FIELDS = {'title', 'description', 'seo_title', 'seo_description', 'imag
                    'sources', 'updated', 'status', 'register'}
 KNOWN = set(REQUIRED) | LANGUAGE_FIELDS | {'image', 'featured', 'related', 'guides', 'state', 'cta'}
 
-# Where an article's button goes when the quote form is not the place for its
-# product: `contact` is the contact page (Talk to an Agent). Set on a category,
-# or on one article. Every other article opens the quote form for its product.
-CTAS = ('contact',)
+# Where an article's button goes when the quote form is not the place:
+# `contact` is the contact page (Talk to an Agent); `claims` is the Report a
+# Claim page, for an article about a loss, which the insurer handles (its box
+# speaks of claims: blog.cta.<category>.claims.*, or blog.cta.claims.*). Set on
+# a category or on one article. Every other article opens the quote form for
+# its product.
+CTAS = ('contact', 'claims')
 STATUSES = ('published', 'draft', 'sample')
 
 # The state an article is about, for the blog's state filter and the label on
