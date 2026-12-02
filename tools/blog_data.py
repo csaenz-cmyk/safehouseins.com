@@ -78,7 +78,10 @@ CATEGORIES = {
     # offers "Manufactured or mobile home" as its construction, so it takes
     # this product. Articles about something else set their own `cta`.
     'manufactured': {'quote': 'home'},
-    # Commercial auto: work trucks and fleets, the form's "commercial" type.
+    # Commercial auto: the quote form's "commercial" type (work trucks and
+    # fleets). Articles about a situation that form does not fit (vehicles the
+    # business does not own, certificates, policy changes, specialised
+    # operations) set `cta: contact` and send the reader to an agent instead.
     'commercial': {'quote': 'commercial'},
     # Commercial property is not commercial auto: the quote form's
     # "commercial" type is work trucks and fleets, and it has no property
