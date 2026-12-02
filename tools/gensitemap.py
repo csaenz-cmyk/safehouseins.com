@@ -77,14 +77,53 @@ def urls():
         out.append(SITE + '/' + rel + '/')
     return sorted(set(out))
 
+def blog_lastmods():
+    """lastmod for blog articles: the editorial date, not the last commit.
+
+    A blog article's page is regenerated whenever the blog's shared template,
+    styles or footer change, so the git date of its HTML says "changed" when
+    the article did not. For /blog/<slug>/ and /es/blog/<slug>/ only, lastmod
+    is the later of:
+      * the date recorded in tools/blog_lastmod.json - the lastmod each
+        article already had in the published sitemap (60 URLs, December 2026),
+        kept as it was;
+      * the article's own `updated` date (`published` until it is updated),
+        which an editor sets when the content, links or structured data
+        change in a way that matters (docs/blog.md), and which
+        tools/blog_publish.py sets on the day an article goes live.
+    An article still `pending` (not on Live yet) has neither, and gets no
+    lastmod rather than an invented one. Every other URL is unchanged: the
+    git date of its file, below.
+    Returns {url: date or None}.
+    """
+    import json
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    import blog_data
+    with open(os.path.join(ROOT, 'tools', 'blog_lastmod.json'), encoding='utf-8') as fh:
+        recorded = json.load(fh)
+    out = {}
+    for code in ('en', 'es'):
+        for p in blog_data.visible(code):
+            if p['status'] != 'published':
+                continue
+            url = SITE + ('/es' if code == 'es' else '') + '/blog/' + p['slug'] + '/'
+            upd = p['updated'] if code == 'en' else (p[code].get('updated') or p['updated'])
+            dates = [d for d in (recorded.get(url), None if upd == blog_data.PENDING else str(upd)) if d]
+            out[url] = max(dates) if dates else None
+    return out
+
+
 if __name__ == '__main__':
     u = urls()
+    BLOG = blog_lastmods()
     body = ['<?xml version="1.0" encoding="UTF-8"?>',
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     # lastmod from git, per file. A sitemap without it tells a crawler nothing
     # about what changed, so a fix to one city page competes for recrawl budget
     # with 203 pages that did not move.
     def lastmod(url):
+        if url in BLOG:
+            return BLOG[url]
         rel = url.replace(SITE, '').lstrip('/')
         f = os.path.join(ROOT, rel if rel.endswith('.html')
                          else os.path.join(rel, 'index.html') if rel else 'index.html')

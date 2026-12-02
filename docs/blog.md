@@ -203,3 +203,14 @@ python3 tools/blog_publish.py        # pending -> today in El Paso (America/Denv
 `python3 tools/blog_publish.py --check` fails while anything is pending; it runs
 in Validate on `live`. Publishing is not an update: both dates get the same day,
 and an article's `updated` moves only when its content really changes.
+
+**The sitemap's `lastmod` for an article** (`/blog/<slug>/`, `/es/blog/<slug>/`)
+is its editorial date, not the date its HTML was last regenerated: the later of
+the date recorded for it in `tools/blog_lastmod.json` (the 60 dates the
+published sitemap already carried in December 2026, kept as they were) and its
+own `updated` date. A pending article has no `lastmod`. So a change to the
+blog's template, styles or footer, or to another article's picture, moves no
+article's date; a change that matters to readers or search engines — the
+content, its links, its structured data — is recorded by setting `updated:` to
+that day (in the Spanish file too, for a change to the Spanish only). Every
+other URL in the sitemap keeps the date of its file in git.

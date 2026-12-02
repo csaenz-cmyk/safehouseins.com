@@ -4,7 +4,7 @@ title: ¿Necesitan seguro de inquilinos los estudiantes universitarios en Texas?
 description: Dormitorios, departamentos con compañeros y la póliza de casa de los padres pueden producir respuestas distintas para universitarios.
 seo_title: ¿Necesitan seguro de inquilinos los universitarios en Texas?
 seo_description: Compare opciones de seguro de inquilinos para residencias y departamentos universitarios en Texas y conozca cuándo podría ayudar la póliza de casa de sus padres.
-image_alt: Dos jóvenes inquilinos desempacando y acomodando sus pertenencias en un departamento luminoso.
+image_alt: Una estudiante universitaria trabaja en su computadora portátil en un dormitorio estudiantil.
 sources:
   - Texas Department of Insurance — Consejos sobre seguros: Edición universitaria | https://www.tdi.texas.gov/tips/spanish/college-insurance-tips-sp.html
   - Texas Department of Insurance — Seguro para inquilinos: ¿Qué cubre y cuánto cuesta? | https://www.tdi.texas.gov/tips/spanish/renters-insurance-sp.html
