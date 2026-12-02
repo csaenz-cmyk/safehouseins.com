@@ -9,7 +9,8 @@ updated: pending
 author: editorial
 seo_title: Do College Students Need Renters Insurance in Texas?
 seo_description: Compare renters insurance for Texas college dorms, shared apartments and students who may have limited belongings coverage through parents.
-image_alt: College student organizing personal belongings in a bright Texas apartment bedroom near a campus.
+image: blog/10-college-student-renters-insurance-texas.webp
+image_alt: Two young renters unpacking and arranging belongings in a bright apartment.
 status: published
 related: what-does-homeowners-insurance-cover-texas, how-much-homeowners-insurance-do-you-need-texas
 sources:

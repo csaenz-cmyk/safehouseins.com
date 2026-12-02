@@ -9,6 +9,8 @@ updated: pending
 author: editorial
 seo_title: Commercial Auto Cancellation and Nonrenewal in Texas
 seo_description: Commercial auto policy canceled or not renewed in Texas? Learn when certain notice rules apply, what to check, and how to avoid a coverage gap.
+image: blog/05-commercial-auto-cancellation-nonrenewal-texas.webp
+image_alt: A business owner reviewing paperwork near parked work vans and pickup trucks.
 status: published
 related: texas-motor-carrier-form-e-insurance
 cta: contact

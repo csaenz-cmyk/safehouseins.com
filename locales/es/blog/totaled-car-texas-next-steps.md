@@ -4,7 +4,7 @@ title: Mi auto fue declarado pérdida total en Texas: ¿qué sigue?
 description: Una pérdida total plantea dudas sobre valor, deducible, préstamo y título. Revise los pasos antes de aceptar una liquidación.
 seo_title: Mi auto fue declarado pérdida total en Texas: ¿qué sigue?
 seo_description: Sepa cómo se valora una pérdida total en Texas, qué ocurre con el financiamiento, si puede conservar el auto y cómo afecta un título salvage.
-image_alt: Automóvil dañado estacionado en un taller de Texas mientras una persona revisa su documentación.
+image_alt: Automóvil dañado en un taller mientras una persona revisa la documentación.
 sources:
   - Texas Department of Insurance — ¡Mi automóvil fue declarado pérdida total! ¿Ahora qué? | https://www.tdi.texas.gov/tips/spanish/car-totaled-sp.html
   - Texas Department of Insurance — Guía del seguro de auto | https://www.tdi.texas.gov/pubs/consumer/cb020s.html

@@ -4,7 +4,7 @@ title: Seguro para casas rodantes en Texas: lo que debe saber
 description: Una casa rodante que se maneja tiene necesidades distintas de un remolque. Compare responsabilidad, daños y uso del vehículo.
 seo_title: Seguro para casas rodantes motorizadas en Texas
 seo_description: Conozca la responsabilidad civil obligatoria para motorhomes en Texas y cómo influyen colisión, comprensiva, pertenencias y residencia permanente.
-image_alt: Casa rodante motorizada estacionada en un campamento de Texas durante el día, sin personas visibles.
+image_alt: Casa rodante motorizada estacionada en un campamento rodeado de árboles durante el día.
 sources:
   - Texas Department of Insurance — El seguro para vehículos recreacionales: Conozca su cobertura | https://www.tdi.texas.gov/tips/spanish/rv-insurance-coverage-sp.html
   - Texas Department of Insurance — Guía del seguro de auto | https://www.tdi.texas.gov/pubs/consumer/cb020s.html

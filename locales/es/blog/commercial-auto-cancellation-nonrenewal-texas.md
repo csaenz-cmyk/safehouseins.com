@@ -4,6 +4,7 @@ title: ¿Cancelaron o no renovarán su seguro de auto comercial en Texas? Qué d
 description: ¿Recibió un aviso de cancelación o no renovación? Conozca las diferencias, qué reglas de Texas podrían aplicar y los siguientes pasos.
 seo_title: Cancelación y no renovación de auto comercial en Texas
 seo_description: ¿Cancelaron o no renovarán su seguro de auto comercial en Texas? Conozca cuándo aplican ciertos avisos y qué hacer para evitar interrupciones.
+image_alt: Propietario de un negocio revisando documentos junto a camionetas y vehículos de trabajo estacionados.
 sources:
   - TDI — Derechos del consumidor de seguro de auto comercial (en inglés) | https://www.tdi.texas.gov/consumer/rights-commercial-auto-insurance.html
   - Código de Seguros de Texas — Capítulo 551, especialmente §§551.051–551.055 (en inglés) | https://tcss.legis.texas.gov/resources/IN/htm/IN.551.htm

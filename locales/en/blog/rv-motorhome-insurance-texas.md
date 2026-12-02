@@ -9,7 +9,8 @@ updated: pending
 author: editorial
 seo_title: RV Insurance in Texas: What Motorhome Owners Should Know
 seo_description: Learn Texas motorhome liability requirements and how collision, comprehensive, belongings and full-time RV use affect coverage decisions.
-image_alt: A drivable motorhome parked at a scenic Texas campsite with natural light and no visible people.
+image: blog/03-rv-motorhome-insurance-texas.webp
+image_alt: Motorhome parked at a scenic campsite surrounded by trees in daylight.
 status: published
 related: travel-trailer-fifth-wheel-auto-insurance-texas, liability-vs-full-coverage-car-insurance, how-much-car-insurance-do-you-need-texas
 guides: liability-car-insurance, collision-and-comprehensive

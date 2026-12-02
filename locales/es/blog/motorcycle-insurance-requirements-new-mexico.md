@@ -4,7 +4,7 @@ title: Requisitos de seguro de motocicleta en Nuevo México
 description: Las motocicletas de Nuevo México están sujetas a requisitos de responsabilidad financiera. Conozca límites, registro y opciones adicionales.
 seo_title: Requisitos de seguro de motocicleta en Nuevo México
 seo_description: Conozca los mínimos 25/50/10 de Nuevo México, registro y verificación IIDB de motocicletas, así como coberturas opcionales.
-image_alt: Motocicleta estacionada de forma segura cerca de una carretera del desierto de Nuevo México, con montañas al fondo.
+image_alt: Motociclista junto a una motocicleta estacionada, con montañas y una ciudad al fondo.
 sources:
   - New Mexico MVD — Mandatory insurance, motocicletas incluidas (en inglés) | https://www.mvd.newmexico.gov/chapter-11-mandatory-insurance/
   - New Mexico MVD — Insurance e IIDB (en inglés) | https://www.mvd.newmexico.gov/vehicles/insurance/

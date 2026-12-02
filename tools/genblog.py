@@ -520,7 +520,14 @@ def breadcrumb_ld(items):
 
 
 def footer(depth):
-    return rewrite(shell.footer().replace('</body>', menu.JS + '</body>'), depth)
+    # The site's shared footer links "Renters insurance" to the quote form on
+    # the home type. On the blog that link opens the renters type, which the
+    # form has. Only here: the footer of every other page is left as it is.
+    foot = shell.footer()
+    renters = '">' + t('common.footer.insure.renters') + '</a>'
+    assert foot.count('quote.html?type=home' + renters) == 1, 'the footer\'s renters link moved'
+    foot = foot.replace('quote.html?type=home' + renters, 'quote.html?type=renters' + renters)
+    return rewrite(foot.replace('</body>', menu.JS + '</body>'), depth)
 
 
 # ------------------------------------------------------------------ cards ---

@@ -4,7 +4,7 @@ title: ¿Vive en El Paso y trabaja en Nuevo México? Qué debe saber sobre su se
 description: Cruzar a Nuevo México por trabajo plantea dudas sobre domicilio, garaje, registro y uso del vehículo. Sepa qué información declarar.
 seo_title: ¿Vive en El Paso y trabaja en Nuevo México? Seguro de auto
 seo_description: Conozca cómo influyen domicilio, registro, lugar donde guarda su vehículo y uso diario si vive en El Paso y trabaja en Nuevo México.
-image_alt: Vehículo de una persona que se traslada al trabajo por una carretera entre El Paso y el sur de Nuevo México.
+image_alt: Vehículo circulando por una carretera del suroeste con montañas desérticas al fondo.
 sources:
   - Texas Department of Insurance — Guía del seguro de auto | https://www.tdi.texas.gov/pubs/consumer/cb020s.html
   - New Mexico Office of Superintendent of Insurance — Auto insurance (en inglés) | https://www.osi.state.nm.us/en/consumer-assistance/insurance-types/auto/
