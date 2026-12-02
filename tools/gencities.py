@@ -705,7 +705,7 @@ def city_page_v2(slug, name, county, tags, nb, st, place):
       CK.independent(name, presence, up, len(name) % 3),
       CK.process(up, seed),
       CK.localteam(name, presence, up),
-      CK.reviews(name, seed, presence),
+      CK.reviews(name, seed),
       '<section class="sec"><div class="wrap narrow">'
       '<div class="shead rv" style="max-width:none"><span class="eyebrow">'
       + i18n.t('cities.faq.kick') + '</span>'
