@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0A2148">
-<title data-t="home.meta.title">Insurance Agency in El Paso, TX | Safe House Insurance</title>
-<meta name="description" content="Independent insurance agency in El Paso, TX: car, home and commercial insurance from the companies we represent. Bilingual agents serving Texas and New Mexico." data-t-content="home.meta.desc">
+<title data-t="home.meta.title">Car, Home &amp; Commercial Insurance in Texas &amp; New Mexico | Safe House</title>
+<meta name="description" content="Independent insurance agency licensed in Texas and New Mexico. We shop the carriers we represent for car, home and commercial — SR-22 welcome. Bilingual agents. Se habla español." data-t-content="home.meta.desc">
 <!--block:langhead--><link rel="canonical" href="https://www.safehouseins.com/">
 <link rel="alternate" hreflang="en" href="https://www.safehouseins.com/">
 <link rel="alternate" hreflang="es" href="https://www.safehouseins.com/es/">
@@ -15,7 +15,7 @@
 <script>(function(){try{var p=localStorage.getItem("shi-lang")||(document.cookie.match(/(?:^|; )shi-lang=(en|es)/)||[])[1];if(p&&p!=="en")location.replace("es/index.html"+location.search+location.hash)}catch(e){}})()</script><!--/block:langhead-->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Safe House Insurance | El Paso, TX" data-t-content="home.meta.ogTitle">
-<meta property="og:description" content="An independent insurance agency in El Paso. We shop our carriers and a bilingual agent calls you with real options. Se habla español." data-t-content="home.meta.ogDesc">
+<meta property="og:description" content="A licensed independent agency in El Paso. We shop our carriers and a bilingual agent calls you with real options. Se habla español." data-t-content="home.meta.ogDesc">
 <meta property="og:image" content="https://www.safehouseins.com/assets/hero-photo.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/safehouse-heart.png">
@@ -925,39 +925,6 @@
      shorthand resets background-image to none — so with the petals declared
      earlier, three of the four tinted sections silently painted nothing.
      Same specificity, later wins. Keep these last. */
-  /* ---- flow without the mockups ----
-     The step screens were removed in December 2026. They showed an app that
-     does not exist: named carriers with prices, "Switch complete — your old
-     policy is being cancelled for you", an Arizona address, an invented agent.
-     The form sends a request and a licensed agent prepares the options, so
-     the section is the five steps as one open list. .solo overrides the
-     carousel rules above by specificity, at every width. */
-  .fwrap.solo{display:block}
-  .fwrap.solo .fright{max-width:none}
-  .fwrap.solo .flist{display:grid;grid-template-columns:1fr;gap:12px;counter-reset:fstep}
-  .fwrap.solo .fitem,.fwrap.solo .fitem.on{display:flex;flex-direction:column;position:relative;
-      background:#fff;border:1px solid #E4ECF9;border-radius:22px;padding:20px 20px 6px 20px;
-      box-shadow:0 18px 34px -30px rgba(10,33,72,.55);border-left:1px solid #E4ECF9}
-  .fwrap.solo .fitem::before{display:none}
-  /* the step number as a badge, so the list still reads as a sequence at a glance */
-  .fwrap.solo .fitem::after{counter-increment:fstep;content:counter(fstep);position:absolute;
-      top:18px;right:18px;width:34px;height:34px;border-radius:11px;background:var(--grad);
-      color:#fff;display:grid;place-items:center;font-size:14px;font-weight:900;
-      box-shadow:0 10px 18px -10px rgba(22,102,237,.7)}
-  .fwrap.solo .fdesc{grid-template-rows:1fr}
-  .fwrap.solo .fbtn{margin:0;padding:4px 46px 8px 0;cursor:default}
-  .fwrap.solo .fbtn b{color:var(--navy);font-size:17px}
-  /* the badge carries the number; the <ol> carries it for screen readers */
-  .fwrap.solo .fbtn .ix{display:none}
-  .fwrap.solo .fbtn:hover b{color:var(--navy)}
-  .fwrap.solo .fdesc p{font-size:15px;line-height:1.55;padding-bottom:14px}
-  @media(min-width:760px){ .fwrap.solo .flist{grid-template-columns:1fr 1fr} }
-  @media(min-width:1100px){
-    .fwrap.solo .flist{grid-template-columns:repeat(5,1fr);gap:14px}
-    .fwrap.solo .fbtn{padding-right:0;padding-top:50px}
-    .fwrap.solo .fitem::after{left:20px;right:auto}
-  }
-
   /* ---- petals ----
      Very soft blooms of brand colour in the background of the quiet sections,
      so a long white page has some weather in it. Two rules about them:
@@ -1097,7 +1064,7 @@
         <span class="gt"><!--t:home.hero.rot11-->you.<!--/t--></span>
       </span>
     </h1>
-    <p class="hsub"><!--t:home.hero.sub--><b>Your quote deserves a second look.</b> Start your quote online in a few
+    <p class="hsub"><!--t:home.hero.sub--><b>Your quote deserves a second look.</b> Shop insurance online in
       minutes. Then we take a closer look &mdash; a licensed bilingual team reviews the
       details, hunts for extra savings, and helps you find coverage that fits better.<!--/t--></p>
     <div class="hacts">
@@ -1237,40 +1204,54 @@
 
   <div class="fhead rv">
     <span class="kick"><img src="assets/safehouse-heart.png" alt=""> <!--t:home.flow.kick-->How it works<!--/t--></span>
-    <h2><!--t:home.flow.h2-->Start online. A licensed agent does the shopping.<!--/t--></h2>
-    <p class="sl"><!--t:home.flow.lede-->Tell us what you need in a few minutes. A licensed Safe House agent checks the options
-       available from the companies we represent and contacts you before you choose.<!--/t--></p>
+    <h2><!--t:home.flow.h2-->Quote online. Confirm with an expert.<!--/t--></h2>
+    <p class="sl"><!--t:home.flow.lede-->See your options in minutes, then review them with a licensed Safe House
+       agent before you choose.<!--/t--></p>
     <div class="fnotes">
-      <span><!--t:home.flow.note1-->A quick online request. Real human review.<!--/t--></span>
+      <span><!--t:home.flow.note1-->Fast online quotes. Real human review.<!--/t--></span>
       <span><!--t:home.flow.note2-->Technology for speed. Licensed agents for accuracy.<!--/t--></span>
-      <span><!--t:home.flow.note3-->Your options come from a licensed agent. Confirm before you buy.<!--/t--></span>
+      <span><!--t:home.flow.note3-->See your options online. Confirm before you buy.<!--/t--></span>
     </div>
   </div>
 
-  <div class="fwrap solo">
+  <div class="fwrap">
+    <div class="fstack" id="fstack" role="region" aria-label="Step screens, swipe left or right" data-t-aria-label="home.flow.stackAria">
+      <img class="fshot on" src="assets/step-1.webp" alt="Safe House app screen comparing carrier options" width="1300" height="1300" loading="lazy" data-t-alt="home.flow.alt1">
+      <img class="fshot" src="assets/step-2.webp" alt="Safe House app screen showing your vehicles and the discount found" width="1300" height="1300" loading="lazy" data-t-alt="home.flow.alt2">
+      <img class="fshot" src="assets/step-3.webp" alt="Safe House app screen showing policy term and payment options" width="1300" height="1300" loading="lazy" data-t-alt="home.flow.alt3">
+      <img class="fshot" src="assets/step-4.webp" alt="Safe House app screen confirming the switch is complete" width="1300" height="1300" loading="lazy" data-t-alt="home.flow.alt4">
+      <img class="fshot" src="assets/step-5.webp" alt="Text thread with a licensed Safe House agent sending the auto ID card" width="1300" height="1300" loading="lazy" data-t-alt="home.flow.alt5">
+    </div>
     <div class="fright">
     <ol class="flist" id="flist">
-      <li class="fitem">
-        <h3 class="fbtn"><span class="ix"><!--t:home.flow.step1.n-->Step 01<!--/t--></span><b><!--t:home.flow.step1.t-->Start your quote online<!--/t--></b></h3>
-        <div class="fdesc"><span><p><!--t:home.flow.step1.d-->Tell us what you need in a few minutes, in English or Spanish.<!--/t--></p></span></div>
+      <li class="fitem on">
+        <button class="fbtn" type="button" aria-expanded="true"><span class="ix"><!--t:home.flow.step1.n-->Step 01<!--/t--></span><b><!--t:home.flow.step1.t-->Get your online quote<!--/t--></b></button>
+        <div class="fdesc"><span><p><!--t:home.flow.step1.d-->Tell us what you need and see initial insurance options online in just a few minutes.<!--/t--></p></span></div>
       </li>
       <li class="fitem">
-        <h3 class="fbtn"><span class="ix"><!--t:home.flow.step2.n-->Step 02<!--/t--></span><b><!--t:home.flow.step2.t-->An agent compares your options<!--/t--></b></h3>
-        <div class="fdesc"><span><p><!--t:home.flow.step2.d-->A licensed agent checks your information with the insurance companies we represent.<!--/t--></p></span></div>
+        <button class="fbtn" type="button" aria-expanded="false"><span class="ix"><!--t:home.flow.step2.n-->Step 02<!--/t--></span><b><!--t:home.flow.step2.t-->See your initial options<!--/t--></b></button>
+        <div class="fdesc"><span><p><!--t:home.flow.step2.d-->Review the options generated by the system based on the information you provided.<!--/t--></p></span></div>
       </li>
       <li class="fitem">
-        <h3 class="fbtn"><span class="ix"><!--t:home.flow.step3.n-->Step 03<!--/t--></span><b><!--t:home.flow.step3.t-->A licensed agent reviews everything<!--/t--></b></h3>
+        <button class="fbtn" type="button" aria-expanded="false"><span class="ix"><!--t:home.flow.step3.n-->Step 03<!--/t--></span><b><!--t:home.flow.step3.t-->A licensed agent reviews everything<!--/t--></b></button>
         <div class="fdesc"><span><p><!--t:home.flow.step3.d-->Our team verifies your information, available discounts, carrier requirements and coverage details.<!--/t--></p></span></div>
       </li>
       <li class="fitem">
-        <h3 class="fbtn"><span class="ix"><!--t:home.flow.step4.n-->Step 04<!--/t--></span><b><!--t:home.flow.step4.t-->Get your confirmed options<!--/t--></b></h3>
+        <button class="fbtn" type="button" aria-expanded="false"><span class="ix"><!--t:home.flow.step4.n-->Step 04<!--/t--></span><b><!--t:home.flow.step4.t-->Get your confirmed options<!--/t--></b></button>
         <div class="fdesc"><span><p><!--t:home.flow.step4.d-->Your agent contacts you by phone or text with the most accurate options available for your situation.<!--/t--></p></span></div>
       </li>
       <li class="fitem">
-        <h3 class="fbtn"><span class="ix"><!--t:home.flow.step5.n-->Step 05<!--/t--></span><b><!--t:home.flow.step5.t-->Choose and activate your policy<!--/t--></b></h3>
+        <button class="fbtn" type="button" aria-expanded="false"><span class="ix"><!--t:home.flow.step5.n-->Step 05<!--/t--></span><b><!--t:home.flow.step5.t-->Choose and activate your policy<!--/t--></b></button>
         <div class="fdesc"><span><p><!--t:home.flow.step5.d-->Once you choose the option that works for you, your agent helps finalize the application and activate your coverage.<!--/t--></p></span></div>
       </li>
     </ol>
+    <div class="fdots" id="fdots" aria-hidden="true">
+      <button class="fdot on" tabindex="-1"><i></i></button>
+      <button class="fdot" tabindex="-1"><i></i></button>
+      <button class="fdot" tabindex="-1"><i></i></button>
+      <button class="fdot" tabindex="-1"><i></i></button>
+      <button class="fdot" tabindex="-1"><i></i></button>
+    </div>
     <div class="facts">
       <a class="btn grad" href="quote.html"><!--t:home.flow.start-->Start my online quote<!--/t--> <svg class="i"><use href="#ar"/></svg></a>
       <a class="fcall" href="tel:+19155031207"><!--t:home.flow.call-->Prefer to talk? Call <span class="nw">915-503-1207</span><!--/t--></a>
@@ -1406,15 +1387,15 @@
   <div class="qalist" id="qalist">
       <div class="qa open">
         <button class="qq" type="button" aria-expanded="true" aria-controls="qa1"><!--t:home.faq.q1-->What is Safe House Insurance?<!--/t--><span class="pm" aria-hidden="true"></span></button>
-        <div class="qbody" id="qa1"><div><p><!--t:home.faq.a1-->We are an independent insurance agency based in El Paso, Texas, working with clients in Texas and New Mexico. Independent means we do not work for one company &mdash; we shop the carriers we represent and bring you the options.<!--/t--></p></div></div>
+        <div class="qbody" id="qa1"><div><p><!--t:home.faq.a1-->We are an independent insurance agency based in El Paso, Texas, licensed in Texas and New Mexico. Independent means we do not work for one company &mdash; we shop the carriers we represent and bring you the options.<!--/t--></p></div></div>
       </div>
       <div class="qa">
         <button class="qq" type="button" aria-expanded="false" aria-controls="qa2"><!--t:home.faq.q2-->Can I buy a policy right here on the website?<!--/t--><span class="pm" aria-hidden="true"></span></button>
-        <div class="qbody" id="qa2"><div><p><!--t:home.faq.a2-->Not quite &mdash; and that&rsquo;s intentional. You can start your quote online, and one of our licensed agents prepares your options with the companies we represent, then reviews them with you before you buy. Online forms can miss discounts or savings you may qualify for. Once we&rsquo;ve reviewed everything with you and you&rsquo;re happy with your coverage and price, we can activate your policy.<!--/t--></p></div></div>
+        <div class="qbody" id="qa2"><div><p><!--t:home.faq.a2-->Not quite &mdash; and that&rsquo;s intentional. You can start your quote online and see your options, but before you buy, one of our licensed agents reviews your quote to make sure you&rsquo;re getting the best option available. Online quotes can sometimes miss additional discounts or savings you may qualify for. Once we&rsquo;ve reviewed everything with you and you&rsquo;re happy with your coverage and price, we can activate your policy.<!--/t--></p></div></div>
       </div>
       <div class="qa">
-        <button class="qq" type="button" aria-expanded="false" aria-controls="qa3"><!--t:home.faq.q3-->Will I see prices on the website?<!--/t--><span class="pm" aria-hidden="true"></span></button>
-        <div class="qbody" id="qa3"><div><p><!--t:home.faq.a3-->Not on the screen. Your online request goes to a licensed agent, who checks the options with the companies we represent and contacts you by phone, text message or email. Before you decide, we run the required verifications and make sure every discount you qualify for is applied. The final price is the one the insurance company confirms.<!--/t--></p></div></div>
+        <button class="qq" type="button" aria-expanded="false" aria-controls="qa3"><!--t:home.faq.q3-->Are the prices I see online final?<!--/t--><span class="pm" aria-hidden="true"></span></button>
+        <div class="qbody" id="qa3"><div><p><!--t:home.faq.a3-->They&rsquo;re a great starting point &mdash; and your final price could be even better. Before you decide, we run the required verifications and one of our licensed agents personally reviews your quote to make sure everything is accurate and all eligible discounts and savings have been applied. Then, we&rsquo;ll confirm the final price with you, walk you through your options, and make sure you&rsquo;re getting the right coverage at the best price available to you.<!--/t--></p></div></div>
       </div>
       <div class="qa">
         <button class="qq" type="button" aria-expanded="false" aria-controls="qa4"><!--t:home.faq.q4-->Which insurance companies do you shop?<!--/t--><span class="pm" aria-hidden="true"></span></button>
@@ -1449,7 +1430,7 @@
      number, no hours and no social profiles until they are confirmed, because
      schema that contradicts the page is worse than no schema. -->
 <!--block:ld-home--><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"InsuranceAgency","@id":"https://www.safehouseins.com/#agency","name":"Safe House Insurance","legalName":"Safe House Insurance LLC","url":"https://www.safehouseins.com/","logo":"https://www.safehouseins.com/assets/safehouse-logo.png","image":"https://www.safehouseins.com/assets/safehouse-logo.png","telephone":"+19155031207","email":"contact@safehouseins.com","address":{"@type":"PostalAddress","streetAddress":"6065 Montana Ave Ste C8","addressLocality":"El Paso","addressRegion":"TX","postalCode":"79925","addressCountry":"US"},"areaServed":[{"@type":"State","name":"Texas"},{"@type":"State","name":"New Mexico"}],"knowsLanguage":["en","es"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Mo","Tu","We","Th","Fr"],"opens":"11:00","closes":"17:00"}],"sameAs":["https://maps.google.com/?cid=9791616154088810738"]},{"@type":"WebSite","@id":"https://www.safehouseins.com/#website","url":"https://www.safehouseins.com/","name":"Safe House Insurance","publisher":{"@id":"https://www.safehouseins.com/#agency"},"inLanguage":"en-US"},{"@type":"WebPage","@id":"https://www.safehouseins.com/#webpage","url":"https://www.safehouseins.com/","name":"Safe House Insurance — Independent Insurance Agency in El Paso, TX","isPartOf":{"@id":"https://www.safehouseins.com/#website"},"about":{"@id":"https://www.safehouseins.com/#agency"},"inLanguage":"en-US"}]}</script><!--/block:ld-home-->
-<!--block:ld-faq home.faq 9--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Safe House Insurance?", "acceptedAnswer": {"@type": "Answer", "text": "We are an independent insurance agency based in El Paso, Texas, working with clients in Texas and New Mexico. Independent means we do not work for one company — we shop the carriers we represent and bring you the options."}}, {"@type": "Question", "name": "Can I buy a policy right here on the website?", "acceptedAnswer": {"@type": "Answer", "text": "Not quite — and that’s intentional. You can start your quote online, and one of our licensed agents prepares your options with the companies we represent, then reviews them with you before you buy. Online forms can miss discounts or savings you may qualify for. Once we’ve reviewed everything with you and you’re happy with your coverage and price, we can activate your policy."}}, {"@type": "Question", "name": "Will I see prices on the website?", "acceptedAnswer": {"@type": "Answer", "text": "Not on the screen. Your online request goes to a licensed agent, who checks the options with the companies we represent and contacts you by phone, text message or email. Before you decide, we run the required verifications and make sure every discount you qualify for is applied. The final price is the one the insurance company confirms."}}, {"@type": "Question", "name": "Which insurance companies do you shop?", "acceptedAnswer": {"@type": "Answer", "text": "Progressive, GEICO, Root, Lemonade, GAINSCO and more. Carrier availability and eligibility vary by state, by product and by applicant — not every company writes every risk, and the right one for you is whichever comes back best on the day we shop it."}}, {"@type": "Question", "name": "What can you insure for me?", "acceptedAnswer": {"@type": "Answer", "text": "From your car to your home, business, and more — we’ve got you covered. We offer auto, homeowners, renters, mobile home, commercial, work truck insurance, and more. Need more than one type of coverage? We can help bring it all together and look for every opportunity to save."}}, {"@type": "Question", "name": "Do you write SR-22 and high-risk policies?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tickets, accidents, a lapse in coverage or an SR-22 requirement are all things we work with regularly. Tell your agent up front so they shop the right carriers the first time."}}, {"@type": "Question", "name": "¿Hablan español?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Todo el equipo es bilingüe. Puedes cotizar, preguntar y resolver en español, por teléfono o por mensaje, con una persona de verdad aquí en El Paso."}}, {"@type": "Question", "name": "Does it cost anything to get a quote?", "acceptedAnswer": {"@type": "Answer", "text": "No. Quoting is free and there is no obligation. If nothing we find fits you better than what you have, we will tell you that."}}, {"@type": "Question", "name": "How soon can my coverage start?", "acceptedAnswer": {"@type": "Answer", "text": "Most quotes come back the same day. When coverage actually starts depends on the carrier and on what they need from you — your agent tells you exactly what is missing and how soon it can be active."}}]}</script><!--/block:ld-faq-->
+<!--block:ld-faq home.faq 9--><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Safe House Insurance?", "acceptedAnswer": {"@type": "Answer", "text": "We are an independent insurance agency based in El Paso, Texas, licensed in Texas and New Mexico. Independent means we do not work for one company — we shop the carriers we represent and bring you the options."}}, {"@type": "Question", "name": "Can I buy a policy right here on the website?", "acceptedAnswer": {"@type": "Answer", "text": "Not quite — and that’s intentional. You can start your quote online and see your options, but before you buy, one of our licensed agents reviews your quote to make sure you’re getting the best option available. Online quotes can sometimes miss additional discounts or savings you may qualify for. Once we’ve reviewed everything with you and you’re happy with your coverage and price, we can activate your policy."}}, {"@type": "Question", "name": "Are the prices I see online final?", "acceptedAnswer": {"@type": "Answer", "text": "They’re a great starting point — and your final price could be even better. Before you decide, we run the required verifications and one of our licensed agents personally reviews your quote to make sure everything is accurate and all eligible discounts and savings have been applied. Then, we’ll confirm the final price with you, walk you through your options, and make sure you’re getting the right coverage at the best price available to you."}}, {"@type": "Question", "name": "Which insurance companies do you shop?", "acceptedAnswer": {"@type": "Answer", "text": "Progressive, GEICO, Root, Lemonade, GAINSCO and more. Carrier availability and eligibility vary by state, by product and by applicant — not every company writes every risk, and the right one for you is whichever comes back best on the day we shop it."}}, {"@type": "Question", "name": "What can you insure for me?", "acceptedAnswer": {"@type": "Answer", "text": "From your car to your home, business, and more — we’ve got you covered. We offer auto, homeowners, renters, mobile home, commercial, work truck insurance, and more. Need more than one type of coverage? We can help bring it all together and look for every opportunity to save."}}, {"@type": "Question", "name": "Do you write SR-22 and high-risk policies?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tickets, accidents, a lapse in coverage or an SR-22 requirement are all things we work with regularly. Tell your agent up front so they shop the right carriers the first time."}}, {"@type": "Question", "name": "¿Hablan español?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Todo el equipo es bilingüe. Puedes cotizar, preguntar y resolver en español, por teléfono o por mensaje, con una persona de verdad aquí en El Paso."}}, {"@type": "Question", "name": "Does it cost anything to get a quote?", "acceptedAnswer": {"@type": "Answer", "text": "No. Quoting is free and there is no obligation. If nothing we find fits you better than what you have, we will tell you that."}}, {"@type": "Question", "name": "How soon can my coverage start?", "acceptedAnswer": {"@type": "Answer", "text": "Most quotes come back the same day. When coverage actually starts depends on the carrier and on what they need from you — your agent tells you exactly what is missing and how soon it can be active."}}]}</script><!--/block:ld-faq-->
 
 <!-- ================= START BAND ================= -->
 <section class="start" aria-label="Start your quote" data-t-aria-label="home.start.aria"><div class="wrap">
@@ -1650,8 +1631,6 @@
   // ===== flow: one index drives the mockup, the list and the auto-advance =====
   (function(){
     var flow=document.getElementById('flow'); if(!flow) return;
-    // No mockup rail (see the note above the FLOW styles): the steps are a static list.
-    if(!document.getElementById('fstack')) return;
     var stack=document.getElementById('fstack'),
         shots=[].slice.call(stack.querySelectorAll('.fshot')),
         items=[].slice.call(document.querySelectorAll('#flist .fitem')),

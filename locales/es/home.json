@@ -1,9 +1,9 @@
 {
   "meta": {
-    "title": "Agencia de seguros en El Paso, TX | Safe House Insurance",
-    "desc": "Agencia de seguros independiente en El Paso, TX. Cotiza tu aseguranza de carro, casa o negocio con agentes bilingües. Atendemos Texas y Nuevo México.",
+    "title": "Seguro de auto, casa y negocio en Texas y Nuevo México | Safe House",
+    "desc": "Agencia de seguros independiente con licencia en Texas y Nuevo México. Comparamos aseguradoras para tu auto, casa o negocio. Aceptamos SR-22. Agentes bilingües.",
     "ogTitle": "Safe House Insurance | Seguros en El Paso, TX",
-    "ogDesc": "Agencia de seguros independiente en El Paso. Comparamos nuestras aseguradoras y un agente bilingüe te llama con opciones reales.",
+    "ogDesc": "Agencia independiente con licencia en El Paso. Comparamos nuestras aseguradoras y un agente bilingüe te llama con opciones reales.",
     "ldName": "Safe House Insurance — Agencia de seguros independiente en El Paso, TX"
   },
   "review": {
@@ -22,7 +22,7 @@
     "rot9": "tu moto.",
     "rot10": "tus hijos al volante.",
     "rot11": "ti.",
-    "sub": "<b>Tu cotización merece una segunda revisión.</b> Empieza en línea la cotización de tu\n      aseguranza en unos minutos. Luego la revisamos con calma &mdash; un equipo bilingüe con licencia revisa\n      los detalles, busca ahorros adicionales y te ayuda a encontrar la cobertura que mejor te queda."
+    "sub": "<b>Tu cotización merece una segunda revisión.</b> Cotiza tu seguro en línea en\n      minutos. Luego la revisamos con calma &mdash; un equipo bilingüe con licencia revisa\n      los detalles, busca ahorros adicionales y te ayuda a encontrar la cobertura que mejor te queda."
   },
   "cta": {
     "quote": "Obtén tu cotización gratis",
@@ -55,20 +55,26 @@
   "flow": {
     "aria": "Cómo funciona Safe House, paso a paso",
     "kick": "Cómo funciona",
-    "h2": "Empieza en línea. Un agente con licencia compara por ti.",
-    "lede": "Dinos en unos minutos qué necesitas. Un agente de Safe House con licencia revisa las opciones\n       disponibles con las compañías que representamos y se comunica contigo antes de que elijas.",
-    "note1": "Solicitud rápida en línea. Revisión de una persona real.",
+    "h2": "Cotiza en línea. Confirma con un experto.",
+    "lede": "Ve tus opciones en minutos y luego revísalas con un agente de Safe House con licencia\n       antes de elegir.",
+    "note1": "Cotizaciones rápidas en línea. Revisión de una persona real.",
     "note2": "Tecnología para ir rápido. Agentes con licencia para no fallar.",
-    "note3": "Tus opciones te las da un agente con licencia. Confírmalas antes de comprar.",
+    "note3": "Ve tus opciones en línea. Confírmalas antes de comprar.",
+    "stackAria": "Pantallas de cada paso, desliza a la izquierda o a la derecha",
+    "alt1": "Pantalla de la app de Safe House que compara opciones de aseguradoras",
+    "alt2": "Pantalla de la app de Safe House con tus vehículos y el descuento encontrado",
+    "alt3": "Pantalla de la app de Safe House con la vigencia de la póliza y las opciones de pago",
+    "alt4": "Pantalla de la app de Safe House que confirma que el cambio quedó listo",
+    "alt5": "Conversación por mensaje con un agente de Safe House con licencia que envía la tarjeta del seguro de auto",
     "step1": {
       "n": "Paso 01",
-      "t": "Empieza tu cotización en línea",
-      "d": "Dinos qué necesitas en unos minutos, en español o en inglés."
+      "t": "Obtén tu cotización en línea",
+      "d": "Dinos qué necesitas y ve tus primeras opciones de seguro en línea en solo unos minutos."
     },
     "step2": {
       "n": "Paso 02",
-      "t": "Un agente compara tus opciones",
-      "d": "Un agente con licencia revisa tu información con las compañías de seguros que representamos."
+      "t": "Ve tus primeras opciones",
+      "d": "Revisa las opciones que genera el sistema con la información que nos diste."
     },
     "step3": {
       "n": "Paso 03",
@@ -117,11 +123,11 @@
     "kick": "Preguntas frecuentes",
     "h2": "Todo lo que la gente nos pregunta.",
     "q1": "¿Qué es Safe House Insurance?",
-    "a1": "Somos una agencia de seguros independiente en El Paso, Texas, y atendemos clientes en Texas y Nuevo México. Independiente quiere decir que no trabajamos para una sola compañía &mdash; comparamos las aseguradoras que representamos y te traemos las opciones.",
+    "a1": "Somos una agencia de seguros independiente en El Paso, Texas, con licencia en Texas y Nuevo México. Independiente quiere decir que no trabajamos para una sola compañía &mdash; comparamos las aseguradoras que representamos y te traemos las opciones.",
     "q2": "¿Puedo comprar una póliza aquí mismo en el sitio web?",
-    "a2": "No exactamente &mdash; y es a propósito. Puedes empezar tu cotización en línea, y uno de nuestros agentes con licencia prepara tus opciones con las compañías que representamos y las revisa contigo antes de que compres. A veces un formulario en línea no toma en cuenta descuentos o ahorros para los que podrías calificar. Cuando revisemos todo contigo y estés conforme con tu cobertura y tu precio, podemos activar tu póliza.",
-    "q3": "¿Voy a ver precios en el sitio?",
-    "a3": "No en la pantalla. Tu solicitud en línea le llega a un agente con licencia, que revisa las opciones con las compañías que representamos y se comunica contigo por teléfono, mensaje de texto o correo electrónico. Antes de que decidas, hacemos las verificaciones necesarias y nos aseguramos de aplicar los descuentos para los que calificas. El precio final es el que confirma la compañía de seguros.",
+    "a2": "No exactamente &mdash; y es a propósito. Puedes empezar tu cotización en línea y ver tus opciones, pero antes de comprar, uno de nuestros agentes con licencia revisa tu cotización para asegurarse de que tengas la mejor opción disponible. A veces las cotizaciones en línea no toman en cuenta descuentos o ahorros adicionales para los que podrías calificar. Cuando revisemos todo contigo y estés conforme con tu cobertura y tu precio, podemos activar tu póliza.",
+    "q3": "¿Los precios que veo en línea son finales?",
+    "a3": "Son un muy buen punto de partida &mdash; y tu precio final podría ser todavía mejor. Antes de que decidas, hacemos las verificaciones necesarias y uno de nuestros agentes con licencia revisa personalmente tu cotización para confirmar que todo esté correcto y que se hayan aplicado todos los descuentos y ahorros para los que calificas. Después te confirmamos el precio final, te explicamos tus opciones y nos aseguramos de que tengas la cobertura adecuada al mejor precio disponible para ti.",
     "q4": "¿Con qué compañías de seguros comparan?",
     "a4": "Progressive, GEICO, Root, Lemonade, GAINSCO y más. Las aseguradoras disponibles y los requisitos para calificar varían según el estado, el producto y el solicitante &mdash; no todas las compañías aseguran todos los casos, y la indicada para ti es la que salga mejor el día que comparamos.",
     "q5": "¿Qué me pueden asegurar?",
