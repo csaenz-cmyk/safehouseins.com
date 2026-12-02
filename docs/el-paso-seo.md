@@ -184,3 +184,90 @@ the expansion starts (nothing deleted or noindexed now):
 3. Stop counting on phrase variation to stay under a similarity threshold.
 4. A city without an office says so plainly, as the pages already do ("based
    in El Paso"); never an address there.
+
+## 6. El Paso photograph — brief (owner chose option A, 2 December 2026)
+
+A real, professional photograph made for Safe House: the city from Scenic Drive,
+or the office at 6065 Montana Ave presented as the office. Nothing is added to
+the site until the agency owns the image or holds a written commercial license.
+No third-party photograph is shown as the agency's own.
+
+**How the existing design uses it** (the Dallas page is the working example):
+the photo fills the hero behind the headline; the left side fades to white
+under the text, and on a phone only the middle of the frame shows, behind the
+text. A composition mock with a labelled placeholder (no third-party image)
+was rendered for review at 1440 and 390 px.
+
+**Shot list for the photographer**
+
+- Panorama from Scenic Drive at golden hour or blue hour: downtown and the
+  Franklin Mountains, wide.
+- Subject in the **right half** of the frame; the left 40–45% calm (sky,
+  soft ground) so the headline stays legible over it.
+- Deliver the full-resolution original (landscape, at least 3200 px wide).
+  The site crops it to 1600×560 (`tools/photos.py`); keep the important part
+  inside the middle third vertically.
+- A second, quieter frame of the same view for the phone crop: nothing
+  essential near the edges.
+- No identifiable people, license plates or third-party logos in frame.
+- Optional: the office exterior with its sign, captioned as the Safe House
+  office, if the building owner allows it.
+
+**Rights checklist before it goes on the page**
+
+1. Written agreement: work made for hire or an assignment of copyright, or at
+   least a perpetual, worldwide, commercial license for web, social and print.
+2. Model or property releases if any person or private building is
+   identifiable (the office building may need the landlord's permission).
+3. Keep the original file and the agreement with the agency's records.
+4. Credit line, if the agreement requires one, goes in `places.py`
+   (`photo_credit`) and prints under the hero.
+5. Put the file at `assets/cities/_incoming/texas-el-paso.jpg`, run
+   `python3 tools/photos.py`, rebuild, and look at it at 1440, 960 and 390 px.
+
+**Also to confirm:** where the Dallas and Austin hero photos
+(`assets/cities/texas-dallas.webp`, `texas-austin.webp`) came from and under
+what license. The repository does not record it.
+
+## 7. New Mexico — corrections prepared, not applied
+
+Applied only after the owner decides, once the LLC's New Mexico authorization,
+the producers' New Mexico licenses and the carrier appointments are checked.
+
+**If New Mexico is confirmed:** fill `LICENSE_NM` (and `LICENSE_TX`) in
+`tools/nap.py`; the agency's licensing line can then return with its numbers.
+No other text needs to change.
+
+**If it is not in force, the minimum for the pages that stay public:**
+
+| Where | Now | Prepared replacement |
+|---|---|---|
+| `home.faq.a1`, `blog.authors.editorial.bio`, `about.meta.desc` | "...working with clients in Texas and New Mexico" | "...working with clients across Texas" |
+| `about.where.p1` | "we work with clients in Texas and New Mexico" | "we work with clients across Texas" |
+| `cities.hub.lede`, `cities.hub.desc` | "...in Texas and New Mexico" | "...in Texas" |
+| `kit.trust[3]` | "Texas & New Mexico — Serving both states from our office in El Paso." | "Texas — Serving Texas from our office in El Paso." |
+| `kit.proof[0]` | "States we serve — Texas and New Mexico..." | "Where we work — Texas, with an office on Montana Ave in El Paso..." |
+| `makes.sec.why.p` | "we work with drivers across Texas and New Mexico" | "we work with drivers across Texas" |
+| `product.items.*.title` (5) | "... in Texas & New Mexico" | "... in Texas" |
+| `product.items.auto-insurance.faq[5]`, `commercial...faq[5]` | "Yes — we work with ... New Mexico" | remove the question |
+| `product.ui.pnote` | "· Texas and New Mexico" | "· Texas" |
+| `quote.js.err.state`, the form's New Mexico option, `quote.js.agent.pNM` | New Mexico is quotable | form change — needs a separate decision (the form is not touched here) |
+| `investors.built.states`, `investors.meta.desc`, `investors.hero.lede` | "Texas and New Mexico", "Texas–New Mexico border" | "Texas"; "on the Texas–Mexico border" |
+| 44 New Mexico city pages + state page, the New Mexico guide, 10 New Mexico blog articles | public | owner's decision page by page; no automatic removal |
+
+Spanish follows each line word for word. The no-license guide
+(`/learn/car-insurance-without-a-license/`, title "...in TX & NM") says "At
+Safe House Insurance, no license is required: we insure clients..." without
+naming a state; if New Mexico is not confirmed, the prepared change is to say
+"In Texas" in those sentences and keep the New Mexico facts (MVD) as
+information only.
+
+## 8. staging/el-paso-integracion
+
+`staging/el-paso-seo` + `staging/sin-licencia`, merged 2 December 2026. Both
+original branches are unchanged. One deliberate difference from
+`sin-licencia`: the New Mexico no-license blog article keeps its Live text,
+because `sin-licencia` added a new Safe House claim about New Mexico ("At Safe
+House Insurance, no license is required: we insure clients...") that waits for
+the New Mexico verification. The Texas article and the guide carry the
+`sin-licencia` text.
