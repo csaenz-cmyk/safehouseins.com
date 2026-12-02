@@ -10,7 +10,7 @@ author: editorial
 seo_title: Motorcycle Insurance Requirements in New Mexico
 seo_description: Understand New Mexico motorcycle liability minimums, registration and IIDB verification, plus optional coverages and what riders should check.
 image: blog/09-motorcycle-insurance-requirements-new-mexico.webp
-image_alt: A motorcycle parked beside a desert highway, with mountains in the background.
+image_alt: A black and silver motorcycle parked beside a desert highway, with mountains in the background.
 status: published
 related: new-mexico-minimum-car-insurance-requirements, uninsured-motorist-coverage-required-new-mexico, el-paso-work-new-mexico-auto-insurance
 guides: new-mexico-car-insurance-requirements, uninsured-motorist-coverage
