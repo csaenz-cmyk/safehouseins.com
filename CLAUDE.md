@@ -227,9 +227,10 @@ missing pages. `status: sample` articles are for Staging design review on
 menu and footer appears once an article exists. Articles carry `state: tx|nm`
 (the blog's state filter), a Spanish file may say `register: formal` (an
 article in *usted*: the blog's own words in it switch to `blog.formal.*`), and
-an article not yet on Live is `published: pending` — **run
-`python3 tools/blog_publish.py` on the day it is authorized for Live** (El Paso
-date), rebuild, then publish. How to add one:
+an article not yet on Live is `published: pending`. **Only authorized articles
+go to Live, on a release branch from Live built by `tools/blog_release.py`**,
+which brings in just those and dates them (El Paso date); see "Publishing" in
+`docs/blog.md`. How to add one:
 `docs/blog.md`; `python3 tools/blog_data.py` tests the rules and
 `tools/blogbrowser.js` the pages.
 

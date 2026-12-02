@@ -193,12 +193,8 @@ the Texas ones are not.
 
 **`published: pending` / `updated: pending`** — an article that has not reached
 Live yet. Its pages show no date and carry no `datePublished`. On the day the
-owner authorizes publishing:
-
-```
-python3 tools/blog_publish.py        # pending -> today in El Paso (America/Denver)
-# then the rebuild in CLAUDE.md, commit, push, publish
-```
+owner authorizes publishing, see "Publishing" below: only the authorized articles reach Live, and only
+they are dated.
 
 `python3 tools/blog_publish.py --check` fails while anything is pending; it runs
 in Validate on `live`. Publishing is not an update: both dates get the same day,
@@ -214,3 +210,36 @@ article's date; a change that matters to readers or search engines — the
 content, its links, its structured data — is recorded by setting `updated:` to
 that day (in the Spanish file too, for a change to the Spanish only). Every
 other URL in the sitemap keeps the date of its file in git.
+
+## Publishing — only what is authorized
+
+Dating an article does not keep the others off Live: every article file on a
+branch is generated, listed, filed under its category, put in the sitemap and
+recommended. So a release is a branch **from Live** that receives only the
+authorized articles; the rest do not exist on it.
+
+```
+git fetch origin
+git checkout -b staging/blog-release-<name> origin/live
+python3 tools/blog_release.py --source origin/staging/blog-integracion \
+    --collections guias,comercial --dry-run       # what would happen
+python3 tools/blog_release.py --source origin/staging/blog-integracion \
+    --collections guias,comercial                  # bring them in, date them
+# the rebuild in CLAUDE.md, the checks, commit, push, look at the preview
+```
+
+`--collections` takes names from `tools/blog_collections.json`; `--articles`
+takes single slugs, alone or added to collections. Nothing happens without a
+selection. The script brings the blog's machinery (generator, rules, words,
+sitemap dating, checks) and each selected article in English and Spanish with
+its picture, then dates only those (`tools/blog_publish.py`, El Paso day,
+`--date` to choose it). It refuses a draft or sample (the discarded HNOA draft
+of Specialized Guides is one), an article without its Spanish file or picture,
+a link in an article's text to a blog article that would not be on the branch,
+and a source that does not contain Live as it is now. A `related:` article left
+out is listed; the article recommends others of its category instead.
+
+Publishing the release branch to Live is the owner's decision, from the site
+panel. `tools/blog_publish.py` on its own also requires a selection
+(`--collections`, `--articles`, or the deliberate `--all-pending`) and has
+`--dry-run`; it never dates a draft or touches an article already dated.
