@@ -25,8 +25,6 @@ languages — the Spanish page of a city draws the same drafts as its English
 page.
 """
 import html
-import os
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 import brandkit as BK
 import cityscape
@@ -208,21 +206,6 @@ CSS = """
   .revs b{display:block;font-size:17px;font-weight:900;color:var(--navy)}
   .revs p{font-size:14.5px;color:var(--muted);font-weight:600;margin-top:9px;line-height:1.6;
       max-width:56ch;margin-left:auto;margin-right:auto}
-
-  /* ---- real reviews (the office city only) ---- */
-  .grevs{display:grid;gap:12px;margin-top:26px;grid-template-columns:1fr}
-  @media(min-width:700px){ .grevs{grid-template-columns:1fr 1fr} }
-  @media(min-width:1100px){ .grevs{grid-template-columns:repeat(4,1fr)} }
-  .gr{border:1.5px solid var(--line);border-radius:20px;background:#fff;padding:20px 20px 18px;
-      display:flex;flex-direction:column;gap:12px;margin:0}
-  .gr .s{color:#F0A82C;font-size:13px;letter-spacing:2.5px;line-height:1}
-  .gr blockquote{margin:0;font-size:15px;line-height:1.6;color:var(--ink,#1b2a44);font-weight:500}
-  .gr blockquote p{margin:0}
-  .gr figcaption{margin-top:auto;display:flex;flex-direction:column;gap:2px}
-  .gr figcaption b{font-size:14.5px;font-weight:900;color:var(--navy)}
-  .gr figcaption small{font-size:12.5px;color:var(--muted);font-weight:600}
-  .grnote{margin-top:18px;font-size:14.5px;font-weight:700}
-  .grnote a{color:var(--blue-d,#0b4da2)}
 
   /* ---- the office at a glance (the office city only) ---- */
   .obar{padding:0 0 8px}
@@ -497,56 +480,12 @@ def process(up, seed=''):
       '<a class="btn ghost" href="tel:+1' + CALL.replace('-', '') + '">' + _t('process.talk') + '</a></div>'
       '</div></section>')
 
-def google_reviews():
-    """The reviews printed on the homepage, read from index.html itself.
-
-    index.html is where the agency's Google reviews are kept (hand-kept page,
-    copied by hand from the Google Business Profile, each under the
-    customer's own name). Reading them from there keeps one copy: a review
-    added or removed on the homepage changes here on the next build.
-    Returns [(name, quote_html)], or [] if the homepage markup changed shape.
-    """
-    import re
-    try:
-        src = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
-    except OSError:
-        return []
-    out = []
-    for fig in re.findall(r'<figure class="rq2[^"]*">(.*?)</figure>', src, re.S):
-        q = re.search(r'<blockquote lang="en">(.*?)</blockquote>', fig, re.S)
-        n = re.search(r'<figcaption><b>(.*?)</b>', fig, re.S)
-        if q and n:
-            out.append((n.group(1).strip(), q.group(1).strip()))
-    return out
-
-
-def reviews(city, seed='', presence='serving'):
-    """Real reviews only where they belong; otherwise the honest placeholder.
-
-    The agency's Google reviews are from customers of the El Paso office, so
-    the city with the office shows them, with a link to the profile they come
-    from. Every other city keeps the placeholder: inventing reviews, names or
-    a star rating, or passing El Paso's off as another city's, would be a
-    false statement. No rating markup either way - see nap.agency_schema().
-    """
-    revs = google_reviews() if presence == 'office' else []
-    if revs:
-        import nap
-        cards = ''.join(
-            '<figure class="gr"><span class="s" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>'
-            '<blockquote lang="en">' + q + '</blockquote>'
-            '<figcaption><b>' + n + '</b><small>' + i18n.t('home.review.source') + '</small></figcaption></figure>'
-            for n, q in revs)
-        return ('<section class="sec"><div class="wrap">'
-          '<div class="shead rv" style="max-width:none"><span class="eyebrow">' + _t('reviews.kick') + '</span>'
-          '<h2>' + i18n.t('home.reviews.h2') + '</h2>'
-          '<p>' + i18n.t('home.reviews.lede') + '</p></div>'
-          '<div class="grevs">' + cards + '</div>'
-          '<p class="grnote"><a href="' + nap.GOOGLE_REVIEWS_URL + '" rel="noopener" target="_blank">'
-          + _t('reviews.google') + ' &rarr;</a></p>'
-          '</div></section>')
+def reviews(city, seed=''):
+    """Deliberately a placeholder. Inventing reviews, names or a star rating on
+    an insurance page is fraud, so the component exists and stays empty until
+    real review data is wired in."""
     b, p = pick(str(seed) + 'rev', i18n.get('cities.reviews.drafts'))
-    return ('<section class="sec"><div class="wrap">'
+    return ('<section class="sec tint"><div class="wrap narrow">'
       '<div class="shead rv" style="max-width:none"><span class="eyebrow">' + _t('reviews.kick') + '</span>'
       '<h2>' + _t('reviews.h2') + '</h2></div>'
       '<div class="revs rv"><b>' + b + '</b><p>' + i18n.fill(p, {'city': _e(city)}) + '</p></div>'
