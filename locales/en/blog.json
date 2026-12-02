@@ -45,7 +45,12 @@
     "h2": "Have Questions About Your Insurance Options?",
     "p": "Our team can help you explore available coverage options based on your needs.",
     "quote": "Get a Quote",
-    "call": "Call {call}"
+    "call": "Call {call}",
+    "contact": "Talk to an Agent",
+    "property": {
+      "h2": "Questions About Commercial Property Insurance?",
+      "p": "Own a commercial building, lease a business space, or need coverage for your business property? Contact Safe House Insurance to discuss available coverage options."
+    }
   },
   "ui": {
     "breadcrumb": "Breadcrumb",
@@ -70,6 +75,10 @@
     "commercial": {
       "name": "Commercial Auto Insurance",
       "short": "Commercial Auto"
+    },
+    "commercial-property": {
+      "name": "Commercial Property Insurance",
+      "short": "Commercial Property"
     },
     "motorcycle": {
       "name": "Motorcycle Insurance",
@@ -103,7 +112,12 @@
       "h2": "Have Questions About Your Insurance Options?",
       "p": "Our team can help you explore available coverage options based on your needs.",
       "quote": "Get a Quote",
-      "call": "Call {call}"
+      "call": "Call {call}",
+      "contact": "Talk to an Agent",
+      "property": {
+        "h2": "Questions About Commercial Property Insurance?",
+        "p": "Own a commercial building, lease a business space, or need coverage for your business property? Contact Safe House Insurance to discuss available coverage options."
+      }
     },
     "guides": {
       "how-car-insurance-is-calculated": {

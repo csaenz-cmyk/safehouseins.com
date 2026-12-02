@@ -86,6 +86,7 @@ GLYPH = {
     'home': '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/>',
     'renters': '<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/><path d="M10.5 21v-3h3v3"/>',
     'commercial': '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>',
+    'commercial-property': '<path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-5h6v5"/><path d="M9 10h2M13 10h2M9 13h2M13 13h2"/>',
     'motorcycle': '<circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9 10h5l4.5 6.5"/><path d="M14 10l-1.5-3H10M15.5 7.5h2.5"/>',
     'rv': '<path d="M2 17V7a2 2 0 0 1 2-2h11l5 5v7"/><path d="M2 17h20"/><rect x="5" y="8" width="4" height="3" rx=".6"/><path d="M12 8h3v4h-3z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
     'guides': '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/>',
@@ -142,10 +143,15 @@ CSS = """
   .crumbs a{color:var(--pblue)}
   .crumbs a:hover{text-decoration:underline}
   .crumbs i{font-style:normal;color:#C4D2E6;letter-spacing:0}
-  .kick{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.13em;
+  /* Text, not a flex row: a long category ("Commercial Property Insurance")
+     wraps in balanced lines with "· Texas" kept whole, instead of breaking
+     inside its own box with the state left alone at the right. */
+  .kick{display:block;font-size:11.5px;letter-spacing:.13em;line-height:1.6;text-wrap:balance;
       text-transform:uppercase;font-weight:900;color:var(--pblue)}
-  .kick::before{content:"";width:22px;height:2px;border-radius:2px;
+  .kick::before{content:"";display:inline-block;vertical-align:middle;margin:-2px 8px 0 0;
+      width:22px;height:2px;border-radius:2px;
       background:linear-gradient(90deg,var(--pblue),var(--pcyan))}
+  .kick .kst{white-space:nowrap}
   h1{margin-top:14px;font-size:clamp(32px,5.4vw,58px);line-height:1.04;font-weight:900;
       letter-spacing:-.038em;color:var(--pnavy);text-wrap:balance;max-width:18ch}
   .post-page h1{max-width:22ch;font-size:clamp(30px,4.8vw,50px);line-height:1.08}
@@ -588,6 +594,7 @@ INDEX_JS = """<script>
   var u=new URLSearchParams(location.search);
   if(u.get('topic')&&chips.some(function(c){return c.dataset.cat===u.get('topic');})) cat=u.get('topic');
   if(u.get('state')&&schips.some(function(c){return c.dataset.state===u.get('state');})) st=u.get('state');
+  var arrived=cat!=='all'||st!=='all';
   function setParam(k,v){
     try{var s=new URL(location.href); if(v==='all') s.searchParams.delete(k); else s.searchParams.set(k,v);
       history.replaceState(null,'',s);}catch(_){}
@@ -616,6 +623,17 @@ INDEX_JS = """<script>
     apply(); if(first&&!first.hidden){ var l=first.querySelector('h3 a'); if(l) l.focus({preventScroll:false}); }
   });
   apply();
+  // Arrived from an article's category or state link (?topic= / ?state=):
+  // open at the list, not the page's introduction, with the chosen chip in
+  // view — on a phone the chip row scrolls sideways and it could be off screen.
+  if(arrived){
+    [].concat(chips,schips).forEach(function(c){
+      if(c.getAttribute('aria-pressed')!=='true'||c.dataset.cat==='all'||c.dataset.state==='all') return;
+      var row=c.parentNode; if(row.scrollWidth>row.clientWidth) row.scrollLeft=c.offsetLeft-row.offsetLeft-(row.clientWidth-c.offsetWidth)/2;
+    });
+    var h=document.getElementById('allh');
+    if(h) window.scrollTo(0,Math.max(0,h.getBoundingClientRect().top+window.pageYOffset-16));
+  }
 })();
 </script>"""
 
@@ -846,7 +864,8 @@ def post_page(p):
              + '<meta property="article:section" content="%s">\n' % a(plain(cat_name(p))))
     kick = '<a href="%s">%s</a>' % (cat_href, cat_name(p))
     if p['state']:
-        kick += ' <span aria-hidden="true">·</span> <a href="%sblog/?state=%s">%s</a>' % (up, p['state'], t('blog.states.' + p['state']))
+        kick += (' <span class="kst"><span aria-hidden="true">·</span> <a href="%sblog/?state=%s">%s</a></span>'
+                 % (up, p['state'], t('blog.states.' + p['state'])))
     out = head(up=up, path=path, link=path, title=title, desc=desc, og_type='article', image=img_abs,
                extra_head=extra, body_class='post-page', langs=langs, sample=sample,
                robots='noindex, nofollow' if sample else None,
@@ -883,12 +902,20 @@ def post_page(p):
     out += ('<div class="bio"><img src="%sassets/safehouse-heart.png" alt="" width="52" height="52">'
             '<div><b>%s</b><p>%s</p></div></div>\n'
             % (up, author, t('blog.authors.%s.bio' % p['author'])))
-    qtype = blog_data.CATEGORIES[p['category']]['quote']
+    cat = blog_data.CATEGORIES[p['category']]
+    qtype = cat['quote']
+    words = 'cta.'
+    if cat.get('contact'):
+        # No quote type fits (commercial property): talk to an agent, in a box
+        # written for business owners (blog.cta.property.*).
+        primary = '<a class="btn pri" href="%scontact.html">%s</a>' % (up, say(p, 'cta.contact'))
+        words = 'cta.property.'
+    else:
+        primary = ('<a class="btn pri" href="%squote.html%s">%s</a>'
+                   % (up, ('?type=' + qtype) if qtype else '', say(p, 'cta.quote')))
     out += ('<section class="cta" aria-labelledby="ctah"><h2 id="ctah">%s</h2><p>%s</p><div class="row">'
-            '<a class="btn pri" href="%squote.html%s">%s</a>'
-            '<a class="btn sec" href="tel:%s">%s</a></div></section>\n'
-            % (say(p, 'cta.h2'), say(p, 'cta.p'), up, ('?type=' + qtype) if qtype else '',
-               say(p, 'cta.quote'), nap.CALL_E164, say(p, 'cta.call', call=nap.CALL)))
+            '%s<a class="btn sec" href="tel:%s">%s</a></div></section>\n'
+            % (say(p, words + 'h2'), say(p, words + 'p'), primary, nap.CALL_E164, say(p, 'cta.call', call=nap.CALL)))
     out += ('<p class="back"><a href="%sblog/"><span aria-hidden="true">&larr;</span> %s</a></p>\n'
             % (up, t('blog.post.back')))
     out += '</article>\n</div>\n'
