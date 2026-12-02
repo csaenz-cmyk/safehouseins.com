@@ -50,6 +50,9 @@
     "property": {
       "h2": "Questions About Commercial Property Insurance?",
       "p": "Own a commercial building, lease a business space, or need coverage for your business property? Contact Safe House Insurance to discuss available coverage options."
+    },
+    "general-liability": {
+      "h2": "Have Questions About General Liability for Your Business?"
     }
   },
   "ui": {
@@ -91,6 +94,10 @@
     "guides": {
       "name": "Insurance Guides",
       "short": "Guides"
+    },
+    "general-liability": {
+      "name": "General Liability Insurance",
+      "short": "General Liability"
     }
   },
   "states": {
@@ -117,6 +124,9 @@
       "property": {
         "h2": "Questions About Commercial Property Insurance?",
         "p": "Own a commercial building, lease a business space, or need coverage for your business property? Contact Safe House Insurance to discuss available coverage options."
+      },
+      "general-liability": {
+        "h2": "Have Questions About General Liability for Your Business?"
       }
     },
     "guides": {

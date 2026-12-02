@@ -50,6 +50,9 @@
     "property": {
       "h2": "¿Tienes preguntas sobre el seguro de propiedad comercial?",
       "p": "¿Eres propietario de un edificio comercial, rentas un local o necesitas proteger los bienes de tu negocio? Comunícate con Safe House Insurance para conocer las opciones de cobertura disponibles."
+    },
+    "general-liability": {
+      "h2": "¿Tienes preguntas sobre el seguro de responsabilidad civil de tu negocio?"
     }
   },
   "ui": {
@@ -91,6 +94,10 @@
     "guides": {
       "name": "Guías de seguros",
       "short": "Guías"
+    },
+    "general-liability": {
+      "name": "Seguro de responsabilidad civil general",
+      "short": "Responsabilidad civil general"
     }
   },
   "states": {
@@ -117,6 +124,9 @@
       "property": {
         "h2": "¿Tiene preguntas sobre el seguro de propiedad comercial?",
         "p": "¿Es propietario de un edificio comercial, renta un local o necesita proteger los bienes de su negocio? Comuníquese con Safe House Insurance para conocer las opciones de cobertura disponibles."
+      },
+      "general-liability": {
+        "h2": "¿Tiene preguntas sobre el seguro de responsabilidad civil de su negocio?"
       }
     },
     "guides": {
