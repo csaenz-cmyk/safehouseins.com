@@ -78,7 +78,7 @@ No se propone `noindex` para ningún grupo en esta revisión.
 ## 5. El Paso: qué falta (grupo 1)
 
 Ver el informe; resumen: integrar `staging/sin-licencia` (título, descripción,
-preguntas sin licencia y "aseguranza"), foto auténtica de El Paso, sección "Área
+preguntas sin licencia y "aseguranza"), sección "Área
 de El Paso" (Texas) con contenido real de Socorro, Horizon City, San Elizario,
 Fabens y Anthony, y que la página responda primero lo que busca quien llega
 (precio, requisitos de Texas, sin licencia, México) antes de los bloques largos.
