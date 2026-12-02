@@ -10,10 +10,16 @@ that is not brought in does not exist on that branch at all.
 
     git fetch origin
     git checkout -b staging/blog-release-<name> origin/live
-    python3 tools/blog_release.py --source origin/staging/blog-integracion \\
+    # the first time, Live does not have this script yet: take it from the source
+    git show origin/staging/blog-integracion:tools/blog_release.py > /tmp/blog_release.py
+    python3 /tmp/blog_release.py --source origin/staging/blog-integracion \\
         --collections guias,comercial --dry-run      # what would happen
-    python3 tools/blog_release.py --source origin/staging/blog-integracion \\
+    python3 /tmp/blog_release.py --source origin/staging/blog-integracion \\
         --collections guias,comercial                 # do it
+    (once it is on Live: python3 tools/blog_release.py ...)
+
+It works on the repository it is run from (the current directory), wherever
+the script file itself is.
     (then the rebuild in CLAUDE.md, the checks, commit, push; publishing to
      Live is the owner's decision, from the site panel)
 
@@ -29,7 +35,7 @@ integrated and reviewed):
     checks (MACHINERY below), and the Spanish review record of the blog's
     words;
   * each selected article, English and Spanish, and its picture's four files.
-Then it dates the selected articles (tools/blog_publish.py) - only those.
+Then it dates the selected articles, as tools/blog_publish.py does - only those.
 
 It refuses, before changing anything:
   * a draft or sample (the discarded HNOA article of Specialized Guides is a
@@ -48,9 +54,29 @@ import re
 import subprocess
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, 'tools'))
-import blog_publish  # noqa: E402
+import datetime
+
+# The repository this is run in, not the one the script file sits in.
+ROOT = subprocess.run(['git', 'rev-parse', '--show-toplevel'], capture_output=True,
+                      text=True).stdout.strip() or os.getcwd()
+TZ = 'America/Denver'   # El Paso, Texas - the same day as tools/blog_publish.py
+
+
+def el_paso_today():
+    from zoneinfo import ZoneInfo
+    return datetime.datetime.now(ZoneInfo(TZ)).date().isoformat()
+
+
+def date_pending(path, day):
+    """pending -> day in one English article (the Spanish takes its dates).
+    Returns True if it was pending."""
+    text = open(path, encoding='utf-8').read()
+    head, body = text.split('\n---\n', 1)
+    new = re.sub(r'^(published|updated): pending\s*$', lambda m: '%s: %s' % (m.group(1), day), head, flags=re.M)
+    if new == head:
+        return False
+    open(path, 'w', encoding='utf-8').write(new + '\n---\n' + body)
+    return True
 
 LIVE = 'origin/live'
 # The blog's own code, words and records. Nothing else on the site.
@@ -98,7 +124,10 @@ def main(argv):
         print('\nNothing done: name the --collections and/or --articles to release.')
         return 2
     dry = '--dry-run' in argv
-    day = argv[argv.index('--date') + 1] if '--date' in argv else blog_publish.el_paso_today()
+    day = argv[argv.index('--date') + 1] if '--date' in argv else el_paso_today()
+    if not re.match(r'^\d{4}-\d{2}-\d{2}$', day):
+        print('--date must be YYYY-MM-DD')
+        return 2
     errors, notes = [], []
 
     # ---- where we are ----
@@ -190,8 +219,9 @@ def main(argv):
     for path, data in plan:
         os.makedirs(os.path.dirname(os.path.join(ROOT, path)), exist_ok=True)
         open(os.path.join(ROOT, path), 'wb').write(data)
-    dated, skipped = blog_publish.date_articles(selected, day, say=lambda m: None)
-    print('\n%d article(s) brought in and dated %s; %d left as they were.' % (len(dated), day, len(skipped)))
+    dated = [s for s in selected if date_pending(os.path.join(ROOT, 'locales', 'en', 'blog', s + '.md'), day)]
+    print('\n%d article(s) brought in; %d dated %s (the others already had their date).'
+          % (len(selected), len(dated), day))
     print('Now: the rebuild in CLAUDE.md, the checks, commit and push. Not Live.')
     return 0
 

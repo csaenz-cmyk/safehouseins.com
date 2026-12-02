@@ -221,9 +221,11 @@ authorized articles; the rest do not exist on it.
 ```
 git fetch origin
 git checkout -b staging/blog-release-<name> origin/live
-python3 tools/blog_release.py --source origin/staging/blog-integracion \
+# the first time, Live does not have the script yet: take it from the source
+git show origin/staging/blog-integracion:tools/blog_release.py > /tmp/blog_release.py
+python3 /tmp/blog_release.py --source origin/staging/blog-integracion \
     --collections guias,comercial --dry-run       # what would happen
-python3 tools/blog_release.py --source origin/staging/blog-integracion \
+python3 /tmp/blog_release.py --source origin/staging/blog-integracion \
     --collections guias,comercial                  # bring them in, date them
 # the rebuild in CLAUDE.md, the checks, commit, push, look at the preview
 ```
