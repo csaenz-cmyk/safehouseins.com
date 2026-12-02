@@ -92,7 +92,9 @@ NAMES = re.compile(r'Safe House(?: Insurance)?(?: LLC)?|Google(?: Maps| Business
                    r'Kemper|Progressive|GEICO|Lemonade|Root|Clearcover|NEXT|GAINSCO|'
                    r'Hagerty|Bluefire|Alinsco|Commonwealth|Apollo|Connect|Elephant|'
                    r'TurboRater|Uber(?: Eats)?|Lyft|DoorDash|Instacart|Amazon Flex|Shipt|'
-                   r'Car Insurance 101|Mountain', re.I)
+                   r'Car Insurance 101|Mountain|'
+                   # Official agencies a source or article names in English.
+                   r'Texas Department of (?:Insurance|Motor Vehicles)', re.I)
 
 ES_WORDS = set('''el la los las un una unos unas y o de del al en con para por
     que qué es son está están tu tus su sus nos nuestro nuestra nuestros nuestras

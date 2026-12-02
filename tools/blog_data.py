@@ -88,12 +88,13 @@ CATEGORIES = {
     # type. Its articles send the reader to an agent (`contact`) instead.
     'commercial-property': {'quote': None, 'contact': True},
     'motorcycle': {'quote': 'moto'},
-    'rv':         {'quote': None},
     # General liability and BOP are business policies the quote form does not
     # rate: its "commercial" type is work trucks and fleets. Their articles send
     # the reader to an agent instead (`cta: contact`), under a heading of its
     # own for business owners (`cta_h2`: blog.cta.<category>.h2).
     'general-liability': {'quote': None, 'cta': 'contact', 'cta_h2': True},
+    # The quote form has no RV option: RV articles send the reader to an agent.
+    'rv':         {'quote': None, 'cta': 'contact'},
     'guides':     {'quote': None},
 }
 
@@ -113,7 +114,8 @@ CTAS = ('contact', 'claims')
 STATUSES = ('published', 'draft', 'sample')
 
 # The state an article is about, for the blog's state filter and the label on
-# its card. Names are blog.states.<key>. An article about neither leaves it out.
+# its card. Names are blog.states.<key>. An article about neither leaves it out;
+# one that really treats both says `state: tx, nm` and is listed under each.
 STATES = ('tx', 'nm')
 
 # How a Spanish article addresses the reader. The site speaks "tú"; an article
@@ -288,7 +290,7 @@ def posts():
             'published': _date(meta['published'], 'published', where),
             'updated': _date(meta.get('updated') or meta['published'], 'updated', where),
             'author': meta['author'], 'status': meta['status'],
-            'state': meta.get('state') or None,
+            'states': tuple(_list(meta.get('state', []))),
             'cta': meta.get('cta') or CATEGORIES.get(meta['category'], {}).get('cta'),
             'featured': str(meta.get('featured', '')).lower() in ('yes', 'true', '1'),
             'related': _list(meta.get('related', [])),
@@ -301,8 +303,10 @@ def posts():
                 raise BlogError('%s: guide "%s" is not one of the guides under /learn/' % (where, g))
         if p['cta'] and p['cta'] not in CTAS:
             raise BlogError('%s: cta must be one of %s' % (where, ', '.join(CTAS)))
-        if p['state'] and p['state'] not in STATES:
-            raise BlogError('%s: state must be one of %s' % (where, ', '.join(STATES)))
+        if any(s not in STATES for s in p['states']) or len(set(p['states'])) != len(p['states']):
+            raise BlogError('%s: state must be one or more of %s, once each' % (where, ', '.join(STATES)))
+        # In the blog's own order, whatever order the file names them in.
+        p['states'] = tuple(s for s in STATES if s in p['states'])
         if (p['published'] == PENDING) != (p['updated'] == PENDING):
             raise BlogError('%s: a pending article is pending in both dates (it has not been updated yet)' % where)
         if p['published'] != PENDING and p['updated'] < p['published']:
@@ -558,6 +562,10 @@ def selftest():
         ('an unknown field', {'en': {'ok': good.replace('status:', 'price: 49\nstatus:')}}, 'unknown field'),
         ('a button that goes nowhere known', {'en': {'ok': good.replace('status:', 'cta: elsewhere\nstatus:')}}, 'cta must be'),
         ('a button to an agent', {'en': {'ok': good.replace('status:', 'cta: contact\nstatus:')}}, None),
+        ('a button to the claims page', {'en': {'ok': good.replace('status:', 'cta: claims\nstatus:')}}, None),
+        ('an article about both states', {'en': {'ok': good.replace('status:', 'state: nm, tx\nstatus:')}}, None),
+        ('a state the blog does not cover', {'en': {'ok': good.replace('status:', 'state: tx, ca\nstatus:')}}, 'state must be'),
+        ('one state named twice', {'en': {'ok': good.replace('status:', 'state: tx, tx\nstatus:')}}, 'state must be'),
         ('a bad file name', {'en': {'Bad_Name': good}}, 'file name'),
     ]
     saved, fails = LOCALES, 0
