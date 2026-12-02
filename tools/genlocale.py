@@ -297,7 +297,7 @@ def build(entry):
         with i18n.language(code):
             out = apply(src, page)
             if code == 'en':
-                out = i18n.clean_links(i18n.nobreak(out))   # i18n.write() does both for the rest
+                out = i18n.nobreak(out)     # i18n.write() does this for the rest
                 if out != src:
                     open(os.path.join(ROOT, path), 'w', encoding='utf-8').write(out)
                 written.append(path)
