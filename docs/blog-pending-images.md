@@ -1,18 +1,27 @@
 # Blog images awaiting approval before Live
 
-Integrated on `staging/blog-integracion` for review. **Not approved for Live**
-until the owner signs off on them visually. Each is a provisional image reused
-from earlier material; replace the PNG in `assets/blog/` under the same name,
-regenerate its three variants with the commands in `docs/blog.md`, rebuild.
+Specialized Guides, on `staging/blog-integracion`. The whole collection stays
+`published: pending` until the owner approves it visually and authorizes
+publication.
 
-| Article (Specialized Guides) | File | Reused from | Note |
+All ten articles have their own picture (December 2026). They are generated
+photographic illustrations, not documentary photographs of real places,
+incidents or clients, and are never captioned or described as such.
+
+| # | Article | File | Status |
 | --- | --- | --- | --- |
-| 08 `file-homeowners-insurance-claim-texas` | `08-file-homeowners-insurance-claim-texas.png` | `18-manufactured-home-storm-claim-checklist-texas.png` (same picture) | Shows a manufactured home; the article is about a homeowners claim. The same picture is on two articles. |
-| 09 `motorcycle-insurance-requirements-new-mexico` | `09-motorcycle-insurance-requirements-new-mexico.png` | `10-motorcycle-insurance-texas.png` (same picture) | A generic Southwest rider, not a photograph taken in New Mexico. The same picture is on the Texas motorcycle article. |
-| 10 `college-student-renters-insurance-texas` | `10-college-student-renters-insurance-texas.png` | `03-renters-insurance-roommates-texas-v2.png` (same picture) | The same picture is on the renters roommates article (R03). |
+| 01–07 | (see `assets/blog/01-…` to `07-…`) | from package `safe-house-specialized-guides-10-imagenes-STAGING` | alt texts from its manifest |
+| 08 | `file-homeowners-insurance-claim-texas` | `08-file-homeowners-insurance-claim-texas.png` | replaced (the earlier provisional one repeated another article's picture) |
+| 09 | `motorcycle-insurance-requirements-new-mexico` | `09-motorcycle-insurance-requirements-new-mexico.png` | replaced (same) |
+| 10 | `college-student-renters-insurance-texas` | `10-college-student-renters-insurance-texas.png` | replaced (same) |
 
-Images 01–07 of the collection were made for it (package
-`safe-house-specialized-guides-10-imagenes-STAGING`, December 2026). All ten
-carry the alt texts of that package's manifest, which describe what is actually
-in each picture. The whole collection stays `published: pending` until the
-owner authorizes it.
+**Still open before Live:**
+
+- The alt texts of 08, 09 and 10 are provisional: they describe what each
+  picture shows, written at integration because the editor's
+  `LEEME_para_Claude.md` did not arrive with the pictures. Replace them with the
+  editor's text in `image_alt:` of the English and the Spanish file.
+- Owner's visual approval of the ten pictures.
+
+None of the ten repeats a picture used elsewhere on the blog (compared by
+image fingerprint against every file in `assets/blog/`).
