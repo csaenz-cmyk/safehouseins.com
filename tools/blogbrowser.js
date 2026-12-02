@@ -131,7 +131,7 @@ function check(ok, what) { console.log((ok ? 'ok    ' : 'FAIL  ') + what); if (!
       const times = await p.locator('.byline time').evaluateAll((ts) => ts.map((t) => t.getAttribute('datetime')));
       check(post && post.datePublished === times[0] && post.dateModified === (times[1] || times[0]) && post.headline,
         tag + ': BlogPosting dates are the ones on the page');
-      check((await p.locator('.cta a[href*="quote"]').count()) === 1 && (await p.locator('.back a').count()) === 1,
+      check((await p.locator('.cta a[href*="quote.html"]').count()) === 1 && (await p.locator('.back a').count()) === 1,
         tag + ': Get a Quote and Back to the Blog');
       const alts = await p.locator('link[rel=alternate][hreflang]').evaluateAll((l) => l.map((x) => x.hreflang));
       if (!isEs && !alts.includes('es')) {

@@ -276,10 +276,7 @@ def main():
                                       else os.path.join(base, href))
             if os.path.isdir(target):
                 target = os.path.join(target, 'index.html')
-            # The host serves x.html at x, and pages link the extensionless
-            # address on purpose (i18n.clean_links) — the same rule as
-            # tools/linkcheck.py.
-            if not os.path.exists(target) and not os.path.exists(target + '.html'):
+            if not os.path.exists(target):
                 p1.append((rel, 'internal link goes nowhere: ' + href))
 
     def show(label, items):
