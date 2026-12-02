@@ -13,6 +13,25 @@ layout. Read `locales/README.md` before writing or changing copy in either
 language: it has the Spanish style guide, the glossary and the rules the build
 enforces. Change English copy in `locales/en`, then the Spanish to match.
 
+## Scope of work — the owner's standing rules (December 2026)
+
+These come before every other instruction in this file. They apply to every
+branch, every page and every session until the owner changes them.
+
+- **Only content and SEO changes, and only those already agreed.** Copy, titles,
+  descriptions, structured data and links within existing content.
+- **Do not change images, visual design, colors, typography, layout, buttons,
+  forms or navigation** without the owner's express approval.
+- **Do not create new sections on your own initiative.**
+- **A problem outside that scope is documented and brought to the owner**, with a
+  recommendation, before anything is fixed. Then wait for express approval.
+- **Keep the current Texas illustrations on every city page.** They were chosen
+  on purpose: one uniform look that scales to any city. Do not look for,
+  generate or propose a photograph per city, and do not treat the lack of a
+  local photograph as an SEO problem.
+- **An improvement you could make is not permission to make it.**
+- **Never publish to Live** without the owner's express approval.
+
 ## The one rule that matters most
 
 **Never hand-edit a generated `.html` file.** Find the generator that writes it
