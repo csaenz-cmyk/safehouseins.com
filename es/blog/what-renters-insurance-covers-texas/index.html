@@ -77,10 +77,15 @@
   .crumbs a{color:var(--pblue)}
   .crumbs a:hover{text-decoration:underline}
   .crumbs i{font-style:normal;color:#C4D2E6;letter-spacing:0}
-  .kick{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.13em;
+  /* Text, not a flex row: a long category ("Commercial Property Insurance")
+     wraps in balanced lines with "· Texas" kept whole, instead of breaking
+     inside its own box with the state left alone at the right. */
+  .kick{display:block;font-size:11.5px;letter-spacing:.13em;line-height:1.6;text-wrap:balance;
       text-transform:uppercase;font-weight:900;color:var(--pblue)}
-  .kick::before{content:"";width:22px;height:2px;border-radius:2px;
+  .kick::before{content:"";display:inline-block;vertical-align:middle;margin:-2px 8px 0 0;
+      width:22px;height:2px;border-radius:2px;
       background:linear-gradient(90deg,var(--pblue),var(--pcyan))}
+  .kick .kst{white-space:nowrap}
   h1{margin-top:14px;font-size:clamp(32px,5.4vw,58px);line-height:1.04;font-weight:900;
       letter-spacing:-.038em;color:var(--pnavy);text-wrap:balance;max-width:18ch}
   .post-page h1{max-width:22ch;font-size:clamp(30px,4.8vw,50px);line-height:1.08}
@@ -105,9 +110,11 @@
   .cov::after{content:"";position:absolute;inset:0;border-radius:inherit;
       box-shadow:inset 0 0 0 1px rgba(10,33,72,.06);pointer-events:none}
   .cov-home{background:linear-gradient(140deg,#EEF4FF,#F8FBFF 55%,#E9F0FF)}
+  .cov-manufactured{background:linear-gradient(140deg,#EEF3FB,#F8FAFE 55%,#E6EEFA)}
   .cov-commercial{background:linear-gradient(140deg,#E9EEF9,#F6F8FD 55%,#E4ECFA)}
   .cov-motorcycle{background:linear-gradient(140deg,#E5F6FF,#F4FBFF 55%,#E8F1FF)}
   .cov-rv{background:linear-gradient(140deg,#EDF3FF,#F7FAFF 55%,#E0F5FF)}
+  .cov-general-liability{background:linear-gradient(140deg,#EAF0FB,#F7F9FE 55%,#E3EBFA)}
   .cov-guides{background:linear-gradient(140deg,#F0F3FA,#FAFBFE 55%,#E8EEF9)}
 
   .card{display:flex;flex-direction:column;gap:14px;color:var(--pnavy)}
@@ -176,6 +183,9 @@
   .grid .card[hidden]{display:none}
   .nomatch{padding:40px 0;font-size:16px;font-weight:700;color:#5A6B85}
   .moreb{display:flex;justify-content:center;margin-top:48px}
+  /* The script hides the button while a filter or search is on (every match is
+     shown then); display:flex above would otherwise keep it on screen, dead. */
+  .moreb[hidden]{display:none}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;
       padding:0 26px;border-radius:99px;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;
       border:1.5px solid var(--pline);background:#fff;color:var(--pnavy);
@@ -860,7 +870,7 @@
 </div>
     <div class="bin narrow">
       <nav class="crumbs" aria-label="Ruta de navegación"><a href="../../index.html">Inicio</a> <i>/</i> <a href="../../blog/">Blog</a> <i>/</i> <a href="../../blog/?topic=renters">Inquilinos</a></nav>
-      <span class="kick"><a href="../../blog/?topic=renters">Seguro para inquilinos</a> <span aria-hidden="true">·</span> <a href="../../blog/?state=tx">Texas</a></span>
+      <span class="kick"><a href="../../blog/?topic=renters">Seguro para inquilinos</a> <span class="kst"><span aria-hidden="true">·</span> <a href="../../blog/?state=tx">Texas</a></span></span>
       <h1>¿Qué cubre el seguro de inquilinos en Texas?</h1>
       <p class="lede">Guía de seguro para inquilinos en Texas: pertenencias, responsabilidad civil, gastos de vivienda temporal, deducibles y exclusiones.</p>
       <div class="byline"><span class="au"><img src="../../../assets/safehouse-heart.png" alt="" width="34" height="34"><span>Por Safe House Insurance</span></span><span class="dot"></span><span>4 min de lectura</span></div>
@@ -912,8 +922,8 @@
 </article>
 </div>
 <section class="rel" aria-labelledby="relh"><div class="wrap"><div class="sech"><h2 id="relh">Artículos relacionados</h2></div><div class="grid"><article class="card" data-cat="home" data-state="tx" data-q="seguro para casas móviles en texas: coberturas y guía de compra qué revisar al asegurar una casa móvil o manufacturada en texas: estructura, pertenencias, clima, inundación, valoración y cotización. seguro de casa texas"><div class="cov"><img src="../../../assets/blog/08-mobile-home-insurance-texas.webp" srcset="../../../assets/blog/08-mobile-home-insurance-texas-800.webp 800w, ../../../assets/blog/08-mobile-home-insurance-texas.webp 1600w" alt="Casa manufacturada bien cuidada con jardín desértico en Texas" width="1600" height="900" loading="lazy" decoding="async" sizes="(min-width:1000px) 360px, (min-width:640px) 45vw, 100vw"></div><div class="tx"><div class="meta"><span class="cat">Casa</span><span class="stl">Texas</span></div><h3><a href="../../blog/mobile-home-insurance-texas/">Seguro para casas móviles en Texas: coberturas y guía de compra</a></h3><p>Qué revisar al asegurar una casa móvil o manufacturada en Texas: estructura, pertenencias, clima, inundación, valoración y cotización.</p></div></article>
-<article class="card" data-cat="auto" data-state="tx" data-q="comprar su primer auto en texas: seguro, título y registro, paso a paso guía para comprar su primer auto en texas: seguro, revisión de título, diferencias entre agencia y vendedor particular, y pasos para el registro. seguro de auto texas"><div class="cov"><img src="../../../assets/blog/01-buying-first-car-texas.webp" srcset="../../../assets/blog/01-buying-first-car-texas-800.webp 800w, ../../../assets/blog/01-buying-first-car-texas.webp 1600w" alt="Compradora de su primer auto revisando documentos junto a un vehículo en una agencia de Texas" width="1600" height="900" loading="lazy" decoding="async" sizes="(min-width:1000px) 360px, (min-width:640px) 45vw, 100vw"></div><div class="tx"><div class="meta"><span class="cat">Auto</span><span class="stl">Texas</span></div><h3><a href="../../blog/buying-first-car-texas-insurance-title-registration/">Comprar su primer auto en Texas: seguro, título y registro, paso a paso</a></h3><p>Guía para comprar su primer auto en Texas: seguro, revisión de título, diferencias entre agencia y vendedor particular, y pasos para el registro.</p></div></article>
-<article class="card" data-cat="auto" data-state="tx" data-q="¿puede manejar en texas con una licencia mexicana? cuándo reconoce texas una licencia mexicana vigente, qué cambia al establecer residencia y por qué el permiso de manejo es distinto del seguro. seguro de auto texas"><div class="cov"><img src="../../../assets/blog/02-mexican-drivers-license-texas.webp" srcset="../../../assets/blog/02-mexican-drivers-license-texas-800.webp 800w, ../../../assets/blog/02-mexican-drivers-license-texas.webp 1600w" alt="Conductor cerca de la frontera de El Paso revisando documentos dentro de un auto estacionado" width="1600" height="900" loading="lazy" decoding="async" sizes="(min-width:1000px) 360px, (min-width:640px) 45vw, 100vw"></div><div class="tx"><div class="meta"><span class="cat">Auto</span><span class="stl">Texas</span></div><h3><a href="../../blog/drive-texas-mexican-drivers-license/">¿Puede manejar en Texas con una licencia mexicana?</a></h3><p>Cuándo reconoce Texas una licencia mexicana vigente, qué cambia al establecer residencia y por qué el permiso de manejo es distinto del seguro.</p></div></article>
+<article class="card" data-cat="renters" data-state="tx" data-q="¿necesitan seguro de inquilinos los estudiantes universitarios en texas? dormitorios, departamentos con compañeros y la póliza de casa de los padres pueden producir respuestas distintas para universitarios. seguro para inquilinos texas"><div class="cov cov-renters" aria-hidden="true"><svg class="g" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/><path d="M10.5 21v-3h3v3"/></svg></div><div class="tx"><div class="meta"><span class="cat">Inquilinos</span><span class="stl">Texas</span></div><h3><a href="../../blog/college-student-renters-insurance-texas/">¿Necesitan seguro de inquilinos los estudiantes universitarios en Texas?</a></h3><p>Dormitorios, departamentos con compañeros y la póliza de casa de los padres pueden producir respuestas distintas para universitarios.</p></div></article>
+<article class="card" data-cat="renters" data-state="tx" data-q="¿cuánto cuesta el seguro para inquilinos en texas? conozca qué influye en el costo del seguro para inquilinos en texas: pertenencias, deducible, responsabilidad civil y tipo de valoración. seguro para inquilinos texas"><div class="cov"><img src="../../../assets/blog/01-renters-insurance-cost-factors-texas.webp" srcset="../../../assets/blog/01-renters-insurance-cost-factors-texas-800.webp 800w, ../../../assets/blog/01-renters-insurance-cost-factors-texas.webp 1600w" alt="Un hombre revisa documentos del hogar en una mesa de la sala, con montañas afuera de la ventana" width="1600" height="900" loading="lazy" decoding="async" sizes="(min-width:1000px) 360px, (min-width:640px) 45vw, 100vw"></div><div class="tx"><div class="meta"><span class="cat">Inquilinos</span><span class="stl">Texas</span></div><h3><a href="../../blog/renters-insurance-cost-factors-texas/">¿Cuánto cuesta el seguro para inquilinos en Texas?</a></h3><p>Conozca qué influye en el costo del seguro para inquilinos en Texas: pertenencias, deducible, responsabilidad civil y tipo de valoración.</p></div></article>
 </div></div></section>
 </main>
 <script>
