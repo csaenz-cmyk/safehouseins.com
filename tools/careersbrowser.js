@@ -105,6 +105,16 @@ const SHOTS = process.argv[2] || '';
     await p.click('#careerForm input[name="interviewDays"][value="Tuesday"] + span');
     await p.click('#careerForm input[name="interviewDays"][value="Thursday"] + span');
     await p.click('#careerForm input[name="interviewTimes"][value="Afternoon"] + span');
+    // "As soon as possible" stands for every day and time: it clears the
+    // specific ones, and a specific one clears it.
+    const chk = (sel) => p.locator('#careerForm input[name="interview' + sel).isChecked();
+    await p.click('#careerForm input[name="interviewDays"][value="As soon as possible"] + span');
+    check(await chk('Days"][value="As soon as possible"]') && !(await chk('Days"][value="Tuesday"]')) && !(await chk('Times"][value="Afternoon"]')),
+      tag + '"As soon as possible" clears the specific days and times');
+    await p.click('#careerForm input[name="interviewDays"][value="Tuesday"] + span');
+    check(!(await chk('Days"][value="As soon as possible"]')) && await chk('Days"][value="Tuesday"]'), tag + 'choosing a day clears "As soon as possible"');
+    await p.click('#careerForm input[name="interviewDays"][value="Thursday"] + span');
+    await p.click('#careerForm input[name="interviewTimes"][value="Afternoon"] + span');
     await p.fill('#cintnote', 'After 2 PM');
     check(!/vehicle|vehículo|driver.?s licen|licencia de conducir|SSN|Social Security|birth|nacimiento|marital|estado civil|salary|salario/i.test(await p.textContent('#careerForm .wz-pane[data-step="4"]')), tag + 'no vehicle, licence, SSN, birth date, marital or salary questions');
     await shot('4');

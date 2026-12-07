@@ -236,6 +236,7 @@ BODY = """
         [[R:transport:careers.form.transport:Yes=careers.form.yes|No=careers.form.no]]
         <div class="fl q" data-q="interview" role="group" aria-labelledby="q-interview"><span class="qh" id="q-interview">[[careers.form.interview]]</span>
           <span class="qhint">[[careers.form.interviewHint]]</span>
+          <div class="chs col asap" style="margin-bottom:8px">[[CHK:interviewDays:As soon as possible=careers.form.day.asap]]</div>
           <div class="chs days">[[CHK:interviewDays:Monday=careers.form.day.mon|Tuesday=careers.form.day.tue|Wednesday=careers.form.day.wed|Thursday=careers.form.day.thu|Friday=careers.form.day.fri]]</div>
           <div class="chs" style="margin-top:8px">[[CHK:interviewTimes:Morning=careers.form.time.am|Afternoon=careers.form.time.pm]]</div>
           <p class="fe"></p></div>
@@ -446,6 +447,12 @@ BODY = """
       var low=(en&&en<=2)||l==='Spanish'; note.hidden=!low; note.textContent=low?T('englishNote'):'';
       var so=q('spanish').querySelector('.opt'); if(so) so.hidden=l!=='English';
     }
+    // "As soon as possible" and specific days/times exclude each other.
+    if(t.checked&&(t.name==='interviewDays'||t.name==='interviewTimes')){
+      var asap=t.value==='As soon as possible';
+      [].forEach.call(form.querySelectorAll('input[name="interviewDays"],input[name="interviewTimes"]'),function(i){
+        if(i!==t&&(asap||i.value==='As soon as possible')) i.checked=false; });
+    }
     if(t===file) showFile();
     if(t.id==='cconfirm') document.getElementById('cfmTap').textContent=t.checked?T('confirmDone'):T('confirmTap');
   }
@@ -468,7 +475,8 @@ BODY = """
     if(n===3){ need('languages'); need('english'); if(val('languages')&&val('languages')!=='English') need('spanish'); }
     if(n===4){ need('start'); if(val('start')==='Other') need('startOther'); ['employment','onsite','events','transport'].forEach(function(k){ need(k); });
       if(needSched()){ need('schedule'); if(val('schedule')==='With some limitations') need('scheduleNote'); }
-      if(!vals('interviewDays').length||!vals('interviewTimes').length){ bad('interview',T('errInterview')); ok=false; } }
+      // "As soon as possible" stands for every day and time; otherwise a day and a time.
+      if(vals('interviewDays').indexOf('As soon as possible')<0&&(!vals('interviewDays').length||!vals('interviewTimes').length)){ bad('interview',T('errInterview')); ok=false; } }
     if(n===5){
       if(val('why').length<10){ bad('why',T('errWhy')); ok=false; }
       if(val('strengths').length<2){ bad('strengths',T('errStrengths')); ok=false; }

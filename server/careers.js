@@ -48,7 +48,8 @@ export const OPTIONS = {
   onsite: ['Yes', 'No'],
   events: ['Yes', 'No'],
   transport: ['Yes', 'No'],
-  interviewDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+  // 'As soon as possible' stands for any day and time; it is chosen alone.
+  interviewDays: ['As soon as possible', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
   interviewTimes: ['Morning', 'Afternoon'],
 };
 // Where an applicant stands, set in the panel. New until someone moves it.
@@ -106,6 +107,17 @@ const str = (v, max) => (typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000B
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i;
 const IDEM = /^[A-Za-z0-9-]{16,64}$/;
 const oneOf = (list, v, code) => (list.includes(v) ? v : refuse(400, code));
+// Availability for the interview: "As soon as possible" alone (any day and
+// time, no specific ones), or at least one day and one time.
+const ASAP = 'As soon as possible';
+const interview = (d) => {
+  const days = subset(OPTIONS.interviewDays, d.interviewDays, 'interview');
+  if (days.includes(ASAP)) {
+    if (days.length > 1 || (Array.isArray(d.interviewTimes) && d.interviewTimes.length)) refuse(400, 'interview');
+    return { interviewDays: [ASAP], interviewTimes: [] };
+  }
+  return { interviewDays: days, interviewTimes: subset(OPTIONS.interviewTimes, d.interviewTimes, 'interview') };
+};
 const subset = (list, v, code) => {
   const out = [...new Set(Array.isArray(v) ? v : [])].filter((x) => list.includes(x));
   if (!out.length || (Array.isArray(v) && out.length !== v.length)) refuse(400, code);
@@ -144,8 +156,7 @@ export function checkAnswers(d) {
     onsite: oneOf(OPTIONS.onsite, d.onsite, 'onsite'),
     events: oneOf(OPTIONS.events, d.events, 'events'),
     transport: oneOf(OPTIONS.transport, d.transport, 'transport'),
-    interviewDays: subset(OPTIONS.interviewDays, d.interviewDays, 'interview'),
-    interviewTimes: subset(OPTIONS.interviewTimes, d.interviewTimes, 'interview'),
+    ...interview(d),
     interviewNote: str(d.interviewNote, 300),
     why: str(d.why, 3000),
     strengths: str(d.strengths, 600),
@@ -225,7 +236,9 @@ export function noticeRows(rec) {
     ['If a customer has a problem you don’t know how to solve', a.unsure],
     ['A time you solved a problem without being asked', a.initiative],
     ['If you made a mistake while helping a customer', a.mistake],
-    ['Available for an in-person interview', (a.interviewDays || []).join(', ') + ' · ' + (a.interviewTimes || []).join(', ') + (a.interviewNote ? ' — ' + a.interviewNote : '')],
+    ['Available for an in-person interview', (a.interviewTimes && a.interviewTimes.length
+      ? (a.interviewDays || []).join(', ') + ' · ' + a.interviewTimes.join(', ')
+      : (a.interviewDays || []).join(', ')) + (a.interviewNote ? ' — ' + a.interviewNote : '')],
     ['Additional comments', a.comments || '—'],
     ['Confirmed', a.confirmText ? 'On-site in El Paso, punctuality and responsibility, information true and correct' : '—'],
     ['Resume', rec.resume_name + ' (' + Math.max(1, Math.round(rec.resume_size / 1024)) + ' KB)'],

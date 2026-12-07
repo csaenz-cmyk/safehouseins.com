@@ -244,6 +244,8 @@ test('the three open questions, interview availability and the confirmation are 
   await bad({ interviewDays: [] }, 'interview');
   await bad({ interviewTimes: ['Midnight'] }, 'interview');
   await bad({ interviewDays: ['Sunday'] }, 'interview');
+  await bad({ interviewDays: ['As soon as possible', 'Monday'] }, 'interview');
+  await bad({ interviewDays: ['As soon as possible'], interviewTimes: ['Morning'] }, 'interview');
   await bad({ confirm: false }, 'confirm');
   await bad({ confirm: 'yes' }, 'confirm');
   const ok = await post(e, f, { data: answers({ interviewDays: ['Friday', 'Monday'], interviewTimes: ['Morning', 'Afternoon'], interviewNote: 'After 2 PM' }) });
@@ -289,4 +291,14 @@ test('the panel tracks each candidate: status, notes, search and filters', async
   assert.equal(nope.status, 401);
   const log = e.DB.raw.prepare("SELECT action FROM admin_log WHERE action LIKE 'job.%'").all().map((r) => r.action);
   assert.deepEqual(log, ['job.status', 'job.note']);
+});
+
+test('"As soon as possible" stands for every day and time, chosen alone', async () => {
+  const e = env(), f = mailer();
+  const r = await post(e, f, { data: answers({ interviewDays: ['As soon as possible'], interviewTimes: [] }) });
+  assert.equal(r.status, 200);
+  const a = JSON.parse(row(e, r.body.id).answers);
+  assert.deepEqual(a.interviewDays, ['As soon as possible']);
+  assert.deepEqual(a.interviewTimes, []);
+  assert.ok(f.sent[0].body.text.includes('Available for an in-person interview: As soon as possible\n'), 'the notice says so, without an empty time');
 });
