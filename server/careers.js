@@ -11,10 +11,11 @@
 //      most 5 MB
 //   3. saved in D1 with a unique number (JA-261116-7KQ4MZ). The resume is
 //      kept in the same database, in pieces under D1's 2 MB row limit, and is
-//      never reachable by a public link: only the owner's panel (Cloudflare
-//      Access on Live) can download it
+//      never reachable by a public link: the owner's panel (Cloudflare
+//      Access on Live) downloads it, and the hiring notice carries it
 //   4. a notice to the hiring inbox (CAREERS_TO, default
-//      csaenz@safehouseins.com) with the answers and a link to the panel
+//      csaenz@safehouseins.com) with the answers, the resume attached and a
+//      link to the panel
 //   5. a confirmation to the applicant in the language they used
 //
 // Emails are best effort after the save: a failure is recorded on the
@@ -231,14 +232,16 @@ export function noticeRows(rec) {
   ];
 }
 
-export function notice(rec, link, prefix = '') {
+export function notice(rec, link, prefix = '', attached = false) {
   const rows = noticeRows(rec);
   const flag = rec.review === 'english' ? 'Review: English self-rated 2 or lower, or Spanish only. English is required for these positions — not rejected automatically.' : '';
   const subject = prefix + 'New job application ' + rec.id + ' — ' + JSON.parse(rec.answers).position + ' — ' + rec.first_name + ' ' + rec.last_name;
   const text = (prefix ? 'THIS IS A STAGING TEST — not a real applicant.\n\n' : '') + (flag ? flag + '\n\n' : '')
     + rows.map((r) => r[0] + ': ' + r[1]).join('\n')
-    + '\n\nOpen the application and download the resume (sign-in required):\n' + link
-    + '\n\nThe resume is not attached and has no public link.\n';
+    + (attached
+      ? '\n\nThe resume is attached (' + rec.resume_name + '). The application in the panel (sign-in required):\n' + link + '\n'
+      : '\n\nOpen the application and download the resume (sign-in required):\n' + link
+        + '\n\nThe resume could not be attached to this email; it is in the panel.\n');
   const html = '<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#0E1726;max-width:620px">'
     + (prefix ? '<p style="background:#FFF4E0;color:#A15C00;padding:10px 12px;border-radius:8px"><b>STAGING TEST</b> — not a real applicant.</p>' : '')
     + '<h2 style="font-size:19px;margin:0 0 12px">New job application</h2>'
@@ -246,7 +249,9 @@ export function notice(rec, link, prefix = '') {
     + '<table cellpadding="6" style="border-collapse:collapse;width:100%">'
     + rows.map((r) => '<tr><td style="color:#5C6A80;vertical-align:top;width:42%">' + esc(r[0]) + '</td><td style="vertical-align:top"><b>' + esc(r[1]).replace(/\n/g, '<br>') + '</b></td></tr>').join('')
     + '</table><p style="margin:22px 0"><a href="' + esc(link) + '" style="background:#1666ED;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:bold">Open the application and resume</a></p>'
-    + '<p style="color:#5C6A80;font-size:13px">Sign-in required. The resume is not attached and has no public link.</p></div>';
+    + '<p style="color:#5C6A80;font-size:13px">' + (attached
+      ? 'The resume is attached to this email (' + esc(rec.resume_name) + '). The panel requires sign-in.'
+      : 'Sign-in required. The resume could not be attached to this email; it is in the panel.') + '</p></div>';
   return { subject, text, html };
 }
 
@@ -297,8 +302,15 @@ export async function deliver(env, db, rec, origin, fetchImpl, which = ['notice'
   }
   if (which.includes('notice')) {
     try {
-      await sendMail(env, notice(rec, origin + '/admin#job/' + rec.id, prefix), rec.idem_key + ':careers-notice', fetchImpl, {
-        to: env.CAREERS_TO || 'csaenz@safehouseins.com', from: env.CAREERS_FROM || env.MAIL_FROM, replyTo: rec.email,
+      // The applicant's resume rides along as an attachment (owner's request,
+      // December 2026), from the copy saved in D1. If it cannot be read back,
+      // or the provider is not Resend, the notice still goes, without it, and
+      // says the resume is in the panel.
+      const provider = env.MAIL_PROVIDER || (env.RESEND_API_KEY ? 'resend' : 'cloudflare');
+      const file = provider === 'resend' ? await resume(db, rec.id).catch(() => null) : null;
+      const attachments = file ? [{ filename: file.name, content: base64(file.bytes), contentType: file.mime }] : [];
+      await sendMail(env, notice(rec, origin + '/admin#job/' + rec.id, prefix, attachments.length > 0), rec.idem_key + ':careers-notice', fetchImpl, {
+        to: env.CAREERS_TO || 'csaenz@safehouseins.com', from: env.CAREERS_FROM || env.MAIL_FROM, replyTo: rec.email, attachments,
       });
       out.notice = 'sent';
       await db.prepare("UPDATE job_applications SET notice_status = 'sent', notice_at = ?, notice_error = NULL, attempts = attempts + 1 WHERE id = ?").bind(now(), rec.id).run();
@@ -330,6 +342,13 @@ export async function deliver(env, db, rec, origin, fetchImpl, which = ['notice'
     }
   }
   return out;
+}
+
+// Bytes to base64, in slices so a 5 MB file never builds one huge argument list.
+export function base64(bytes) {
+  let s = '';
+  for (let o = 0; o < bytes.length; o += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(o, o + 0x8000));
+  return btoa(s);
 }
 
 export async function resume(db, id) {

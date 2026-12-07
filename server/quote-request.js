@@ -235,7 +235,12 @@ export async function sendMail(env, msg, idemKey, fetchImpl, opts = {}) {
     r = await fetchImpl('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json', 'Idempotency-Key': idemKey },
-      body: JSON.stringify({ from, to: [to], subject: msg.subject, text: msg.text, html: msg.html, ...(replyTo ? { reply_to: replyTo } : {}) }),
+      body: JSON.stringify({ from, to: [to], subject: msg.subject, text: msg.text, html: msg.html, ...(replyTo ? { reply_to: replyTo } : {}),
+        // Optional files, base64 ({ filename, content, contentType }): only the
+        // careers notice uses them (the applicant's resume). The quote form
+        // never sends any.
+        ...(opts.attachments && opts.attachments.length ? { attachments: opts.attachments.map((a) => ({
+          filename: a.filename, content: a.content, ...(a.contentType ? { content_type: a.contentType } : {}) })) } : {}) }),
     });
   } else {
     if (!env.CF_EMAIL_TOKEN || !env.CF_ACCOUNT_ID) refuse(503, 'mail-config');

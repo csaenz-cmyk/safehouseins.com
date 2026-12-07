@@ -70,7 +70,13 @@ test('an application is saved with its resume, the hiring inbox is told, the app
   assert.match(notice.body.subject, /^New job application JA-.* — Sales Representative — Ana Ruiz$/);
   for (const s of ['915-555-0101', 'ana@example.com', 'Licensed to sell insurance: No', 'English (1 = beginner, 5 = fluent): 4 / 5', 'Within 2 weeks', 'Patient, bilingual']) assert.ok(notice.body.text.includes(s), s);
   assert.ok(notice.body.text.includes(HOST + '/admin#job/' + r.body.id), 'link to the panel, behind sign-in');
-  assert.ok(!notice.body.attachments, 'the resume is never attached');
+  // The resume rides along, exactly as uploaded, under its saved name.
+  assert.equal(notice.body.attachments.length, 1, 'the resume is attached to the notice');
+  assert.equal(notice.body.attachments[0].filename, 'Ana-Resume.pdf');
+  assert.equal(notice.body.attachments[0].content_type, 'application/pdf');
+  assert.deepEqual(new Uint8Array(Buffer.from(notice.body.attachments[0].content, 'base64')), new Uint8Array(pdf()));
+  assert.ok(notice.body.text.includes('The resume is attached (Ana-Resume.pdf)'));
+  assert.ok(!confirm.body.attachments, 'the applicant\'s confirmation carries no file');
   assert.deepEqual(confirm.body.to, ['ana@example.com']);
   assert.equal(confirm.body.subject, 'Application Received — Safe House Insurance');
   assert.ok(confirm.body.text.startsWith('Hello Ana,\n\nThank you for your interest in joining Safe House Insurance!'));
