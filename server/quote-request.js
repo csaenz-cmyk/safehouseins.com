@@ -235,7 +235,10 @@ export async function sendMail(env, msg, idemKey, fetchImpl, opts = {}) {
     r = await fetchImpl('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json', 'Idempotency-Key': idemKey },
-      body: JSON.stringify({ from, to: [to], subject: msg.subject, text: msg.text, html: msg.html, ...(replyTo ? { reply_to: replyTo } : {}) }),
+      body: JSON.stringify({ from, to: [to], subject: msg.subject, text: msg.text, html: msg.html, ...(replyTo ? { reply_to: replyTo } : {}),
+        // Files go only through Resend, which takes them as base64. The
+        // Cloudflare path sends the same email without them.
+        ...(Array.isArray(opts.attachments) && opts.attachments.length ? { attachments: opts.attachments.map((a) => ({ filename: a.filename, content: a.content })) } : {}) }),
     });
   } else {
     if (!env.CF_EMAIL_TOKEN || !env.CF_ACCOUNT_ID) refuse(503, 'mail-config');

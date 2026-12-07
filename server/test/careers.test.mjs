@@ -70,7 +70,12 @@ test('an application is saved with its resume, the hiring inbox is told, the app
   assert.match(notice.body.subject, /^New job application JA-.* — Sales Representative — Ana Ruiz$/);
   for (const s of ['915-555-0101', 'ana@example.com', 'Licensed to sell insurance: No', 'English (1 = beginner, 5 = fluent): 4 / 5', 'Within 2 weeks', 'Patient, bilingual']) assert.ok(notice.body.text.includes(s), s);
   assert.ok(notice.body.text.includes(HOST + '/admin#job/' + r.body.id), 'link to the panel, behind sign-in');
-  assert.ok(!notice.body.attachments, 'the resume is never attached');
+  // The owner asked for the resume ATTACHED to the notice (7 December 2026).
+  assert.equal(notice.body.attachments.length, 1, 'the resume is attached to the hiring notice');
+  assert.equal(notice.body.attachments[0].filename, 'Ana-Resume.pdf');
+  assert.deepEqual(new Uint8Array(Buffer.from(notice.body.attachments[0].content, 'base64')), pdf(), 'the attached bytes are the resume, unchanged');
+  assert.ok(notice.body.text.includes('The resume is attached to this email (Ana-Resume.pdf)'));
+  assert.ok(!confirm.body.attachments, 'the applicant gets no attachment back');
   assert.deepEqual(confirm.body.to, ['ana@example.com']);
   assert.equal(confirm.body.subject, 'Application Received — Safe House Insurance');
   assert.ok(confirm.body.text.startsWith('Hello Ana,\n\nThank you for your interest in joining Safe House Insurance!'));
@@ -283,4 +288,32 @@ test('the panel tracks each candidate: status, notes, search and filters', async
   assert.equal(nope.status, 401);
   const log = e.DB.raw.prepare("SELECT action FROM admin_log WHERE action LIKE 'job.%'").all().map((r) => r.action);
   assert.deepEqual(log, ['job.status', 'job.note']);
+});
+
+test('a resume in several database pieces is attached whole; if it cannot be read back, the notice still goes and says so', async () => {
+  const e = env(), f = mailer();
+  const big = pdf(2 * 1024 * 1024 + 4321);
+  const r = await post(e, f, { file: big, name: 'Big CV.pdf' });
+  assert.equal(r.status, 200);
+  const n1 = f.sent.find((m) => m.body.to[0] === 'csaenz@safehouseins.com');
+  assert.deepEqual(new Uint8Array(Buffer.from(n1.body.attachments[0].content, 'base64')), big, 'all pieces, in order');
+
+  // A piece missing from the database: the notice goes without the file.
+  const e2 = env(), f2 = mailer();
+  const orig = e2.DB.prepare.bind(e2.DB);
+  e2.DB.prepare = (sql) => (/FROM job_resume_chunks/.test(sql) ? { bind: () => ({ all: async () => ({ results: [] }) }) } : orig(sql));
+  const r2 = await post(e2, f2);
+  assert.equal(r2.status, 200);
+  const n2 = f2.sent.find((m) => m.body.to[0] === 'csaenz@safehouseins.com');
+  assert.ok(!n2.body.attachments);
+  assert.ok(n2.body.text.includes('could not be attached'), 'it says where the resume is');
+  assert.equal(row(e2, r2.body.id).notice_status, 'sent');
+});
+
+test('with Cloudflare Email the notice goes without the file and points to the panel', async () => {
+  const e = env({ MAIL_PROVIDER: 'cloudflare', CF_EMAIL_TOKEN: 't', CF_ACCOUNT_ID: 'a' }), f = mailer();
+  const r = await post(e, f);
+  assert.equal(r.status, 200);
+  const n1 = f.sent.find((m) => String(m.body.to).includes('csaenz@safehouseins.com'));
+  assert.ok(n1 && !n1.body.attachments && n1.body.text.includes('could not be attached'));
 });

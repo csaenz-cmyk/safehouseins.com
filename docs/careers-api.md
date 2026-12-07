@@ -16,8 +16,12 @@ site's own `POST /api/careers` (`functions/api/careers.js` → `server/careers.j
    under D1's 2 MB row limit) with a number like `JA-261116-7KQ4MZ`.
 5. A notice with the answers to `CAREERS_TO` (default
    `csaenz@safehouseins.com`), reply-to the applicant, with a link to
-   `/admin#job/<id>`. The resume is never attached and has no public link: it
-   downloads only from the panel (Cloudflare Access on Live).
+   `/admin#job/<id>`. **The resume is attached to that notice** (the owner
+   asked for it, 7 December 2026), read back from D1 and sent through Resend
+   as base64. If it cannot be read back, or the provider is Cloudflare Email,
+   the notice still goes and says the resume is in the panel. It still has no
+   public link: outside that email it downloads only from the panel
+   (Cloudflare Access on Live).
 6. A confirmation to the applicant in the language they used.
 
 Emails are recorded on the application (`notice_status`, `confirm_status`). A

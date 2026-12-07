@@ -14,7 +14,10 @@
 //      never reachable by a public link: only the owner's panel (Cloudflare
 //      Access on Live) can download it
 //   4. a notice to the hiring inbox (CAREERS_TO, default
-//      csaenz@safehouseins.com) with the answers and a link to the panel
+//      csaenz@safehouseins.com) with the answers, the resume ATTACHED (the
+//      owner asked for it, 7 December 2026) and a link to the panel. If the
+//      resume cannot be read back or the mail provider is not Resend, the
+//      notice still goes out and says the resume is in the panel
 //   5. a confirmation to the applicant in the language they used
 //
 // Emails are best effort after the save: a failure is recorded on the
@@ -231,22 +234,34 @@ export function noticeRows(rec) {
   ];
 }
 
-export function notice(rec, link, prefix = '') {
+// The resume as a mail attachment: base64, built in pieces so a 5 MB file
+// does not hit the argument limit of String.fromCharCode.
+export function toBase64(bytes) {
+  let bin = '';
+  for (let o = 0; o < bytes.length; o += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(o, o + 0x8000));
+  return btoa(bin);
+}
+
+export function notice(rec, link, prefix = '', attached = false) {
   const rows = noticeRows(rec);
   const flag = rec.review === 'english' ? 'Review: English self-rated 2 or lower, or Spanish only. English is required for these positions — not rejected automatically.' : '';
   const subject = prefix + 'New job application ' + rec.id + ' — ' + JSON.parse(rec.answers).position + ' — ' + rec.first_name + ' ' + rec.last_name;
   const text = (prefix ? 'THIS IS A STAGING TEST — not a real applicant.\n\n' : '') + (flag ? flag + '\n\n' : '')
     + rows.map((r) => r[0] + ': ' + r[1]).join('\n')
-    + '\n\nOpen the application and download the resume (sign-in required):\n' + link
-    + '\n\nThe resume is not attached and has no public link.\n';
+    + (attached
+      ? '\n\nThe resume is attached to this email (' + rec.resume_name + ').\nThe full application is also in the panel (sign-in required):\n' + link + '\n'
+      : '\n\nOpen the application and download the resume (sign-in required):\n' + link
+        + '\n\nThe resume could not be attached to this email — it is in the panel.\n');
   const html = '<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#0E1726;max-width:620px">'
     + (prefix ? '<p style="background:#FFF4E0;color:#A15C00;padding:10px 12px;border-radius:8px"><b>STAGING TEST</b> — not a real applicant.</p>' : '')
     + '<h2 style="font-size:19px;margin:0 0 12px">New job application</h2>'
     + (flag ? '<p style="background:#FFF4E0;color:#7A4600;padding:10px 12px;border-radius:8px;font-size:14px">' + esc(flag) + '</p>' : '')
     + '<table cellpadding="6" style="border-collapse:collapse;width:100%">'
     + rows.map((r) => '<tr><td style="color:#5C6A80;vertical-align:top;width:42%">' + esc(r[0]) + '</td><td style="vertical-align:top"><b>' + esc(r[1]).replace(/\n/g, '<br>') + '</b></td></tr>').join('')
-    + '</table><p style="margin:22px 0"><a href="' + esc(link) + '" style="background:#1666ED;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:bold">Open the application and resume</a></p>'
-    + '<p style="color:#5C6A80;font-size:13px">Sign-in required. The resume is not attached and has no public link.</p></div>';
+    + '</table>'
+    + (attached ? '<p style="margin:18px 0 0;background:#EEF4FF;color:#0E1726;padding:10px 12px;border-radius:8px;font-size:14px">📎 The resume is attached to this email: <b>' + esc(rec.resume_name) + '</b></p>' : '')
+    + '<p style="margin:22px 0"><a href="' + esc(link) + '" style="background:#1666ED;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:bold">Open the application' + (attached ? '' : ' and resume') + '</a></p>'
+    + '<p style="color:#5C6A80;font-size:13px">Sign-in required.' + (attached ? '' : ' The resume could not be attached to this email — download it from the panel.') + '</p></div>';
   return { subject, text, html };
 }
 
@@ -297,8 +312,20 @@ export async function deliver(env, db, rec, origin, fetchImpl, which = ['notice'
   }
   if (which.includes('notice')) {
     try {
-      await sendMail(env, notice(rec, origin + '/admin#job/' + rec.id, prefix), rec.idem_key + ':careers-notice', fetchImpl, {
+      // The resume goes attached when the provider can carry it (Resend). A
+      // resume that cannot be read back never stops the notice: it still goes,
+      // and says the file is in the panel.
+      let attachments = null;
+      const provider = env.MAIL_PROVIDER || (env.RESEND_API_KEY ? 'resend' : 'cloudflare');
+      if (provider === 'resend') {
+        try {
+          const f = await resume(db, rec.id);
+          if (f && f.bytes.length) attachments = [{ filename: f.name, content: toBase64(f.bytes) }];
+        } catch (e) { console.error('[careers] resume not attached', rec.id, e && e.message); }
+      }
+      await sendMail(env, notice(rec, origin + '/admin#job/' + rec.id, prefix, !!attachments), rec.idem_key + ':careers-notice', fetchImpl, {
         to: env.CAREERS_TO || 'csaenz@safehouseins.com', from: env.CAREERS_FROM || env.MAIL_FROM, replyTo: rec.email,
+        ...(attachments ? { attachments } : {}),
       });
       out.notice = 'sent';
       await db.prepare("UPDATE job_applications SET notice_status = 'sent', notice_at = ?, notice_error = NULL, attempts = attempts + 1 WHERE id = ?").bind(now(), rec.id).run();
