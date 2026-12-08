@@ -28,6 +28,17 @@ Lea el contrato sobre seguros, mejoras del lote, áreas comunes y avisos. El con
 
 Antes de cotizar, prepare el nombre del dueño real, dirección y número del lote, relación de propiedad del terreno, ocupación y quién es responsable de terrazas, bodegas o estructuras agregadas.
 
+## Quién suele revisar cada cobertura
+
+Es un punto de partida para hacer preguntas, no una asignación legal de responsabilidades; deciden el contrato del lote y cada póliza.
+
+| Lo que podría dañarse o reclamarse | Residente dueño de la vivienda | Residente que renta la vivienda | Operador del parque |
+|---|---|---|---|
+| La estructura de la vivienda | Su póliza de casa manufacturada | El dueño de la vivienda, no el inquilino | Solo las viviendas que pertenecen al parque |
+| Las pertenencias del residente | Su propia póliza | Su póliza para inquilinos | No la póliza del operador por el solo hecho de estar en el parque |
+| Una lesión dentro de la vivienda | Su cobertura de responsabilidad civil personal | Su responsabilidad civil como inquilino | Pregunte; no lo suponga |
+| Áreas comunes, oficina y calles del parque | — | — | La cobertura comercial del operador |
+
 ### Preguntas frecuentes
 
 **¿La renta del lote incluye seguro de la casa?** No lo suponga. Pida por escrito qué cubre cualquier cuota.

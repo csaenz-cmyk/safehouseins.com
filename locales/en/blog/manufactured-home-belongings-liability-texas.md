@@ -37,6 +37,20 @@ Ask separately about **detached storage sheds, decks or other structures**. Neve
 
 Make a room-by-room inventory, note valuables and business equipment, and ask how an item is valued after a loss. If the home is rented to someone else or used for business, tell the insurer so the correct product can be considered.
 
+## A sample inventory and what it reveals
+
+*Hypothetical example with invented values:* an owner walks through the home and estimates what it would cost to replace the contents.
+
+| Room or category | Estimated cost to replace |
+|---|---|
+| Living room furniture and television | $3,500 |
+| Kitchen appliances, cookware and dishes | $2,800 |
+| Bedrooms: furniture, bedding and clothing | $6,000 |
+| Tools and outdoor equipment kept in a shed | $1,500 |
+| **Total** | **$13,800** |
+
+If the policy's personal property limit were $8,000, the inventory would show a gap of about $5,800 before any deductible or special limit. It also raises two questions for the insurer: are the shed and its contents insured, and do tools or electronics have their own limits? Update the list after major purchases.
+
 ### Common questions
 
 **Does the dwelling limit also pay for all belongings?** Not automatically; verify the separate personal property limit.

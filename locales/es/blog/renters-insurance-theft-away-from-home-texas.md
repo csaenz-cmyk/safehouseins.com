@@ -26,6 +26,15 @@ Priorice su seguridad, informe a las autoridades cuando corresponda, guarde reci
 
 *Ejemplo hipotético:* Una persona deja una mochila con una tableta dentro de un carro estacionado en Texas y la mochila desaparece. La respuesta puede depender de las condiciones para bienes fuera de la vivienda, los requisitos de robo, el valor y el deducible. El título del artículo no permite predecir el pago.
 
+## Una computadora portátil y una bicicleta: dos ejemplos más
+
+*Montos hipotéticos, inventados para ilustrar:*
+
+- **Una computadora portátil robada de un casillero del gimnasio.** Reemplazarla por una comparable costaría $900 y el deducible es de $500. Aunque el robo esté cubierto, el cálculo parte del valor del artículo según la póliza menos el deducible, y un límite para aparatos electrónicos o una valoración a valor real en efectivo podrían reducirlo aún más.
+- **Una bicicleta robada mientras estaba asegurada con candado fuera de un edificio universitario.** La bicicleta vale $350 y el deducible es de $500. Como la pérdida es menor que el deducible, una reclamación podría no generar ningún pago, diga lo que diga la cobertura.
+
+Algunas pólizas fijan límites más bajos para bienes fuera de la vivienda o para ciertas categorías de artículos. Ubique esas condiciones en su póliza antes de necesitarlas.
+
 ### Preguntas frecuentes
 
 **¿El seguro para inquilinos reemplaza un carro robado?** No. El vehículo corresponde a la cobertura de auto aplicable.

@@ -29,6 +29,19 @@ sources:
 
 *Hypothetical example:* A tenant moves from a small studio to a two-bedroom apartment and buys new furniture. Even if the old policy remains active, the new lease may require a different liability limit and the belongings estimate may be stale. A short pre-move review can reveal both issues.
 
+## When the old and new leases overlap
+
+*Hypothetical timeline:* the new lease starts June 15, the old one ends June 30, and the tenant moves belongings over two weekends. For about two weeks, belongings are split between two apartments and a borrowed truck.
+
+| Date | What to ask the insurer |
+|---|---|
+| Before June 15 | Can the new address be added from June 15, and will the declarations page show it? |
+| June 15 to 30 | How is property treated while it is split between two addresses and in transit? |
+| June 30 | Should the old address come off that day, and does anything change in the premium? |
+| After the move | Has the new landlord received the proof the lease asks for? |
+
+Ask for the answers in writing. Do not assume that a change requested after the move applies to earlier dates.
+
 ### Five-item move checklist
 
 - New address, unit number and move-in date.

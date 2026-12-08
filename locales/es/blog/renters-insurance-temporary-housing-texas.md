@@ -28,6 +28,18 @@ El TDI explica que esta protección puede ayudar con renta adicional, alimentos 
 
 *Ejemplo hipotético:* Un incendio de cocina cubierto vuelve temporalmente inseguro un apartamento. La persona se aloja en un hotel modesto y gasta más en comidas. Esta cobertura podría ayudar con **gastos adicionales** razonables y elegibles, sujeta a límites y tiempo. Conviene preguntar a la aseguradora antes de suponer que reembolsará todo.
 
+## Gastos adicionales frente a gastos normales
+
+Esta cobertura considera la diferencia entre lo que usted gasta mientras no puede vivir en su vivienda y lo que normalmente habría gastado en casa. *Cifras mensuales hipotéticas, inventadas para ilustrar:*
+
+| Gasto | Normalmente, en casa | Fuera de la vivienda | Diferencia que la cobertura podría considerar |
+|---|---|---|---|
+| Comida | $450 en supermercado | $750 entre restaurantes y supermercado, sin cocina | $300 |
+| Traslado | $60 en gasolina | $110, porque el hotel queda más lejos del trabajo | $50 |
+| Vivienda | La renta de la unidad dañada | Un hotel o una renta temporal | Depende de la póliza y de si todavía se debe la renta de la unidad dañada |
+
+Si usted todavía debe la renta de la unidad dañada es una cuestión de su contrato de arrendamiento y de su arrendador, no algo que decida la aseguradora. Guarde los recibos de ambas columnas: sus gastos normales ayudan a demostrar qué es realmente adicional.
+
 ### Preguntas frecuentes
 
 **¿Pagará también mi renta normal?** No lo suponga: esta cobertura se centra generalmente en los costos adicionales necesarios.

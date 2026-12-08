@@ -37,6 +37,17 @@ Check the written lease for insurance requirements, responsibilities for lot imp
 
 Before requesting a quote, gather the actual home owner's name, lot address, land-ownership arrangement, occupancy and who is responsible for any deck, storage shed or added structure.
 
+## Who usually looks at which coverage
+
+A starting point for questions, not a legal allocation of responsibility; the lot lease and each policy decide.
+
+| What could be damaged or claimed | Resident who owns the home | Resident who rents the home | Park operator |
+|---|---|---|---|
+| The home's structure | Their manufactured home policy | The home's owner, not the tenant | Only homes the park itself owns |
+| The resident's belongings | Their own policy | Their renters policy | Not the operator's policy, just because the items are in the park |
+| An injury inside the home | Their personal liability coverage | Their renters liability coverage | Ask; do not assume |
+| Common areas, office and park roads | — | — | The operator's commercial coverage |
+
 ### Common questions
 
 **Does lot rent include home insurance?** Do not assume it. Ask what any fee covers and request written terms.

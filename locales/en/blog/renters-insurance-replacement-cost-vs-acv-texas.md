@@ -25,6 +25,17 @@ Imagine a five-year-old television is damaged by a covered event. A comparable r
 
 This is a **hypothetical illustration**, not a prediction of an insurer's settlement.
 
+## A worked example with hypothetical numbers
+
+Suppose the television cost $800 when it was bought, a comparable new model costs $600 today, the policy's depreciation method values the five-year-old set at $240, and the deductible is $250. These figures are invented for illustration only:
+
+| Valuation | Where the calculation starts | After the $250 deductible |
+|---|---|---|
+| Actual cash value | $240 | $0 — the loss is below the deductible |
+| Replacement cost | $600 | $350 |
+
+Some replacement-cost policies first pay the depreciated amount and pay the difference only after the item is actually replaced, within a set period. In neither case does the calculation start from the original purchase price. The insurer's own depreciation method, limits and documentation requirements decide the real figures.
+
 ## Check the actual claim mechanics
 
 1. Which valuation method applies to ordinary personal property?

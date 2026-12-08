@@ -34,6 +34,15 @@ Keep yourself safe, report a crime to local authorities when appropriate, save r
 
 *Hypothetical example:* A tenant leaves a backpack with a tablet inside a parked car in Texas. The backpack disappears. Coverage may depend on off-premises terms, the insurer's theft requirements, the tablet's value and the deductible. Nobody can determine the payment from the headline alone.
 
+## A laptop and a bicycle: two more examples
+
+*Hypothetical amounts, invented for illustration:*
+
+- **A laptop taken from a gym locker.** A comparable replacement would cost $900 and the deductible is $500. Even if the theft is covered, the calculation starts from the item's value under the policy minus the deductible, and an electronics limit or actual-cash-value terms could lower it further.
+- **A bicycle stolen while locked outside a campus building.** The bicycle is worth $350 and the deductible is $500. Because the loss is smaller than the deductible, a claim may produce no payment, whatever the coverage says.
+
+Some policies set lower limits for property away from home or for certain categories of items. Find those lines in your policy before you need them.
+
 ### Common questions
 
 **Does renters insurance replace my stolen car?** No; a car is handled under applicable auto coverage, not renters personal property insurance.

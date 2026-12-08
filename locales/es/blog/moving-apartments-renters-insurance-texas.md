@@ -21,6 +21,19 @@ sources:
 
 *Ejemplo hipotético:* Una persona pasa de un estudio a un apartamento de dos recámaras y compra muebles nuevos. Aunque su póliza anterior siga vigente, el nuevo contrato puede exigir otro límite de responsabilidad civil y la estimación de bienes puede estar desactualizada. Una revisión previa permite detectar ambos asuntos.
 
+## Cuando el contrato anterior y el nuevo se superponen
+
+*Calendario hipotético:* el nuevo contrato empieza el 15 de junio, el anterior termina el 30 de junio y la persona traslada sus pertenencias durante dos fines de semana. Durante unas dos semanas, sus bienes quedan repartidos entre dos apartamentos y una camioneta prestada.
+
+| Fecha | Qué preguntar a la aseguradora |
+|---|---|
+| Antes del 15 de junio | ¿Se puede agregar la nueva dirección a partir del 15 de junio y aparecerá en la página de declaraciones? |
+| Del 15 al 30 de junio | ¿Cómo se tratan los bienes mientras están repartidos entre dos direcciones y en tránsito? |
+| 30 de junio | ¿Conviene retirar ese día la dirección anterior y cambia algo en la prima? |
+| Después de la mudanza | ¿El nuevo arrendador ya recibió el comprobante que exige el contrato? |
+
+Pida las respuestas por escrito. No suponga que un cambio solicitado después de la mudanza se aplica a fechas anteriores.
+
 ### Lista de cinco puntos
 
 - Dirección nueva, número de unidad y fecha de entrada.

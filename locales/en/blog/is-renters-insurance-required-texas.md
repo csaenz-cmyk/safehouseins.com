@@ -37,6 +37,20 @@ The owner's property insurance generally addresses the building, not your clothi
 
 *Hypothetical example:* Two neighbors rent identical apartments. One has a lease that calls for liability insurance; the other's lease says nothing. The legal baseline is the same, but their contractual obligations differ. Each should separately decide how to protect personal belongings.
 
+## Reading a sample insurance clause
+
+Lease wording varies. This **made-up** clause, not taken from any real lease, shows how to read one piece by piece:
+
+> *"Resident shall maintain renters insurance with personal liability coverage of at least $100,000 per occurrence for the entire lease term and shall provide proof of coverage before move-in."*
+
+| Phrase | What to confirm |
+|---|---|
+| "personal liability coverage of at least $100,000" | The liability limit on your declarations page, which is separate from the personal property limit |
+| "for the entire lease term" | That renewal dates and any change of insurer leave no gap |
+| "proof of coverage before move-in" | Which document the property manager accepts and where to send it |
+
+This sample clause asks only for liability coverage; it says nothing about insuring your belongings. That decision remains yours.
+
 ### Common questions
 
 **Can my apartment request proof before move-in?** A lease may contain an insurance requirement; review the signed contract and ask management what evidence is acceptable.

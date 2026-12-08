@@ -36,6 +36,18 @@ TDI describes ALE as potentially paying extra rent, food or other expenses you w
 
 *Hypothetical example:* A covered kitchen fire makes a rented apartment temporarily unsafe. A tenant stays at a modest hotel and buys meals that cost more than usual. ALE may help with reasonable qualifying **additional** expenses, subject to the policy's limit and time conditions. The tenant should ask the insurer before assuming all charges will be reimbursed.
 
+## Additional costs versus normal costs
+
+This coverage looks at the difference between what you spend while displaced and what you would normally have spent at home. *Hypothetical monthly figures, invented for illustration:*
+
+| Expense | Normally, at home | While displaced | Difference the coverage may consider |
+|---|---|---|---|
+| Food | $450 in groceries | $750 in restaurant and grocery costs without a kitchen | $300 |
+| Commute | $60 in fuel | $110, because the hotel is farther from work | $50 |
+| Housing | Rent for the damaged unit | A hotel or temporary rental | Depends on the policy and on whether rent for the damaged unit is still owed |
+
+Whether you still owe rent for the damaged unit is a question for your lease and your landlord, not something the insurer decides. Keep receipts for both columns: your normal spending helps show what is truly additional.
+
 ### Common questions
 
 **Will insurance pay my normal apartment rent too?** Do not assume so; ALE generally focuses on additional necessary costs.

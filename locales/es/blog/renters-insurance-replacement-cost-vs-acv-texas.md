@@ -17,6 +17,17 @@ Imagine un televisor de cinco años que sufre un daño cubierto. Hoy hay un reem
 
 Es un **ejemplo hipotético**, no una predicción de indemnización.
 
+## Un ejemplo con cifras hipotéticas
+
+Suponga que el televisor costó $800 cuando se compró, que un modelo nuevo comparable cuesta hoy $600, que el método de depreciación de la póliza valora el aparato de cinco años en $240 y que el deducible es de $250. Las cifras son inventadas, solo para ilustrar:
+
+| Valoración | Punto de partida del cálculo | Después del deducible de $250 |
+|---|---|---|
+| Valor real en efectivo | $240 | $0: la pérdida queda por debajo del deducible |
+| Costo de reemplazo | $600 | $350 |
+
+Algunas pólizas de costo de reemplazo pagan primero el monto depreciado y la diferencia solo después de que el artículo se reemplaza efectivamente, dentro de un plazo determinado. En ningún caso el cálculo parte del precio de compra original. El método de depreciación de la aseguradora, los límites y los requisitos de documentación determinan las cifras reales.
+
 ## Revise cómo funciona la reclamación
 
 1. ¿Qué método de valoración aplica a los bienes personales ordinarios?

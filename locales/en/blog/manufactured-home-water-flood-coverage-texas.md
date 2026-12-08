@@ -36,6 +36,17 @@ If flooding or electrical hazards are possible, protect people before property. 
 
 *Hypothetical example:* A resident finds a wet wall after a sudden pipe failure. Months later, a heavy storm produces surface flooding across the lot. Both involve water, but one may raise a sudden-leak question and the other a flood exclusion. A [separate flood policy](/blog/flood-vs-homeowners-insurance-texas) may be needed for the latter.
 
+## The same wet floor, two different causes
+
+| | A pipe bursts inside | Rain floods the lot |
+|---|---|---|
+| What happens | A water-heater supply line fails at night and soaks the carpet and subfloor | Heavy rain sends water across the lot and under the door |
+| First call | Shut off the water and report it to the home insurer | Stay safe, then contact the flood insurer, if there is a flood policy |
+| Questions to ask | Is the resulting damage covered? Is the failed line itself excluded? What about mold or later damage? | Was the flood policy in force before the event? What does it pay for contents versus the structure? |
+| What usually does not help | A flood policy, which is meant for flooding | The home policy's ordinary water coverage, which generally excludes flood |
+
+Two homes in the same park can see the same wet floor and face completely different claims. Write down when and how the water arrived.
+
 ### Common questions
 
 **Is flood protection included because I own the land?** Land ownership does not determine whether the policy includes flooding.

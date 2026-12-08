@@ -29,6 +29,20 @@ La póliza del propietario normalmente protege el edificio, no su ropa, computad
 
 *Ejemplo hipotético:* Dos personas rentan apartamentos iguales. Un contrato exige seguro de responsabilidad civil; el otro no lo menciona. La norma estatal es la misma, pero las obligaciones contractuales son diferentes. Cada inquilino debe decidir cómo proteger sus propios bienes.
 
+## Cómo leer una cláusula de seguro de ejemplo
+
+La redacción de los contratos varía. Esta cláusula **inventada**, que no proviene de ningún contrato real, muestra cómo leerla por partes:
+
+> *"El residente mantendrá un seguro para inquilinos con cobertura de responsabilidad civil personal de al menos $100,000 por incidente durante todo el plazo del contrato y presentará comprobante de la cobertura antes de mudarse."*
+
+| Frase | Qué confirmar |
+|---|---|
+| "responsabilidad civil personal de al menos $100,000" | El límite de responsabilidad civil en su página de declaraciones, que es distinto del límite para sus pertenencias |
+| "durante todo el plazo del contrato" | Que las fechas de renovación y cualquier cambio de aseguradora no dejen un periodo sin cobertura |
+| "comprobante de la cobertura antes de mudarse" | Qué documento acepta la administración y a dónde enviarlo |
+
+Esta cláusula de ejemplo solo exige responsabilidad civil; no dice nada sobre asegurar sus pertenencias. Esa decisión sigue siendo suya.
+
 ### Preguntas frecuentes
 
 **¿Pueden pedirme comprobante antes de la mudanza?** El contrato puede establecer esa obligación; revise lo firmado y consulte qué documento aceptan.

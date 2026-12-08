@@ -31,6 +31,17 @@ Document the roof's condition with dated photos from a safe place. Keep maintena
 
 *Hypothetical example:* Two manufactured homes suffer exterior damage in the same storm. Their policies have different deductible arrangements and roof terms. The same weather event can lead to different claim results; the actual wording must be reviewed.
 
+## A percentage deductible with hypothetical numbers
+
+Suppose a home is insured for $90,000 and the policy has a 2% wind and hail deductible. These figures are invented for illustration:
+
+| Hail damage estimate | 2% deductible ($1,800) | Flat $1,000 deductible, for comparison |
+|---|---|---|
+| $1,500 | Below the deductible: nothing to collect | $500 before other policy terms |
+| $6,000 | $4,200 before other policy terms | $5,000 before other policy terms |
+
+The percentage is applied to the insured value, not to the damage, so the same storm can leave very different amounts to pay yourself. Check which base your policy uses for its percentage.
+
 ### Questions worth asking
 
 - Is wind and hail included, excluded or insured by a separate policy?

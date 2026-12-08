@@ -23,6 +23,17 @@ Guarde fotos fechadas del techo tomadas desde un lugar seguro. Conserve registro
 
 *Ejemplo hipotético:* Dos casas manufacturadas sufren daños exteriores durante la misma tormenta. Sus pólizas tienen deducibles y condiciones de techo distintos. El mismo clima puede generar resultados diferentes; deben revisarse los contratos.
 
+## Un deducible porcentual con cifras hipotéticas
+
+Suponga que una vivienda está asegurada por $90,000 y que la póliza tiene un deducible del 2% para viento y granizo. Las cifras son inventadas, solo para ilustrar:
+
+| Estimación del daño por granizo | Deducible del 2% ($1,800) | Deducible fijo de $1,000, para comparar |
+|---|---|---|
+| $1,500 | Queda por debajo del deducible: no hay nada que cobrar | $500 antes de otras condiciones de la póliza |
+| $6,000 | $4,200 antes de otras condiciones de la póliza | $5,000 antes de otras condiciones de la póliza |
+
+El porcentaje se aplica al valor asegurado, no al daño, por lo que la misma tormenta puede dejar montos muy distintos a su cargo. Confirme sobre qué base calcula su póliza ese porcentaje.
+
 ### Preguntas importantes
 
 - ¿Están incluidos o excluidos viento y granizo, o existe una póliza separada?

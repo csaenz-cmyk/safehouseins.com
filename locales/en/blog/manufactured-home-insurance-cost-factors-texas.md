@@ -35,6 +35,19 @@ Ask how the insurer would value the dwelling after a covered loss. Replacement-c
 
 Prepare the home's serial or HUD label information if available, address, year, size, ownership documents, current roof details and planned use. Do not invent missing information; ask what alternative evidence is accepted.
 
+## What to have ready, and why an insurer may ask
+
+| Information | Why it may come up |
+|---|---|
+| Year built and HUD label or serial number | Identifies the home and the standard it was built to |
+| Roof material and approximate age | Roof condition is part of how storm exposure is assessed |
+| How the home is anchored and on what foundation | Installation can matter for wind exposure and eligibility |
+| Who lives in the home, and whether all year | Occupancy determines which kind of policy fits |
+| Earlier claims on the home | Loss history is a common application question |
+| Coverage the lender or lot lease requires | Required limits set a floor for the comparison |
+
+Having these answers ready lets two quotes be compared on the same facts. If something is unknown, say so; do not guess.
+
 ### Common questions
 
 **Do all insurers offer manufactured home policies?** No. Underwriting and available markets vary.

@@ -27,6 +27,19 @@ Pregunte cómo se valora la vivienda después de un daño cubierto. Costo de ree
 
 Prepare, si dispone de ellos, número de serie o etiqueta HUD, dirección, año, tamaño, documentos de propiedad, información del techo y uso previsto. No invente datos faltantes: pregunte qué evidencia alternativa acepta la compañía.
 
+## Qué tener a la mano y por qué la aseguradora podría preguntarlo
+
+| Información | Por qué puede surgir |
+|---|---|
+| Año de fabricación y etiqueta HUD o número de serie | Identifica la vivienda y el estándar con que se construyó |
+| Material y antigüedad aproximada del techo | El estado del techo forma parte de cómo se evalúa la exposición a tormentas |
+| Cómo está anclada la vivienda y sobre qué base | La instalación puede influir en la exposición al viento y en la elegibilidad |
+| Quién vive en la casa y si es todo el año | La ocupación determina qué tipo de póliza corresponde |
+| Reclamaciones anteriores sobre la vivienda | El historial de pérdidas es una pregunta común en las solicitudes |
+| Coberturas que exigen el prestamista o el contrato del lote | Los límites exigidos fijan un mínimo para la comparación |
+
+Tener estas respuestas listas permite comparar dos cotizaciones sobre los mismos datos. Si desconoce algo, dígalo; no lo adivine.
+
 ### Preguntas frecuentes
 
 **¿Todas las compañías ofrecen seguro para casas manufacturadas?** No. Varían los productos y requisitos.
