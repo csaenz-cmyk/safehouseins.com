@@ -12,7 +12,7 @@ sources:
 ---
 **Texas no tiene una sola regla universal que obligue a todos los negocios a comprar seguro de responsabilidad civil general comercial.** Eso no significa que un negocio determinado pueda operar sin él. Pueden existir requisitos específicos por actividad, licencia profesional, permiso, contrato con un cliente, arrendamiento comercial o proyecto.
 
-Por ejemplo, una persona que renta un local podría enterarse de que el propietario exige comprobante de responsabilidad civil antes de entregar las llaves. Un contratista podría necesitar ciertos límites y endosos antes de comenzar un trabajo. Son obligaciones prácticas aunque no provengan de una regla estatal aplicable a todas las empresas.
+Por ejemplo, [una persona que renta un local](/blog/general-liability-insurance-texas-commercial-tenants/) podría enterarse de que el propietario exige comprobante de responsabilidad civil antes de entregar las llaves. Un contratista podría necesitar ciertos límites y endosos antes de comenzar un trabajo. Son obligaciones prácticas aunque no provengan de una regla estatal aplicable a todas las empresas.
 
 ## Distinga tres preguntas diferentes
 

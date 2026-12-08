@@ -11,7 +11,7 @@ sources:
 ---
 Un **certificado de seguro (COI)** es un documento que resume información sobre seguros. Los negocios en Texas suelen usarlo para mostrar a propietarios de inmuebles, clientes o supervisores de proyectos que se han reportado determinadas pólizas vigentes. **El COI no es la póliza y no concede una cobertura que el contrato o sus endosos no otorguen.**
 
-Comprender esa diferencia puede evitar malentendidos costosos cuando un contratista desea comenzar una obra o un comercio se prepara para abrir en un local rentado.
+Comprender esa diferencia puede evitar malentendidos costosos cuando un contratista desea comenzar una obra o un comercio se prepara para abrir en [un local rentado](/blog/general-liability-insurance-texas-commercial-tenants/).
 
 ## Qué información puede mostrar el certificado
 

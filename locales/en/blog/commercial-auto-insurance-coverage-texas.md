@@ -63,13 +63,13 @@ For example, imagine an El Paso electrical contractor whose insured van is damag
 
 ## What if an employee drives their own car for the business?
 
-That arrangement deserves a separate discussion. Commercial auto insurance for company-owned vehicles should not be assumed to cover every employee-owned car. Businesses may need to consider hired and non-owned auto liability, the employee's own auto coverage, and the rules for who is permitted to drive on business. The right solution depends on the operation and policy language.
+That arrangement deserves a separate discussion. Commercial auto insurance for company-owned vehicles should not be assumed to cover every employee-owned car. Businesses may need to consider [hired and non-owned auto liability](/blog/hired-non-owned-auto-insurance-texas/), the employee's own auto coverage, and the rules for who is permitted to drive on business. The right solution depends on the operation and policy language.
 
 The Texas Department of Insurance recognizes hired and non-owned auto exposure as a distinct component of the commercial auto market. **Liability for a non-owned vehicle and physical damage to that employee's car are not automatically the same coverage.**
 
 ## Is buying commercial auto insurance enough to satisfy Texas requirements?
 
-Not necessarily. Different rules can apply to ordinary vehicle financial responsibility, certain Texas intrastate motor carriers, and businesses subject to federal operating-authority rules. Customer contracts may also call for limits or documentation beyond a legal minimum.
+Not necessarily. Different rules can apply to ordinary vehicle financial responsibility, certain Texas intrastate motor carriers, and businesses subject to federal operating-authority rules. Customer contracts may also call for limits or documentation beyond a legal minimum. The guide to [commercial auto insurance requirements in Texas](/blog/commercial-auto-insurance-requirements-texas/) separates these rules.
 
 The fact that a vehicle is used for a business does **not** by itself establish that it needs a TxDMV motor-carrier registration or an FMCSA insurance filing. Requirements depend on how and where the business operates, what it transports, and whether the governing rules apply. If you transport goods for others or have an operating authority, disclose that when requesting coverage.
 

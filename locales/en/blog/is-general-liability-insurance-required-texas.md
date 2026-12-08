@@ -20,7 +20,7 @@ sources:
 ---
 **Texas does not have one universal rule requiring every business to purchase commercial general liability insurance.** That does not mean a specific business can operate without it. Industry-specific rules, professional licensing, permits, client contracts, lease agreements, and project requirements may establish insurance obligations for particular activities.
 
-For example, a tenant opening a retail space may discover that the landlord requires proof of liability insurance before handing over the keys. A contractor might need specified limits and endorsements before a commercial customer allows work to begin. Those are practical requirements even when they are not a blanket statewide mandate.
+For example, [a tenant opening a retail space](/blog/general-liability-insurance-texas-commercial-tenants/) may discover that the landlord requires proof of liability insurance before handing over the keys. A contractor might need specified limits and endorsements before a commercial customer allows work to begin. Those are practical requirements even when they are not a blanket statewide mandate.
 
 ## Separate three different questions
 

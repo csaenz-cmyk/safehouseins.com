@@ -55,13 +55,13 @@ Imagine, por ejemplo, un contratista electricista de El Paso cuya camioneta aseg
 
 ## ¿Qué sucede si un empleado usa su propio carro para trabajar?
 
-Esta situación requiere atención por separado. No se debe suponer que una póliza comercial para vehículos de la empresa cubre cualquier carro que pertenezca a un empleado. El negocio podría necesitar revisar la responsabilidad civil por autos contratados y no propios (*hired and non-owned auto*), el seguro personal del trabajador y las condiciones para autorizar a alguien a manejar por motivos laborales.
+Esta situación requiere atención por separado. No se debe suponer que una póliza comercial para vehículos de la empresa cubre cualquier carro que pertenezca a un empleado. El negocio podría necesitar revisar la [responsabilidad civil por autos contratados y no propios](/blog/hired-non-owned-auto-insurance-texas/) (*hired and non-owned auto*), el seguro personal del trabajador y las condiciones para autorizar a alguien a manejar por motivos laborales.
 
 El TDI identifica los autos contratados y no propios como una exposición diferente dentro del mercado comercial. **La responsabilidad civil relacionada con un carro no propio no equivale automáticamente a una cobertura para reparar el vehículo del empleado.**
 
 ## ¿Comprar seguro comercial significa cumplir todos los requisitos de Texas?
 
-No necesariamente. Pueden existir reglas distintas para la responsabilidad financiera vehicular general, determinados transportistas que operan dentro de Texas y negocios sujetos a requisitos federales. También puede haber contratos con clientes que exijan ciertos límites o documentos adicionales.
+No necesariamente. Pueden existir reglas distintas para la responsabilidad financiera vehicular general, determinados transportistas que operan dentro de Texas y negocios sujetos a requisitos federales. También puede haber contratos con clientes que exijan ciertos límites o documentos adicionales. La guía sobre los [requisitos del seguro de auto comercial en Texas](/blog/commercial-auto-insurance-requirements-texas/) distingue esas reglas.
 
 Usar un vehículo para un negocio **no significa por sí solo** que deba obtener un registro de transportista ante el TxDMV o presentar documentación de seguro ante la FMCSA. Las obligaciones dependen de cómo y dónde opera el negocio, qué transporta y qué reglas le corresponden. Si transporta mercancía de otras personas o trabaja bajo una autorización de transporte, explíquelo al solicitar una cotización.
 

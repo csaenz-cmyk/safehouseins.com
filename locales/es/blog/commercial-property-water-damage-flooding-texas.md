@@ -10,7 +10,7 @@ sources:
   - TDI — Interrupción de negocios y daños físicos (en inglés) | https://www.tdi.texas.gov/general/business-insurance.html
   - NFIP / FloodSmart — Compra de seguro de inundación, periodos de espera y excepciones (en inglés) | https://www.floodsmart.gov/get-insured/buy-a-policy
 ---
-Cuando el agua entra a un negocio, puede mojar pisos, inventarios, electricidad y documentos en minutos. El origen del agua puede ser decisivo para el seguro. Una tubería que se rompe repentinamente, lluvia que entra por un techo dañado, reflujo de drenaje y agua superficial que llega desde un estacionamiento **no reciben automáticamente el mismo tratamiento**.
+Cuando el agua entra a un negocio, puede mojar pisos, inventarios, electricidad y documentos en minutos. El origen del agua puede ser decisivo para el seguro. Una tubería que se rompe repentinamente, lluvia que entra por un [techo dañado](/blog/commercial-property-storm-wind-hail-texas/), reflujo de drenaje y agua superficial que llega desde un estacionamiento **no reciben automáticamente el mismo tratamiento**.
 
 TDI explica que muchas pólizas comerciales excluyen inundación. Otros daños por agua podrían estar cubiertos, limitados o excluidos según causa y contrato. Es importante entender las diferencias antes de confiar en la frase general «water damage».
 

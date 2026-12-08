@@ -43,7 +43,7 @@ General liability generally is not a warranty on a contractor's craftsmanship. P
 
 ## Certificates, additional insureds, and subcontractors
 
-On commercial projects, customers may request a **certificate of insurance (COI)**. TDI makes clear that a certificate does not change the underlying insurance. If a contract requires an additional insured, determine which party must be added, what work the endorsement applies to, and whether the insurer can provide it. Listing a party in a certificate's remarks section does not substitute for actual policy terms.
+On commercial projects, customers may request a [**certificate of insurance (COI)**](/blog/certificates-of-insurance-general-liability-texas/). TDI makes clear that a certificate does not change the underlying insurance. If a contract requires an additional insured, determine which party must be added, what work the endorsement applies to, and whether the insurer can provide it. Listing a party in a certificate's remarks section does not substitute for actual policy terms.
 
 Contractors who hire subcontractors should also examine what their own agreements require. Requesting certificates can be part of documentation, but it is not a guarantee that a subcontractor's policy will respond. Changes in the subcontractor's work, exclusions, or expiration dates can matter.
 

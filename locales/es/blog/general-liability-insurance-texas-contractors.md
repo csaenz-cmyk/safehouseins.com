@@ -35,7 +35,7 @@ La responsabilidad civil general normalmente no es una garantía de calidad del 
 
 ## Certificados, asegurados adicionales y subcontratistas
 
-En proyectos comerciales, los clientes suelen solicitar un **certificado de seguro (COI)**. El TDI aclara que ese documento no modifica la póliza. Si el contrato exige agregar a otra parte como asegurado adicional, confirme a quién, para cuáles operaciones y mediante qué endoso. Escribir un nombre en observaciones del certificado no sustituye las disposiciones reales del seguro.
+En proyectos comerciales, los clientes suelen solicitar un [**certificado de seguro (COI)**](/blog/certificates-of-insurance-general-liability-texas/). El TDI aclara que ese documento no modifica la póliza. Si el contrato exige agregar a otra parte como asegurado adicional, confirme a quién, para cuáles operaciones y mediante qué endoso. Escribir un nombre en observaciones del certificado no sustituye las disposiciones reales del seguro.
 
 Si usted contrata subcontratistas, revise también las obligaciones de sus acuerdos. Solicitar sus certificados puede ayudar a documentar el proceso, pero no garantiza que la aseguradora de un subcontratista pague una reclamación. Sus actividades, exclusiones y fechas de vencimiento pueden afectar el resultado.
 

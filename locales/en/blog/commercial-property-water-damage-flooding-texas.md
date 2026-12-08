@@ -18,7 +18,7 @@ sources:
   - TDI — Business interruption insurance and physical-damage triggers | https://www.tdi.texas.gov/general/business-insurance.html
   - NFIP / FloodSmart — Buying flood insurance, waiting period and exceptions | https://www.floodsmart.gov/get-insured/buy-a-policy
 ---
-When water enters a business, it can soak flooring, inventory, electrical equipment, and records in minutes. The source of that water can be decisive for insurance. A suddenly damaged interior pipe, rain entering through a storm-damaged roof, sewer backup, and surface water flowing in from a parking lot **do not automatically receive the same treatment** under a commercial property policy.
+When water enters a business, it can soak flooring, inventory, electrical equipment, and records in minutes. The source of that water can be decisive for insurance. A suddenly damaged interior pipe, rain entering through a [storm-damaged roof](/blog/commercial-property-storm-wind-hail-texas/), sewer backup, and surface water flowing in from a parking lot **do not automatically receive the same treatment** under a commercial property policy.
 
 TDI explains that many commercial property policies exclude flooding. Other water losses may be covered, limited, or excluded based on cause and contract. Business owners should understand these distinctions before relying on the word “water damage” in a proposal.
 

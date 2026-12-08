@@ -19,7 +19,7 @@ sources:
 ---
 A **certificate of insurance (COI)** is a document summarizing information about insurance coverage. Texas businesses often use certificates to show a landlord, client, or project manager that certain policies have been reported as in force. A COI is **not** the policy itself and **does not grant coverage that the policy or endorsements do not provide**.
 
-That distinction can prevent expensive misunderstandings when a contractor is trying to start a job or a retailer is preparing to open a leased location.
+That distinction can prevent expensive misunderstandings when a contractor is trying to start a job or a retailer is preparing to open [a leased location](/blog/general-liability-insurance-texas-commercial-tenants/).
 
 ## What a COI can tell a recipient
 
