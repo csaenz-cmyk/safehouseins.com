@@ -381,7 +381,7 @@ var JF={tests:false};
 // Where each applicant stands. The labels are the agency's own words.
 var JSS={new:'blue',review:'warn',interview:'ok',hired:'ok',rejected:'bad'};
 function spill(st,labels){return '<span class="pill '+(JSS[st]||'')+'">'+h((labels||{})[st]||st)+'</span>'}
-var DAYES={Monday:'Lun',Tuesday:'Mar',Wednesday:'Mié',Thursday:'Jue',Friday:'Vie'},TIMES={Morning:'mañana',Afternoon:'tarde'};
+var DAYES={'As soon as possible':'Lo antes posible',Monday:'Lun',Tuesday:'Mar',Wednesday:'Mié',Thursday:'Jue',Friday:'Vie'},TIMES={Morning:'mañana',Afternoon:'tarde'};
 function avail(a){return (a.interviewDays||[]).map(function(d){return DAYES[d]||d}).join(', ')+((a.interviewTimes||[]).length?' · '+a.interviewTimes.map(function(t){return TIMES[t]||t}).join(', '):'')}
 var JF={tests:false,q:'',position:'',status:''};
 function jobs(){

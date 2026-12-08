@@ -11,10 +11,11 @@
 //      most 5 MB
 //   3. saved in D1 with a unique number (JA-261116-7KQ4MZ). The resume is
 //      kept in the same database, in pieces under D1's 2 MB row limit, and is
-//      never reachable by a public link: only the owner's panel (Cloudflare
-//      Access on Live) can download it
+//      never reachable by a public link: the owner's panel (Cloudflare
+//      Access on Live) downloads it, and the hiring notice carries it
 //   4. a notice to the hiring inbox (CAREERS_TO, default
-//      csaenz@safehouseins.com) with the answers and a link to the panel
+//      csaenz@safehouseins.com) with the answers, the resume attached and a
+//      link to the panel
 //   5. a confirmation to the applicant in the language they used
 //
 // Emails are best effort after the save: a failure is recorded on the
@@ -47,7 +48,8 @@ export const OPTIONS = {
   onsite: ['Yes', 'No'],
   events: ['Yes', 'No'],
   transport: ['Yes', 'No'],
-  interviewDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+  // 'As soon as possible' stands for any day and time; it is chosen alone.
+  interviewDays: ['As soon as possible', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
   interviewTimes: ['Morning', 'Afternoon'],
 };
 // Where an applicant stands, set in the panel. New until someone moves it.
@@ -105,6 +107,17 @@ const str = (v, max) => (typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000B
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i;
 const IDEM = /^[A-Za-z0-9-]{16,64}$/;
 const oneOf = (list, v, code) => (list.includes(v) ? v : refuse(400, code));
+// Availability for the interview: "As soon as possible" alone (any day and
+// time, no specific ones), or at least one day and one time.
+const ASAP = 'As soon as possible';
+const interview = (d) => {
+  const days = subset(OPTIONS.interviewDays, d.interviewDays, 'interview');
+  if (days.includes(ASAP)) {
+    if (days.length > 1 || (Array.isArray(d.interviewTimes) && d.interviewTimes.length)) refuse(400, 'interview');
+    return { interviewDays: [ASAP], interviewTimes: [] };
+  }
+  return { interviewDays: days, interviewTimes: subset(OPTIONS.interviewTimes, d.interviewTimes, 'interview') };
+};
 const subset = (list, v, code) => {
   const out = [...new Set(Array.isArray(v) ? v : [])].filter((x) => list.includes(x));
   if (!out.length || (Array.isArray(v) && out.length !== v.length)) refuse(400, code);
@@ -143,8 +156,7 @@ export function checkAnswers(d) {
     onsite: oneOf(OPTIONS.onsite, d.onsite, 'onsite'),
     events: oneOf(OPTIONS.events, d.events, 'events'),
     transport: oneOf(OPTIONS.transport, d.transport, 'transport'),
-    interviewDays: subset(OPTIONS.interviewDays, d.interviewDays, 'interview'),
-    interviewTimes: subset(OPTIONS.interviewTimes, d.interviewTimes, 'interview'),
+    ...interview(d),
     interviewNote: str(d.interviewNote, 300),
     why: str(d.why, 3000),
     strengths: str(d.strengths, 600),
@@ -224,21 +236,25 @@ export function noticeRows(rec) {
     ['If a customer has a problem you don’t know how to solve', a.unsure],
     ['A time you solved a problem without being asked', a.initiative],
     ['If you made a mistake while helping a customer', a.mistake],
-    ['Available for an in-person interview', (a.interviewDays || []).join(', ') + ' · ' + (a.interviewTimes || []).join(', ') + (a.interviewNote ? ' — ' + a.interviewNote : '')],
+    ['Available for an in-person interview', (a.interviewTimes && a.interviewTimes.length
+      ? (a.interviewDays || []).join(', ') + ' · ' + a.interviewTimes.join(', ')
+      : (a.interviewDays || []).join(', ')) + (a.interviewNote ? ' — ' + a.interviewNote : '')],
     ['Additional comments', a.comments || '—'],
     ['Confirmed', a.confirmText ? 'On-site in El Paso, punctuality and responsibility, information true and correct' : '—'],
     ['Resume', rec.resume_name + ' (' + Math.max(1, Math.round(rec.resume_size / 1024)) + ' KB)'],
   ];
 }
 
-export function notice(rec, link, prefix = '') {
+export function notice(rec, link, prefix = '', attached = false) {
   const rows = noticeRows(rec);
   const flag = rec.review === 'english' ? 'Review: English self-rated 2 or lower, or Spanish only. English is required for these positions — not rejected automatically.' : '';
   const subject = prefix + 'New job application ' + rec.id + ' — ' + JSON.parse(rec.answers).position + ' — ' + rec.first_name + ' ' + rec.last_name;
   const text = (prefix ? 'THIS IS A STAGING TEST — not a real applicant.\n\n' : '') + (flag ? flag + '\n\n' : '')
     + rows.map((r) => r[0] + ': ' + r[1]).join('\n')
-    + '\n\nOpen the application and download the resume (sign-in required):\n' + link
-    + '\n\nThe resume is not attached and has no public link.\n';
+    + (attached
+      ? '\n\nThe resume is attached (' + rec.resume_name + '). The application in the panel (sign-in required):\n' + link + '\n'
+      : '\n\nOpen the application and download the resume (sign-in required):\n' + link
+        + '\n\nThe resume could not be attached to this email; it is in the panel.\n');
   const html = '<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#0E1726;max-width:620px">'
     + (prefix ? '<p style="background:#FFF4E0;color:#A15C00;padding:10px 12px;border-radius:8px"><b>STAGING TEST</b> — not a real applicant.</p>' : '')
     + '<h2 style="font-size:19px;margin:0 0 12px">New job application</h2>'
@@ -246,7 +262,9 @@ export function notice(rec, link, prefix = '') {
     + '<table cellpadding="6" style="border-collapse:collapse;width:100%">'
     + rows.map((r) => '<tr><td style="color:#5C6A80;vertical-align:top;width:42%">' + esc(r[0]) + '</td><td style="vertical-align:top"><b>' + esc(r[1]).replace(/\n/g, '<br>') + '</b></td></tr>').join('')
     + '</table><p style="margin:22px 0"><a href="' + esc(link) + '" style="background:#1666ED;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:bold">Open the application and resume</a></p>'
-    + '<p style="color:#5C6A80;font-size:13px">Sign-in required. The resume is not attached and has no public link.</p></div>';
+    + '<p style="color:#5C6A80;font-size:13px">' + (attached
+      ? 'The resume is attached to this email (' + esc(rec.resume_name) + '). The panel requires sign-in.'
+      : 'Sign-in required. The resume could not be attached to this email; it is in the panel.') + '</p></div>';
   return { subject, text, html };
 }
 
@@ -297,8 +315,15 @@ export async function deliver(env, db, rec, origin, fetchImpl, which = ['notice'
   }
   if (which.includes('notice')) {
     try {
-      await sendMail(env, notice(rec, origin + '/admin#job/' + rec.id, prefix), rec.idem_key + ':careers-notice', fetchImpl, {
-        to: env.CAREERS_TO || 'csaenz@safehouseins.com', from: env.CAREERS_FROM || env.MAIL_FROM, replyTo: rec.email,
+      // The applicant's resume rides along as an attachment (owner's request,
+      // December 2026), from the copy saved in D1. If it cannot be read back,
+      // or the provider is not Resend, the notice still goes, without it, and
+      // says the resume is in the panel.
+      const provider = env.MAIL_PROVIDER || (env.RESEND_API_KEY ? 'resend' : 'cloudflare');
+      const file = provider === 'resend' ? await resume(db, rec.id).catch(() => null) : null;
+      const attachments = file ? [{ filename: file.name, content: base64(file.bytes), contentType: file.mime }] : [];
+      await sendMail(env, notice(rec, origin + '/admin#job/' + rec.id, prefix, attachments.length > 0), rec.idem_key + ':careers-notice', fetchImpl, {
+        to: env.CAREERS_TO || 'csaenz@safehouseins.com', from: env.CAREERS_FROM || env.MAIL_FROM, replyTo: rec.email, attachments,
       });
       out.notice = 'sent';
       await db.prepare("UPDATE job_applications SET notice_status = 'sent', notice_at = ?, notice_error = NULL, attempts = attempts + 1 WHERE id = ?").bind(now(), rec.id).run();
@@ -330,6 +355,13 @@ export async function deliver(env, db, rec, origin, fetchImpl, which = ['notice'
     }
   }
   return out;
+}
+
+// Bytes to base64, in slices so a 5 MB file never builds one huge argument list.
+export function base64(bytes) {
+  let s = '';
+  for (let o = 0; o < bytes.length; o += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(o, o + 0x8000));
+  return btoa(s);
 }
 
 export async function resume(db, id) {

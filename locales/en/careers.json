@@ -184,6 +184,7 @@
     "interview": "What days and times are you available for an in-person interview?",
     "interviewHint": "Choose all that work for you. Interviews are at our El Paso office.",
     "day": {
+      "asap": "As soon as possible, any day or time",
       "mon": "Monday",
       "tue": "Tuesday",
       "wed": "Wednesday",

@@ -184,6 +184,7 @@
     "interview": "¿Qué días y horarios tienes disponibles para una entrevista presencial?",
     "interviewHint": "Elige todos los que te funcionen. Las entrevistas son en nuestra oficina de El Paso.",
     "day": {
+      "asap": "Lo antes posible, cualquier día u horario",
       "mon": "Lunes",
       "tue": "Martes",
       "wed": "Miércoles",

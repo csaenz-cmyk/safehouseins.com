@@ -70,7 +70,13 @@ test('an application is saved with its resume, the hiring inbox is told, the app
   assert.match(notice.body.subject, /^New job application JA-.* — Sales Representative — Ana Ruiz$/);
   for (const s of ['915-555-0101', 'ana@example.com', 'Licensed to sell insurance: No', 'English (1 = beginner, 5 = fluent): 4 / 5', 'Within 2 weeks', 'Patient, bilingual']) assert.ok(notice.body.text.includes(s), s);
   assert.ok(notice.body.text.includes(HOST + '/admin#job/' + r.body.id), 'link to the panel, behind sign-in');
-  assert.ok(!notice.body.attachments, 'the resume is never attached');
+  // The resume rides along, exactly as uploaded, under its saved name.
+  assert.equal(notice.body.attachments.length, 1, 'the resume is attached to the notice');
+  assert.equal(notice.body.attachments[0].filename, 'Ana-Resume.pdf');
+  assert.equal(notice.body.attachments[0].content_type, 'application/pdf');
+  assert.deepEqual(new Uint8Array(Buffer.from(notice.body.attachments[0].content, 'base64')), new Uint8Array(pdf()));
+  assert.ok(notice.body.text.includes('The resume is attached (Ana-Resume.pdf)'));
+  assert.ok(!confirm.body.attachments, 'the applicant\'s confirmation carries no file');
   assert.deepEqual(confirm.body.to, ['ana@example.com']);
   assert.equal(confirm.body.subject, 'Application Received — Safe House Insurance');
   assert.ok(confirm.body.text.startsWith('Hello Ana,\n\nThank you for your interest in joining Safe House Insurance!'));
@@ -238,6 +244,8 @@ test('the three open questions, interview availability and the confirmation are 
   await bad({ interviewDays: [] }, 'interview');
   await bad({ interviewTimes: ['Midnight'] }, 'interview');
   await bad({ interviewDays: ['Sunday'] }, 'interview');
+  await bad({ interviewDays: ['As soon as possible', 'Monday'] }, 'interview');
+  await bad({ interviewDays: ['As soon as possible'], interviewTimes: ['Morning'] }, 'interview');
   await bad({ confirm: false }, 'confirm');
   await bad({ confirm: 'yes' }, 'confirm');
   const ok = await post(e, f, { data: answers({ interviewDays: ['Friday', 'Monday'], interviewTimes: ['Morning', 'Afternoon'], interviewNote: 'After 2 PM' }) });
@@ -283,4 +291,14 @@ test('the panel tracks each candidate: status, notes, search and filters', async
   assert.equal(nope.status, 401);
   const log = e.DB.raw.prepare("SELECT action FROM admin_log WHERE action LIKE 'job.%'").all().map((r) => r.action);
   assert.deepEqual(log, ['job.status', 'job.note']);
+});
+
+test('"As soon as possible" stands for every day and time, chosen alone', async () => {
+  const e = env(), f = mailer();
+  const r = await post(e, f, { data: answers({ interviewDays: ['As soon as possible'], interviewTimes: [] }) });
+  assert.equal(r.status, 200);
+  const a = JSON.parse(row(e, r.body.id).answers);
+  assert.deepEqual(a.interviewDays, ['As soon as possible']);
+  assert.deepEqual(a.interviewTimes, []);
+  assert.ok(f.sent[0].body.text.includes('Available for an in-person interview: As soon as possible\n'), 'the notice says so, without an empty time');
 });
