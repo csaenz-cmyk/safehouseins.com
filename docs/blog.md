@@ -211,6 +211,17 @@ content, its links, its structured data — is recorded by setting `updated:` to
 that day (in the Spanish file too, for a change to the Spanish only). Every
 other URL in the sitemap keeps the date of its file in git.
 
+**The first-edition articles keep their published HTML.** The 30 articles
+(60 pages) that went live in November 2026 are listed in
+`tools/blog_first_edition.json`; `genblog.py` renders them with the stylesheet
+and footer they were published with (`FIRST_EDITION`), so they stay byte for
+byte as on Live while the template moves on. The articles published since and
+the index pages get the current template — the balanced kicker, the newer
+category covers, the hidden "Show more" rule and the footer's renters link
+(`?type=renters`; a first-edition page keeps `?type=home`, which also works).
+Taking an article off the list moves it to the current template: a deliberate
+change to a live page, to be released on its own.
+
 ## Publishing — only what is authorized
 
 Dating an article does not keep the others off Live: every article file on a

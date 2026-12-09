@@ -432,11 +432,43 @@ CSS = """
   }
 """ + genguides.FOOTER_CSS + menu.PANEL_CSS + i18n.TOGGLE_CSS
 
+# ---------------------------------------------------------- first edition ---
+# The articles published with the blog's first template (tools/
+# blog_first_edition.json) keep it byte for byte: the stylesheet and footer
+# they went live with. Later template work — the balanced kicker, two category
+# covers, the hidden "Show more" rule, the footer's renters link — reaches the
+# articles published since and the blog's index pages, and leaves those pages
+# exactly as published, so a release of new articles changes nothing on them.
+# Taking an article off the list moves it to the current template; that is a
+# deliberate change to a live page, to be released on its own.
+FIRST_EDITION = frozenset(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                                     'blog_first_edition.json')))['articles'])
+FIRST_EDITION_LATER_CSS = (
+    """  /* Balanced kicker, for a category whose name is long enough to wrap
+     (BALANCED_KICK): text, not a flex row, so "Commercial Property Insurance"
+     wraps in balanced lines with "· Texas" kept whole, instead of breaking
+     inside its own box with the state left alone at the right. Every other
+     article keeps the flex kicker above, exactly as published. */
+  .kick.kbal{display:block;line-height:1.6;text-wrap:balance}
+  .kick.kbal::before{display:inline-block;vertical-align:middle;margin:-2px 8px 0 0}
+  .kick .kst{white-space:nowrap}
+""",
+    "  .cov-manufactured{background:linear-gradient(140deg,#EEF3FB,#F8FAFE 55%,#E6EEFA)}\n",
+    "  .cov-general-liability{background:linear-gradient(140deg,#EAF0FB,#F7F9FE 55%,#E3EBFA)}\n",
+    """  /* The script hides the button while a filter or search is on (every match is
+     shown then); display:flex above would otherwise keep it on screen, dead. */
+  .moreb[hidden]{display:none}
+""")
+CSS_FIRST = CSS
+for _later in FIRST_EDITION_LATER_CSS:
+    assert CSS_FIRST.count(_later) == 1, 'first-edition stylesheet: a later rule moved'
+    CSS_FIRST = CSS_FIRST.replace(_later, '')
+
 SEARCH_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
 
 
 # ------------------------------------------------------------------ head ---
-def head(*, up, path, link, title, desc, og_type, image, kick_html, kick_class='', extra_head='',
+def head(*, up, path, link, title, desc, og_type, image, kick_html, kick_class='', extra_head='', css=None,
          body_class='', crumbs='', header_inner='', robots=None, langs=None, sample=False):
     """The document head and the header band, shared by the blog and its
     articles. `langs` is the languages this page exists in; a page that exists
@@ -498,7 +530,7 @@ def head(*, up, path, link, title, desc, og_type, image, kick_html, kick_class='
     </div>
   </header>
 """ % dict(html_open=i18n.html_open(), title=e(title), desc=a(desc), langtags=langtags,
-           meta='\n'.join(meta), extra=extra_head, up=up, css=CSS,
+           meta='\n'.join(meta), extra=extra_head, up=up, css=CSS if css is None else css,
            bclass=(' class="%s"' % body_class) if body_class else '',
            skip=t('common.skip'), logohome=t('common.logoHome'), logoalt=t('common.logoAlt'),
            switch=switch, burger=menu.burger(), panel=rewrite(panel, 0),
@@ -527,11 +559,13 @@ def breadcrumb_ld(items):
                                 for i, (u, n) in enumerate(items)]}
 
 
-def footer(depth):
+def footer(depth, renters_link=True):
     # The site's shared footer links "Renters insurance" to the quote form on
     # the home type. On the blog that link opens the renters type, which the
     # form has. Only here: the footer of every other page is left as it is.
     foot = shell.footer()
+    if not renters_link:
+        return rewrite(foot.replace('</body>', menu.JS + '</body>'), depth)
     renters = '">' + t('common.footer.insure.renters') + '</a>'
     assert foot.count('quote.html?type=home' + renters) == 1, 'the footer\'s renters link moved'
     foot = foot.replace('quote.html?type=home' + renters, 'quote.html?type=renters' + renters)
@@ -859,6 +893,7 @@ def post_page(p):
     path = 'blog/%s/' % p['slug']
     updated = w.get('updated') or p['updated']
     sample = (w.get('status') or p['status']) == 'sample'
+    first = p['slug'] in FIRST_EDITION
     body, toc, words = blog_data.render(w['body'], make_link(p, up, code), make_image(p, up, code))
     minutes = max(1, round(words / 220))
     # seo_title is the whole <title>, written to fit; without one, the title
@@ -899,6 +934,7 @@ def post_page(p):
                extra_head=extra, body_class='post-page', langs=langs, sample=sample,
                robots='noindex, nofollow' if sample else None,
                kick_html=kick, kick_class='kbal' if p['category'] in BALANCED_KICK else '',
+               css=CSS_FIRST if first else None,
                crumbs=crumbs(up, [(up + 'index.html', t('blog.ui.home')), (up + 'blog/', t('blog.ui.blog')),
                                   (cat_href, cat_name(p, True))]),
                header_inner='      <h1>%s</h1>\n      <p class="lede">%s</p>\n%s' % (w['title'], w['description'], byline))
@@ -995,7 +1031,7 @@ def post_page(p):
     out += ld(breadcrumb_ld([(i18n.url(''), t('blog.ui.home')), (i18n.url('blog/'), t('blog.ui.blog')),
                              (i18n.url('blog/') + '?topic=' + p['category'], cat_name(p, True)),
                              (i18n.url(path), w['title'])]))
-    return out + footer(2)
+    return out + footer(2, renters_link=not first)
 
 
 def clean(code):

@@ -83,7 +83,7 @@ LIVE = 'origin/live'
 MACHINERY = [
     'tools/genblog.py', 'tools/blog_data.py', 'tools/blog_publish.py',
     'tools/blog_release.py', 'tools/blog_collections.json',
-    'tools/gensitemap.py', 'tools/blog_lastmod.json',
+    'tools/gensitemap.py', 'tools/blog_lastmod.json', 'tools/blog_first_edition.json',
     'tools/blogbrowser.js', 'tools/i18ncheck.py',
     'locales/en/blog.json', 'locales/es/blog.json',
     'docs/blog.md', 'docs/blog-pending-images.md',
