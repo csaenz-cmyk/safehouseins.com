@@ -5,7 +5,7 @@
     "desc": "Clear, practical articles on auto, home, commercial, motorcycle and RV insurance in Texas and New Mexico, from the team at Safe House Insurance in El Paso.",
     "kick": "The Safe House Blog",
     "h1": "Insurance, explained plainly",
-    "lede": "Practical articles on auto, home, commercial, motorcycle and RV insurance in Texas and New Mexico — what the terms mean, what the law asks for and what to ask before you buy.",
+    "lede": "Practical insurance guides for Texas and New Mexico, covering auto, homeowners, renters, manufactured homes, motorcycles, RVs, and business insurance.",
     "featured": "Featured",
     "latest": "Latest articles",
     "all": "All",
@@ -45,7 +45,27 @@
     "h2": "Have Questions About Your Insurance Options?",
     "p": "Our team can help you explore available coverage options based on your needs.",
     "quote": "Get a Quote",
-    "call": "Call {call}"
+    "call": "Call {call}",
+    "contact": "Talk to an Agent",
+    "property": {
+      "h2": "Questions About Commercial Property Insurance?",
+      "p": "Own a commercial building, lease a business space, or need coverage for your business property? Contact Safe House Insurance to discuss available coverage options."
+    },
+    "general-liability": {
+      "h2": "Have Questions About General Liability for Your Business?"
+    },
+    "manufactured": {
+      "claims": {
+        "h2": "Need to Report a Manufactured Home Claim?",
+        "p": "Use our Report a Claim page to find your insurance company's claims contact information. Your insurer handles the claim and determines coverage under your policy.",
+        "button": "Report a Claim"
+      }
+    },
+    "claims": {
+      "h2": "Need to File a Homeowners Insurance Claim?",
+      "button": "Find Your Insurer's Claims Contact",
+      "p": "If you need to report a homeowners insurance claim, use our Report a Claim page to find your insurance company's claims contact information. Your insurer handles the claim and determines coverage under your policy."
+    }
   },
   "ui": {
     "breadcrumb": "Breadcrumb",
@@ -63,9 +83,17 @@
       "name": "Homeowners Insurance",
       "short": "Home Insurance"
     },
+    "renters": {
+      "name": "Renters Insurance",
+      "short": "Renters"
+    },
     "commercial": {
-      "name": "Commercial Insurance",
-      "short": "Commercial"
+      "name": "Commercial Auto Insurance",
+      "short": "Commercial Auto"
+    },
+    "commercial-property": {
+      "name": "Commercial Property Insurance",
+      "short": "Commercial Property"
     },
     "motorcycle": {
       "name": "Motorcycle Insurance",
@@ -78,6 +106,14 @@
     "guides": {
       "name": "Insurance Guides",
       "short": "Guides"
+    },
+    "general-liability": {
+      "name": "General Liability Insurance",
+      "short": "General Liability"
+    },
+    "manufactured": {
+      "name": "Manufactured Home Insurance",
+      "short": "Manufactured Homes"
     }
   },
   "states": {
@@ -99,7 +135,27 @@
       "h2": "Have Questions About Your Insurance Options?",
       "p": "Our team can help you explore available coverage options based on your needs.",
       "quote": "Get a Quote",
-      "call": "Call {call}"
+      "call": "Call {call}",
+      "contact": "Talk to an Agent",
+      "property": {
+        "h2": "Questions About Commercial Property Insurance?",
+        "p": "Own a commercial building, lease a business space, or need coverage for your business property? Contact Safe House Insurance to discuss available coverage options."
+      },
+      "general-liability": {
+        "h2": "Have Questions About General Liability for Your Business?"
+      },
+      "manufactured": {
+        "claims": {
+          "h2": "Need to Report a Manufactured Home Claim?",
+          "p": "Use our Report a Claim page to find your insurance company's claims contact information. Your insurer handles the claim and determines coverage under your policy.",
+          "button": "Report a Claim"
+        }
+      },
+      "claims": {
+        "h2": "Need to File a Homeowners Insurance Claim?",
+        "button": "Find Your Insurer's Claims Contact",
+        "p": "If you need to report a homeowners insurance claim, use our Report a Claim page to find your insurance company's claims contact information. Your insurer handles the claim and determines coverage under your policy."
+      }
     },
     "guides": {
       "how-car-insurance-is-calculated": {

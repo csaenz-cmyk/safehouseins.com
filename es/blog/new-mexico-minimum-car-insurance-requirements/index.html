@@ -83,6 +83,14 @@
       text-transform:uppercase;font-weight:900;color:var(--pblue)}
   .kick::before{content:"";width:22px;height:2px;border-radius:2px;
       background:linear-gradient(90deg,var(--pblue),var(--pcyan))}
+  /* Balanced kicker, for a category whose name is long enough to wrap
+     (BALANCED_KICK): text, not a flex row, so "Commercial Property Insurance"
+     wraps in balanced lines with "· Texas" kept whole, instead of breaking
+     inside its own box with the state left alone at the right. Every other
+     article keeps the flex kicker above, exactly as published. */
+  .kick.kbal{display:block;line-height:1.6;text-wrap:balance}
+  .kick.kbal::before{display:inline-block;vertical-align:middle;margin:-2px 8px 0 0}
+  .kick .kst{white-space:nowrap}
   h1{margin-top:14px;font-size:clamp(32px,5.4vw,58px);line-height:1.04;font-weight:900;
       letter-spacing:-.038em;color:var(--pnavy);text-wrap:balance;max-width:18ch}
   .post-page h1{max-width:22ch;font-size:clamp(30px,4.8vw,50px);line-height:1.08}
@@ -107,9 +115,11 @@
   .cov::after{content:"";position:absolute;inset:0;border-radius:inherit;
       box-shadow:inset 0 0 0 1px rgba(10,33,72,.06);pointer-events:none}
   .cov-home{background:linear-gradient(140deg,#EEF4FF,#F8FBFF 55%,#E9F0FF)}
+  .cov-manufactured{background:linear-gradient(140deg,#EEF3FB,#F8FAFE 55%,#E6EEFA)}
   .cov-commercial{background:linear-gradient(140deg,#E9EEF9,#F6F8FD 55%,#E4ECFA)}
   .cov-motorcycle{background:linear-gradient(140deg,#E5F6FF,#F4FBFF 55%,#E8F1FF)}
   .cov-rv{background:linear-gradient(140deg,#EDF3FF,#F7FAFF 55%,#E0F5FF)}
+  .cov-general-liability{background:linear-gradient(140deg,#EAF0FB,#F7F9FE 55%,#E3EBFA)}
   .cov-guides{background:linear-gradient(140deg,#F0F3FA,#FAFBFE 55%,#E8EEF9)}
 
   .card{display:flex;flex-direction:column;gap:14px;color:var(--pnavy)}
@@ -178,6 +188,9 @@
   .grid .card[hidden]{display:none}
   .nomatch{padding:40px 0;font-size:16px;font-weight:700;color:#5A6B85}
   .moreb{display:flex;justify-content:center;margin-top:48px}
+  /* The script hides the button while a filter or search is on (every match is
+     shown then); display:flex above would otherwise keep it on screen, dead. */
+  .moreb[hidden]{display:none}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;
       padding:0 26px;border-radius:99px;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;
       border:1.5px solid var(--pline);background:#fff;color:var(--pnavy);
@@ -945,7 +958,7 @@
     <div><h5>Lo que aseguramos</h5>
       <a href="../../quote.html?type=car">Seguro de auto</a>
       <a href="../../quote.html?type=home">Seguro de casa</a>
-      <a href="../../quote.html?type=home">Seguro para inquilinos</a>
+      <a href="../../quote.html?type=renters">Seguro para inquilinos</a>
       <a href="../../quote.html?type=moto">Seguro de motocicleta</a>
       <a href="../../quote.html?type=commercial">Vehículos comerciales</a>
       <a href="../../quote.html?type=commercial">Camionetas de trabajo y flotillas</a>

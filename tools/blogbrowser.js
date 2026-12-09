@@ -47,6 +47,10 @@ function check(ok, what) { console.log((ok ? 'ok    ' : 'FAIL  ') + what); if (!
     const r = await p.goto(BASE + pre + '/blog/');
     check(r.status() === 200, lang + ': /blog/ answers');
     check((await p.locator('h1').count()) === 1, lang + ': one h1');
+    // Show more is there on arrival exactly when the grid holds more than a page.
+    const gridAll = await p.locator('#grid .card').count(), gridShown = await p.locator('#grid .card:not([hidden])').count();
+    check((await p.locator('#more').count() > 0 && await p.locator('#more').isVisible()) === gridShown < gridAll,
+      lang + ': Show more on arrival only when there is more to show (' + gridShown + ' of ' + gridAll + ')');
     const cards = await p.locator('main .card h3 a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
     links[lang] = [...new Set(cards)];
     const robots = await p.locator('meta[name="robots"]').getAttribute('content').catch(() => null);
@@ -66,7 +70,7 @@ function check(ok, what) { console.log((ok ? 'ok    ' : 'FAIL  ') + what); if (!
       for (const st of ['nm', 'tx']) {
         await p.locator('.chip[data-state="' + st + '"]').click();
         const vis = await p.locator('#grid .card:not([hidden])').evaluateAll((cs) => cs.map((c) => c.dataset.state));
-        check(vis.length > 0 && vis.every((x) => x === st), lang + ': state filter ' + st + ' shows only its articles (' + vis.length + ')');
+        check(vis.length > 0 && vis.every((x) => x.split(' ').includes(st)), lang + ': state filter ' + st + ' shows only its articles (' + vis.length + ')');
         check(new URL(p.url()).searchParams.get('state') === st, lang + ': the state is in the address');
         check(await p.locator('.chip[data-state="' + st + '"]').getAttribute('aria-pressed') === 'true', lang + ': the chosen state is marked pressed');
         check(await p.locator('#feat').isHidden(), lang + ': featured row steps aside while a state is chosen');
@@ -75,11 +79,23 @@ function check(ok, what) { console.log((ok ? 'ok    ' : 'FAIL  ') + what); if (!
       await p.keyboard.press('Enter');
       check(await p.locator('.chip[data-state="nm"]').getAttribute('aria-pressed') === 'true', lang + ': the state filter works from the keyboard');
       if (await p.locator('#q').count()) {
-        const word = (await p.locator('#grid .card[data-state="nm"]').first().getAttribute('data-q')).split(' ').find((w) => w.length > 6);
+        const word = (await p.locator('#grid .card[data-state~="nm"]').first().getAttribute('data-q')).split(' ').find((w) => w.length > 6);
         await p.fill('#q', word);
         const vis = await p.locator('#grid .card:not([hidden])').evaluateAll((cs) => cs.map((c) => c.dataset.state));
-        check(vis.length > 0 && vis.every((x) => x === 'nm'), lang + ': state filter and search combine ("' + word + '", ' + vis.length + ')');
+        check(vis.length > 0 && vis.every((x) => x.split(' ').includes('nm')), lang + ': state filter and search combine ("' + word + '", ' + vis.length + ')');
         await p.fill('#q', '');
+      }
+      // An article about both states is listed under each of them.
+      const multi = p.locator('#grid .card[data-state~="tx"][data-state~="nm"]');
+      if (await multi.count() && await p.locator('#q').count()) {
+        const title = (await multi.first().locator('h2 a, h3 a').first().innerText()).trim();
+        for (const st of ['tx', 'nm']) {
+          await p.locator('.chip[data-state="' + st + '"]').click();
+          await p.fill('#q', title);
+          check(await multi.first().isVisible() && (await multi.first().locator('.stl').innerText()).includes('·'),
+            lang + ': the article about both states shows under ' + st + ' and names both ("' + title + '")');
+          await p.fill('#q', '');
+        }
       }
       await p.locator('.chip[data-state="all"]').click();
       const shownAll = await p.locator('#grid .card:not([hidden])').count();
@@ -110,10 +126,28 @@ function check(ok, what) { console.log((ok ? 'ok    ' : 'FAIL  ') + what); if (!
       const before = await p.locator('#grid .card:not([hidden])').count();
       await p.click('#more button');
       check((await p.locator('#grid .card:not([hidden])').count()) > before, lang + ': Show more shows more');
+      // With a topic, a state or a search chosen every match is listed, so the
+      // button steps aside; it comes back with all articles.
+      for (const pick of ['.chip[data-cat]:not([data-cat="all"])', '.chip[data-state]:not([data-state="all"])']) {
+        if (!(await p.locator(pick).count())) continue;
+        await p.locator(pick).first().click();
+        check(await p.locator('#more').isHidden(), lang + ': Show more is not on screen while ' + pick + ' is chosen');
+        await p.locator(pick.split(':')[0] + '[data-' + (pick.includes('cat') ? 'cat' : 'state') + '="all"]').click();
+      }
+      if (await p.locator('#q').count()) {
+        await p.fill('#q', 'insurance'); check(await p.locator('#more').isHidden(), lang + ': Show more is not on screen during a search');
+        await p.fill('#q', '');
+      }
+      check(await p.locator('#more').isVisible(), lang + ': Show more returns with all articles');
     }
   }
 
   // ---- every article ----
+  // The quote form's type each topic's button must open (blog_data.CATEGORIES).
+  const QUOTE = { auto: 'car', home: 'home', renters: 'renters', manufactured: 'home', commercial: 'commercial', motorcycle: 'moto' };
+  const byType = {};
+  const routes = {};
+  let quoteUrl = null, firstUrl = null;
   let n = 0;
   for (const lang of ['en', 'es']) {
     for (const href of links[lang]) {
@@ -131,8 +165,33 @@ function check(ok, what) { console.log((ok ? 'ok    ' : 'FAIL  ') + what); if (!
       const times = await p.locator('.byline time').evaluateAll((ts) => ts.map((t) => t.getAttribute('datetime')));
       check(post && post.datePublished === times[0] && post.dateModified === (times[1] || times[0]) && post.headline,
         tag + ': BlogPosting dates are the ones on the page');
-      check((await p.locator('.cta a[href*="quote.html"]').count()) === 1 && (await p.locator('.back a').count()) === 1,
-        tag + ': Get a Quote and Back to the Blog');
+      // Where the button must go (blog_data.CTAS): an agent for a product the
+      // quote form does not offer, the claims page for reporting a loss, and
+      // otherwise the quote form for the article's own product.
+      // Commercial property sends every article to an agent by category
+      // (blog_data.CATEGORIES 'contact'), without a per-article data-cta.
+      const crumbTopic = new URL(await p.locator('nav.crumbs a[href*="topic="]').getAttribute('href'), url).searchParams.get('topic');
+      const route = (await p.locator('section.cta').getAttribute('data-cta')) || (crumbTopic === 'commercial-property' ? 'contact' : null);
+      firstUrl = firstUrl || url;
+      const pri = new URL(await p.locator('.cta a.pri').getAttribute('href'), url).pathname;
+      const noQuote = (await p.locator('.cta a[href*="quote.html"]').count()) === 0;
+      const back = (await p.locator('.back a').count()) === 1 && (await p.locator('.cta a[href^="tel:"]').count()) === 1;
+      if (route === 'contact') {
+        check(/\/contact(\.html)?$/.test(pri) && noQuote && back, tag + ': Talk to an Agent (contact page), the phone, no quote form');
+        routes.contact = routes.contact || url;
+      } else if (route === 'claims') {
+        check(/\/claims\/$/.test(pri) && noQuote && back, tag + ': the claims contact button (claims page), the phone, no quote form');
+        routes.claims = routes.claims || url;
+      } else {
+        check(!noQuote && (await p.locator('.back a').count()) === 1, tag + ': Get a Quote and Back to the Blog');
+        quoteUrl = quoteUrl || url;
+        const topic = new URL(await p.locator('nav.crumbs a[href*="topic="]').getAttribute('href'), url).searchParams.get('topic');
+        const qtype = new URL(await p.locator('.cta a.pri').getAttribute('href'), url).searchParams.get('type');
+        if (topic in QUOTE) {
+          check(qtype === QUOTE[topic], tag + ': the button opens the "' + QUOTE[topic] + '" quote (' + topic + ')');
+          byType[qtype] = byType[qtype] || url;
+        }
+      }
       const alts = await p.locator('link[rel=alternate][hreflang]').evaluateAll((l) => l.map((x) => x.hreflang));
       if (!isEs && !alts.includes('es')) {
         const sw = await p.locator('header > nav .lsw a[data-lang=es]').getAttribute('href');
@@ -145,9 +204,49 @@ function check(ok, what) { console.log((ok ? 'ok    ' : 'FAIL  ') + what); if (!
   check(n === links.en.length + links.es.filter((h) => !h.startsWith('../../')).length || n > 0 || !links.en.length,
     'visited ' + n + ' article pages');
 
+  // ---- each product's button opens the form with that product chosen ----
+  for (const [type, url] of Object.entries(byType)) {
+    await p.goto(url);
+    await p.click('.cta a.pri');
+    await p.waitForLoadState('domcontentloaded');
+    await p.waitForTimeout(300);
+    check(/\/quote(\.html)?/.test(p.url()) && await p.locator('input[name=type][value="' + type + '"]').isChecked(),
+      'a ' + type + ' article opens the quote form with "' + type + '" chosen');
+  }
+
+  // ---- the agent and claims buttons land where they say ----
+  for (const [route, url] of Object.entries(routes)) {
+    await p.goto(url);
+    await p.click('.cta a.pri');
+    await p.waitForLoadState('domcontentloaded');
+    const path = new URL(p.url()).pathname;
+    check(route === 'contact' ? /\/contact(\.html)?$/.test(path) : /\/claims\/$/.test(path),
+      'the ' + route + ' button opens ' + path);
+  }
+
+  // ---- an article's category link opens the blog filtered, chip in view ----
+  for (const [w, h] of [[1440, 900], [390, 844]]) {
+    const first = routes.contact || firstUrl;
+    if (!first) break;
+    const v = await b.newPage({ viewport: { width: w, height: h } });
+    await v.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+    await v.goto(first);
+    const topic = new URL(await v.locator('nav.crumbs a[href*="topic="]').getAttribute('href'), first).searchParams.get('topic');
+    await v.click('nav.crumbs a[href*="topic="]');
+    await v.waitForLoadState('domcontentloaded');
+    await v.waitForTimeout(300);
+    const chip = v.locator('.chip[data-cat="' + topic + '"]');
+    const box = await chip.boundingBox();
+    check((await chip.getAttribute('aria-pressed')) === 'true' && box && box.x >= 0 && box.x + box.width <= w && box.y >= 0 && box.y + box.height <= h,
+      w + 'px: the category link opens the blog with "' + topic + '" chosen and in view');
+    const off = await v.locator('#grid .card').evaluateAll((cs, t) => cs.filter((c) => !c.hidden && c.dataset.cat !== t).length, topic);
+    check(off === 0, w + 'px: only "' + topic + '" articles are listed');
+    await v.close();
+  }
+
   // ---- the quote button and language preference ----
-  if (links.en.length) {
-    const first = new URL(links.en[0], BASE + '/blog/').href;
+  if (quoteUrl) {
+    const first = quoteUrl;
     await p.goto(first);
     const want = await p.locator('.cta a.pri').getAttribute('href');
     await p.click('.cta a.pri');

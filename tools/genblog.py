@@ -81,12 +81,21 @@ def cat_name(p, short=False):
 # One line drawing per topic, for the cover of an article that has no
 # photograph. Drawn, not stock: a card without a picture should look designed,
 # not like a picture failed to load.
+# Categories whose kicker is balanced text rather than a flex row: a name long
+# enough to wrap on a phone ("Commercial Property Insurance · Texas"). Approved
+# with that collection; every other article keeps the published kicker.
+BALANCED_KICK = {'commercial-property'}
+
 GLYPH = {
     'auto': '<path d="M5 17h14M3 17v-4l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v4"/><path d="M3 13h18"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/>',
     'home': '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/>',
+    'renters': '<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/><path d="M10.5 21v-3h3v3"/>',
+    'manufactured': '<path d="M2 20h20"/><rect x="3.5" y="9" width="17" height="8" rx="1"/><path d="M3.5 9 12 5l8.5 4"/><path d="M7 12h3M14 17v-3.5h3V17"/><path d="M6 17v3M18 17v3"/>',
     'commercial': '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>',
+    'commercial-property': '<path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-5h6v5"/><path d="M9 10h2M13 10h2M9 13h2M13 13h2"/>',
     'motorcycle': '<circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9 10h5l4.5 6.5"/><path d="M14 10l-1.5-3H10M15.5 7.5h2.5"/>',
     'rv': '<path d="M2 17V7a2 2 0 0 1 2-2h11l5 5v7"/><path d="M2 17h20"/><rect x="5" y="8" width="4" height="3" rx=".6"/><path d="M12 8h3v4h-3z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+    'general-liability': '<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><circle cx="12" cy="10" r="2.2"/><path d="M8.3 16.2c.8-1.8 2.1-2.7 3.7-2.7s2.9.9 3.7 2.7"/>',
     'guides': '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/>',
 }
 
@@ -145,6 +154,14 @@ CSS = """
       text-transform:uppercase;font-weight:900;color:var(--pblue)}
   .kick::before{content:"";width:22px;height:2px;border-radius:2px;
       background:linear-gradient(90deg,var(--pblue),var(--pcyan))}
+  /* Balanced kicker, for a category whose name is long enough to wrap
+     (BALANCED_KICK): text, not a flex row, so "Commercial Property Insurance"
+     wraps in balanced lines with "· Texas" kept whole, instead of breaking
+     inside its own box with the state left alone at the right. Every other
+     article keeps the flex kicker above, exactly as published. */
+  .kick.kbal{display:block;line-height:1.6;text-wrap:balance}
+  .kick.kbal::before{display:inline-block;vertical-align:middle;margin:-2px 8px 0 0}
+  .kick .kst{white-space:nowrap}
   h1{margin-top:14px;font-size:clamp(32px,5.4vw,58px);line-height:1.04;font-weight:900;
       letter-spacing:-.038em;color:var(--pnavy);text-wrap:balance;max-width:18ch}
   .post-page h1{max-width:22ch;font-size:clamp(30px,4.8vw,50px);line-height:1.08}
@@ -169,9 +186,11 @@ CSS = """
   .cov::after{content:"";position:absolute;inset:0;border-radius:inherit;
       box-shadow:inset 0 0 0 1px rgba(10,33,72,.06);pointer-events:none}
   .cov-home{background:linear-gradient(140deg,#EEF4FF,#F8FBFF 55%,#E9F0FF)}
+  .cov-manufactured{background:linear-gradient(140deg,#EEF3FB,#F8FAFE 55%,#E6EEFA)}
   .cov-commercial{background:linear-gradient(140deg,#E9EEF9,#F6F8FD 55%,#E4ECFA)}
   .cov-motorcycle{background:linear-gradient(140deg,#E5F6FF,#F4FBFF 55%,#E8F1FF)}
   .cov-rv{background:linear-gradient(140deg,#EDF3FF,#F7FAFF 55%,#E0F5FF)}
+  .cov-general-liability{background:linear-gradient(140deg,#EAF0FB,#F7F9FE 55%,#E3EBFA)}
   .cov-guides{background:linear-gradient(140deg,#F0F3FA,#FAFBFE 55%,#E8EEF9)}
 
   .card{display:flex;flex-direction:column;gap:14px;color:var(--pnavy)}
@@ -240,6 +259,9 @@ CSS = """
   .grid .card[hidden]{display:none}
   .nomatch{padding:40px 0;font-size:16px;font-weight:700;color:#5A6B85}
   .moreb{display:flex;justify-content:center;margin-top:48px}
+  /* The script hides the button while a filter or search is on (every match is
+     shown then); display:flex above would otherwise keep it on screen, dead. */
+  .moreb[hidden]{display:none}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;
       padding:0 26px;border-radius:99px;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;
       border:1.5px solid var(--pline);background:#fff;color:var(--pnavy);
@@ -414,7 +436,7 @@ SEARCH_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="1
 
 
 # ------------------------------------------------------------------ head ---
-def head(*, up, path, link, title, desc, og_type, image, kick_html, extra_head='',
+def head(*, up, path, link, title, desc, og_type, image, kick_html, kick_class='', extra_head='',
          body_class='', crumbs='', header_inner='', robots=None, langs=None, sample=False):
     """The document head and the header band, shared by the blog and its
     articles. `langs` is the languages this page exists in; a page that exists
@@ -471,7 +493,7 @@ def head(*, up, path, link, title, desc, og_type, image, kick_html, extra_head='
     </nav>
 %(panel)s
     <div class="bin%(narrow)s">
-%(crumbs)s      <span class="kick">%(kick)s</span>
+%(crumbs)s      <span class="kick%(kickcls)s">%(kick)s</span>
 %(inner)s
     </div>
   </header>
@@ -481,7 +503,7 @@ def head(*, up, path, link, title, desc, og_type, image, kick_html, extra_head='
            skip=t('common.skip'), logohome=t('common.logoHome'), logoalt=t('common.logoAlt'),
            switch=switch, burger=menu.burger(), panel=rewrite(panel, 0),
            narrow=' narrow' if 'post-page' in body_class else '',
-           crumbs=crumbs, kick=kick_html, inner=header_inner,
+           crumbs=crumbs, kick=kick_html, kickcls=(' ' + kick_class) if kick_class else '', inner=header_inner,
            sample=('  <p class="sample" role="note">%s</p>\n' % t('blog.post.sample')) if sample else ''))
 
 
@@ -506,7 +528,14 @@ def breadcrumb_ld(items):
 
 
 def footer(depth):
-    return rewrite(shell.footer().replace('</body>', menu.JS + '</body>'), depth)
+    # The site's shared footer links "Renters insurance" to the quote form on
+    # the home type. On the blog that link opens the renters type, which the
+    # form has. Only here: the footer of every other page is left as it is.
+    foot = shell.footer()
+    renters = '">' + t('common.footer.insure.renters') + '</a>'
+    assert foot.count('quote.html?type=home' + renters) == 1, 'the footer\'s renters link moved'
+    foot = foot.replace('quote.html?type=home' + renters, 'quote.html?type=renters' + renters)
+    return rewrite(foot.replace('</body>', menu.JS + '</body>'), depth)
 
 
 # ------------------------------------------------------------------ cards ---
@@ -558,7 +587,8 @@ def card(p, up, cls='', heading='h3', code=None, lazy=True):
         tags += ' <span class="stag">%s</span>' % t('blog.post.sampleTag')
     if code != here:
         tags += ' <span class="entag">%s</span>' % t('blog.index.inEnglish')
-    state = ('<span class="stl">%s</span>' % t('blog.states.' + p['state'])) if p['state'] else ''
+    names = ' · '.join(t('blog.states.' + s) for s in p['states'])
+    state = ('<span class="stl">%s</span>' % names) if names else ''
     when = ('' if p['published'] == blog_data.PENDING else
             '<span class="dot"></span><time datetime="%s">%s</time>' % (p['published'], date(p['published'])))
     return ('<article class="card%s" data-cat="%s" data-state="%s" data-q="%s">'
@@ -566,9 +596,9 @@ def card(p, up, cls='', heading='h3', code=None, lazy=True):
             '<div class="meta"><span class="cat">%s</span>%s%s%s</div>'
             '<%s%s><a href="%s">%s</a></%s>'
             '<p%s>%s</p></div></article>\n'
-            % ((' ' + cls) if cls else '', p['category'], p['state'] or '',
+            % ((' ' + cls) if cls else '', p['category'], ' '.join(p['states']),
                a(plain(w['title'] + ' ' + w['description'] + ' ' + cat_name(p)
-                       + (' ' + t('blog.states.' + p['state']) if p['state'] else '')).lower()),
+                       + (' ' + names if names else '')).lower()),
                cover(p, up, lazy),
                cat_name(p, True), state, when, tags,
                heading, lang_attr, href_post(p, up, here), w['title'], heading,
@@ -587,6 +617,7 @@ INDEX_JS = """<script>
   var u=new URLSearchParams(location.search);
   if(u.get('topic')&&chips.some(function(c){return c.dataset.cat===u.get('topic');})) cat=u.get('topic');
   if(u.get('state')&&schips.some(function(c){return c.dataset.state===u.get('state');})) st=u.get('state');
+  var arrived=cat!=='all'||st!=='all';
   function setParam(k,v){
     try{var s=new URL(location.href); if(v==='all') s.searchParams.delete(k); else s.searchParams.set(k,v);
       history.replaceState(null,'',s);}catch(_){}
@@ -595,7 +626,7 @@ INDEX_JS = """<script>
     var term=(q&&q.value||'').trim().toLowerCase(), active=cat!=='all'||st!=='all'||term, n=0, v=0;
     if(feat) feat.hidden=!!active;
     cards.forEach(function(c){
-      var ok=(cat==='all'||c.dataset.cat===cat)&&(st==='all'||c.dataset.state===st)
+      var ok=(cat==='all'||c.dataset.cat===cat)&&(st==='all'||(' '+c.dataset.state+' ').indexOf(' '+st+' ')>-1)
         &&(!term||c.dataset.q.indexOf(term)>-1)&&(active||!c.classList.contains('isf'));
       if(ok) n++;
       var vis=ok&&(active||n<=shown); if(vis) v++;
@@ -615,6 +646,17 @@ INDEX_JS = """<script>
     apply(); if(first&&!first.hidden){ var l=first.querySelector('h3 a'); if(l) l.focus({preventScroll:false}); }
   });
   apply();
+  // Arrived from an article's category or state link (?topic= / ?state=):
+  // open at the list, not the page's introduction, with the chosen chip in
+  // view — on a phone the chip row scrolls sideways and it could be off screen.
+  if(arrived){
+    [].concat(chips,schips).forEach(function(c){
+      if(c.getAttribute('aria-pressed')!=='true'||c.dataset.cat==='all'||c.dataset.state==='all') return;
+      var row=c.parentNode; if(row.scrollWidth>row.clientWidth) row.scrollLeft=c.offsetLeft-row.offsetLeft-(row.clientWidth-c.offsetWidth)/2;
+    });
+    var h=document.getElementById('allh');
+    if(h) window.scrollTo(0,Math.max(0,h.getBoundingClientRect().top+window.pageYOffset-16));
+  }
 })();
 </script>"""
 
@@ -634,7 +676,7 @@ def index_page():
     # articles marked featured, or else the newest one.
     feats = ([p for p in mine if p['featured']][:3] or mine[:1]) if len(mine) >= 4 else []
     cats = [c for c in blog_data.CATEGORIES if any(p['category'] == c for p in mine)]
-    states = [s for s in blog_data.STATES if any(p['state'] == s for p in mine)]
+    states = [s for s in blog_data.STATES if any(s in p['states'] for p in mine)]
 
     out = head(up=up, path=path, link='blog/', title=plain(title), desc=plain(desc), og_type='website',
                image=None, robots=robots, sample=False, body_class='blog-page',
@@ -844,12 +886,19 @@ def post_page(p):
               '<meta property="article:modified_time" content="%s">\n' % (p['published'], updated))
              + '<meta property="article:section" content="%s">\n' % a(plain(cat_name(p))))
     kick = '<a href="%s">%s</a>' % (cat_href, cat_name(p))
-    if p['state']:
-        kick += ' <span aria-hidden="true">·</span> <a href="%sblog/?state=%s">%s</a>' % (up, p['state'], t('blog.states.' + p['state']))
+    # One label per state the article covers. In a balanced kicker each is
+    # kept whole on one line (.kst); elsewhere each is its own flex item, as
+    # the published articles have it.
+    for s in p['states']:
+        if p['category'] in BALANCED_KICK:
+            kick += (' <span class="kst"><span aria-hidden="true">·</span> <a href="%sblog/?state=%s">%s</a></span>'
+                     % (up, s, t('blog.states.' + s)))
+        else:
+            kick += ' <span aria-hidden="true">·</span> <a href="%sblog/?state=%s">%s</a>' % (up, s, t('blog.states.' + s))
     out = head(up=up, path=path, link=path, title=title, desc=desc, og_type='article', image=img_abs,
                extra_head=extra, body_class='post-page', langs=langs, sample=sample,
                robots='noindex, nofollow' if sample else None,
-               kick_html=kick,
+               kick_html=kick, kick_class='kbal' if p['category'] in BALANCED_KICK else '',
                crumbs=crumbs(up, [(up + 'index.html', t('blog.ui.home')), (up + 'blog/', t('blog.ui.blog')),
                                   (cat_href, cat_name(p, True))]),
                header_inner='      <h1>%s</h1>\n      <p class="lede">%s</p>\n%s' % (w['title'], w['description'], byline))
@@ -882,12 +931,41 @@ def post_page(p):
     out += ('<div class="bio"><img src="%sassets/safehouse-heart.png" alt="" width="52" height="52">'
             '<div><b>%s</b><p>%s</p></div></div>\n'
             % (up, author, t('blog.authors.%s.bio' % p['author'])))
-    qtype = blog_data.CATEGORIES[p['category']]['quote']
-    out += ('<section class="cta" aria-labelledby="ctah"><h2 id="ctah">%s</h2><p>%s</p><div class="row">'
-            '<a class="btn pri" href="%squote.html%s">%s</a>'
-            '<a class="btn sec" href="tel:%s">%s</a></div></section>\n'
-            % (say(p, 'cta.h2'), say(p, 'cta.p'), up, ('?type=' + qtype) if qtype else '',
-               say(p, 'cta.quote'), nap.CALL_E164, say(p, 'cta.call', call=nap.CALL)))
+    # The box under every article. Each collection added its own case, and each
+    # renders here exactly as it was approved on its own branch:
+    #   - a category the quote form does not rate (commercial property,
+    #     CATEGORIES[...]['contact']): Talk to an Agent, in a box written for
+    #     business owners (blog.cta.property.*);
+    #   - an article marked `cta: contact`: Talk to an Agent;
+    #   - an article marked `cta: claims`: the Report a Claim page, in a box that
+    #     says the insurer handles the claim - the category's own words
+    #     (blog.cta.<category>.claims.*) where it has them, else blog.cta.claims.*;
+    #   - otherwise Get a Quote, on the category's quote type.
+    # A category with `cta_h2` (general liability) has its own heading.
+    cat = blog_data.CATEGORIES[p['category']]
+    qtype = cat['quote']
+    h2 = say(p, ('cta.%s.h2' % p['category']) if cat.get('cta_h2') else 'cta.h2')
+    para = say(p, 'cta.p')
+    if cat.get('contact'):
+        primary = '<a class="btn pri" href="%scontact.html">%s</a>' % (up, say(p, 'cta.contact'))
+        h2, para = say(p, 'cta.property.h2'), say(p, 'cta.property.p')
+    elif p['cta'] == 'contact':
+        primary = '<a class="btn pri" href="%scontact.html">%s</a>' % (up, say(p, 'cta.contact'))
+    elif p['cta'] == 'claims':
+        key = 'cta.%s.claims.' % p['category']
+        try:
+            i18n.get('blog.' + key + 'h2')
+        except i18n.MissingTranslation:
+            key = 'cta.claims.'
+        h2, para = say(p, key + 'h2'), say(p, key + 'p')
+        primary = '<a class="btn pri" href="%sclaims/">%s</a>' % (up, say(p, key + 'button'))
+    else:
+        primary = ('<a class="btn pri" href="%squote.html%s">%s</a>'
+                   % (up, ('?type=' + qtype) if qtype else '', say(p, 'cta.quote')))
+    out += ('<section class="cta"%s aria-labelledby="ctah"><h2 id="ctah">%s</h2><p>%s</p><div class="row">'
+            '%s<a class="btn sec" href="tel:%s">%s</a></div></section>\n'
+            % ((' data-cta="%s"' % p['cta']) if p['cta'] else '', h2, para,
+               primary, nap.CALL_E164, say(p, 'cta.call', call=nap.CALL)))
     out += ('<p class="back"><a href="%sblog/"><span aria-hidden="true">&larr;</span> %s</a></p>\n'
             % (up, t('blog.post.back')))
     out += '</article>\n</div>\n'
