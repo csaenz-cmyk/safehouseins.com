@@ -12,7 +12,7 @@ sources:
   - Texas Department of Insurance — Disaster claim deadline extensions (en inglés) | https://www.tdi.texas.gov/consumer/hcoalition.html
   - TDI — ¿Es correcto que un contratista excluya mi deducible? | https://www.tdi.texas.gov/tips/spanish/can-a-contractor-waive-my-deductible-sp.html
 ---
-**Para presentar una reclamación de seguro de casa en Texas, proteja primero a las personas, evite daños adicionales razonables, documente lo sucedido, avise pronto a la aseguradora y guarde registros de gastos y comunicaciones.** Después distinga dos tipos de plazos: **las obligaciones de usted para reportar un daño conforme a su póliza** y **las reglas de Texas sobre cuánto tiempo tiene la aseguradora para responder después de recibir la reclamación**. No comienzan necesariamente el mismo día.
+**Para presentar una reclamación de seguro de casa en Texas, proteja primero a las personas, evite daños adicionales razonables, documente lo sucedido, avise pronto a la aseguradora y guarde registros de gastos y comunicaciones.** Después distinga dos tipos de plazos: **sus obligaciones para reportar un daño conforme a su póliza** y **las reglas de Texas sobre cuánto tiempo tiene la aseguradora para responder después de recibir la reclamación**. No comienzan necesariamente el mismo día.
 
 Esta guía describe un proceso típico de seguro de casa. Pólizas especiales de tormentas, aseguradoras de líneas excedentes, inundaciones o controversias legales pueden tener reglas diferentes. Revise siempre el contrato correspondiente.
 
@@ -30,7 +30,7 @@ Comuníquese por el canal de reclamaciones indicado y guarde el número de caso 
 
 **En Texas, por regla general, la aseguradora tiene 15 días después de recibir el aviso de una reclamación para acusar recibo, comenzar la investigación y solicitar la documentación necesaria.** Esto no significa que deba aprobar o pagar la reclamación dentro de esos 15 días. Las etapas posteriores pueden tener plazos distintos según las circunstancias y las leyes aplicables. Esta regla general se basa en el §542.055 del Texas Insurance Code y la guía de seguros de casa del TDI.
 
-**Existen excepciones importantes**, incluidas las que pueden corresponder a ciertas aseguradoras de líneas excedentes, programas especiales de tormentas y desastres de gran magnitud. El plazo de respuesta inicial de la compañía **no** le concede tiempo adicional para reportar daños. La póliza sigue determinando los riesgos cubiertos, deducibles, exclusiones y obligaciones de usted. Si un plazo afecta su reclamación, confirme las reglas de su aseguradora y su contrato; no suponga que existe un solo calendario para todos los casos.
+**Existen excepciones importantes**, incluidas las que pueden corresponder a ciertas aseguradoras de líneas excedentes, programas especiales de tormentas y desastres de gran magnitud. El plazo de respuesta inicial de la compañía **no** le concede tiempo adicional para reportar daños. La póliza sigue determinando los riesgos cubiertos, deducibles, exclusiones y las obligaciones que usted tiene. Si un plazo afecta su reclamación, confirme las reglas de su aseguradora y su contrato; no suponga que existe un solo calendario para todos los casos.
 
 ## Paso 4: revise la inspección y las condiciones contratadas
 
