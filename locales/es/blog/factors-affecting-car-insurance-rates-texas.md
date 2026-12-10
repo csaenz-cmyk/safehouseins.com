@@ -42,7 +42,7 @@ Lo mismo aplica cuando [sube una renovación](/blog/why-did-my-car-insurance-go-
 
 No puede controlar cada cambio de tarifas de una aseguradora ni cada costo de reparación de vehículos. Pero sí puede asegurarse de que la solicitud sea exacta, revisar si su millaje estimado refleja lo que de verdad maneja, preguntar por descuentos y comparar pólizas equivalentes. También puede considerar qué deducible elegir, pero solo después de evaluar si podría pagarlo después de una pérdida cubierta.
 
-Mantener un historial de manejo cuidadoso puede importar con el tiempo, aunque no garantiza una prima determinada en el futuro. Algunas aseguradoras ofrecen programas que usan información sobre cómo maneja usted, pero la elegibilidad, el manejo de la privacidad y el efecto en el precio varían. Haga preguntas antes de inscribirse en un programa así.
+Mantener un historial de manejo cuidadoso puede importar con el tiempo, aunque no garantiza una prima determinada en el futuro. Algunas aseguradoras ofrecen programas que usan información sobre su forma de manejar, pero la elegibilidad, el manejo de la privacidad y el efecto en el precio varían. Haga preguntas antes de inscribirse en un programa así.
 
 ## Qué evitar al tratar de bajar una cotización
 

@@ -17,7 +17,7 @@ Una aseguradora puede considerar infracciones de tránsito recientes, el histori
 
 ## Costos que van más allá de su historial de manejo
 
-Las aseguradoras también consideran sus costos generales de reclamos. Las refacciones, la mano de obra, los costos médicos, la complejidad de las reparaciones, los robos y las pérdidas por clima severo pueden influir en las tendencias de precios. Los cambios de tarifa propios de cada compañía pueden influir en las renovaciones aunque la información personal de usted siga igual.
+Las aseguradoras también consideran sus costos generales de reclamos. Las refacciones, la mano de obra, los costos médicos, la complejidad de las reparaciones, los robos y las pérdidas por clima severo pueden influir en las tendencias de precios. Los cambios de tarifa propios de cada compañía pueden influir en las renovaciones aunque su información personal siga igual.
 
 ## Un descuento o una forma de pago que cambió
 
@@ -64,11 +64,11 @@ Bajar los límites o quitar las protecciones por daños físicos puede cambiar l
 
 **Pregunta frecuente: ¿Mi tarifa bajará automáticamente cuando una multa tenga más tiempo?** No necesariamente. Cada aseguradora tiene sus propias prácticas permitidas de tarificación y suscripción, y otros costos pueden cambiar.
 
-**Pregunta frecuente: ¿Un agente independiente puede comparar varias compañías?** Una agencia independiente puede tener acceso a varias aseguradoras, pero las compañías disponibles dependen de los nombramientos de la agencia y de la elegibilidad de usted.
+**Pregunta frecuente: ¿Un agente independiente puede comparar varias compañías?** Una agencia independiente puede tener acceso a varias aseguradoras, pero las compañías disponibles dependen de los nombramientos de la agencia y de su elegibilidad.
 
 ## ¿Le llamo a mi aseguradora o a mi agente?
 
-Cualquiera de los dos puede servir, según cómo compró usted su póliza y qué información necesita. La aseguradora es quien mejor puede explicar sus propios cambios de tarifa y los registros de la cuenta de usted. Un agente independiente puede revisar la póliza y ayudarle a explorar otras aseguradoras disponibles. Si hay un dato incorrecto en la solicitud, corríjalo por el proceso adecuado; no suponga que otra aseguradora va a usar automáticamente información más favorable.
+Cualquiera de los dos puede servir, según cómo compró usted su póliza y qué información necesita. La aseguradora es quien mejor puede explicar sus propios cambios de tarifa y los registros de su cuenta. Un agente independiente puede revisar la póliza y ayudarle a explorar otras aseguradoras disponibles. Si hay un dato incorrecto en la solicitud, corríjalo por el proceso adecuado; no suponga que otra aseguradora va a usar automáticamente información más favorable.
 
 ## ¿Y si su renovación incluye un conductor nuevo?
 

@@ -10,14 +10,14 @@ Regla aplicada: no se cambió ningún título ni ninguna descripción que ya
 funcione sin presentar antes la justificación. Las propuestas usan las
 consultas reales que Alex compartió y la intención de búsqueda de cada página.
 
-### A.1 Horizon City — se recomienda conservar el título
+### A.1 Horizon City — se conserva el título (decisión del 10 de diciembre)
 
 | | Actual | Propuesta |
 |---|---|---|
 | Título EN | Car insurance in Horizon City, TX · Safe House | **Sin cambio** |
 | Descripción EN | Insurance in Horizon City, TX? Safe House shops several companies at once and a licensed agent reviews it before anything is issued. | Car insurance in Horizon City, TX: a Safe House agent compares the companies we represent for you. Free quote, English or Spanish, from our El Paso office. |
 | Título ES | Seguro de auto en Horizon City, TX · Safe House | **Sin cambio** |
-| Descripción ES | ¿Seguro de auto en Horizon City, TX? Safe House compara varias compañías a la vez y un agente con licencia lo revisa antes de emitir nada. | Seguro de auto en Horizon City, TX: un agente de Safe House compara por ti las compañías que representamos. Cotización gratis, en español o inglés, desde nuestra oficina en El Paso. |
+| Descripción ES | ¿Seguro de auto en Horizon City, TX? Safe House compara varias compañías a la vez y un agente con licencia lo revisa antes de emitir nada. | Seguro de auto en Horizon City, TX: un agente de Safe House compara por usted las compañías que representamos. Cotización gratis, en español o inglés, desde nuestra oficina en El Paso. |
 
 **Por qué conservar el título:** las consultas son "car insurance horizon city"
 (posición 16.1) y "car insurance horizon city tx" (posición 17.5). El título ya
@@ -40,16 +40,19 @@ la ciudad. Ese campo existía en la rama del 2 de diciembre y habría que traerl
 Hoy: "Car insurance in El Paso, TX · Safe House" (41 caracteres) y "Seguro de auto
 en El Paso, TX · Safe House".
 
-En la auditoría del 2 de diciembre la página aparecía en la posición 78 en
-inglés y 60 en español (4–28 nov). Lejos de la primera página, así que el
-riesgo de cambiar el título es bajo y hay margen.
+**Decisión (10 de diciembre): se conservan los títulos actuales de El Paso.**
+Search Console muestra que en El Paso tienen más presencia las consultas
+generales de "car insurance" que las que incluyen "quotes"; no hay evidencia
+suficiente para cambiar el título. La tabla queda como referencia, sin aplicar.
+"aseguranza" se mantiene de forma natural en el contenido en español (aplicado
+en la tarjeta "En español o en inglés").
 
 | | Propuesta | Justificación |
 |---|---|---|
 | Título EN | Car Insurance Quotes in El Paso, TX · Safe House | "quotes" es la intención de quien compara precio, que es la acción que la página pide. Sigue en 48 caracteres. |
 | Descripción EN | Local El Paso insurance agency on Montana Ave. We compare the companies we represent for you: free quote, licensed agents, English or Spanish. | Dice lo que busca quien escribe "insurance near me" o "agency": que hay oficina local. Quita "in minutes", que ya no describe el proceso. |
 | Título ES | Seguro de auto (aseguranza) en El Paso, TX · Safe House | "aseguranza" es como mucha gente de El Paso escribe la búsqueda. Va una sola vez y entre paréntesis para que no parezca relleno. **Opcional**: el texto de la página ya la incluye una vez (aplicado). |
-| Descripción ES | Agencia de seguros local en El Paso, en la Montana Ave. Comparamos por ti las compañías que representamos: cotización gratis, en español o inglés. | Misma razón que en inglés. |
+| Descripción ES | Agencia de seguros local en El Paso, en la Montana Ave. Comparamos por usted las compañías que representamos: cotización gratis, en español o inglés. | Misma razón que en inglés. |
 
 **Antes de aprobar:** Alex puede confirmar con Search Console qué consultas
 llegan hoy a `/car-insurance/texas/el-paso/` (inglés y español). Si "aseguranza"
@@ -70,17 +73,20 @@ Mientras no la tengamos:
 ## B. Horizon City — contenido local (propuesta, no aplicado)
 
 Hoy la página usa la plantilla general, con 2–3% de texto propio. Propuesta
-para darle sustancia propia sin inventar nada. Cada hecho marcado (*) lo
-confirma la agencia antes de publicar.
+para darle sustancia propia **solo con información verificable**: sin
+recorridos, rutas, datos de clientes, precios ni características del mercado.
+Cada hecho marcado (*) se verifica en la fuente indicada antes de publicar.
 
-1. **"Manejar desde Horizon City"** — párrafo sobre el trayecto diario a El Paso:
-   - por la I-10 o por Eastlake Blvd y Horizon Blvd (*);
-   - por qué declarar bien las millas anuales y el uso diario importa al
-     cotizar, igual que en el texto de El Paso, pero contado desde Horizon City.
-2. **"Su código postal cuenta"**:
-   - las aseguradoras tarifican por el lugar donde se guarda el vehículo;
-   - Horizon City tiene su propio código postal (79928 (*)), distinto de los de
-     El Paso;
+1. **"Horizon City y el condado de El Paso"**: Horizon City es una ciudad
+   propia (no un barrio de El Paso) dentro del condado de El Paso, Texas (*,
+   fuente: ciudad de Horizon City / Censo de EE. UU.). Por eso se le aplican las
+   mismas reglas de Texas que a El Paso: mínimo 30/60/25 (ya citado en la
+   página, fuente TDI).
+2. **"El lugar donde se guarda el vehículo"**:
+   - las aseguradoras consideran el lugar donde se guarda el vehículo (fuente:
+     TDI, ya citada en los artículos);
+   - Horizon City tiene su propio código postal (*, fuente: USPS), así que hay
+     que declarar la dirección real de Horizon City y no la de otro lugar;
    - sin dar cifras ni decir que es más caro o más barato.
 3. **"¿Hay oficina en Horizon City?"** (pregunta frecuente): "No. Nuestra
    oficina está en 6065 Montana Ave, Suite C8, El Paso. Puede cotizar por
@@ -89,8 +95,8 @@ confirma la agencia antes de publicar.
 4. **Enlaces de salida** a los artículos que aplican a quien vive en el este del
    condado:
    - comparar cotizaciones en El Paso;
-   - vivir en El Paso y trabajar en Nuevo México (Santa Teresa queda a un
-     trayecto parecido (*));
+   - vivir en El Paso y trabajar en Nuevo México (sin afirmar distancias ni
+     tiempos de trayecto);
    - qué pasa si otra persona maneja su carro.
 5. **Español:** el mismo contenido. La página en español ya es la que más
    impresiones recibe en varias ciudades pequeñas, según la auditoría del 2 de
@@ -114,10 +120,15 @@ datos locales. No hace falta tocar plantilla ni diseño.
 | Pregunta frecuente "¿Me pueden asegurar sin licencia de manejo?" (EN/ES, texto listo en `staging/el-paso-integracion`) | Es una afirmación sobre lo que hace la agencia | Aprobación expresa del texto |
 | Barra de la oficina bajo el título de El Paso (dirección, horario, teléfonos, otras líneas) | Es una sección nueva de diseño | Aprobación de diseño |
 | Botones de las tarjetas "México" (a la guía de México) y "SR-22" (a contacto) | Cambia a dónde lleva un botón | Aprobación |
-| Título y descripción de El Paso | Ver A.2 | Aprobación |
+| Título de El Paso | Se conserva (decisión del 10 de diciembre) | — |
+| Descripción de El Paso | Ver A.2 | Aprobación |
 | Frases de licencia en páginas de ciudad, hub, estado, Albuquerque, Santa Fe y McAllen | Son afirmaciones regulatorias (punto 9) | Revisión documental, sección E |
 
 ## D. Velocidad del índice del blog en teléfono (análisis, no aplicado)
+
+**Decisión (10 de diciembre): no se cambia la resolución de las fotografías.**
+Las imágenes actuales se conservan. Más adelante se puede estudiar una versión
+intermedia de 1200 px. El análisis queda como referencia.
 
 **Medición:** Chromium con perfil Moto G4, CPU 4× más lenta, red de 1.6 Mbps
 con 150 ms de latencia, contra producción. Tres repeticiones de cada variante.
@@ -147,9 +158,10 @@ la más grande de la pantalla (el LCP), y en una red móvil media tarda unos
 Las tarjetas que no son la destacada cargan en diferido (`loading="lazy"`) y no
 afectan el LCP. Se pueden dejar como están.
 
-**Alternativa sin pérdida de nitidez:** una versión de 1200 px. Implica generar
-archivos de imagen nuevos, que la instrucción excluye. No se propone salvo que
-lo autorices.
+**Alternativa a estudiar después:** una versión intermedia de 1200 px, sin
+pérdida visible de nitidez en teléfonos de densidad 3 (360 × 3 = 1080 px).
+Implica generar archivos de imagen nuevos, así que necesita autorización. Su
+efecto se mediría igual que arriba antes de proponerla.
 
 ## E. Afirmaciones sobre licencias — para revisión documental (no se cambió nada)
 
@@ -208,3 +220,21 @@ No se tocaron. No encontré evidencia de un problema material:
 - el sitemap lista solo la forma limpia.
 
 Queda como está, según lo decidido.
+
+## G. Fechas de los artículos editados
+
+Ningún artículo cambió su fecha de publicación (`published`) ni tiene
+`updated` en esta rama: 0 líneas de fecha modificadas frente a Live. Los
+artículos conservan sus fechas originales (23 y 25 de noviembre, 9 de
+diciembre).
+
+Propuesta para el día en que se publique, con la fecha real de ese día (El Paso):
+
+| Cambio | ¿Lleva `updated`? | Por qué |
+|---|---|---|
+| Los 10 artículos pasados a *usted* (solo el archivo en español) | **Sí**, en el archivo en español | Todo el texto visible cambió de trato. Es un cambio real para el lector, aunque el contenido sea el mismo. |
+| Artículos donde solo se añadió un enlace dentro de una frase existente | **No** | El contenido no cambia; un enlace añadido no es una actualización del artículo. |
+
+`docs/blog.md` explica que `updated` se pone en el archivo del idioma que
+cambió. El sitemap toma esa fecha como `lastmod` (`tools/gensitemap.py`). Sin
+`updated`, el `lastmod` de esos artículos sigue siendo el de hoy en Live.

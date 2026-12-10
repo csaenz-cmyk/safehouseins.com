@@ -12,7 +12,7 @@ Al buscar seguro de auto, muchos conductores piden “responsabilidad civil” o
 
 ## Qué hace el seguro de responsabilidad civil
 
-La cobertura de responsabilidad civil generalmente ayuda a pagar las lesiones o los daños a la propiedad cubiertos que usted cause a otra persona en un accidente, sujeto a los límites que usted tenga y a las condiciones de la póliza. Normalmente no paga los daños a su propio vehículo cuando usted tiene la culpa.
+La cobertura de responsabilidad civil generalmente ayuda a pagar las lesiones o los daños a la propiedad cubiertos que usted cause a otra persona en un accidente, sujeto a sus límites y a las condiciones de la póliza. Normalmente no paga los daños a su propio vehículo cuando usted tiene la culpa.
 
 Texas generalmente exige que los conductores tengan, o acrediten de otra forma, una responsabilidad financiera equivalente a límites de responsabilidad civil de al menos 30/60/25. Los conductores pueden elegir límites más altos, según lo que ofrezca la aseguradora.
 
@@ -24,7 +24,7 @@ Por ejemplo, una póliza con colisión y cobertura integral podría no incluir a
 
 ## Un ejemplo sencillo
 
-Imagine que usted causa un accidente que daña el vehículo de otro conductor y el suyo. La responsabilidad civil puede responder por los daños cubiertos al vehículo del otro conductor. La colisión, si usted la contrató y aplica, puede responder por los daños al vehículo de usted después del deducible. El resultado concreto del reclamo depende de los hechos y del texto de la póliza.
+Imagine que usted causa un accidente que daña el vehículo de otro conductor y el suyo. La responsabilidad civil puede responder por los daños cubiertos al vehículo del otro conductor. La colisión, si usted la contrató y aplica, puede responder por los daños a su propio vehículo después del deducible. El resultado concreto del reclamo depende de los hechos y del texto de la póliza.
 
 ## ¿Qué opción va con su situación?
 
@@ -32,7 +32,7 @@ Considere el valor de su carro, si está financiado, cuánto podría pagar usted
 
 ## Cómo cambian las cosas con el deducible
 
-Imagine que una colisión cubierta causa $3,000 de daños a su propio carro. Con un deducible de colisión de $500, la póliza puede pagar el monto cubierto por encima de $500. Con un deducible de $1,000, la parte que le corresponde a usted generalmente sería mayor. Este ejemplo simplificado supone que el reclamo está cubierto en todo lo demás y no toma en cuenta la valuación del vehículo, los límites ni otras condiciones. Su deducible normalmente no funciona igual en un reclamo de responsabilidad civil por la propiedad de otra persona.
+Imagine que una colisión cubierta causa $3,000 de daños a su propio carro. Con un deducible de colisión de $500, la póliza puede pagar el monto cubierto por encima de $500. Con un deducible de $1,000, su parte generalmente sería mayor. Este ejemplo simplificado supone que el reclamo está cubierto en todo lo demás y no toma en cuenta la valuación del vehículo, los límites ni otras condiciones. Su deducible normalmente no funciona igual en un reclamo de responsabilidad civil por la propiedad de otra persona.
 
 Al pedir cotizaciones, compare los deducibles en lugar de solo revisar si la cotización dice “colisión”. Una póliza con una prima más baja podría dejarle una parte mayor del costo después de un reclamo cubierto.
 
@@ -56,7 +56,7 @@ Antes de pagar, pida un desglose por escrito. Verifique todos los conductores, l
 
 ## ¿Qué le importa realmente a la financiera?
 
-Si usted está pagando un vehículo, la financiera tiene un interés económico en esa garantía. Los contratos de financiamiento suelen exigir protecciones por daños físicos y pueden poner límites a los deducibles. Un seguro solo de responsabilidad civil puede cumplir con el mínimo estatal normal y aun así no cumplir con el contrato de financiamiento de usted. Si se cancela una cobertura exigida, la financiera puede tomar medidas según el contrato, incluso contratar su propia protección a costo de usted. Revise el contrato real en lugar de guiarse por una definición informal de cobertura completa.
+Si usted está pagando un vehículo, la financiera tiene un interés económico en esa garantía. Los contratos de financiamiento suelen exigir protecciones por daños físicos y pueden poner límites a los deducibles. Un seguro solo de responsabilidad civil puede cumplir con el mínimo estatal normal y aun así no cumplir con su contrato de financiamiento. Si se cancela una cobertura exigida, la financiera puede tomar medidas según el contrato, incluso contratar su propia protección y cobrarle a usted el costo. Revise el contrato real en lugar de guiarse por una definición informal de cobertura completa.
 
 ## Qué decir al pedir una cotización
 

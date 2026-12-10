@@ -12,7 +12,7 @@ Prestarle su carro a un amigo o a un familiar parece algo sencillo, hasta que al
 
 ## El permiso importa, pero no es lo único
 
-En muchos casos, su póliza de auto puede cubrir a un amigo que tiene licencia de manejo válida, que maneja el carro con permiso de usted y que no lo usa con regularidad. Eso **no es una garantía**. Algunas pólizas tienen limitaciones o exclusiones de conductores nombrados que cambian el resultado.
+En muchos casos, su póliza de auto puede cubrir a un amigo que tiene licencia de manejo válida, que maneja su carro con su permiso y que no lo usa con regularidad. Eso **no es una garantía**. Algunas pólizas tienen limitaciones o exclusiones de conductores nombrados que cambian el resultado.
 
 ## ¿Y si usted le presta el carro a esa persona con regularidad?
 
@@ -35,11 +35,11 @@ La póliza del dueño del vehículo suele tener un papel principal cuando alguie
 
 ## Tres situaciones comunes de préstamo
 
-**Un amigo le pide el carro una tarde.** Importan el permiso, una licencia válida, la frecuencia con que su amigo maneja el carro y los términos de su propia póliza. El Departamento de Seguros de Texas señala que un conductor ocasional con licencia y con permiso por lo general estará cubierto, pero eso no sustituye que usted revise su póliza en particular.
+**Un amigo le pide el carro una tarde.** Importan el permiso, una licencia válida, la frecuencia con que su amigo maneja el carro y los términos de su propia póliza. El Departamento de Seguros de Texas señala que un conductor ocasional con licencia y con permiso por lo general estará cubierto, pero eso no sustituye la revisión de su póliza en particular.
 
-**Un familiar usa el carro de usted para ir al trabajo todos los días entre semana.** Esto ya no es un simple préstamo ocasional. La aseguradora puede exigir que se declare o se agregue a un conductor habitual. Pregunte antes de dejar que esa rutina siga con base en suposiciones que aplican a un préstamo de una sola vez.
+**Un familiar usa su carro para ir al trabajo todos los días entre semana.** Esto ya no es un simple préstamo ocasional. La aseguradora puede exigir que se declare o se agregue a un conductor habitual. Pregunte antes de dejar que esa rutina siga con base en suposiciones que aplican a un préstamo de una sola vez.
 
-**Alguien usa el carro de usted para entregas o un trabajo pagado.** Ciertas actividades de negocio pueden estar restringidas o excluidas en una póliza de auto personal. No suponga que el permiso por sí solo extiende la cobertura a cualquier actividad comercial. Dígale al agente cómo se usa realmente el carro.
+**Alguien usa su carro para entregas o un trabajo pagado.** Ciertas actividades de negocio pueden estar restringidas o excluidas en una póliza de auto personal. No suponga que el permiso por sí solo extiende la cobertura a cualquier actividad comercial. Dígale al agente cómo se usa realmente el carro.
 
 ## ¿Y si su amigo tiene su propio seguro?
 

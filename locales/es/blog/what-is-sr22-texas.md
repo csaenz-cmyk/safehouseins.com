@@ -24,7 +24,7 @@ El DPS de Texas generalmente describe un requisito de mantener el SR-22 por **do
 
 ## ¿Y si no tiene carro?
 
-Según su situación, una póliza para no propietarios con presentación de SR-22 puede ser una opción. Una póliza para no propietarios no es intercambiable con una póliza que asegura un vehículo que es suyo o que usa con regularidad; platique con la aseguradora cómo maneja usted realmente.
+Según su situación, una póliza para no propietarios con presentación de SR-22 puede ser una opción. Una póliza para no propietarios no es intercambiable con una póliza que asegura un vehículo que es suyo o que usa con regularidad; explíquele a la aseguradora cómo maneja realmente.
 
 ## ¿Un SR-22 restablece su licencia?
 
@@ -34,7 +34,7 @@ No. El certificado puede cumplir con un requisito, pero usted tiene que cumplir 
 
 Primero, el conductor recibe un aviso de que se le exige comprobar su responsabilidad financiera. Luego, se comunica con una aseguradora que maneja presentaciones de SR-22 en Texas y le da información exacta de identificación y de la póliza. La aseguradora puede explicarle si puede emitir una cobertura que califique y enviar el certificado requerido. Después, el conductor sigue las instrucciones del estado y revisa la situación de la presentación y de cualquier otra obligación para restablecer la licencia. El trámite no es necesariamente inmediato; el DPS indica que el procesamiento puede tardar.
 
-Una tarjeta de seguro normal no es lo mismo que la presentación del SR-22. Guarde constancia del envío y confirme directamente con el DPS cuando tenga dudas. No tome lo que le diga un agente de que se pidió un formulario como prueba de que se quitaron todas las restricciones legales para manejar.
+Una tarjeta de seguro normal no es lo mismo que la presentación del SR-22. Guarde constancia del envío y confirme directamente con el DPS cuando tenga dudas. Que un agente le diga que ya se pidió el formulario no prueba que se hayan quitado todas las restricciones legales para manejar.
 
 ## Por qué importa que se interrumpa
 

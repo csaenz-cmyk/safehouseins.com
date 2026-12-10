@@ -54,7 +54,7 @@ El seguro no es un plan de mantenimiento. El desgaste normal, las fallas mecáni
 4. ¿Están reportados correctamente todos los conductores del hogar y el uso real del vehículo?
 5. ¿Qué exclusiones o endosos podrían hacer una diferencia importante?
 
-Leer la hoja de declaraciones junto con su agente puede convertir un montón de abreviaturas confusas en un plan que se entiende. La meta es saber qué compró usted **antes** de un accidente, no descubrir limitaciones importantes después.
+Leer la hoja de declaraciones junto con su agente puede convertir un montón de abreviaturas confusas en un plan que se entiende. La meta es saber qué compró **antes** de un accidente, no descubrir limitaciones importantes después.
 
 ## ¿Qué pasa después de reportar un reclamo?
 
