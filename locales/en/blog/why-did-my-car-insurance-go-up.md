@@ -38,7 +38,7 @@ Some discounts have qualification rules. A policy's cost may change if a discoun
 2. Check that your drivers, vehicles, address, and usage details are correct.
 3. Review limits and deductibles before reducing any protection.
 4. Ask which discounts are actually available to you.
-5. Compare quotes with matching coverage, and avoid any gap between old and new policies.
+5. [Compare quotes](/blog/compare-car-insurance-quotes-el-paso-texas/) with matching coverage, and avoid any gap between old and new policies.
 
 ## Is switching insurers always cheaper?
 

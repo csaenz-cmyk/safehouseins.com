@@ -12,7 +12,7 @@ sources:
 ---
 **Trabajar en Nuevo México no significa, por sí solo, que una persona que vive en El Paso deba sustituir su seguro de auto de Texas por uno de Nuevo México.** Lo importante es dónde vive realmente, dónde está registrado y se guarda habitualmente el vehículo, y cómo lo utiliza. Los requisitos para circular en cada estado y las reglas de suscripción de la aseguradora son preguntas diferentes.
 
-Esto es relevante si usted vive en El Paso y maneja a Sunland Park, Santa Teresa o Las Cruces para trabajar. Cruzar diariamente no es lo mismo que mudar su residencia o dejar el automóvil la mayoría de las noches en Nuevo México.
+Esto es relevante si usted vive en [El Paso](/car-insurance/texas/el-paso/) y maneja a Sunland Park, Santa Teresa o Las Cruces para trabajar. Cruzar diariamente no es lo mismo que mudar su residencia o dejar el automóvil la mayoría de las noches en Nuevo México.
 
 ## Domicilio, registro y lugar donde guarda el auto son datos diferentes
 

@@ -2006,7 +2006,7 @@ def page(p):
       <div class="phgrid{gridcls}">
         <div>
           <div class="crumbs"><a href="index.html">{home}</a> &nbsp;/&nbsp; {eyebrow}</div>
-          <h1>{h1}<em>{h1em}</em></h1>
+          <h1>{h1} <em>{h1em}</em></h1>
           <p class="lede">{lede}</p>
           <div class="pacts">
             <a class="pbtn p" href="quote.html?type={type}">{start}</a>

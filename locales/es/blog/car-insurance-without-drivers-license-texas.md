@@ -1,8 +1,9 @@
 ---
-title: ¿Puedes contratar seguro de auto sin licencia de manejo en Texas?
-description: Conoce por qué importa la situación de tu licencia de manejo al solicitar un seguro de auto en Texas y qué preguntas hacer antes de buscar una póliza.
+register: formal
+title: ¿Puede contratar seguro de auto sin licencia de manejo en Texas?
+description: Conozca por qué importa la situación de su licencia de manejo al solicitar un seguro de auto en Texas y qué preguntas hacer antes de buscar una póliza.
 seo_title: ¿Seguro de auto sin licencia de manejo en Texas?
-seo_description: Conoce por qué importa la situación de tu licencia de manejo al solicitar un seguro de auto en Texas y qué preguntas hacer antes de buscar una póliza.
+seo_description: Conozca por qué importa la situación de su licencia de manejo al solicitar un seguro de auto en Texas y qué preguntas hacer antes de buscar una póliza.
 image_alt: Llaves de carro, una cartera y una tarjeta en blanco sobre una mesa de madera, con un carro estacionado afuera de la ventana
 sources:
   - Departamento de Seguros de Texas (TDI) — Guía del seguro de auto | https://www.tdi.texas.gov/pubs/consumer/cb020s.html
@@ -16,31 +17,31 @@ Hay personas que necesitan información sobre seguro de auto aunque en este mome
 
 Depende de la aseguradora, del solicitante, del vehículo y de quién lo va a manejar en realidad. Las aseguradoras tienen reglas de suscripción, requisitos de identificación y restricciones para conductores sin licencia o con licencia suspendida. Algunas pueden rechazar una solicitud o pedir un arreglo distinto. No existe una regla universal de aprobación.
 
-## ¿Qué información debes tener lista?
+## ¿Qué información debe tener lista?
 
-Un agente puede preguntarte por:
+Un agente puede preguntarle por:
 
 - La propiedad, el registro y el uso del vehículo.
 - Quiénes lo van a manejar y la situación de su licencia.
 - Si la licencia del solicitante está vencida, suspendida o nunca se emitió.
 - La dirección donde se guarda el vehículo.
-- Cualquier seguro que ya tengas o requisitos que te hayan comunicado las autoridades de Texas.
+- Cualquier seguro que ya tenga o requisitos que le hayan comunicado las autoridades de Texas.
 
-Da información completa y exacta. No pongas a otra persona como conductor principal solo para conseguir una cotización si esa persona no va a ser en realidad el conductor principal. Los datos falsos pueden causar problemas graves con el seguro.
+Dé información completa y exacta. No ponga a otra persona como conductor principal solo para conseguir una cotización si esa persona no va a ser en realidad el conductor principal. Los datos falsos pueden causar problemas graves con el seguro.
 
-## ¿Y si tu licencia está suspendida?
+## ¿Y si su licencia está suspendida?
 
-Primero averigua los requisitos exactos para restablecerla con el Departamento de Seguridad Pública de Texas (DPS). En algunos casos se requiere un SR-22. Un SR-22 no restablece por sí solo el privilegio de manejar, y no debes manejar hasta que la ley te lo permita.
+Primero averigüe los requisitos exactos para restablecerla con el Departamento de Seguridad Pública de Texas (DPS). En algunos casos se requiere un SR-22. Un SR-22 no restablece por sí solo el privilegio de manejar, y no debe manejar hasta que la ley se lo permita.
 
 ## Cada situación pide una conversación distinta
 
-**Eres dueño de un carro pero lo maneja otra persona.** La aseguradora va a querer entender quién es el dueño del vehículo, quién lo maneja con regularidad y dónde se guarda. Poner el nombre de una persona con licencia en la solicitud sin describir quién es el dueño y quién maneja en realidad puede dar información de suscripción incorrecta.
+**Usted es dueño de un carro pero lo maneja otra persona.** La aseguradora va a querer entender quién es el dueño del vehículo, quién lo maneja con regularidad y dónde se guarda. Poner el nombre de una persona con licencia en la solicitud sin describir quién es el dueño y quién maneja en realidad puede dar información de suscripción incorrecta.
 
-**Tu licencia está vencida.** Una licencia vencida puede tratarse de forma distinta a una licencia suspendida o revocada. Pregunta por los requisitos de identificación y de elegibilidad de conductores de la aseguradora, y resuelve el tema de la licencia con la autoridad correspondiente.
+**Su licencia está vencida.** Una licencia vencida puede tratarse de forma distinta a una licencia suspendida o revocada. Pregunte por los requisitos de identificación y de elegibilidad de conductores de la aseguradora, y resuelva el tema de la licencia con la autoridad correspondiente.
 
-**Nunca has tenido licencia de Texas.** Tu caso podría implicar una licencia de otra jurisdicción, una solicitud en trámite o no tener ninguna licencia. No des por hecho que la respuesta de una aseguradora aplica a todas las demás. Un agente necesita los detalles reales para saber qué compañías, si alguna, pueden considerar la solicitud.
+**Nunca ha tenido licencia de Texas.** Su caso podría implicar una licencia de otra jurisdicción, una solicitud en trámite o no tener ninguna licencia. No dé por hecho que la respuesta de una aseguradora aplica a todas las demás. Un agente necesita los detalles reales para saber qué compañías, si alguna, pueden considerar la solicitud.
 
-**Tienes la licencia suspendida y un aviso de SR-22.** La presentación del SR-22 es un requisito administrativo aparte y puede estar disponible con ciertas aseguradoras, pero no anula una suspensión ni hace legal manejar antes de que se restablezca la licencia.
+**Tiene la licencia suspendida y un aviso de SR-22.** La presentación del SR-22 es un requisito administrativo aparte y puede estar disponible con ciertas aseguradoras, pero no anula una suspensión ni hace legal manejar antes de que se restablezca la licencia.
 
 ## Por qué la exactitud importa más que una cotización rápida
 
@@ -54,20 +55,20 @@ Las solicitudes de seguro suelen preguntar quién vive en el hogar, quién usa e
 - ¿Hay conductores excluidos, y qué significa la exclusión?
 - ¿Qué tiene que pasar antes de que el vehículo se pueda manejar legalmente?
 
-**Importante:** Ningún artículo ni cotización de seguro sustituye las instrucciones vigentes del DPS de Texas sobre el privilegio de manejar. Si no estás seguro de la situación de tu licencia, verifícala directamente antes de manejar un vehículo.
+**Importante:** Ningún artículo ni cotización de seguro sustituye las instrucciones vigentes del DPS de Texas sobre el privilegio de manejar. Si no está seguro de la situación de su licencia, verifíquela directamente antes de manejar un vehículo.
 
-## Que te aprueben el seguro no es lo mismo que tener permiso legal
+## Que le aprueben el seguro no es lo mismo que tener permiso legal
 
-Aunque una aseguradora esté dispuesta a emitir una póliza al dueño de un vehículo que no tiene licencia, eso no autoriza a una persona sin licencia a manejar el vehículo. En algunos arreglos, el titular de la póliza, el asegurado nombrado, el dueño y los conductores listados pueden ser personas distintas, pero esos papeles deben explicarse con exactitud y la aseguradora debe aceptarlos. No interpretes la emisión de una tarjeta de seguro como una declaración del DPS de que un conductor suspendido o sin licencia puede manejar.
+Aunque una aseguradora esté dispuesta a emitir una póliza al dueño de un vehículo que no tiene licencia, eso no autoriza a una persona sin licencia a manejar el vehículo. En algunos arreglos, el titular de la póliza, el asegurado nombrado, el dueño y los conductores listados pueden ser personas distintas, pero esos papeles deben explicarse con exactitud y la aseguradora debe aceptarlos. No interprete la emisión de una tarjeta de seguro como una declaración del DPS de que un conductor suspendido o sin licencia puede manejar.
 
 ## Un ejemplo hipotético de propiedad
 
-Imagina que una madre o un padre de edad avanzada es dueño de un carro pero ya no maneja, y que un hijo adulto lo va a manejar habitualmente. La aseguradora necesita los datos reales de propiedad, del hogar y de los conductores para decidir si puede emitir una póliza en una forma adecuada. Una compañía puede tener reglas de suscripción distintas de otra. El punto no es predecir una aprobación, sino asegurarse de que la solicitud describa el arreglo con honestidad.
+Imagine que una madre o un padre de edad avanzada es dueño de un carro pero ya no maneja, y que un hijo adulto lo va a manejar habitualmente. La aseguradora necesita los datos reales de propiedad, del hogar y de los conductores para decidir si puede emitir una póliza en una forma adecuada. Una compañía puede tener reglas de suscripción distintas de otra. El punto no es predecir una aprobación, sino asegurarse de que la solicitud describa el arreglo con honestidad.
 
 ## Dónde buscar una respuesta oficial
 
-Pregúntale al DPS de Texas sobre la situación de tu licencia, las condiciones para restablecerla y las presentaciones requeridas. Pregúntale al agente de seguros sobre las reglas de solicitud y cobertura de la aseguradora específica. Si también está de por medio el registro o el título del vehículo, consulta a la autoridad de vehículos motorizados de Texas que corresponda. Son preguntas distintas, y resolver solo una puede no resolver las demás.
+Pregúntele al DPS de Texas sobre la situación de su licencia, las condiciones para restablecerla y las presentaciones requeridas. Pregúntele al agente de seguros sobre las reglas de solicitud y cobertura de la aseguradora específica. Si también está de por medio el registro o el título del vehículo, consulte a la autoridad de vehículos motorizados de Texas que corresponda. Son preguntas distintas, y resolver solo una puede no resolver las demás.
 
 ## Un siguiente paso útil
 
-Explícale tu situación con honestidad a un agente con licencia antes de suponer nada sobre tu elegibilidad. Safe House Insurance puede revisar las opciones disponibles, pero la aceptación, los conductores permitidos, la cobertura y el precio dependen de la aseguradora y de la póliza.
+Antes de suponer nada sobre su elegibilidad, explique con honestidad su situación a un agente con licencia. Safe House Insurance puede revisar las opciones disponibles, pero la aceptación, los conductores permitidos, la cobertura y el precio dependen de la aseguradora y de la póliza.

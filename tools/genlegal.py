@@ -378,7 +378,10 @@ def head(slug, up, link):
              if both else '')
     out = HEAD.replace('[[TOGGLE_CSS]]', i18n.TOGGLE_CSS)
     for k2, v in (('{html_open}', i18n.html_open()),
-                  ('{langtags}', i18n.head_tags(slug, up, link)),
+                  # Canonical is the directory form, /privacy/ and /sms-terms/:
+                  # it is what _redirects sends privacy.html to, what the
+                  # sitemap lists and what every link ends on. Both files say so.
+                  ('{langtags}', i18n.head_tags(slug + '/', up, link)),
                   ('{title}', t(k + 'title')), ('{desc}', t(k + 'desc')),
                   ('{h1}', t(k + 'h1')), ('{dates}', DATES if both else DATES_ES),
                   ('{langs}', langs),

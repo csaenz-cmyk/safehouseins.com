@@ -12,7 +12,7 @@
     "car": "Seguro de auto"
   },
   "hero": {
-    "h1": "Seguro de auto en<em>{city}, {abbr}.</em>",
+    "h1": "Seguro de auto en <em>{city}, {abbr}.</em>",
     "quote": "Obtén tu cotización gratis &rarr;",
     "text": "Mándanos un mensaje"
   },
@@ -216,8 +216,8 @@
     "kick": "Cómo funciona",
     "h2": "Asegurarte no tiene por qué ser complicado.",
     "lede": [
-      "Cuatro pasos. La cotización es en línea; el último tramo es con una persona, porque ahí es donde de verdad se resuelven los descuentos y las dudas sobre la cobertura.",
-      "Comparar es la parte fácil y pasa en este sitio. Lo que necesita a una persona es asegurarse de que la cobertura sea la correcta antes de emitir nada."
+      "Cuatro pasos. La cotización empieza en línea; lo demás es con una persona, porque ahí es donde de verdad se resuelven los descuentos y las dudas sobre la cobertura.",
+      "Empezar es la parte fácil y pasa en este sitio. Lo que necesita a una persona es comparar y asegurarse de que la cobertura sea la correcta antes de emitir nada."
     ],
     "flows": [
       [
@@ -227,7 +227,7 @@
         ],
         [
           "Compara las opciones disponibles",
-          "Comparamos las compañías de seguros que representamos y los precios te llegan lado a lado, con pago mensual y de contado."
+          "Un agente con licencia compara las compañías de seguros que representamos y te trae las opciones, con pago mensual y de contado."
         ],
         [
           "Habla con Safe House",
@@ -245,11 +245,11 @@
         ],
         [
           "Lo llevamos al mercado",
-          "Los mismos datos van al mismo tiempo a todas las compañías que representamos, y sus respuestas llegan a una sola pantalla."
+          "Un agente con licencia lleva los mismos datos a las compañías que representamos y te trae sus respuestas."
         ],
         [
           "Un agente revisa el trabajo",
-          "Los descuentos para los que calificas, una cobertura que de verdad te queda y el número final. Por algo los precios en línea dicen “sujeto a verificación”."
+          "Los descuentos para los que calificas, una cobertura que de verdad te queda y el número final. Ningún precio es final hasta que la aseguradora lo confirma."
         ],
         [
           "Ponla en vigor",
@@ -263,7 +263,7 @@
   "team": {
     "kick": "La oficina",
     "h2": "Ayuda con tu seguro, de personas reales.",
-    "p": "Safe House Insurance está en 6065 Montana Ave, Suite C8. Puedes hacer toda la cotización en línea sin venir nunca &mdash; o puedes entrar por la puerta y sentarte a platicar con alguien.",
+    "p": "Safe House Insurance está en 6065 Montana Ave, Suite C8. Puedes empezar tu cotización en línea y resolver lo demás por teléfono o por mensaje &mdash; o puedes entrar por la puerta y sentarte a platicar con alguien.",
     "call": "Llama al {call}",
     "text": "Mensajes al {text}"
   },
@@ -299,8 +299,8 @@
     },
     "a": {
       "cost": [
-        "<p>Quien te da una sola cifra para toda la ciudad está adivinando. Dos familias en la misma calle pagan muy distinto según el vehículo, el historial, las millas y quién más está en la póliza &mdash; y las aseguradoras no coinciden en ninguna de las cuatro.</p><p>Lo que sí te podemos decir es la diferencia. Al pasar una cotización en {city} por todas las aseguradoras que representamos, la distancia entre la más barata y la más cara casi siempre es lo bastante grande para importar. Ese es el número que vale la pena encontrar, y toma unos minutos.</p>",
-        "<p>No hay un promedio que te sirva. Una cifra de toda la ciudad mezcla a un muchacho de 19 años con una camioneta financiada y a un jubilado con un sedán ya pagado, y tu cotización no se va a parecer a ninguna de las dos.</p><p>El número que importa es el rango entre aseguradoras para <em>tus</em> datos, en {city}, hoy. Te lo podemos tener en unos minutos, y averiguarlo no cuesta nada.</p>"
+        "<p>Quien te da una sola cifra para toda la ciudad está adivinando. Dos familias en la misma calle pagan muy distinto según el vehículo, el historial, las millas y quién más está en la póliza &mdash; y las aseguradoras no coinciden en ninguna de las cuatro.</p><p>Lo que sí te podemos decir es la diferencia. Al pasar una cotización en {city} por todas las aseguradoras que representamos, la distancia entre la más barata y la más cara casi siempre es lo bastante grande para importar. Ese es el número que vale la pena encontrar, y preguntar no cuesta nada.</p>",
+        "<p>No hay un promedio que te sirva. Una cifra de toda la ciudad mezcla a un muchacho de 19 años con una camioneta financiada y a un jubilado con un sedán ya pagado, y tu cotización no se va a parecer a ninguna de las dos.</p><p>El número que importa es el rango entre aseguradoras para <em>tus</em> datos, en {city}, hoy. La mayoría de las cotizaciones están listas el mismo día, y averiguarlo no cuesta nada.</p>"
       ],
       "cheapest": [
         "<p>Ninguna compañía es la más barata para todos aquí, y cualquier página que te nombre una te está vendiendo algo. La más barata para alguien de 45 años con historial limpio y un sedán pagado muchas veces no lo es para alguien de 22 con una camioneta financiada, ni para una familia con un reclamo reciente.</p><p>La única respuesta honesta sale de preguntarles a todas a la vez, y para eso existe una agencia independiente.</p>",
@@ -1548,7 +1548,7 @@
         ],
         [
           "Extremo este y Horizon",
-          "Fraccionamientos más nuevos bastante al este del Loop 375. Los trayectos desde aquí son de los más largos de la ciudad."
+          "Fraccionamientos más nuevos bastante al este del Loop 375, rumbo a <a href=\"../horizon-city/\">Horizon City</a>. Los trayectos desde aquí son de los más largos de la ciudad."
         ],
         [
           "Valle Bajo (Lower Valley)",
@@ -1574,7 +1574,7 @@
         ],
         [
           "En español o en inglés, como te sea más fácil",
-          "El seguro es algo que no conviene entender a medias. Nuestros agentes trabajan en los dos idiomas, en persona en la Montana Ave, por teléfono o por mensaje &mdash; y los documentos de la póliza se pueden repasar línea por línea en cualquiera de los dos."
+          "¿Buscas una aseguranza de carro en El Paso? En Safe House Insurance te ayudamos a comparar opciones. El seguro es algo que no conviene entender a medias. Nuestros agentes trabajan en los dos idiomas, en persona en la Montana Ave, por teléfono o por mensaje &mdash; y los documentos de la póliza se pueden repasar línea por línea en cualquiera de los dos."
         ],
         [
           "Sol, granizo y una que otra inundación repentina",
@@ -1592,7 +1592,7 @@
         ],
         [
           "¿De verdad tienen una oficina en El Paso?",
-          "<p>Sí. Safe House Insurance está en 6065 Montana Ave, Suite C8, El Paso, TX 79925. Puedes llamar al 915-503-1207, mandar un mensaje al 915-594-3777 o venir en persona.</p><p>Si prefieres, la cotización se puede hacer toda en línea &mdash; pero de cualquier forma un agente con licencia la revisa contigo antes de emitir nada.</p>"
+          "<p>Sí. Safe House Insurance está en 6065 Montana Ave, Suite C8, El Paso, TX 79925. Puedes llamar al 915-503-1207, mandar un mensaje al 915-594-3777 o venir en persona.</p><p>Si prefieres, puedes empezar la cotización en línea &mdash; de cualquier forma un agente con licencia la revisa contigo antes de emitir nada.</p>"
         ]
       ],
       "links": [

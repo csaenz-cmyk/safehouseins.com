@@ -18,7 +18,7 @@ sources:
   - Texas Department of Insurance — How to shop smart for auto insurance | https://tdi.texas.gov/consumer/auto-insurance-shopping-guide.html
   - TDI — Auto insurance guide | https://www.tdi.texas.gov/pubs/consumer/cb020.html
 ---
-Shopping for car insurance in El Paso involves more than finding the lowest number on a quote. Two prices may represent very different policies, and the least expensive option is not necessarily the right fit for your situation.
+Shopping for [car insurance in El Paso](/car-insurance/texas/el-paso/) involves more than finding the lowest number on a quote. Two prices may represent very different policies, and the least expensive option is not necessarily the right fit for your situation.
 
 ## Start with accurate information
 
@@ -34,7 +34,7 @@ Check whether collision and comprehensive are included, and review the deductibl
 
 ## Read exclusions and driver information
 
-Ask about any named-driver exclusions, restrictions for delivery or business use, and other conditions that could matter to your household. These details may be more important than a small difference in premium.
+Ask about any [named-driver exclusions](/blog/does-car-insurance-cover-someone-else-driving/), restrictions for delivery or business use, and other conditions that could matter to your household. These details may be more important than a small difference in premium.
 
 ## Compare the actual payment terms
 

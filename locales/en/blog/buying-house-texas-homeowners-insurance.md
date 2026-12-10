@@ -24,7 +24,7 @@ TDI explains that Texas law does not generally require homeowners insurance, but
 
 ## Start shopping before the closing date
 
-Waiting until the last moment can limit your ability to compare forms and respond to inspections or underwriting questions. As soon as the property details are reasonably reliable, begin asking what insurers need to prepare a proposal. A preliminary quote may not be a final offer, and a company may need verification before it will issue coverage.
+Waiting until the last moment can limit your ability to [compare forms](/blog/compare-homeowners-insurance-quotes-texas/) and respond to inspections or underwriting questions. As soon as the property details are reasonably reliable, begin asking what insurers need to prepare a proposal. A preliminary quote may not be a final offer, and a company may need verification before it will issue coverage.
 
 Gather the prospective address, year built, square footage, construction type, roof age and material, prior renovation details, intended occupancy, and lender information. State clearly whether you plan to live there as your primary residence, rent it out, renovate it before moving in, or leave it vacant for a period. Those uses can lead to different underwriting and policy needs.
 

@@ -150,3 +150,30 @@ def agency_schema():
     # data policy prohibits marking up ratings the page does not show, and an
     # invented rating is the single fastest way to earn a manual action.
     return node
+
+
+def page_ld(page_type, url, name, lang_tag, contact=False):
+    """JSON-LD for a page about the agency itself (About, Contact): the page
+    node (AboutPage / ContactPage) and the one InsuranceAgency entity, under
+    the same @id as the home page and the city pages, so it is the same
+    business, not a second one. Contact adds the agency's verified contact
+    point: the call line, the email, the hours above, English and Spanish."""
+    import json
+    agency = agency_schema()
+    if contact:
+        point = {'@type': 'ContactPoint', 'contactType': 'customer service',
+                 'telephone': CALL_E164, 'email': EMAIL,
+                 'availableLanguage': ['English', 'Spanish']}
+        if HOURS:
+            point['hoursAvailable'] = [
+                {'@type': 'OpeningHoursSpecification',
+                 'dayOfWeek': d.split(','), 'opens': o, 'closes': c}
+                for d, o, c in HOURS]
+        agency['contactPoint'] = [point]
+    graph = [agency, {'@type': page_type, '@id': url + '#webpage', 'url': url, 'name': name,
+                      'isPartOf': {'@id': SITE + '/#website'},
+                      'about': {'@id': SITE + '/#agency'}, 'inLanguage': lang_tag}]
+    return ('<script type="application/ld+json">'
+            + json.dumps({'@context': 'https://schema.org', '@graph': graph},
+                         ensure_ascii=False, separators=(',', ':'))
+            + '</script>')

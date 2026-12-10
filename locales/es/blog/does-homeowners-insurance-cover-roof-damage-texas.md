@@ -33,7 +33,7 @@ Una póliza con costo de reemplazo (RCV) para daños elegibles podría contribui
 
 Como **ejemplo completamente inventado**, suponga trabajo cubierto por $16,000, depreciación de $5,000 y deducible de $3,000. Un cálculo simplificado ACV deja $8,000 ($16,000 − $5,000 − $3,000). Bajo un arreglo RCV apropiado, parte de los $5,000 de depreciación podría recuperarse tras reparar y comprobar los requisitos. Solo ilustramos números; los contratos reales pueden calcular y pagar de manera diferente.
 
-El TDI advierte que algunas aseguradoras cambian las condiciones del techo al renovarse la póliza conforme envejece. No suponga que decir RCV para *dwelling* elimina cualquier endoso especial del techo.
+El TDI advierte que algunas aseguradoras [cambian las condiciones del techo al renovarse la póliza](/blog/why-homeowners-insurance-premium-increased-texas/) conforme envejece. No suponga que decir RCV para *dwelling* elimina cualquier endoso especial del techo.
 
 ## El deducible de viento o granizo puede ser mayor
 

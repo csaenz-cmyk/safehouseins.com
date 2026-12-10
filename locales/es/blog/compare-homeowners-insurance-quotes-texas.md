@@ -76,7 +76,7 @@ Puede consultar recursos públicos sobre autorización de aseguradoras, quejas e
 
 Una cotización no es una póliza emitida. Antes de cancelar su seguro actual, confirme que la nueva póliza se haya expedido, su fecha y hora de inicio, los requisitos de pago y la entrega de comprobante adecuado al prestamista. Si habrá una inspección o verificación final, pregunte cómo puede afectar la contratación o continuidad de cobertura.
 
-En propiedades hipotecadas, coordine los datos del acreedor y el pago mediante cuenta de depósito (*escrow*), si aplica. Cumplir los requisitos del prestamista no significa necesariamente que el propietario seleccionó todas las protecciones que desea.
+En propiedades hipotecadas, coordine los datos del acreedor y el pago mediante cuenta de depósito (*escrow*), si aplica. Cumplir los [requisitos del prestamista](/blog/buying-house-texas-homeowners-insurance/) no significa necesariamente que el propietario seleccionó todas las protecciones que desea.
 
 ## Lista de seis puntos para revisar propuestas
 

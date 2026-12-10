@@ -557,19 +557,31 @@ def neighbors(nb, st, name):
             "<div class=\"chips\">" + ''.join('<span>' + a + '</span>' for a in out) + "</div>")
 
 def schema(name, county, st, url):
+    """The car-insurance service this page offers in one city, provided by the
+    agency.
+
+    The agency is the one node from nap.py, with the same @id as the homepage.
+    Before, every city page declared an InsuranceAgency of its own, with the
+    city page as its url and the address typed here a second time: some 200
+    near-copies of one business, each claiming a different website. The city
+    belongs on the service (areaServed), not on a new agency.
+    """
+    import json, nap
     area = i18n.t('cities.schema.area', county=county, state=ST.name(st))
-    return ('<script type="application/ld+json">{'
-      '"@context":"https://schema.org","@type":"InsuranceAgency",'
-      '"name":"Safe House Insurance",'
-      '"url":"' + url + '",'
-      '"telephone":"+1-915-503-1207",'
-      '"email":"contact@safehouseins.com",'
-      '"address":{"@type":"PostalAddress","streetAddress":"6065 Montana Ave Ste C8",'
-        '"addressLocality":"El Paso","addressRegion":"TX","postalCode":"79925","addressCountry":"US"},'
-      '"areaServed":{"@type":"City","name":"' + name + '",'
-        '"containedInPlace":{"@type":"AdministrativeArea","name":"' + area + '"}},'
-      '"knowsLanguage":["en","es"]'
-      '}</script>')
+    service = {
+        '@type': 'Service',
+        '@id': url + '#service',
+        'name': i18n.t('cities.crumbs.car') + ' — ' + name,
+        'serviceType': i18n.t('cities.crumbs.car'),
+        'url': url,
+        'provider': {'@id': nap.SITE + '/#agency'},
+        'areaServed': {'@type': 'City', 'name': name,
+                       'containedInPlace': {'@type': 'AdministrativeArea', 'name': area}},
+    }
+    graph = {'@context': 'https://schema.org', '@graph': [nap.agency_schema(), service]}
+    return ('<script type="application/ld+json">'
+            + json.dumps(graph, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+            + '</script>')
 
 def breadcrumb(name, st, url):
     return ('<script type="application/ld+json">{'

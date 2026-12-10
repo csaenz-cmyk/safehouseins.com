@@ -21,7 +21,7 @@ sources:
 ---
 **Working in New Mexico does not, by itself, mean an El Paso resident must replace a Texas auto policy with a New Mexico policy.** The important facts include where you actually live, where the vehicle is registered and principally kept, and how it is used. The legal requirements for driving in each state and the insurer's underwriting rules are separate questions.
 
-This matters to people who live in El Paso but drive to Sunland Park, Santa Teresa or Las Cruces for work. A daily crossing is different from moving your household to New Mexico or regularly keeping a vehicle overnight there.
+This matters to people who live in [El Paso](/car-insurance/texas/el-paso/) but drive to Sunland Park, Santa Teresa or Las Cruces for work. A daily crossing is different from moving your household to New Mexico or regularly keeping a vehicle overnight there.
 
 ## Residence, registration and garaging are not interchangeable
 

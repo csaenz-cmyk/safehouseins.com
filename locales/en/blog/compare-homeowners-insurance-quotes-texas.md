@@ -84,7 +84,7 @@ You can examine publicly available insurer licensing, complaint resources, and f
 
 A quote is not a policy. Before canceling existing coverage, confirm that the replacement policy has actually been issued, the effective date and time, any payment requirements, and whether the lender received adequate proof. If the new company requires an inspection or final verification, find out whether that affects binding or subsequent eligibility.
 
-For a mortgaged property, coordinate the mortgagee clause and escrow billing if relevant. A lender may have its own insurance documentation requirements, but satisfying the lender does not necessarily mean the homeowner has chosen all the coverages they would want.
+For a mortgaged property, coordinate the mortgagee clause and escrow billing if relevant. A lender may have [its own insurance documentation requirements](/blog/buying-house-texas-homeowners-insurance/), but satisfying the lender does not necessarily mean the homeowner has chosen all the coverages they would want.
 
 ## Your six-line quote review
 

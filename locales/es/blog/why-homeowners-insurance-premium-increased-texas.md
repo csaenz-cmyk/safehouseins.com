@@ -62,7 +62,7 @@ No compare únicamente el posible ahorro anual. Considere si podría pagar ese d
 
 Algunas compañías ofrecen descuentos o créditos de suscripción por determinadas características o combinaciones, pero la elegibilidad cambia por aseguradora. Pregunte cuáles descuentos disponibles aparecen en su propuesta y qué pruebas requieren. No invierta en cambiar el techo, instalar un sistema de seguridad o contratar una inspección solo porque alguien mencionó informalmente un descuento específico.
 
-También revise si la cotización trae cobertura opcional que no desea o excluye protección que sí le interesa. Una comparación justa requiere términos comparables.
+También revise si la cotización trae cobertura opcional que no desea o excluye protección que sí le interesa. Una [comparación justa](/blog/compare-homeowners-insurance-quotes-texas/) requiere términos comparables.
 
 ## Proceso razonable antes de cambiar de aseguradora
 

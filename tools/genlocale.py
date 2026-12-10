@@ -44,7 +44,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import carriers, i18n, menu, shell
+import carriers, i18n, menu, nap, shell
 
 ROOT = i18n.ROOT
 
@@ -324,6 +324,14 @@ def block_ld_home(page, args, inner):
             node['name'] = i18n.t('home.meta.ldName')
             node['inLanguage'] = i18n.LD_LANG['es']
     return inner[:m.start(2)] + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + inner[m.end(2):]
+
+
+@register('ld-contact')
+def block_ld_contact(page, args, inner):
+    """<!--block:ld-contact-->: ContactPage and the agency's contact point, the
+    same InsuranceAgency entity (@id) as every other page (nap.page_ld)."""
+    return nap.page_ld('ContactPage', i18n.url('contact'), i18n.plain(i18n.t('contact.meta.title')),
+                       i18n.LD_LANG[i18n.lang()], contact=True)
 
 
 def faq_ld(qs):

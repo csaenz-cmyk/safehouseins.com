@@ -45,7 +45,7 @@ Ask for quotes using the same drivers, vehicles, garaging address, coverage limi
 
 Imagine one driver gets two quotes. Quote A includes minimum liability limits and no collision or comprehensive coverage. Quote B includes higher liability limits plus collision and comprehensive with deductibles. The difference in price may be substantial, but that difference is not necessarily evidence that one insurer is charging more for identical insurance. The buyer first needs to compare what each proposal includes.
 
-The same principle applies when a renewal rises. Before deciding the company simply became more expensive, check whether a driver was added, the address changed, a discount ended, or the coverage was modified.
+The same principle applies when a [renewal rises](/blog/why-did-my-car-insurance-go-up/). Before deciding the company simply became more expensive, check whether a driver was added, the address changed, a discount ended, or the coverage was modified.
 
 ## Which factors can you influence?
 

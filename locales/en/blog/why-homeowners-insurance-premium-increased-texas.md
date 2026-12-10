@@ -70,7 +70,7 @@ Do not compare only annual price savings. Decide whether you could reasonably pa
 
 Carriers may offer discounts or underwriting credits for certain features or combinations, but eligibility is insurer-specific. Ask whether any available discounts appear in the quote and what evidence the insurer needs. Never pay for a roof upgrade, security device, or inspection solely because someone casually suggested it would produce a specific discount.
 
-Also consider whether a quote includes optional coverage you did not intend or leaves out protection you actually want. An honest comparison requires matching terms.
+Also consider whether a quote includes optional coverage you did not intend or leaves out protection you actually want. An [honest comparison](/blog/compare-homeowners-insurance-quotes-texas/) requires matching terms.
 
 ## A sensible process before switching insurers
 

@@ -16,7 +16,7 @@ El Departamento de Seguros de Texas (TDI) explica que, por regla general, la ley
 
 ## Comience a comparar antes de la fecha de cierre
 
-Esperar hasta el último momento puede limitar el tiempo para comparar contratos y atender preguntas de inspección o suscripción. Tan pronto como tenga datos razonablemente confiables de la propiedad, pregunte qué necesita cada compañía para preparar una cotización. Una propuesta inicial no siempre es una oferta definitiva: podría requerirse una verificación antes de emitir la póliza.
+Esperar hasta el último momento puede limitar el tiempo para [comparar contratos](/blog/compare-homeowners-insurance-quotes-texas/) y atender preguntas de inspección o suscripción. Tan pronto como tenga datos razonablemente confiables de la propiedad, pregunte qué necesita cada compañía para preparar una cotización. Una propuesta inicial no siempre es una oferta definitiva: podría requerirse una verificación antes de emitir la póliza.
 
 Reúna dirección, año de construcción, superficie, tipo de estructura, edad y material del techo, remodelaciones conocidas, ocupación planeada e información del prestamista. Indique claramente si será su residencia principal, si piensa alquilarla, renovarla antes de mudarse o dejarla desocupada por un tiempo. Esos usos pueden exigir formas de seguro y reglas de aceptación diferentes.
 

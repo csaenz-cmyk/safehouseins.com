@@ -9,7 +9,7 @@ page is the last place to start guessing.
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import shell, carriers, i18n
+import shell, carriers, i18n, nap
 
 TEAM = [
     ('Alexa M.',   'Licensed agent',   '11 years', 'agent-2-t.jpg'),
@@ -169,8 +169,11 @@ BODY = """
 if __name__ == '__main__':
     for code in i18n.targets():
         with i18n.language(code):
+            ld = nap.page_ld('AboutPage', i18n.url('about'), i18n.plain(i18n.t('about.meta.title')),
+                             i18n.LD_LANG[code])
             out = (shell.head(i18n.t('about.meta.title'), i18n.t('about.meta.desc'),
                               canonical='https://www.safehouseins.com/about', up='', link='about.html')
+                   .replace('</head>', ld + '\n</head>', 1)
                    + i18n.render(BODY).replace('{carrier_chips}',
                                   ''.join('<span>' + c + '</span>' for c in CARRIERS))
                    + shell.footer())

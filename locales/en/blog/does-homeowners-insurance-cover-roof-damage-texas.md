@@ -41,7 +41,7 @@ This distinction is critical. A policy using replacement-cost settlement for a q
 
 For an **entirely invented example**, assume covered replacement work is $16,000, depreciation is $5,000, and the applicable deductible is $3,000. Under a simplified ACV calculation, $16,000 minus $5,000 depreciation minus $3,000 deductible leaves $8,000. Under a qualifying replacement-cost arrangement, some of the $5,000 depreciation could potentially be recovered after required repairs and documentation. This is only illustrative arithmetic; actual contracts may calculate and pay differently.
 
-TDI warns that some insurers change roof coverage at renewal as a roof ages. Do not assume an RCV dwelling label means the roof has no special endorsement. Read the roof-specific terms.
+TDI warns that some insurers [change roof coverage at renewal](/blog/why-homeowners-insurance-premium-increased-texas/) as a roof ages. Do not assume an RCV dwelling label means the roof has no special endorsement. Read the roof-specific terms.
 
 ## Wind and hail deductibles can be higher
 
