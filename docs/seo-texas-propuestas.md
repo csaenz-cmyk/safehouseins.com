@@ -228,12 +228,10 @@ Ningún artículo cambió su fecha de publicación (`published`) ni tiene
 artículos conservan sus fechas originales (23 y 25 de noviembre, 9 de
 diciembre).
 
-Propuesta para el día en que se publique, con la fecha real de ese día (El Paso):
-
-| Cambio | ¿Lleva `updated`? | Por qué |
-|---|---|---|
-| Los 10 artículos pasados a *usted* (solo el archivo en español) | **Sí**, en el archivo en español | Todo el texto visible cambió de trato. Es un cambio real para el lector, aunque el contenido sea el mismo. |
-| Artículos donde solo se añadió un enlace dentro de una frase existente | **No** | El contenido no cambia; un enlace añadido no es una actualización del artículo. |
+**Decidido (Christian y Alex, 10 de diciembre de 2026):** los artículos
+conservan su fecha original de publicación y **no** se les agrega `updated` por
+el cambio de *tú* a *usted*. Tampoco por un enlace añadido dentro de una frase
+existente. `updated` queda para cuando cambie el contenido de un artículo.
 
 `docs/blog.md` explica que `updated` se pone en el archivo del idioma que
 cambió. El sitemap toma esa fecha como `lastmod` (`tools/gensitemap.py`). Sin

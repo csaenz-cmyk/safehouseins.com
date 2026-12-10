@@ -48,6 +48,15 @@ ciudad, **no hay una oficina** en ella.
 - horario: lunes a viernes de 11:00 a 17:00;
 - `sameAs`: la ficha de Google Maps.
 
+`openingHoursSpecification.dayOfWeek` (y `hoursAvailable.dayOfWeek` en Contact)
+lleva los nombres completos que piden Schema.org y Google — `Monday`,
+`Tuesday`, `Wednesday`, `Thursday`, `Friday` — y no las abreviaturas `Mo`…`Fr`
+que tenía (esas solo valen en la propiedad de texto `openingHours`). Corregido
+el 10 de diciembre en `tools/nap.py → days_of_week()` y en el bloque de datos
+del homepage; son 264 páginas, sin ningún cambio en lo que el visitante ve.
+`tools/seocheck.py` ahora rechaza cualquier valor que no sea un día de
+Schema.org.
+
 Son los mismos que el homepage (comprobado: el nodo es idéntico en `/`, `/es/`,
 `/about`, `/contact` y `/es/contact`). `areaServed` de la agencia es Texas y
 Nuevo México, igual que hoy en el homepage; no se retiró Nuevo México.

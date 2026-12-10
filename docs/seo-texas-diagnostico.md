@@ -149,8 +149,8 @@ y varios son justo los que ya tienen posiciones:
   coincidencias, revisé el contexto: son sustantivos o tercera persona ("dónde
   se guarda el vehículo", "la pregunta", "el contratista compara"), no tuteo.
 - Al cambiar el texto, esas 20 páginas dejan de ser idénticas a su versión
-  actual. Su fecha `updated` se pone al día en que se publique, como indica
-  `docs/blog.md`.
+  actual. **Decidido el 10 de diciembre:** conservan su fecha original y no se
+  les agrega `updated` por el cambio de trato.
 - Las páginas de ciudad y de producto en español siguen en *tú* según la guía
   de estilo. Si quieres *usted* en todo el sitio, es una decisión aparte y
   mucho más amplia.

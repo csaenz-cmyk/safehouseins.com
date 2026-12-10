@@ -55,6 +55,10 @@ BRITISH = {
 }
 
 
+DAYS_OF_WEEK = {'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday',
+                'Saturday', 'Sunday', 'PublicHolidays'}
+
+
 def pages():
     for base, dirs, files in os.walk(ROOT):
         dirs[:] = [d for d in dirs if d not in SKIP_DIRS and not d.startswith('.')]
@@ -161,6 +165,17 @@ def main():
                 json.dump(json.loads(block), open(os.devnull, 'w'))
             except Exception as e:
                 p0.append((rel, 'JSON-LD does not parse: ' + str(e)[:60]))
+
+        # `dayOfWeek` takes a schema.org DayOfWeek — "Monday", not "Mo". The
+        # two-letter codes belong to the text property `openingHours`; in
+        # `dayOfWeek` a parser reads them as no day at all, and the site
+        # published them that way on 264 pages until December 2026.
+        for days in re.findall(r'"dayOfWeek"\s*:\s*(\[[^\]]*\]|"[^"]*")', html):
+            bad = [d for d in re.findall(r'"([^"]*)"', days)
+                   if d.replace('https://schema.org/', '') not in DAYS_OF_WEEK]
+            if bad:
+                p0.append((rel, 'dayOfWeek is not a schema.org day: ' + ', '.join(bad)))
+                break
 
         # A rating or review in schema that the page does not display is a
         # Google structured-data policy violation, not a grey area.

@@ -52,6 +52,21 @@ LICENSE_NM   = None
 
 # Confirmed by the agency, August 2026: Monday to Friday only, 11am–5pm.
 HOURS        = [('Mo,Tu,We,Th,Fr', '11:00', '17:00')]
+# HOURS keeps the two-letter codes because that is what schema.org's text
+# property `openingHours` takes. `dayOfWeek` is a different property: it wants a
+# DayOfWeek value, and Google's structured-data docs list the full English
+# names. "Mo" there is not a day to a parser, so the hours were being ignored.
+DAY_NAMES    = {'Mo': 'Monday', 'Tu': 'Tuesday', 'We': 'Wednesday',
+                'Th': 'Thursday', 'Fr': 'Friday', 'Sa': 'Saturday',
+                'Su': 'Sunday'}
+
+
+def days_of_week(codes):
+    """'Mo,Tu' -> ['Monday', 'Tuesday'] for `dayOfWeek`. Unknown code: KeyError,
+    on purpose — a typo must stop the build, not publish a day nobody reads."""
+    return [DAY_NAMES[c.strip()] for c in codes.split(',')]
+
+
 TIMEZONE     = 'America/Denver'   # Mountain — El Paso, unlike the rest of Texas
 GEO          = None   # (latitude, longitude) for the office
 FOUNDED      = None   # founding year
@@ -140,7 +155,7 @@ def agency_schema():
     if HOURS:
         node['openingHoursSpecification'] = [
             {'@type': 'OpeningHoursSpecification',
-             'dayOfWeek': d.split(','), 'opens': o, 'closes': c}
+             'dayOfWeek': days_of_week(d), 'opens': o, 'closes': c}
             for d, o, c in HOURS]
     if SAME_AS:
         node['sameAs'] = SAME_AS
@@ -167,7 +182,7 @@ def page_ld(page_type, url, name, lang_tag, contact=False):
         if HOURS:
             point['hoursAvailable'] = [
                 {'@type': 'OpeningHoursSpecification',
-                 'dayOfWeek': d.split(','), 'opens': o, 'closes': c}
+                 'dayOfWeek': days_of_week(d), 'opens': o, 'closes': c}
                 for d, o, c in HOURS]
         agency['contactPoint'] = [point]
     graph = [agency, {'@type': page_type, '@id': url + '#webpage', 'url': url, 'name': name,
