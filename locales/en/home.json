@@ -81,9 +81,13 @@
     "cDone": "Checked",
     "d1": "You&rsquo;re covered",
     "d2": "Your agent finished the application with you.",
-    "d3": "Auto policy &middot; ID card",
     "d4": "Sent by your agent",
-    "d5": "Open ID card"
+    "x0": "Request sent",
+    "x1": "5 companies compared",
+    "x2": "Your options are ready",
+    "x3": "Policy active",
+    "d6": "AUTO ID CARD",
+    "d7": "Active"
   },
   "own": {
     "bubble": "Renewal coming up? We&rsquo;ll re-shop it and text you the options.",

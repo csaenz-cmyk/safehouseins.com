@@ -81,9 +81,13 @@
     "cDone": "Revisada",
     "d1": "Ya estás asegurado",
     "d2": "Tu agente terminó la solicitud contigo.",
-    "d3": "Póliza de auto &middot; Tarjeta de seguro",
     "d4": "Enviada por tu agente",
-    "d5": "Abrir tarjeta"
+    "x0": "Solicitud enviada",
+    "x1": "5 compañías comparadas",
+    "x2": "Tus opciones están listas",
+    "x3": "Póliza activa",
+    "d6": "SEGURO DE AUTO",
+    "d7": "Activa"
   },
   "own": {
     "bubble": "¿Se acerca tu renovación? La volvemos a comparar y te mandamos las opciones por mensaje.",
