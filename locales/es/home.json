@@ -56,43 +56,24 @@
     "aria": "Cómo funciona Safe House, paso a paso",
     "kick": "Cómo funciona",
     "h2": "Cotiza en línea. Confirma con un experto.",
-    "lede": "Ve tus opciones en minutos y luego revísalas con un agente de Safe House con licencia\n       antes de elegir.",
-    "note1": "Cotizaciones rápidas en línea. Revisión de una persona real.",
-    "note2": "Tecnología para ir rápido. Agentes con licencia para no fallar.",
-    "note3": "Ve tus opciones en línea. Confírmalas antes de comprar.",
-    "stackAria": "Pantallas de cada paso, desliza a la izquierda o a la derecha",
-    "alt1": "Pantalla de la app de Safe House que compara opciones de aseguradoras",
-    "alt2": "Pantalla de la app de Safe House con tus vehículos y el descuento encontrado",
-    "alt3": "Pantalla de la app de Safe House con la vigencia de la póliza y las opciones de pago",
-    "alt4": "Pantalla de la app de Safe House que confirma que el cambio quedó listo",
-    "alt5": "Conversación por mensaje con un agente de Safe House con licencia que envía la tarjeta del seguro de auto",
-    "step1": {
-      "n": "Paso 01",
-      "t": "Obtén tu cotización en línea",
-      "d": "Dinos qué necesitas y ve tus primeras opciones de seguro en línea en solo unos minutos."
-    },
-    "step2": {
-      "n": "Paso 02",
-      "t": "Ve tus primeras opciones",
-      "d": "Revisa las opciones que genera el sistema con la información que nos diste."
-    },
-    "step3": {
-      "n": "Paso 03",
-      "t": "Un agente con licencia revisa todo",
-      "d": "Nuestro equipo verifica tu información, los descuentos disponibles, los requisitos de cada aseguradora y los detalles de la cobertura."
-    },
-    "step4": {
-      "n": "Paso 04",
-      "t": "Recibe tus opciones confirmadas",
-      "d": "Tu agente te contacta por teléfono o por mensaje con las opciones más precisas para tu situación."
-    },
-    "step5": {
-      "n": "Paso 05",
-      "t": "Elige y activa tu póliza",
-      "d": "Cuando eliges la opción que te conviene, tu agente te ayuda a terminar la solicitud y a activar tu cobertura."
-    },
+    "lede": "Empieza en línea en unos minutos. Un agente de Safe House con licencia compara por ti y te manda las opciones.",
     "start": "Empieza tu cotización en línea",
-    "call": "¿Prefieres platicar? Llama al 915-503-1207"
+    "s1t": "Cuéntanos qué necesitas",
+    "s1d": "Unas preguntas desde tu celular.",
+    "s2t": "Un agente lo cotiza",
+    "s2d": "Las compañías que representamos, con la misma cobertura.",
+    "s3t": "Opciones por teléfono o mensaje",
+    "s3d": "La mayoría de las cotizaciones están listas el mismo día.",
+    "s4t": "Elige y quedas asegurado",
+    "s4d": "Tu agente te manda tu tarjeta de seguro.",
+    "call2": "¿Prefieres hablar? <b>915-503-1207</b>",
+    "mAgent": "Agente con licencia &middot; El Paso",
+    "m1": "¡Hola! Recibí tu solicitud de seguro de auto. Ya estoy comparando las compañías que representamos para tu Civic 2019.",
+    "m2": "Estas son tus mejores opciones, con la misma cobertura:",
+    "mBest": "La mejor opción",
+    "mSame": "Misma cobertura",
+    "m3": "La primera, por favor. ¿Puede empezar hoy?",
+    "m4": "¡Sí! Te la mando ahora &#10003;"
   },
   "own": {
     "bubble": "¿Se acerca tu renovación? La volvemos a comparar y te mandamos las opciones por mensaje.",
