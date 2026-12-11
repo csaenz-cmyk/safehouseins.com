@@ -70,10 +70,20 @@
     "mAgent": "Agente con licencia &middot; El Paso",
     "m1": "¡Hola! Recibí tu solicitud de seguro de auto. Ya estoy comparando las compañías que representamos para tu Civic 2019.",
     "m2": "Estas son tus mejores opciones, con la misma cobertura:",
-    "mBest": "La mejor opción",
+    "mBest": "Mejor opción",
     "mSame": "Misma cobertura",
     "m3": "La primera, por favor. ¿Puede empezar hoy?",
-    "m4": "¡Sí! Te la mando ahora &#10003;"
+    "m4": "¡Sí! Te la mando ahora &#10003;",
+    "c1": "Tu solicitud de seguro de auto",
+    "c2": "Recibida por un agente con licencia",
+    "c3": "Comparando las compañías que representamos",
+    "cWait": "Revisando",
+    "cDone": "Revisada",
+    "d1": "Ya estás asegurado",
+    "d2": "Tu agente terminó la solicitud contigo.",
+    "d3": "Póliza de auto &middot; Tarjeta de seguro",
+    "d4": "Enviada por tu agente",
+    "d5": "Abrir tarjeta"
   },
   "own": {
     "bubble": "¿Se acerca tu renovación? La volvemos a comparar y te mandamos las opciones por mensaje.",
