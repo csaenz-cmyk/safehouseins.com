@@ -11,7 +11,7 @@
 // One file per request, so there is no practical limit on how many a client
 // sends (MAX_FILES per submission, as a guard against abuse) and no file
 // rides in a body near the platform's limit. Each file:
-//   - at most MAX_FILE bytes (15 MB) — a phone photo is 2–5 MB, the page
+//   - at most MAX_FILE bytes (10 MB, the limit of the AMS document store) — a phone photo is 2–5 MB, the page
 //     shrinks large photos before sending, and a scanned PDF fits;
 //   - checked by its bytes, not its name: JPEG, PNG, WebP, HEIC/HEIF or PDF;
 //   - stored privately: in the R2 bucket bound as DOCS when there is one,
@@ -30,7 +30,7 @@
 import { Refusal, sendMail, turnstile, sha256 } from './quote-request.js';
 
 const refuse = (status, code) => { throw new Refusal(status, code); };
-export const MAX_FILE = 15 * 1024 * 1024;
+export const MAX_FILE = 10 * 1024 * 1024;
 export const MAX_FILES = 60;
 export const MAX_TOTAL = 400 * 1024 * 1024;
 const MAX_BODY = MAX_FILE + 64 * 1024;
@@ -63,7 +63,10 @@ const SCHEMA = [
      is_test INTEGER NOT NULL DEFAULT 0,
      notice_status TEXT NOT NULL DEFAULT 'pending',
      notice_at TEXT,
-     notice_error TEXT
+     notice_error TEXT,
+     ams_status TEXT,
+     ams_at TEXT,
+     ams_error TEXT
    )`,
   'CREATE INDEX IF NOT EXISTS doc_uploads_created ON doc_uploads (created_at)',
   `CREATE TABLE IF NOT EXISTS doc_files (
@@ -76,6 +79,7 @@ const SCHEMA = [
      obj_key TEXT,
      chunks INTEGER NOT NULL DEFAULT 0,
      created_at TEXT NOT NULL,
+     ams_at TEXT,
      PRIMARY KEY (upload_id, n)
    )`,
   `CREATE TABLE IF NOT EXISTS doc_chunks (
@@ -83,9 +87,19 @@ const SCHEMA = [
      PRIMARY KEY (upload_id, n, part)
    )`,
 ];
+// Columns added after the tables first went to a preview. ADD COLUMN on one
+// that is already there fails; that failure is the "already done".
+const LATER = [
+  'ALTER TABLE doc_uploads ADD COLUMN ams_status TEXT', 'ALTER TABLE doc_uploads ADD COLUMN ams_at TEXT',
+  'ALTER TABLE doc_uploads ADD COLUMN ams_error TEXT', 'ALTER TABLE doc_files ADD COLUMN ams_at TEXT',
+];
 const ready = new WeakMap();
 export function ensureDocsSchema(db) {
-  if (!ready.has(db)) ready.set(db, db.batch(SCHEMA.map((s) => db.prepare(s))).catch((e) => { ready.delete(db); throw e; }));
+  if (!ready.has(db)) {
+    ready.set(db, db.batch(SCHEMA.map((s) => db.prepare(s)))
+      .then(async () => { for (const q of LATER) await db.prepare(q).run().catch(() => {}); })
+      .catch((e) => { ready.delete(db); throw e; }));
+  }
   return ready.get(db);
 }
 
@@ -224,7 +238,7 @@ async function tell(env, db, rec, origin, fetchImpl) {
   else {
     try {
       await sendMail(env, notice(rec, link, env.MAIL_SUBJECT_PREFIX || ''), rec.idem_key + ':docs-notice', fetchImpl,
-        { to: env.DOCS_TO || env.MAIL_TO || 'contact@safehouseins.com', from: env.DOCS_FROM || env.MAIL_FROM });
+        { to: env.DOCS_TO || 'contact@safehouseins.com', from: env.DOCS_FROM || env.MAIL_FROM });
       status = 'sent';
     } catch (e) { status = 'failed'; error = e instanceof Refusal ? e.code : 'error'; }
   }
@@ -233,6 +247,49 @@ async function tell(env, db, rec, origin, fetchImpl) {
   return status;
 }
 export { tell as deliver };
+
+// -------------------------------------------------------------------- AMS ---
+// The agency's AMS (agentlogin.safehouseins.com, functions/web-docs.js there)
+// gets each file as it arrives and, at the end, one review task. Only when
+// AMS_DOCS_URL and AMS_DOCS_SECRET are set, and never for a test send. The AMS
+// does not file anything under a client on its own: what the client typed
+// does not prove whose file it is, so an agent confirms it there.
+// Sending to the AMS never holds up the client: it runs after the answer
+// (waitUntil), and a file it missed is sent again at the finish or from the
+// panel ("Reenviar al AMS").
+export const amsOn = (env, rec) => !!(env.AMS_DOCS_URL && env.AMS_DOCS_SECRET && rec && !rec.is_test);
+const amsUrl = (env, step) => env.AMS_DOCS_URL.replace(/\/+$/, '') + '?step=' + step;
+
+async function amsFile(env, db, rec, f, fetchImpl) {
+  const got = await readFile(env, db, rec.id, f.n);
+  if (!got) throw new Error('missing');
+  const fd = new FormData();
+  fd.append('id', rec.id); fd.append('n', String(f.n)); fd.append('name', f.name);
+  fd.append('file', new Blob([got.bytes], { type: got.mime }), f.name);
+  const r = await fetchImpl(amsUrl(env, 'file'), { method: 'POST', headers: { 'x-site-secret': env.AMS_DOCS_SECRET }, body: fd });
+  if (!r.ok) throw new Error('ams-file-' + r.status);
+  await db.prepare('UPDATE doc_files SET ams_at = ? WHERE upload_id = ? AND n = ?').bind(new Date().toISOString(), rec.id, f.n).run();
+}
+
+// Everything still missing, then the task. Safe to run twice: the AMS keeps
+// one copy per file and one task per submission.
+export async function syncAms(env, db, rec, fetchImpl = fetch) {
+  if (!amsOn(env, rec)) return 'off';
+  let status = 'sent', error = null;
+  try {
+    const { results } = await db.prepare('SELECT n, name, mime, size, ams_at FROM doc_files WHERE upload_id = ? ORDER BY n').bind(rec.id).all();
+    const files = results || [];
+    for (const f of files) if (!f.ams_at) await amsFile(env, db, rec, f, fetchImpl);
+    const r = await fetchImpl(amsUrl(env, 'finish'), {
+      method: 'POST', headers: { 'x-site-secret': env.AMS_DOCS_SECRET, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: rec.id, name: rec.name, policy: rec.policy, phone: rec.phone, note: rec.note, lang: rec.lang,
+        files: files.map((f) => ({ n: f.n, name: f.name, mime: f.mime, size: f.size })) }),
+    });
+    if (!r.ok) throw new Error('ams-finish-' + r.status);
+  } catch (e) { status = 'failed'; error = String((e && e.message) || 'error').slice(0, 80); console.warn('[documents] ams', rec.id, error); }
+  await db.prepare('UPDATE doc_uploads SET ams_status = ?, ams_at = ?, ams_error = ? WHERE id = ?').bind(status, new Date().toISOString(), error, rec.id).run();
+  return status;
+}
 
 // --------------------------------------------------------------- handlers ---
 function sameSite(request) {
@@ -269,7 +326,7 @@ async function start(request, env, fetchImpl) {
   return json(200, { ok: true, id: rec.id, token, maxFile: MAX_FILE, maxFiles: MAX_FILES });
 }
 
-async function file(request, env) {
+async function file(request, env, fetchImpl, later) {
   if (!/^multipart\/form-data/i.test(request.headers.get('Content-Type') || '')) refuse(415, 'type');
   if (Number(request.headers.get('Content-Length') || 0) > MAX_BODY) refuse(413, 'file-size');
   let form;
@@ -302,10 +359,13 @@ async function file(request, env) {
     if (/UNIQUE|PRIMARY|constraint/i.test(String(e && e.message))) refuse(409, 'busy');
     throw e;
   }
+  if (amsOn(env, rec)) {
+    later(amsFile(env, db, rec, { n, name: safeName(f.name, kind.ext) }, fetchImpl).catch((e) => console.warn('[documents] ams file', rec.id, n, e && e.message)));
+  }
   return json(200, { ok: true, n, size: bytes.length, type: kind.mime });
 }
 
-async function finish(request, env, fetchImpl) {
+async function finish(request, env, fetchImpl, later) {
   if (!/^application\/json/i.test(request.headers.get('Content-Type') || '')) refuse(415, 'type');
   const d = await request.json().catch(() => refuse(400, 'body'));
   const db = env.DB;
@@ -317,10 +377,15 @@ async function finish(request, env, fetchImpl) {
     rec = await db.prepare('SELECT * FROM doc_uploads WHERE id = ?').bind(rec.id).first();
   }
   if (!['sent', 'test'].includes(rec.notice_status)) await tell(env, db, rec, new URL(request.url).origin, fetchImpl);
+  if (amsOn(env, rec) && rec.ams_status !== 'sent') later(syncAms(env, db, rec, fetchImpl));
   return json(200, { ok: true, id: rec.id, files: rec.files });
 }
 
-export async function documents(request, env, fetchImpl = fetch) {
+// `waitUntil` is the Pages context's: work that runs after the answer. Tests
+// pass their own, or none (then it simply runs before the answer).
+export async function documents(request, env, fetchImpl = fetch, waitUntil = null) {
+  const pending = [];
+  const later = (p) => { if (waitUntil) waitUntil(p); else pending.push(p); };
   const url = new URL(request.url);
   const step = url.pathname.replace(/\/+$/, '').split('/').pop();
   try {
@@ -328,8 +393,8 @@ export async function documents(request, env, fetchImpl = fetch) {
     if (!sameSite(request)) refuse(403, 'origin');
     if (!env.DB) refuse(503, 'store-config');
     if (step === 'start') return await start(request, env, fetchImpl);
-    if (step === 'file') return await file(request, env);
-    if (step === 'finish') return await finish(request, env, fetchImpl);
+    if (step === 'file') { const r = await file(request, env, fetchImpl, later); await Promise.all(pending); return r; }
+    if (step === 'finish') { const r = await finish(request, env, fetchImpl, later); await Promise.all(pending); return r; }
     refuse(404, 'step');
   } catch (e) {
     if (e instanceof Refusal) { console.warn('[documents] refused', step, e.code); return json(e.status, { ok: false, error: e.code }); }

@@ -167,7 +167,7 @@ BODY = """
 <script>
 [[I18N_T]]
 (function(){
-  var API='/api/documents/', MAXF=15*1024*1024, MAXPX=2400, LANG=/^es/i.test(document.documentElement.lang)?'es':'en';
+  var API='/api/documents/', MAXF=10*1024*1024, MAXPX=2400, LANG=/^es/i.test(document.documentElement.lang)?'es':'en';
   var $=function(i){ return document.getElementById(i); };
   var form=$('upForm'), list=$('upList'), input=$('ufiles'), drop=$('upDrop'), err=$('upErr'), btn=$('upSend'), btnTx=$('upSendTx');
   var SUBMIT=btnTx.textContent, items=[], up=null, busy=false;

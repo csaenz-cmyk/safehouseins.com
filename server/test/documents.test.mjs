@@ -168,3 +168,57 @@ test('without R2 a file larger than one row is kept in pieces and comes back who
   assert.equal(got.length, big.length);
   assert.equal(got[got.length - 1], 9);
 });
+
+test('with the AMS configured: each file and one task go there; a test send never does; a miss is resent', async () => {
+  const ams = [];
+  let down = false;
+  const f = mailer();
+  const both = async (url, init) => {
+    if (String(url).startsWith('https://ams.test/')) {
+      ams.push({ url, secret: init.headers['x-site-secret'], body: init.body });
+      return down ? new Response('{}', { status: 502 }) : new Response('{"ok":true}');
+    }
+    return f(url, init);
+  };
+  const e = env({ AMS_DOCS_URL: 'https://ams.test/web-docs', AMS_DOCS_SECRET: 'shh' });
+  const s = await startUp(e, both);
+  const fd = (bytes) => { const x = new FormData(); x.append('id', s.body.id); x.append('token', s.body.token); x.append('file', new Blob([bytes]), 'a.jpg'); return x; };
+  const sendF = (bytes) => documents(new Request(HOST + '/api/documents/file', { method: 'POST', headers: { Origin: HOST }, body: fd(bytes) }), e, both);
+  await sendF(jpeg());
+  down = true;
+  await sendF(pdf());                                    // this one does not reach the AMS
+  down = false;
+  assert.equal(ams.filter((x) => x.url.endsWith('step=file')).length, 2);
+  assert.ok(ams.every((x) => x.secret === 'shh'));
+  await post(e, both, 'finish', { id: s.body.id, token: s.body.token });
+  const files = ams.filter((x) => x.url.endsWith('step=file'));
+  assert.equal(files.length, 3, 'the missed file is sent again at the finish');
+  const fin = ams.filter((x) => x.url.endsWith('step=finish'));
+  assert.equal(fin.length, 1);
+  const task = JSON.parse(fin[0].body);
+  assert.equal(task.files.length, 2);
+  assert.equal(task.policy, 'TXA-1234');
+  const rec = await e.DB.prepare('SELECT ams_status FROM doc_uploads WHERE id = ?').bind(s.body.id).first();
+  assert.equal(rec.ams_status, 'sent');
+
+  // A test send stays out of the AMS.
+  const t = env({ AMS_DOCS_URL: 'https://ams.test/web-docs', AMS_DOCS_SECRET: 'shh', QUOTE_TEST_MODE: '1' });
+  ams.length = 0;
+  const st = await startUp(t, both);
+  const x = new FormData(); x.append('id', st.body.id); x.append('token', st.body.token); x.append('file', new Blob([jpeg()]), 'a.jpg');
+  await documents(new Request(HOST + '/api/documents/file', { method: 'POST', headers: { Origin: HOST }, body: x }), t, both);
+  await post(t, both, 'finish', { id: st.body.id, token: st.body.token });
+  assert.equal(ams.length, 0);
+
+  // From the panel: a failed one is sent again.
+  down = true;
+  const s2 = await startUp(e, both);
+  const y = new FormData(); y.append('id', s2.body.id); y.append('token', s2.body.token); y.append('file', new Blob([jpeg()]), 'b.jpg');
+  await documents(new Request(HOST + '/api/documents/file', { method: 'POST', headers: { Origin: HOST }, body: y }), e, both);
+  await post(e, both, 'finish', { id: s2.body.id, token: s2.body.token });
+  assert.equal((await e.DB.prepare('SELECT ams_status FROM doc_uploads WHERE id = ?').bind(s2.body.id).first()).ams_status, 'failed');
+  down = false;
+  const p = await panel(e);
+  const r = await (await p('/documents/' + s2.body.id + '/ams', { method: 'POST' }, both)).json();
+  assert.equal(r.result, 'sent');
+});

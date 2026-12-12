@@ -33,7 +33,7 @@ import { renderCard, media, NETWORKS, DESIGNS } from './cards.js';
 import { handle as versions } from './versions.js';
 import { VERSIONS_HTML } from './versions-ui.js';
 import { ADMIN_HTML } from './admin-ui.js';
-import { ensureDocsSchema, readFile as docFile, removeUpload as docRemove, deliver as docDeliver } from './documents.js';
+import { ensureDocsSchema, readFile as docFile, removeUpload as docRemove, deliver as docDeliver, syncAms as docAms, amsOn as docAmsOn } from './documents.js';
 import { ensureCareersSchema, resume as jobResume, deliver as jobDeliver, noticeRows, STATUSES, STATUS_LABEL, OPTIONS as JOB_OPTIONS } from './careers.js';
 
 export const ROLES = {
@@ -615,7 +615,7 @@ async function jobsApi(db, who, method, rest, request, url, env, fetchImpl) {
 // What clients send from /upload (server/documents.js). The files have no
 // public link: they are served here, behind the panel's sign-in, as
 // attachments the browser will not run (sandboxed, nosniff).
-const DOC_ID = /^\/(DU-\d{6}-[A-Z0-9]{6})(?:\/(files\/(\d{1,3})|handled|resend))?$/;
+const DOC_ID = /^\/(DU-\d{6}-[A-Z0-9]{6})(?:\/(files\/(\d{1,3})|handled|resend|ams))?$/;
 async function docsApi(db, who, method, rest, request, url, env, fetchImpl) {
   await ensureDocsSchema(db);
   let m;
@@ -643,7 +643,7 @@ async function docsApi(db, who, method, rest, request, url, env, fetchImpl) {
     need(who, 'docs.view');
     const { idem_key, ip_hash, token_hash, ...pub } = rec;
     const { results } = await db.prepare('SELECT n, name, mime, size, created_at FROM doc_files WHERE upload_id = ? ORDER BY n').bind(rec.id).all();
-    return json(200, { upload: pub, files: results || [] });
+    return json(200, { upload: pub, files: results || [], ams: docAmsOn(env, rec) });
   }
   if (method === 'GET' && m[3] !== undefined) {
     need(who, 'docs.view');
@@ -668,6 +668,13 @@ async function docsApi(db, who, method, rest, request, url, env, fetchImpl) {
     need(who, 'docs.manage');
     const result = await docDeliver(env, db, { ...rec, idem_key: rec.idem_key + ':' + Date.now() }, url.origin, fetchImpl);
     await log(db, who, 'doc.resend', rec.id, { result });
+    return json(200, { result });
+  }
+  if (method === 'POST' && m[2] === 'ams') {
+    need(who, 'docs.manage');
+    if (!docAmsOn(env, rec)) fail(400, rec.is_test ? 'Un envío de prueba no va al AMS.' : 'Falta configurar AMS_DOCS_URL y AMS_DOCS_SECRET.');
+    const result = await docAms(env, db, rec, fetchImpl);
+    await log(db, who, 'doc.ams', rec.id, { result });
     return json(200, { result });
   }
   if (method === 'DELETE' && !m[2]) {

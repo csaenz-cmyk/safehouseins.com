@@ -243,10 +243,12 @@ Resumes download only from the panel (Empleo). See `docs/careers-api.md`;
 and papers an agent asked for. `tools/genupload.py` (in the rebuild loop) writes
 the page, noindex; `server/documents.js` takes it in three steps
 (`/api/documents/start`, one `/file` per file, `/finish`), checks every file by
-its bytes (JPEG, PNG, WebP, HEIC, PDF, 15 MB each), stores it privately — in
+its bytes (JPEG, PNG, WebP, HEIC, PDF, 10 MB each), stores it privately — in
 the R2 bucket bound as `DOCS` when there is one, otherwise in D1 — and emails a
 notice with only the number, name and a panel link. Files open only in the panel
-(Documentos). See `docs/documents-upload.md`.
+(Documentos). With `AMS_DOCS_URL`/`AMS_DOCS_SECRET` set, each file and one review
+task also go to the AMS (`functions/web-docs.js` there), which never files them
+under a client by itself. See `docs/documents-upload.md`.
 
 **Live and Staging versions.** `live` is the branch Cloudflare Pages publishes
 to safehouseins.com; every `staging/<name>` branch is a separate version with
