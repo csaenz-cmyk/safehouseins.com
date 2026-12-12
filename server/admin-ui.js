@@ -63,6 +63,7 @@ table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{text-align:left
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}tr.click{cursor:pointer}tr.click:hover td{background:#F8FAFE}
 .jnew td{background:#F7FAFF}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-right:7px;vertical-align:middle}
 .chart{display:flex;align-items:flex-end;gap:2px;height:120px;padding-top:6px}.chart i{flex:1;max-width:36px;background:#1666ED;border-radius:3px 3px 0 0;min-height:1px;opacity:.85}
+.dgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}.dfile{margin:0;border:1px solid #E3E8F0;border-radius:12px;overflow:hidden;background:#fff}.dfile figcaption{padding:8px 10px;display:flex;flex-direction:column;gap:2px}.dfile figcaption .meta{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dth{height:150px;display:flex;align-items:center;justify-content:center;background:#F3F6FA}.dth img{width:100%;height:100%;object-fit:cover}.dext{font:700 18px/1 inherit;color:#5C6A80;letter-spacing:.06em}
 .filters{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));align-items:end}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;font-weight:800;font-size:14px;padding:11px 18px;border-radius:99px;box-shadow:0 10px 26px rgba(10,33,72,.3);z-index:20;max-width:92vw}
 .toast.bad{background:var(--bad)}
@@ -75,7 +76,7 @@ dialog{border:0;border-radius:20px;padding:20px;max-width:460px;width:calc(100% 
 </style></head><body>
 <header><div class="in"><b>Safe House · Panel</b><span class="tag" id="modeTag" hidden>STAGING</span><span class="sp"></span><span class="who" id="who"></span><button id="logout" hidden>Salir</button></div></header>
 <nav class="tabs" aria-label="Secciones"><div class="in">
-<a href="#cards" data-tab="cards">Tarjetas</a><a href="#stats" data-tab="stats">Estadísticas</a><a href="#requests" data-tab="requests">Solicitudes</a><a href="#jobs" data-tab="jobs">Candidatos <span class="pill blue" id="jnewc" hidden></span></a>
+<a href="#cards" data-tab="cards">Tarjetas</a><a href="#stats" data-tab="stats">Estadísticas</a><a href="#requests" data-tab="requests">Solicitudes</a><a href="#jobs" data-tab="jobs">Candidatos <span class="pill blue" id="jnewc" hidden></span></a><a href="#docs" data-tab="docs" id="docTab" hidden>Documentos <span class="pill blue" id="dnewc" hidden></span></a>
 <a href="#settings" data-tab="settings">Configuración</a><a href="#log" data-tab="log">Registro</a><a href="/admin/site" id="verTab" hidden>Versiones del sitio</a></div></nav>
 <main id="main"><p class="empty">Cargando…</p></main>
 <script src="/assets/vendor/qrcode-1.4.4.js" nonce="__NONCE__"></script>
@@ -104,10 +105,10 @@ function can(p){return ME&&ME.perms.indexOf(p)>-1}
 
 // ------------------------------------------------------------ routing ---
 function route(){
-  var hsh=location.hash.slice(1)||'cards', p=hsh.split('/'), tab=p[0]==='card'?'cards':p[0]==='request'?'requests':p[0]==='job'?'jobs':p[0];
+  var hsh=location.hash.slice(1)||'cards', p=hsh.split('/'), tab=p[0]==='card'?'cards':p[0]==='request'?'requests':p[0]==='job'?'jobs':p[0]==='doc'?'docs':p[0];
   [].forEach.call(document.querySelectorAll('nav.tabs a[data-tab]'),function(a){if(a.getAttribute('data-tab')===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   MAIN.innerHTML='<p class="empty">Cargando…</p>';
-  var f={cards:cards,card:function(){return card(p[1])},stats:stats,requests:requests,request:function(){return request(p[1])},settings:settings,log:logView,jobs:jobs,job:function(){return job(p[1])}}[p[0]]||cards;
+  var f={cards:cards,card:function(){return card(p[1])},stats:stats,requests:requests,request:function(){return request(p[1])},settings:settings,log:logView,jobs:jobs,job:function(){return job(p[1])},docs:docs,doc:function(){return doc(p[1])}}[p[0]]||cards;
   Promise.resolve().then(f).catch(oops);
 }
 addEventListener('hashchange',route);
@@ -432,8 +433,68 @@ function job(id){
   });
 }
 
+// ----------------------------------------------------------- documents ---
+// What clients send from /upload. Files are fetched with the panel's sign-in
+// and shown from memory (blob:), never from a public link.
+var DF={tests:false,q:'',show:'pending'};
+function kb(n){return n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
+function docs(){
+  var qs='?show='+DF.show+'&q='+encodeURIComponent(DF.q)+(DF.tests?'&tests=1':'');
+  return api('GET','/documents'+qs).then(function(d){
+    MAIN.innerHTML='<div class="row"><div class="grow"><h1>Documentos</h1><p class="sub">Lo que los clientes suben en safehouseins.com/upload: fotos, registraciones, pólizas. Privado: solo usuarios autorizados del panel.</p></div></div>'
+    +'<div class="row" style="gap:8px;margin-bottom:12px">'+[['pending','Por revisar'],['handled','Revisados'],['all','Todos']].map(function(x){return '<button class="btn sm'+(DF.show===x[0]?' pri':'')+'" data-sh="'+x[0]+'">'+x[1]+(x[0]==='pending'&&d.pending?' <span class="pill blue" style="margin-left:4px">'+d.pending+'</span>':'')+'</button>'}).join('')+'</div>'
+    +'<div class="box filters"><div><label class="f" for="dq">Buscar</label><input type="text" id="dq" value="'+h(DF.q)+'" placeholder="Nombre, póliza o número DU-"></div>'
+    +'<div><label class="chk"><input type="checkbox" id="dt"'+(DF.tests?' checked':'')+'> Incluir pruebas</label></div>'
+    +'<div><button class="btn pri" id="dgo" style="width:100%">Buscar</button></div></div>'
+    +'<div class="tbl"><table><thead><tr><th>Fecha</th><th>Cliente</th><th>Póliza</th><th>Archivos</th><th>Estatus</th></tr></thead><tbody>'
+    +(d.uploads.length?d.uploads.map(function(u){var nw=!u.handled_at;return '<tr class="click'+(nw?' jnew':'')+'" data-id="'+h(u.id)+'" tabindex="0"><td>'+fmtDate(u.created_at)+'</td><td>'+(nw?'<span class="dot" title="Por revisar"></span>':'')+'<b>'+h(u.name)+'</b>'+(u.is_test?' <span class="pill">PRUEBA</span>':'')+'<div class="meta">'+h(u.id)+(u.note_len?' · con nota':'')+'</div></td>'
+      +'<td>'+h(u.policy||'—')+'</td><td>'+u.files+' <span class="meta">('+kb(u.bytes)+')</span></td><td>'+(u.handled_at?'<span class="pill ok">Revisado</span>':u.status==='open'?'<span class="pill warn">Sin terminar</span>':'<span class="pill blue">Por revisar</span>')+'</td></tr>'}).join('')
+      :'<tr><td colspan="5" class="empty">No hay envíos.</td></tr>')
+    +'</tbody></table></div>'
+    +(d.store==='d1'?'<p class="note">Los archivos se guardan en la base de datos del sitio. Para más espacio, conecta un bucket R2 (ver docs/documents-upload.md).</p>':'');
+    function go(){DF.q=document.getElementById('dq').value.trim();DF.tests=document.getElementById('dt').checked;route()}
+    document.getElementById('dgo').onclick=go;
+    document.getElementById('dq').onkeydown=function(e){if(e.key==='Enter')go()};
+    [].forEach.call(MAIN.querySelectorAll('[data-sh]'),function(b){b.onclick=function(){DF.show=b.getAttribute('data-sh');route()}});
+    [].forEach.call(MAIN.querySelectorAll('tr.click'),function(tr){tr.onclick=tr.onkeydown=function(e){if(e.type==='keydown'&&e.key!=='Enter')return;location.hash='doc/'+tr.getAttribute('data-id')}});
+  });
+}
+var BLOBS=[];
+function fileBlob(id,n,dl){return fetch('/api/admin/documents/'+id+'/files/'+n+(dl?'?dl=1':''),{credentials:'same-origin'}).then(function(r){if(r.status===401){location.reload();throw new Error('')}if(!r.ok)throw new Error('No se pudo abrir el archivo.');return r.blob()})}
+function doc(id){
+  BLOBS.forEach(function(u){URL.revokeObjectURL(u)});BLOBS=[];
+  return api('GET','/documents/'+id).then(function(d){
+    var u=d.upload;
+    MAIN.innerHTML='<p><a href="#docs">← Documentos</a></p><div class="row"><div class="grow"><h1>'+h(u.name)+'</h1><p class="sub">Envío '+h(u.id)+' · '+fmtDate(u.created_at)+(u.is_test?' · <span class="pill">PRUEBA</span>':'')+'</p></div>'
+    +(u.files>1?'<button class="btn pri" id="dall">Descargar todos ('+u.files+')</button>':'')+'</div>'
+    +'<div class="edit"><div>'
+    +'<div class="dgrid">'+d.files.map(function(f){var img=['image/jpeg','image/png','image/webp'].indexOf(f.mime)>-1;return '<figure class="dfile"><div class="dth" data-n="'+f.n+'" data-img="'+(img?1:0)+'">'+(img?'<span class="meta">Cargando…</span>':'<span class="dext">'+h(f.mime==='application/pdf'?'PDF':f.mime==='image/heic'?'HEIC':'Archivo')+'</span>')+'</div>'
+      +'<figcaption><span class="meta" title="'+h(f.name)+'">'+h(f.name)+'</span><span class="meta">'+kb(f.size)+'</span><span class="row" style="gap:6px;margin-top:6px"><button class="btn sm" data-open="'+f.n+'">Ver</button><button class="btn sm" data-dl="'+f.n+'" data-name="'+h(f.name)+'">Descargar</button></span></figcaption></figure>'}).join('')+'</div>'
+    +'<p class="note">Los archivos HEIC (iPhone) se ven en Safari o en la app Fotos; en otros navegadores se descargan.</p>'
+    +'</div><div>'
+    +'<div class="box"><h2 style="margin-top:0">Datos</h2><div class="tbl"><table><tbody>'
+    +[['Nombre',u.name],['Número de póliza',u.policy||'—'],['Teléfono',u.phone||'—'],['Idioma',u.lang==='es'?'Español':'Inglés'],['Archivos',u.files+' ('+kb(u.bytes)+')']].map(function(r){return '<tr><th style="width:40%">'+h(r[0])+'</th><td>'+(r[0]==='Teléfono'&&u.phone?'<a href="tel:'+h(u.phone.replace(/[^0-9+]/g,''))+'">'+h(u.phone)+'</a>':h(r[1]))+'</td></tr>'}).join('')
+    +'</tbody></table></div>'+(u.note?'<h2>Nota del cliente</h2><div class="note" style="white-space:pre-wrap">'+h(u.note)+'</div>':'')+'</div>'
+    +'<div class="box"><h2 style="margin-top:0">Estatus</h2>'+(u.handled_at?'<p><span class="pill ok">Revisado</span> <span class="meta">'+fmtDate(u.handled_at)+' · '+h(u.handled_by)+'</span></p>':u.status==='open'?'<p><span class="pill warn">Sin terminar</span> <span class="meta">El cliente no terminó de enviar; puede faltar algún archivo.</span></p>':'<p><span class="pill blue">Por revisar</span></p>')
+    +(can('docs.manage')?'<div class="row"><button class="btn sm pri" id="dhd">'+(u.handled_at?'Marcar por revisar':'Marcar revisado')+'</button></div>':'')+'</div>'
+    +'<div class="box"><h2 style="margin-top:0">Aviso por correo</h2><p>'+jpill(u.notice_status)+(u.notice_error?' <span class="meta">'+h(u.notice_error)+'</span>':'')+'</p>'
+    +(can('docs.manage')?'<div class="row"><button class="btn sm" id="drn">Reenviar aviso</button></div>':'')+'</div>'
+    +(can('docs.manage')?'<div class="box"><h2 style="margin-top:0">Borrar</h2><p class="meta">Borra el envío y todos sus archivos. No se puede deshacer.</p><button class="btn sm" id="ddel" style="color:#B42318">Borrar envío</button></div>':'')
+    +'</div></div>';
+    [].forEach.call(MAIN.querySelectorAll('.dth[data-img="1"]'),function(el){fileBlob(u.id,el.getAttribute('data-n')).then(function(b){var x=URL.createObjectURL(b);BLOBS.push(x);el.innerHTML='<img alt="" src="'+x+'">'}).catch(function(){el.innerHTML='<span class="meta">No se pudo cargar</span>'})});
+    [].forEach.call(MAIN.querySelectorAll('[data-open]'),function(b){b.onclick=function(){var w=window.open('','_blank');busy(b,fileBlob(u.id,b.getAttribute('data-open'))).then(function(bl){var x=URL.createObjectURL(bl);BLOBS.push(x);if(w)w.location=x;else location.href=x}).catch(function(e){if(w)w.close();oops(e)})}});
+    [].forEach.call(MAIN.querySelectorAll('[data-dl]'),function(b){b.onclick=function(){busy(b,fileBlob(u.id,b.getAttribute('data-dl'),true)).then(function(bl){dl(bl,u.id+'-'+b.getAttribute('data-name'))}).catch(oops)}});
+    var $=function(i){return document.getElementById(i)};
+    if($('dall'))$('dall').onclick=function(){var b=this,i=0;b.disabled=true;(function next(){if(i>=d.files.length){b.disabled=false;return}var f=d.files[i++];fileBlob(u.id,f.n,true).then(function(bl){dl(bl,u.id+'-'+f.name);setTimeout(next,400)}).catch(function(e){b.disabled=false;oops(e)})})()};
+    if($('dhd'))$('dhd').onclick=function(){busy(this,api('PUT','/documents/'+u.id+'/handled',{handled:!u.handled_at})).then(function(){toast('Listo.');route();docCount()}).catch(oops)};
+    if($('drn'))$('drn').onclick=function(){busy(this,api('POST','/documents/'+u.id+'/resend')).then(function(r){toast(r.result==='sent'?'Correo enviado.':'Resultado: '+r.result,r.result!=='sent');route()}).catch(oops)};
+    if($('ddel'))$('ddel').onclick=function(){if(!confirm('¿Borrar este envío y sus '+u.files+' archivos? No se puede deshacer.'))return;busy(this,api('DELETE','/documents/'+u.id)).then(function(){toast('Envío borrado.');location.hash='docs';docCount()}).catch(oops)};
+  });
+}
+function docCount(){api('GET','/documents?show=pending').then(function(j){var e=document.getElementById('dnewc');e.textContent=j.pending||'';e.hidden=!j.pending}).catch(function(){})}
+
 // ----------------------------------------------------------------- log ---
-var ACT={'login':'Inició sesión','job.status':'Cambió estatus de candidato','job.note':'Agregó nota a candidato','job.resume':'Descargó currículum','job.resend':'Reenvió correo de empleo','card.create':'Creó tarjeta','card.save':'Guardó borrador','card.publish':'Publicó tarjeta','card.deactivate':'Desactivó tarjeta','card.reactivate':'Reactivó tarjeta','card.archive':'Archivó tarjeta','card.restore':'Restauró tarjeta','card.delete':'Borró borrador','card.slug':'Cambió dirección','card.photo':'Subió foto','settings.save':'Guardó configuración','attribution.correct':'Corrigió atribución','attribution.recalculate':'Recalculó atribución'};
+var ACT={'login':'Inició sesión','job.status':'Cambió estatus de candidato','job.note':'Agregó nota a candidato','job.resume':'Descargó currículum','job.resend':'Reenvió correo de empleo','doc.download':'Descargó documento','doc.handled':'Marcó documentos','doc.resend':'Reenvió aviso de documentos','doc.delete':'Borró envío de documentos','card.create':'Creó tarjeta','card.save':'Guardó borrador','card.publish':'Publicó tarjeta','card.deactivate':'Desactivó tarjeta','card.reactivate':'Reactivó tarjeta','card.archive':'Archivó tarjeta','card.restore':'Restauró tarjeta','card.delete':'Borró borrador','card.slug':'Cambió dirección','card.photo':'Subió foto','settings.save':'Guardó configuración','attribution.correct':'Corrigió atribución','attribution.recalculate':'Recalculó atribución'};
 function logView(){
   return api('GET','/log').then(function(d){
     MAIN.innerHTML='<h1>Registro</h1><p class="sub">Los últimos 200 cambios hechos en el panel.</p><div class="tbl"><table><thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Sobre</th><th>Detalle</th></tr></thead><tbody>'
@@ -448,6 +509,7 @@ api('GET','/me').then(function(m){
   ME=m;document.getElementById('who').textContent=m.email;
   if(m.mode==='password'){document.getElementById('modeTag').hidden=false;document.getElementById('logout').hidden=false}
   if(m.perms.indexOf('site.publish')>-1&&m.versions)document.getElementById('verTab').hidden=false;
+  if(m.perms.indexOf('docs.view')>-1){document.getElementById('docTab').hidden=false;docCount()}
   if(m.perms.indexOf('jobs.view')>-1)api('GET','/applications?status=new').then(function(j){var n=(j.counts||{}).new||0,e=document.getElementById('jnewc');if(n){e.textContent=n;e.hidden=false}}).catch(function(){});
   return api('GET','/cards').then(function(d){d.cards.forEach(function(c){AG[c.id]={name:c.name,slug:c.slug,status:c.status}})});
 }).then(route).catch(oops);

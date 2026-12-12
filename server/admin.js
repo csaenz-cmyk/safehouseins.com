@@ -33,11 +33,13 @@ import { renderCard, media, NETWORKS, DESIGNS } from './cards.js';
 import { handle as versions } from './versions.js';
 import { VERSIONS_HTML } from './versions-ui.js';
 import { ADMIN_HTML } from './admin-ui.js';
+import { ensureDocsSchema, readFile as docFile, removeUpload as docRemove, deliver as docDeliver } from './documents.js';
 import { ensureCareersSchema, resume as jobResume, deliver as jobDeliver, noticeRows, STATUSES, STATUS_LABEL, OPTIONS as JOB_OPTIONS } from './careers.js';
 
 export const ROLES = {
   owner: ['cards.view', 'cards.edit', 'cards.publish', 'stats.view', 'requests.view', 'attribution.correct',
-    'settings.edit', 'log.view', 'site.publish', 'admins.manage', 'jobs.view', 'jobs.manage'],
+    'settings.edit', 'log.view', 'site.publish', 'admins.manage', 'jobs.view', 'jobs.manage',
+    'docs.view', 'docs.manage'],
 };
 const can = (who, perm) => (ROLES[who.role] || []).includes(perm);
 
@@ -609,6 +611,74 @@ async function jobsApi(db, who, method, rest, request, url, env, fetchImpl) {
   fail(404, 'No existe esa acción.');
 }
 
+// ------------------------------------------------------------- documents ---
+// What clients send from /upload (server/documents.js). The files have no
+// public link: they are served here, behind the panel's sign-in, as
+// attachments the browser will not run (sandboxed, nosniff).
+const DOC_ID = /^\/(DU-\d{6}-[A-Z0-9]{6})(?:\/(files\/(\d{1,3})|handled|resend))?$/;
+async function docsApi(db, who, method, rest, request, url, env, fetchImpl) {
+  await ensureDocsSchema(db);
+  let m;
+  if (method === 'GET' && rest === '') {
+    need(who, 'docs.view');
+    // A submission nobody finished and that holds no file is noise: gone
+    // after a day.
+    await db.prepare("DELETE FROM doc_uploads WHERE status = 'open' AND files = 0 AND created_at < ?").bind(new Date(Date.now() - 864e5).toISOString()).run();
+    const where = ['files > 0'], args = [];
+    if (url.searchParams.get('tests') !== '1') where.push('is_test = 0');
+    const q = String(url.searchParams.get('q') || '').trim().toLowerCase().slice(0, 80);
+    if (q) { where.push('(lower(name) LIKE ? OR lower(policy) LIKE ? OR lower(id) LIKE ?)'); args.push('%' + q + '%', '%' + q + '%', '%' + q + '%'); }
+    const show = url.searchParams.get('show');
+    if (show === 'pending') where.push('handled_at IS NULL');
+    if (show === 'handled') where.push('handled_at IS NOT NULL');
+    const { results } = await db.prepare('SELECT id, created_at, finished_at, lang, name, policy, files, bytes, status, handled_at, handled_by, is_test, notice_status, length(note) AS note_len FROM doc_uploads WHERE '
+      + where.join(' AND ') + ' ORDER BY created_at DESC LIMIT 500').bind(...args).all();
+    const c = await db.prepare('SELECT COUNT(*) AS n FROM doc_uploads WHERE files > 0 AND is_test = 0 AND handled_at IS NULL').first();
+    return json(200, { uploads: results || [], pending: Number((c || {}).n || 0), store: env.DOCS ? 'r2' : 'd1' });
+  }
+  if (!(m = rest.match(DOC_ID))) fail(404, 'No existe esa acción.');
+  const rec = await db.prepare('SELECT * FROM doc_uploads WHERE id = ?').bind(m[1]).first();
+  if (!rec) fail(404, 'No existe ese envío.');
+  if (method === 'GET' && !m[2]) {
+    need(who, 'docs.view');
+    const { idem_key, ip_hash, token_hash, ...pub } = rec;
+    const { results } = await db.prepare('SELECT n, name, mime, size, created_at FROM doc_files WHERE upload_id = ? ORDER BY n').bind(rec.id).all();
+    return json(200, { upload: pub, files: results || [] });
+  }
+  if (method === 'GET' && m[3] !== undefined) {
+    need(who, 'docs.view');
+    const f = await docFile(env, db, rec.id, Number(m[3]));
+    if (!f) fail(404, 'No se encontró el archivo.');
+    if (url.searchParams.get('dl') === '1') await log(db, who, 'doc.download', rec.id, { file: f.name });
+    const ascii = (rec.id + '-' + f.name).replace(/[^\x20-\x7E]/g, '_').replace(/"/g, '');
+    return new Response(f.bytes, { headers: {
+      'Content-Type': f.mime, 'Content-Disposition': 'attachment; filename="' + ascii + '"', 'Cache-Control': 'private, no-store',
+      'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'none'; sandbox", 'X-Robots-Tag': 'noindex, nofollow',
+    } });
+  }
+  if (method === 'PUT' && m[2] === 'handled') {
+    need(who, 'docs.manage');
+    const b = await request.json().catch(() => ({}));
+    const on = b.handled !== false;
+    await db.prepare('UPDATE doc_uploads SET handled_at = ?, handled_by = ? WHERE id = ?').bind(on ? new Date().toISOString() : null, on ? who.email : null, rec.id).run();
+    await log(db, who, 'doc.handled', rec.id, { handled: on });
+    return json(200, { ok: true, handled: on });
+  }
+  if (method === 'POST' && m[2] === 'resend') {
+    need(who, 'docs.manage');
+    const result = await docDeliver(env, db, { ...rec, idem_key: rec.idem_key + ':' + Date.now() }, url.origin, fetchImpl);
+    await log(db, who, 'doc.resend', rec.id, { result });
+    return json(200, { result });
+  }
+  if (method === 'DELETE' && !m[2]) {
+    need(who, 'docs.manage');
+    await docRemove(env, db, rec.id);
+    await log(db, who, 'doc.delete', rec.id, { name: rec.name, files: rec.files });
+    return json(200, { ok: true });
+  }
+  fail(404, 'No existe esa acción.');
+}
+
 // --------------------------------------------------------------- settings ---
 const HM = /^([01]\d|2[0-3]):[0-5]\d$/;
 const HTTPS = /^https:\/\/[^\s<>"']{3,300}$/;
@@ -703,6 +773,7 @@ async function api(request, env, fetchImpl) {
     return json(200, await recalculate(db, who, { rule: b.rule, from: b.from, to: b.to, dryRun: b.dry_run !== false, reason: b.reason }));
   }
   if (method === 'POST' && path === '/retention') { need(who, 'settings.edit'); return json(200, await retention(db, Date.now(), true)); }
+  if (path === '/documents' || path.startsWith('/documents/')) return docsApi(db, who, method, path.slice(10), request, url, env, fetchImpl);
   if (path === '/applications' || path.startsWith('/applications/')) return jobsApi(db, who, method, path.slice(13), request, url, env, fetchImpl);
   if (method === 'GET' && path === '/log') {
     need(who, 'log.view');

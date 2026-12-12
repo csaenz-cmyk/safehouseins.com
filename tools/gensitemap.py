@@ -61,6 +61,8 @@ def urls():
         for f in sorted(os.listdir(here)):
             if not f.endswith('.html') or f in SKIP_ROOT or re.match(r'option-\d+\.html', f):
                 continue
+            if noindex(os.path.join(here, f)):      # upload.html: a tool, not a page to find
+                continue
             c = canonical_of(os.path.join(here, f))
             out.append(c if c else SITE + '/' + (folder + '/' if folder else '')
                        + ('' if f == 'index.html' else f))

@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "title": "Send Us Your Documents",
+    "desc": "Send Safe House Insurance the photos and documents your agent asked for — vehicle photos, registration, insurance papers — securely, from your phone or computer."
+  },
+  "hero": {
+    "kick": "Secure upload",
+    "h1": "Send us your documents",
+    "lede": "Photos of your vehicle, the registration, proof of insurance or anything else your agent asked for. Add as many as you need — they go straight to our team, privately."
+  },
+  "what": {
+    "h": "What you can send",
+    "i1": "Photos of the vehicle — all four sides, the odometer and the VIN",
+    "i2": "Vehicle registration",
+    "i3": "Proof of insurance or a declarations page",
+    "i4": "Any other document your agent asked for"
+  },
+  "form": {
+    "opt": "(optional)",
+    "name": "Your full name",
+    "nameErr": "Please write your name.",
+    "policy": "Policy number",
+    "policyHint": "If you have one. It helps us find your file faster.",
+    "policyErr": "Use letters, numbers and dashes only.",
+    "phone": "Phone number",
+    "phoneHint": "In case we need to reach you about these documents.",
+    "phoneErr": "Please check the phone number.",
+    "note": "Note",
+    "notePh": "For example: “Photos of the new truck” or “The registration my agent asked for.”",
+    "files": "Photos and documents",
+    "dropB": "Take a photo or choose files",
+    "dropS": "Photos and PDFs, up to 15 MB each. Add as many as you need.",
+    "dropMore": "Add more",
+    "filesErr": "Add at least one photo or document.",
+    "remove": "Remove",
+    "submit": "Send documents",
+    "fine": "Your files are sent over an encrypted connection and go only to Safe House Insurance. They are never public. Please don’t include card or bank numbers or your Social Security number in the note."
+  },
+  "js": {
+    "count": "{n} files · {size}",
+    "count1": "1 file · {size}",
+    "wait": "Ready",
+    "prep": "Preparing…",
+    "up": "Sending… {p}%",
+    "ok": "Sent",
+    "bad": "Not sent",
+    "type": "This kind of file can’t be sent. Use a photo (JPG, PNG, HEIC) or a PDF.",
+    "size": "This file is over 15 MB. Try a smaller photo or split the PDF.",
+    "fail": "This file couldn’t be sent.",
+    "sending": "Sending {i} of {n}…",
+    "errStep": "Please check the fields marked in red.",
+    "errServer": "Something went wrong on our side. Please try again, or text your documents to 915-594-3777.",
+    "errNetwork": "The connection was lost. Check your signal and press Send again — files already sent won’t be sent twice.",
+    "errRate": "Too many uploads from this connection. Please wait a few minutes, or text your documents to 915-594-3777.",
+    "errBot": "We couldn’t verify the page. Please reload it and try again.",
+    "errNone": "None of the files could be sent. Check the messages next to each one.",
+    "doneH": "Documents received",
+    "doneP": "Thank you, {name}. Your agent will review them and contact you if anything else is needed.",
+    "doneRef": "Your confirmation number is",
+    "doneSome": "{n} file(s) couldn’t be sent. You can send them again, or text them to 915-594-3777.",
+    "again": "Send more documents"
+  },
+  "sms": {
+    "h": "Prefer to text?",
+    "p": "Send your photos and documents by text message to our text line. Include your name so we know who they’re from.",
+    "btn": "Text 915-594-3777"
+  }
+}

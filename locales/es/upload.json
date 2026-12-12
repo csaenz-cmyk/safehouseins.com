@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "title": "Envíanos tus documentos",
+    "desc": "Envía a Safe House Insurance las fotos y documentos que te pidió tu agente — fotos del vehículo, registro, papeles del seguro — de forma segura, desde tu celular o computadora."
+  },
+  "hero": {
+    "kick": "Envío seguro",
+    "h1": "Envíanos tus documentos",
+    "lede": "Fotos de tu vehículo, el registro, comprobante de seguro o cualquier otro documento que te pidió tu agente. Agrega todos los que necesites: llegan directo a nuestro equipo, de forma privada."
+  },
+  "what": {
+    "h": "Qué puedes enviar",
+    "i1": "Fotos del vehículo — los cuatro lados, el odómetro y el VIN",
+    "i2": "Registro del vehículo",
+    "i3": "Comprobante de seguro o página de declaraciones",
+    "i4": "Cualquier otro documento que te pidió tu agente"
+  },
+  "form": {
+    "opt": "(opcional)",
+    "name": "Tu nombre completo",
+    "nameErr": "Escribe tu nombre.",
+    "policy": "Número de póliza",
+    "policyHint": "Si ya tienes uno. Nos ayuda a encontrar tu expediente más rápido.",
+    "policyErr": "Usa solo letras, números y guiones.",
+    "phone": "Número de teléfono",
+    "phoneHint": "Por si necesitamos contactarte sobre estos documentos.",
+    "phoneErr": "Revisa el número de teléfono.",
+    "note": "Nota",
+    "notePh": "Por ejemplo: “Fotos de la camioneta nueva” o “El registro que me pidió mi agente.”",
+    "files": "Fotos y documentos",
+    "dropB": "Toma una foto o elige archivos",
+    "dropS": "Fotos y PDF, hasta 15 MB cada uno. Agrega todos los que necesites.",
+    "dropMore": "Agregar más",
+    "filesErr": "Agrega al menos una foto o documento.",
+    "remove": "Quitar",
+    "submit": "Enviar documentos",
+    "fine": "Tus archivos se envían por una conexión cifrada y solo llegan a Safe House Insurance. Nunca son públicos. Por favor no escribas números de tarjeta, de cuenta bancaria ni tu número de Seguro Social en la nota."
+  },
+  "js": {
+    "count": "{n} archivos · {size}",
+    "count1": "1 archivo · {size}",
+    "wait": "Listo",
+    "prep": "Preparando…",
+    "up": "Enviando… {p}%",
+    "ok": "Enviado",
+    "bad": "No se envió",
+    "type": "Este tipo de archivo no se puede enviar. Usa una foto (JPG, PNG, HEIC) o un PDF.",
+    "size": "Este archivo pesa más de 15 MB. Prueba con una foto más pequeña o divide el PDF.",
+    "fail": "Este archivo no se pudo enviar.",
+    "sending": "Enviando {i} de {n}…",
+    "errStep": "Revisa los campos marcados en rojo.",
+    "errServer": "Algo salió mal de nuestro lado. Inténtalo de nuevo o mándanos tus documentos por mensaje al 915-594-3777.",
+    "errNetwork": "Se perdió la conexión. Revisa tu señal y presiona Enviar otra vez — los archivos que ya se enviaron no se envían dos veces.",
+    "errRate": "Demasiados envíos desde esta conexión. Espera unos minutos o mándanos tus documentos por mensaje al 915-594-3777.",
+    "errBot": "No pudimos verificar la página. Vuelve a cargarla e inténtalo de nuevo.",
+    "errNone": "No se pudo enviar ningún archivo. Revisa el mensaje junto a cada uno.",
+    "doneH": "Documentos recibidos",
+    "doneP": "Gracias, {name}. Tu agente los revisará y te contactará si se necesita algo más.",
+    "doneRef": "Tu número de confirmación es",
+    "doneSome": "{n} archivo(s) no se pudieron enviar. Puedes enviarlos otra vez o mandarlos por mensaje al 915-594-3777.",
+    "again": "Enviar más documentos"
+  },
+  "sms": {
+    "h": "¿Prefieres mandar un mensaje?",
+    "p": "Envía tus fotos y documentos por mensaje de texto a nuestra línea de mensajes. Incluye tu nombre para saber de quién son.",
+    "btn": "Mensaje al 915-594-3777"
+  }
+}
