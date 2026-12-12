@@ -57,6 +57,12 @@
     "doneGoodP": "Nos da gusto haberte atendido bien. Gracias por confiar en Safe House Insurance.",
     "doneBadH": "Gracias por decírnoslo",
     "doneBadP": "Nuestro equipo lo va a leer y lo usará para mejorar.",
-    "doneBadCall": "Nuestro equipo lo va a leer y te llamará pronto, en horario de oficina."
+    "doneBadCall": "Nuestro equipo lo va a leer y te llamará pronto, en horario de oficina.",
+    "gLeadGood": "¿Nos ayudas compartiéndolo en Google? Así otras familias nos encuentran.",
+    "gLeadBad": "Si quieres, también puedes dejar una reseña pública en Google."
+  },
+  "google": {
+    "btn": "Déjanos tu reseña en Google",
+    "copied": "Copiamos tu comentario: solo pégalo en Google."
   }
 }

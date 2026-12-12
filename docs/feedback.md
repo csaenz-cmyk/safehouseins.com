@@ -14,20 +14,27 @@ Two choices.
 - **Bad** → what happened (required), how many stars (required), optional name
   and phone, and "I want a call about this" (needs the phone). Thank-you
   screen that says a call will come if they asked for one.
+- **Both thank-you screens offer "Review us on Google"** (`GOOGLE_REVIEW` in
+  `tools/genreview.py`, the link from the Google Business Profile's "Ask for
+  reviews"). After Good it is a big button; after Bad a smaller one under the
+  message that the team will read it. Clicking it copies the customer's
+  comment so they can paste it on Google.
 
 The page is `noindex` and not in the sitemap or the menu: it is for people who
 got the link.
 
-## It is private, on purpose
+## Private answers, Google for everyone
 
-Nothing is posted anywhere. The owner chose "private only, no Google"
-(December 2026), after these were explained:
+Nothing typed on the page is posted anywhere. The owner first chose "private
+only" and then (December 2026) a Google button **for every customer**, after
+these were explained:
 
 - **Sending only happy customers to Google ("review gating") is forbidden** by
   Google's review policy, and the FTC treats suppressing negative reviews as
   deceptive. A page that asks "good or bad?" and then offers Google only to the
-  "good" ones is exactly that. If a Google link is ever wanted, it has to be
-  offered to *every* customer, before or regardless of their answer.
+  "good" ones — or only at five stars — is exactly that. So the link is on
+  *both* thank-you screens. Its size may follow the answer; its presence may
+  not.
 - **No site lets anyone publish a review on a customer's behalf.** A review
   posted by the business is a fake review, whatever the customer said.
 - **Yelp forbids asking for reviews at all.** No Yelp link.

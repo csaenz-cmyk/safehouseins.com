@@ -6,10 +6,11 @@
 //                        lang, turnstile, website (honeypot), idemKey
 //                        -> { ok, id }
 //
-// PRIVATE, deliberately. Nothing here posts anywhere public, and the page does
-// not send a happy customer to Google or Yelp while keeping an unhappy one
-// away: that is "review gating", which Google's rules forbid (and Yelp forbids
-// asking for reviews at all). The agency chose a private survey; it stays one.
+// What is typed here is PRIVATE: nothing here posts anywhere public. After
+// answering, the page offers EVERY customer the agency's Google review link
+// (tools/genreview.py, GOOGLE_REVIEW), to write a review there themselves —
+// never only the happy ones: that is "review gating", which Google's rules
+// forbid. No Yelp: Yelp forbids asking for reviews at all.
 //
 // What it does: saves the answer in D1 (table `feedback`), and tells
 // contact@safehouseins.com (FEEDBACK_TO) about every "bad" one — or every

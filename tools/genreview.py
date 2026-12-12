@@ -8,11 +8,14 @@ and whether they want a call. Both post to the site's own /api/feedback
 (server/feedback.js) and stay PRIVATE: they reach the agency's panel
 (Reseñas) and, for a bad one, a notice to contact@.
 
-Nothing here sends anyone to Google, Yelp or any public review site, and it
-must not start sending only the happy ones there: showing a public review link
-to the satisfied and hiding it from the unhappy is "review gating", which
-Google's rules forbid, and Yelp forbids asking for reviews at all. The agency
-chose a private survey (December 2026).
+After the answer, EVERY customer is offered the agency's Google review link
+(GOOGLE_REVIEW) — the happy and the unhappy alike, on the thank-you screen,
+with their comment copied so they can paste it. Every customer: showing a
+public review link only to the satisfied (after "Good", or only at 5 stars)
+is "review gating", which Google's rules forbid, so the link must never depend
+on the answer. Only its emphasis does. Nothing is ever posted for anyone — the
+customer writes the review on Google themselves. No Yelp: Yelp forbids asking
+for reviews at all. What is typed here stays private in the panel.
 
 A link may carry ?a=<agent card slug> so the panel shows whose customer it
 was. Words: locales/<lang>/review.json. noindex: a page sent to customers, not
@@ -22,6 +25,11 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import shell, i18n
 
+# The agency's own "write a review" link, from its Google Business Profile
+# (Ask for reviews). Shown to every customer after their answer.
+GOOGLE_REVIEW = 'https://g.page/r/CfKocJEDz-KHEAE/review'
+
+ICON_G = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-8z"/><path fill="#34A853" d="M12 23c3 0 5.4-1 7.2-2.7l-3.5-2.7c-1 .7-2.2 1-3.7 1-2.8 0-5.3-1.9-6.1-4.5H2.3v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.9 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.3a11 11 0 0 0 0 9.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3 .6 4.1 1.6l3.1-3.1A11 11 0 0 0 2.3 7.1l3.6 2.8C6.7 7.3 9.2 5.4 12 5.4z"/></svg>'
 ICON_UP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3z"/><path d="M7 10l4.2-7.3a1.9 1.9 0 0 1 3.5 1.3L14 9h5.4a2 2 0 0 1 2 2.3l-1.3 8A2 2 0 0 1 18.1 21H7"/></svg>'
 ICON_DOWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-3z"/><path d="M17 14l-4.2 7.3a1.9 1.9 0 0 1-3.5-1.3L10 15H4.6a2 2 0 0 1-2-2.3l1.3-8A2 2 0 0 1 5.9 3H17"/></svg>'
 ICON_STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>'
@@ -79,6 +87,11 @@ BODY = """
       <div class="tick" aria-hidden="true">&#10003;</div>
       <h3 tabindex="-1" id="rvDoneH"></h3>
       <p id="rvDoneP"></p>
+      <div class="rv-g" id="rvG">
+        <p class="rv-glead" id="rvGLead"></p>
+        <a class="rv-gbtn" id="rvGBtn" href=""" + '"' + GOOGLE_REVIEW + '"' + """ target="_blank" rel="noopener">""" + ICON_G + """<span>[[review.google.btn]]</span></a>
+        <p class="rv-gcopied" id="rvGCopied" role="status" hidden>[[review.google.copied]]</p>
+      </div>
     </div>
   </div>
 </div></section>
@@ -155,6 +168,15 @@ BODY = """
   .done{text-align:center;padding:18px 4px 8px}
   .done .tick{display:grid;place-items:center;width:60px;height:60px;border-radius:99px;background:var(--grad);color:#fff;font-size:28px;margin:0 auto 16px}
   .done h3{font-size:23px;outline:none;color:var(--navy)}
+  .rv-g{margin:22px auto 4px;padding-top:20px;border-top:1px solid #E3EAF5;max-width:420px}
+  .rv-card .done .rv-glead{margin:0 0 14px;color:var(--navy);font-weight:700}
+  .rv-gbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:99px;
+    font-weight:800;font-size:16px;text-decoration:none;background:#fff;color:var(--navy);border:2px solid #D5DEEA;transition:.15s}
+  .rv-gbtn svg{width:22px;height:22px;flex:none}
+  .rv-gbtn:hover{border-color:var(--blue)}
+  .rv-g.big .rv-gbtn{width:100%;border-color:var(--blue);box-shadow:0 12px 30px -14px rgba(21,101,244,.55)}
+  .rv-g:not(.big) .rv-gbtn{min-height:44px;font-size:14.5px;padding:0 18px}
+  .rv-card .done .rv-gcopied{margin-top:10px;font-size:13.5px;color:#13804B;font-weight:800}
   .rv-card .done p{font-size:15.5px;color:var(--muted);font-weight:600;margin-top:10px;line-height:1.6}
   .rv-dlg{margin:auto;border:0;border-radius:24px;padding:0;width:min(460px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;
       box-shadow:0 30px 80px -20px rgba(10,33,72,.5)}
@@ -240,7 +262,16 @@ BODY = """
       err.classList.add('on'); throw e;
     });
   }
-  function finish(good,callMe){
+  /* ---- Google: offered to EVERY customer; only the emphasis follows the answer ---- */
+  var LAST='';
+  $('rvGBtn').addEventListener('click',function(){
+    if(!LAST||!navigator.clipboard) return;
+    navigator.clipboard.writeText(LAST).then(function(){ $('rvGCopied').hidden=false; },function(){});
+  });
+  function finish(good,callMe,comment){
+    LAST=comment||'';
+    $('rvG').classList.toggle('big',!!good);
+    $('rvGLead').textContent=good?T('gLeadGood'):T('gLeadBad');
     $('rvDoneH').textContent=good?T('doneGoodH'):T('doneBadH');
     $('rvDoneP').textContent=good?T('doneGoodP'):(callMe?T('doneBadCall'):T('doneBadP'));
     pick.hidden=true; badF.hidden=true; done.hidden=false;
@@ -252,7 +283,7 @@ BODY = """
     var s=starsOf('gstars');
     if(mark('gstars',!s)) return;
     send(goodF,{verdict:'good',stars:s,comment:$('gcomment').value.trim(),name:$('gname').value.trim(),website:$('rweb2').value})
-      .then(function(){ closeGood(); finish(true,false); },function(){});
+      .then(function(){ closeGood(); finish(true,false,$('gcomment').value.trim()); },function(){});
   });
   badF.addEventListener('submit',function(e){
     e.preventDefault();
@@ -264,7 +295,7 @@ BODY = """
     if(bad){ var err=badF.querySelector('.err'); err.textContent=T('errStep'); err.classList.add('on');
       var b=badF.querySelector('.q.bad'); if(b) b.scrollIntoView({block:'center',behavior:'smooth'}); return; }
     send(badF,{verdict:'bad',stars:s,comment:c,name:$('bname').value.trim(),phone:ph,callMe:call,website:$('rweb1').value})
-      .then(function(){ finish(false,call); },function(){});
+      .then(function(){ finish(false,call,c); },function(){});
   });
 })();
 </script>

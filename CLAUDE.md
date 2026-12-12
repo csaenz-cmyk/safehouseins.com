@@ -238,12 +238,14 @@ date), rebuild, then publish. How to add one:
 
 **Customer feedback (`/review`, `/es/review`).** The link the agency sends
 customers: good → a dialog with five stars; bad → what happened, stars, and an
-optional call back. **Private by decision of the owner**: saved in D1
+optional call back. Answers are private: saved in D1
 (`server/feedback.js`), a notice to contact@ for bad answers only (number,
 stars, name, panel link — never the comment or phone), and the panel's
-Reseñas tab. Do not add a Google or Yelp link that only happy customers see —
-that is review gating, which Google forbids; Yelp forbids asking for reviews at
-all. See `docs/feedback.md`.
+Reseñas tab. The thank-you screen then offers the Google review link
+(`GOOGLE_REVIEW` in `tools/genreview.py`) to **every** customer, good or bad —
+only its emphasis changes. Never make it depend on the answer or the stars:
+that is review gating, which Google forbids. No Yelp: it forbids asking for
+reviews at all. See `docs/feedback.md`.
 
 **Job applications (`/careers#apply`).** A five-step form posting to
 `/api/careers` (`server/careers.js`): saved in D1 with the resume, a notice to
