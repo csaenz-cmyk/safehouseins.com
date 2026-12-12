@@ -54,6 +54,7 @@ textarea{min-height:76px;resize:vertical}input:focus,select:focus,textarea:focus
 .seg{display:inline-flex;border:1.5px solid var(--line);border-radius:99px;overflow:hidden;background:#fff}.seg button{border:0;background:none;padding:6px 14px;font-weight:800;font-size:13px;cursor:pointer;color:var(--muted)}.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
 .contact{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}
 .qr{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.qr .code{width:150px;height:150px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}.qr .code svg{width:100%;height:100%}
+.stars{color:#E2A200;letter-spacing:1px;white-space:nowrap}.stars .soff{color:#D5DEEA}
 .kpis{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 .kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}.kpi small{display:block;color:var(--muted);font-weight:700;font-size:12.5px}.kpi b{font-size:24px;color:var(--navy);font-variant-numeric:tabular-nums}.kpi i{font-style:normal;display:block;color:var(--muted);font-size:12px}
 .funnel div{display:flex;align-items:center;gap:10px;margin:6px 0}.funnel span{width:170px;flex:0 0 170px;font-size:13.5px;font-weight:700}.funnel em{display:block;height:26px;border-radius:7px;background:linear-gradient(90deg,#0A2148,#1666ED);min-width:3px}.funnel b{font-variant-numeric:tabular-nums}
@@ -76,7 +77,7 @@ dialog{border:0;border-radius:20px;padding:20px;max-width:460px;width:calc(100% 
 </style></head><body>
 <header><div class="in"><b>Safe House · Panel</b><span class="tag" id="modeTag" hidden>STAGING</span><span class="sp"></span><span class="who" id="who"></span><button id="logout" hidden>Salir</button></div></header>
 <nav class="tabs" aria-label="Secciones"><div class="in">
-<a href="#cards" data-tab="cards">Tarjetas</a><a href="#stats" data-tab="stats">Estadísticas</a><a href="#requests" data-tab="requests">Solicitudes</a><a href="#jobs" data-tab="jobs">Candidatos <span class="pill blue" id="jnewc" hidden></span></a><a href="#docs" data-tab="docs" id="docTab" hidden>Documentos <span class="pill blue" id="dnewc" hidden></span></a>
+<a href="#cards" data-tab="cards">Tarjetas</a><a href="#stats" data-tab="stats">Estadísticas</a><a href="#requests" data-tab="requests">Solicitudes</a><a href="#jobs" data-tab="jobs">Candidatos <span class="pill blue" id="jnewc" hidden></span></a><a href="#docs" data-tab="docs" id="docTab" hidden>Documentos <span class="pill blue" id="dnewc" hidden></span></a><a href="#reviews" data-tab="reviews" id="revTab" hidden>Reseñas <span class="pill bad" id="rnewc" hidden></span></a>
 <a href="#settings" data-tab="settings">Configuración</a><a href="#log" data-tab="log">Registro</a><a href="/admin/site" id="verTab" hidden>Versiones del sitio</a></div></nav>
 <main id="main"><p class="empty">Cargando…</p></main>
 <script src="/assets/vendor/qrcode-1.4.4.js" nonce="__NONCE__"></script>
@@ -105,10 +106,10 @@ function can(p){return ME&&ME.perms.indexOf(p)>-1}
 
 // ------------------------------------------------------------ routing ---
 function route(){
-  var hsh=location.hash.slice(1)||'cards', p=hsh.split('/'), tab=p[0]==='card'?'cards':p[0]==='request'?'requests':p[0]==='job'?'jobs':p[0]==='doc'?'docs':p[0];
+  var hsh=location.hash.slice(1)||'cards', p=hsh.split('/'), tab=p[0]==='card'?'cards':p[0]==='request'?'requests':p[0]==='job'?'jobs':p[0]==='doc'?'docs':p[0]==='review'?'reviews':p[0];
   [].forEach.call(document.querySelectorAll('nav.tabs a[data-tab]'),function(a){if(a.getAttribute('data-tab')===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   MAIN.innerHTML='<p class="empty">Cargando…</p>';
-  var f={cards:cards,card:function(){return card(p[1])},stats:stats,requests:requests,request:function(){return request(p[1])},settings:settings,log:logView,jobs:jobs,job:function(){return job(p[1])},docs:docs,doc:function(){return doc(p[1])}}[p[0]]||cards;
+  var f={cards:cards,card:function(){return card(p[1])},stats:stats,requests:requests,request:function(){return request(p[1])},settings:settings,log:logView,jobs:jobs,job:function(){return job(p[1])},docs:docs,doc:function(){return doc(p[1])},reviews:reviews,review:function(){return review(p[1])}}[p[0]]||cards;
   Promise.resolve().then(f).catch(oops);
 }
 addEventListener('hashchange',route);
@@ -507,10 +508,58 @@ function doc(id){
     if($('ddel'))$('ddel').onclick=function(){if(!confirm('¿Borrar este envío y sus '+u.files+' archivos? No se puede deshacer.'))return;busy(this,api('DELETE','/documents/'+u.id)).then(function(){toast('Envío borrado.');location.hash='docs';docCount()}).catch(oops)};
   });
 }
+// ------------------------------------------------------------ reviews ---
+// Answers from safehouseins.com/review. Private: never published.
+var RF={show:'pending',verdict:'all',tests:false};
+function starTxt(n){n=+n||0;return '<span class="stars" aria-label="'+n+' de 5">'+'★★★★★'.slice(0,n)+'<span class="soff">'+'★★★★★'.slice(0,5-n)+'</span></span>'}
+function agentBySlug(sl){if(!sl)return '';for(var k in AG)if(AG[k].slug===sl)return AG[k].name;return sl}
+function reviews(){
+  var qs='?show='+RF.show+'&verdict='+RF.verdict+(RF.tests?'&tests=1':'');
+  return api('GET','/feedback'+qs).then(function(d){
+    var s=d.summary;
+    MAIN.innerHTML='<div class="row"><div class="grow"><h1>Reseñas</h1><p class="sub">Lo que contestan los clientes en safehouseins.com/review. Es privado: no se publica en ningún lado. Las malas llegan también a contact@.</p></div></div>'
+    +'<div class="kpis"><div class="kpi"><small>Respuestas (90 días)</small><b>'+s.n+'</b></div><div class="kpi"><small>Promedio</small><b>'+(s.avg==null?'—':s.avg.toFixed(1)+' ★')+'</b></div><div class="kpi"><small>Bien</small><b>'+s.good+'</b></div><div class="kpi"><small>Mal</small><b>'+s.bad+'</b></div></div>'
+    +'<p class="note">El link para mandar: <b>https://www.safehouseins.com/review</b> (español: <b>/es/review</b>). Agrega <b>?a=</b> y la dirección de la tarjeta del agente para saber de quién era el cliente.</p>'
+    +'<div class="row" style="gap:8px;margin:12px 0">'+[['pending','Por atender'],['handled','Atendidas'],['all','Todas']].map(function(x){return '<button class="btn sm'+(RF.show===x[0]?' pri':'')+'" data-sh="'+x[0]+'">'+x[1]+'</button>'}).join('')
+    +'<span style="width:12px"></span>'+[['all','Bien y mal'],['bad','Solo mal'],['good','Solo bien']].map(function(x){return '<button class="btn sm'+(RF.verdict===x[0]?' pri':'')+'" data-vd="'+x[0]+'">'+x[1]+'</button>'}).join('')
+    +'<label class="chk" style="margin-left:8px"><input type="checkbox" id="rt"'+(RF.tests?' checked':'')+'> Incluir pruebas</label></div>'
+    +'<div class="tbl"><table><thead><tr><th>Fecha</th><th>Respuesta</th><th>Cliente</th><th>Qué dijo</th><th>Estatus</th></tr></thead><tbody>'
+    +(d.feedback.length?d.feedback.map(function(f){var bad=f.verdict==='bad';return '<tr class="click'+(bad&&!f.handled_at?' jnew':'')+'" data-id="'+h(f.id)+'" tabindex="0"><td>'+fmtDate(f.created_at)+'</td>'
+      +'<td>'+(bad?'<span class="pill bad">Mal</span>':'<span class="pill ok">Bien</span>')+' '+starTxt(f.stars)+'</td>'
+      +'<td><b>'+h(f.name||'Sin nombre')+'</b>'+(f.is_test?' <span class="pill">PRUEBA</span>':'')+'<div class="meta">'+h(f.id)+(f.agent?' · '+h(agentBySlug(f.agent)):'')+(f.call_me?' · quiere llamada':'')+'</div></td>'
+      +'<td class="meta">'+h(f.excerpt||'—')+'</td><td>'+(f.handled_at?'<span class="pill ok">Atendida</span>':bad?'<span class="pill bad">Por atender</span>':'<span class="pill">Nueva</span>')+'</td></tr>'}).join('')
+      :'<tr><td colspan="5" class="empty">No hay respuestas.</td></tr>')
+    +'</tbody></table></div>';
+    [].forEach.call(MAIN.querySelectorAll('[data-sh]'),function(b){b.onclick=function(){RF.show=b.getAttribute('data-sh');route()}});
+    [].forEach.call(MAIN.querySelectorAll('[data-vd]'),function(b){b.onclick=function(){RF.verdict=b.getAttribute('data-vd');route()}});
+    document.getElementById('rt').onchange=function(){RF.tests=this.checked;route()};
+    [].forEach.call(MAIN.querySelectorAll('tr.click'),function(tr){tr.onclick=tr.onkeydown=function(e){if(e.type==='keydown'&&e.key!=='Enter')return;location.hash='review/'+tr.getAttribute('data-id')}});
+  });
+}
+function review(id){
+  return api('GET','/feedback/'+id).then(function(d){
+    var f=d.feedback,bad=f.verdict==='bad';
+    MAIN.innerHTML='<p><a href="#reviews">← Reseñas</a></p><div class="row"><div class="grow"><h1>'+(bad?'<span class="pill bad">Mal</span> ':'<span class="pill ok">Bien</span> ')+starTxt(f.stars)+'</h1><p class="sub">'+h(f.id)+' · '+fmtDate(f.created_at)+(f.is_test?' · <span class="pill">PRUEBA</span>':'')+'</p></div></div>'
+    +'<div class="edit"><div>'
+    +'<div class="box"><h2 style="margin-top:0">Lo que escribió</h2><div style="white-space:pre-wrap">'+(f.comment?h(f.comment):'<span class="meta">No escribió comentario.</span>')+'</div></div>'
+    +'<div class="tbl"><table><tbody>'
+    +[['Nombre',h(f.name||'—')],['Teléfono',f.phone?'<a href="tel:'+h(f.phone.replace(/[^0-9+]/g,''))+'">'+h(f.phone)+'</a>':'—'],['Quiere que le llamen',f.call_me?'<b>Sí</b>':'No'],['Agente del link',h(f.agent?agentBySlug(f.agent):'—')],['Idioma',f.lang==='es'?'Español':'Inglés'],['Aviso por correo',h({sent:'Enviado',failed:'Falló','not-needed':'No hacía falta (bien)',test:'Prueba (no se envía)',pending:'Pendiente'}[f.notice_status]||f.notice_status)]]
+      .map(function(r){return '<tr><th style="width:40%">'+r[0]+'</th><td>'+r[1]+'</td></tr>'}).join('')
+    +'</tbody></table></div></div><div>'
+    +'<div class="box"><h2 style="margin-top:0">Seguimiento</h2>'+(f.handled_at?'<p><span class="pill ok">Atendida</span> <span class="meta">'+fmtDate(f.handled_at)+' · '+h(f.handled_by)+'</span></p>'+(f.handled_note?'<div class="note" style="white-space:pre-wrap">'+h(f.handled_note)+'</div>':''):'<p>'+(bad?'<span class="pill bad">Por atender</span>':'<span class="pill">Nueva</span>')+'</p>')
+    +(can('feedback.manage')?(f.handled_at?'<div class="row"><button class="btn sm" id="rhd0">Marcar por atender</button></div>'
+      :'<label class="f" for="rnote">Qué se hizo (opcional)</label><textarea id="rnote" maxlength="1000" placeholder="Ej.: Le llamé, se resolvió el pago"></textarea><div class="row" style="margin-top:10px"><button class="btn sm pri" id="rhd">Marcar atendida</button></div>'):'')
+    +'</div></div></div>';
+    var a=document.getElementById('rhd'),b=document.getElementById('rhd0');
+    if(a)a.onclick=function(){busy(this,api('PUT','/feedback/'+f.id+'/handled',{handled:true,note:document.getElementById('rnote').value})).then(function(){toast('Listo.');route();revCount()}).catch(oops)};
+    if(b)b.onclick=function(){busy(this,api('PUT','/feedback/'+f.id+'/handled',{handled:false})).then(function(){toast('Listo.');route();revCount()}).catch(oops)};
+  });
+}
+function revCount(){api('GET','/feedback?show=pending&verdict=bad').then(function(j){var e=document.getElementById('rnewc');e.textContent=j.openBad||'';e.hidden=!j.openBad}).catch(function(){})}
 function docCount(){api('GET','/documents?show=pending').then(function(j){var e=document.getElementById('dnewc');e.textContent=j.pending||'';e.hidden=!j.pending}).catch(function(){})}
 
 // ----------------------------------------------------------------- log ---
-var ACT={'login':'Inició sesión','job.status':'Cambió estatus de candidato','job.note':'Agregó nota a candidato','job.resume':'Descargó currículum','job.resend':'Reenvió correo de empleo','doc.download':'Descargó documento','doc.handled':'Marcó documentos','doc.resend':'Reenvió aviso de documentos','doc.delete':'Borró envío de documentos','doc.ams':'Reenvió documentos al AMS','request.ams':'Envió solicitud al AMS','card.create':'Creó tarjeta','card.save':'Guardó borrador','card.publish':'Publicó tarjeta','card.deactivate':'Desactivó tarjeta','card.reactivate':'Reactivó tarjeta','card.archive':'Archivó tarjeta','card.restore':'Restauró tarjeta','card.delete':'Borró borrador','card.slug':'Cambió dirección','card.photo':'Subió foto','settings.save':'Guardó configuración','attribution.correct':'Corrigió atribución','attribution.recalculate':'Recalculó atribución'};
+var ACT={'login':'Inició sesión','job.status':'Cambió estatus de candidato','job.note':'Agregó nota a candidato','job.resume':'Descargó currículum','job.resend':'Reenvió correo de empleo','doc.download':'Descargó documento','doc.handled':'Marcó documentos','doc.resend':'Reenvió aviso de documentos','doc.delete':'Borró envío de documentos','doc.ams':'Reenvió documentos al AMS','request.ams':'Envió solicitud al AMS','feedback.handled':'Marcó una reseña','card.create':'Creó tarjeta','card.save':'Guardó borrador','card.publish':'Publicó tarjeta','card.deactivate':'Desactivó tarjeta','card.reactivate':'Reactivó tarjeta','card.archive':'Archivó tarjeta','card.restore':'Restauró tarjeta','card.delete':'Borró borrador','card.slug':'Cambió dirección','card.photo':'Subió foto','settings.save':'Guardó configuración','attribution.correct':'Corrigió atribución','attribution.recalculate':'Recalculó atribución'};
 function logView(){
   return api('GET','/log').then(function(d){
     MAIN.innerHTML='<h1>Registro</h1><p class="sub">Los últimos 200 cambios hechos en el panel.</p><div class="tbl"><table><thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Sobre</th><th>Detalle</th></tr></thead><tbody>'
@@ -526,6 +575,7 @@ api('GET','/me').then(function(m){
   if(m.mode==='password'){document.getElementById('modeTag').hidden=false;document.getElementById('logout').hidden=false}
   if(m.perms.indexOf('site.publish')>-1&&m.versions)document.getElementById('verTab').hidden=false;
   if(m.perms.indexOf('docs.view')>-1){document.getElementById('docTab').hidden=false;docCount()}
+  if(m.perms.indexOf('feedback.view')>-1){document.getElementById('revTab').hidden=false;revCount()}
   if(m.perms.indexOf('jobs.view')>-1)api('GET','/applications?status=new').then(function(j){var n=(j.counts||{}).new||0,e=document.getElementById('jnewc');if(n){e.textContent=n;e.hidden=false}}).catch(function(){});
   return api('GET','/cards').then(function(d){d.cards.forEach(function(c){AG[c.id]={name:c.name,slug:c.slug,status:c.status}})});
 }).then(route).catch(oops);

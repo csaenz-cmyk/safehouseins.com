@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "title": "¿Cómo te atendimos?",
+    "desc": "Cuéntale a Safe House Insurance cómo te atendimos. Tu respuesta llega directo a nuestro equipo."
+  },
+  "hero": {
+    "kick": "Tu opinión",
+    "h1": "¿Cómo te atendimos?",
+    "lede": "Te toma menos de un minuto. Tu respuesta llega directo a nuestro equipo, de forma privada, y nos ayuda a atenderte mejor."
+  },
+  "pick": {
+    "h": "¿Cómo fue el servicio que recibiste?",
+    "good": "Bien",
+    "goodS": "Me atendieron bien",
+    "bad": "Mal",
+    "badS": "Algo salió mal"
+  },
+  "good": {
+    "h": "¡Gracias! ¿Cuántas estrellas nos das?",
+    "stars": "Tu calificación",
+    "comment": "¿Algo que quieras contarnos?",
+    "commentPh": "¿Qué hicimos bien?"
+  },
+  "bad": {
+    "h": "Sentimos que no haya sido bueno",
+    "p": "Cuéntanos qué pasó. Nuestro equipo lee cada respuesta.",
+    "what": "¿Qué pasó?",
+    "whatPh": "Cuéntanos qué salió mal y, si te acuerdas, con quién",
+    "whatErr": "Cuéntanos brevemente qué pasó.",
+    "stars": "¿Cuántas estrellas le das a nuestro servicio?",
+    "call": "Quiero que me llamen para hablar de esto"
+  },
+  "form": {
+    "opt": "(opcional)",
+    "name": "Tu nombre",
+    "phone": "Teléfono",
+    "phoneErr": "Escribe un teléfono con lada para poder llamarte.",
+    "starsErr": "Elige de 1 a 5 estrellas.",
+    "star1": "1 estrella",
+    "star2": "2 estrellas",
+    "star3": "3 estrellas",
+    "star4": "4 estrellas",
+    "star5": "5 estrellas",
+    "send": "Enviar",
+    "back": "Regresar",
+    "close": "Cerrar",
+    "fine": "Tu respuesta es privada: solo la recibe Safe House Insurance y nunca se publica."
+  },
+  "js": {
+    "sending": "Enviando…",
+    "errStep": "Revisa los campos marcados en rojo.",
+    "errRate": "Hay demasiadas respuestas desde esta conexión. Intenta más tarde.",
+    "errBot": "No pudimos confirmar que no eres un robot. Recarga la página e intenta de nuevo.",
+    "errNetwork": "No hay conexión. Revisa tu internet e intenta de nuevo.",
+    "errServer": "Algo falló de nuestro lado. Intenta de nuevo en un momento.",
+    "doneGoodH": "¡Gracias!",
+    "doneGoodP": "Nos da gusto haberte atendido bien. Gracias por confiar en Safe House Insurance.",
+    "doneBadH": "Gracias por decírnoslo",
+    "doneBadP": "Nuestro equipo lo va a leer y lo usará para mejorar.",
+    "doneBadCall": "Nuestro equipo lo va a leer y te llamará pronto, en horario de oficina."
+  }
+}

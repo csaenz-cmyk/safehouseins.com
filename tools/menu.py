@@ -321,7 +321,7 @@ def panel(up='', home=False, link=None):
         for f in ('index.html', 'about.html', 'careers.html', 'investors.html', 'contact.html',
                   'quote.html', 'auto-insurance.html', 'home-insurance.html',
                   'commercial-insurance.html', 'renters-insurance.html',
-                  'motorcycle-insurance.html', 'rideshare-insurance.html', 'pay/', 'claims/', 'id-card/', 'upload.html', 'blog/',
+                  'motorcycle-insurance.html', 'rideshare-insurance.html', 'pay/', 'claims/', 'id-card/', 'upload.html', 'review.html', 'blog/',
                   'lienholder/'):
             out = out.replace('href="' + f, 'href="' + up + f)
     return out

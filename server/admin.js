@@ -24,6 +24,7 @@
 // attribution also to attribution_audit with the previous value, the new
 // one, who, when and why.
 
+import { ensureFeedbackSchema, FB_ID } from './feedback.js';
 import { ensureAmsColumns, syncQuoteAms, amsQuoteOn } from './quote-ams.js';
 import { verifyAccess, Denied } from './agent.js';
 import { ensureSchema as ensureQuoteSchema } from './quote-request.js';
@@ -38,7 +39,7 @@ import { ensureDocsSchema, readFile as docFile, removeUpload as docRemove, deliv
 import { ensureCareersSchema, resume as jobResume, deliver as jobDeliver, noticeRows, STATUSES, STATUS_LABEL, OPTIONS as JOB_OPTIONS } from './careers.js';
 
 export const ROLES = {
-  owner: ['requests.ams', 'cards.view', 'cards.edit', 'cards.publish', 'stats.view', 'requests.view', 'attribution.correct',
+  owner: ['feedback.view', 'feedback.manage', 'requests.ams', 'cards.view', 'cards.edit', 'cards.publish', 'stats.view', 'requests.view', 'attribution.correct',
     'settings.edit', 'log.view', 'site.publish', 'admins.manage', 'jobs.view', 'jobs.manage',
     'docs.view', 'docs.manage'],
 };
@@ -699,6 +700,49 @@ async function docsApi(db, who, method, rest, request, url, env, fetchImpl) {
   fail(404, 'No existe esa acción.');
 }
 
+// --------------------------------------------------------------- feedback ---
+// Answers from /review. Private: only here, never published anywhere.
+async function feedbackApi(db, who, method, rest, request, url) {
+  await ensureFeedbackSchema(db);
+  if (method === 'GET' && rest === '') {
+    need(who, 'feedback.view');
+    const where = [], args = [];
+    if (url.searchParams.get('tests') !== '1') where.push('is_test = 0');
+    const v = url.searchParams.get('verdict');
+    if (v === 'good' || v === 'bad') { where.push('verdict = ?'); args.push(v); }
+    const show = url.searchParams.get('show');
+    if (show === 'pending') where.push('handled_at IS NULL');
+    if (show === 'handled') where.push('handled_at IS NOT NULL');
+    const { results } = await db.prepare('SELECT id, created_at, lang, verdict, stars, name, agent, call_me, is_test, handled_at, substr(comment, 1, 140) AS excerpt FROM feedback'
+      + (where.length ? ' WHERE ' + where.join(' AND ') : '') + ' ORDER BY created_at DESC LIMIT 500').bind(...args).all();
+    const since = new Date(Date.now() - 90 * 864e5).toISOString();
+    const sum = await db.prepare("SELECT COUNT(*) AS n, SUM(verdict = 'good') AS good, SUM(verdict = 'bad') AS bad, AVG(stars) AS avg FROM feedback WHERE is_test = 0 AND created_at >= ?").bind(since).first();
+    const open = await db.prepare("SELECT COUNT(*) AS n FROM feedback WHERE is_test = 0 AND verdict = 'bad' AND handled_at IS NULL").first();
+    return json(200, { feedback: results || [], summary: { n: Number(sum.n || 0), good: Number(sum.good || 0), bad: Number(sum.bad || 0), avg: sum.avg == null ? null : Number(sum.avg) },
+      openBad: Number((open || {}).n || 0) });
+  }
+  const m = rest.match(/^\/(FB-\d{6}-[A-Z0-9]{6})(\/handled)?$/);
+  if (!m || !FB_ID.test(m[1])) fail(404, 'No existe esa acción.');
+  const rec = await db.prepare('SELECT * FROM feedback WHERE id = ?').bind(m[1]).first();
+  if (!rec) fail(404, 'No existe esa respuesta.');
+  if (method === 'GET' && !m[2]) {
+    need(who, 'feedback.view');
+    const { idem_key, ip_hash, ...pub } = rec;
+    return json(200, { feedback: pub });
+  }
+  if (method === 'PUT' && m[2]) {
+    need(who, 'feedback.manage');
+    const b = await request.json().catch(() => ({}));
+    const on = b.handled !== false;
+    const note = on ? str(b.note, 1000) : null;
+    await db.prepare('UPDATE feedback SET handled_at = ?, handled_by = ?, handled_note = ? WHERE id = ?')
+      .bind(on ? new Date().toISOString() : null, on ? who.email : null, note || null, rec.id).run();
+    await log(db, who, 'feedback.handled', rec.id, { handled: on });
+    return json(200, { ok: true, handled: on });
+  }
+  fail(404, 'No existe esa acción.');
+}
+
 // --------------------------------------------------------------- settings ---
 const HM = /^([01]\d|2[0-3]):[0-5]\d$/;
 const HTTPS = /^https:\/\/[^\s<>"']{3,300}$/;
@@ -793,6 +837,7 @@ async function api(request, env, fetchImpl) {
     return json(200, await recalculate(db, who, { rule: b.rule, from: b.from, to: b.to, dryRun: b.dry_run !== false, reason: b.reason }));
   }
   if (method === 'POST' && path === '/retention') { need(who, 'settings.edit'); return json(200, await retention(db, Date.now(), true)); }
+  if (path === '/feedback' || path.startsWith('/feedback/')) return feedbackApi(db, who, method, path.slice(9), request, url);
   if (path === '/documents' || path.startsWith('/documents/')) return docsApi(db, who, method, path.slice(10), request, url, env, fetchImpl);
   if (path === '/applications' || path.startsWith('/applications/')) return jobsApi(db, who, method, path.slice(13), request, url, env, fetchImpl);
   if (method === 'GET' && path === '/log') {

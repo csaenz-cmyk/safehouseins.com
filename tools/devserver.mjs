@@ -18,6 +18,7 @@ import { admin } from '../server/admin.js';
 import { agent } from '../server/agent.js';
 import { apply } from '../server/careers.js';
 import { documents } from '../server/documents.js';
+import { feedback } from '../server/feedback.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json',
@@ -55,6 +56,7 @@ export async function start(port = 0, over = {}) {
       if (p === '/api/quote-request') r = req.method === 'GET' ? await config(env) : await submit(request, env, fetchMail);
       else if (p === '/api/careers') r = await apply(request, env, fetchMail);
       else if (p.startsWith('/api/documents/')) r = await documents(request, env, fetchMail);
+      else if (p === '/api/feedback') r = await feedback(request, env, fetchMail);
       else if (p === '/api/referral') r = await referral(request, env);
       else if (p === '/api/card-event') r = await cardEvent(request, env);
       else if (p.startsWith('/api/admin') || p === '/admin' || p.startsWith('/admin/')) r = await admin(request, env, fetchMail);

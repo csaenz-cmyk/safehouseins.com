@@ -48,7 +48,7 @@ Run every generator, then the sitemap last. The sitemap walks what is on disk,
 so it has to see the finished pages:
 
 ```
-for g in genabout gencareers genupload geninvestors genlegal genmakes genguides genblog genproduct gencities genlocale genpreview gencards; do
+for g in genabout gencareers genupload genreview geninvestors genlegal genmakes genguides genblog genproduct gencities genlocale genpreview gencards; do
   python3 tools/$g.py || break
 done
 python3 tools/gensitemap.py
@@ -235,6 +235,15 @@ an article not yet on Live is `published: pending` — **run
 date), rebuild, then publish. How to add one:
 `docs/blog.md`; `python3 tools/blog_data.py` tests the rules and
 `tools/blogbrowser.js` the pages.
+
+**Customer feedback (`/review`, `/es/review`).** The link the agency sends
+customers: good → a dialog with five stars; bad → what happened, stars, and an
+optional call back. **Private by decision of the owner**: saved in D1
+(`server/feedback.js`), a notice to contact@ for bad answers only (number,
+stars, name, panel link — never the comment or phone), and the panel's
+Reseñas tab. Do not add a Google or Yelp link that only happy customers see —
+that is review gating, which Google forbids; Yelp forbids asking for reviews at
+all. See `docs/feedback.md`.
 
 **Job applications (`/careers#apply`).** A five-step form posting to
 `/api/careers` (`server/careers.js`): saved in D1 with the resume, a notice to

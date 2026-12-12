@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "title": "How did we do?",
+    "desc": "Tell Safe House Insurance how we served you. Your answer goes straight to our team."
+  },
+  "hero": {
+    "kick": "Your opinion",
+    "h1": "How did we do?",
+    "lede": "It takes less than a minute. Your answer goes straight to our team, privately, and helps us serve you better."
+  },
+  "pick": {
+    "h": "How was the service you received?",
+    "good": "Good",
+    "goodS": "I was well served",
+    "bad": "Bad",
+    "badS": "Something went wrong"
+  },
+  "good": {
+    "h": "Thank you! How many stars would you give us?",
+    "stars": "Your rating",
+    "comment": "Anything you want to tell us?",
+    "commentPh": "What did we do well?"
+  },
+  "bad": {
+    "h": "We are sorry it was not good",
+    "p": "Tell us what happened. Our team reads every answer.",
+    "what": "What happened?",
+    "whatPh": "Tell us what went wrong, and with whom if you remember",
+    "whatErr": "Tell us briefly what happened.",
+    "stars": "How many stars would you give our service?",
+    "call": "I want someone to call me about this"
+  },
+  "form": {
+    "opt": "(optional)",
+    "name": "Your name",
+    "phone": "Phone",
+    "phoneErr": "Enter a phone number with area code so we can call you.",
+    "starsErr": "Choose from 1 to 5 stars.",
+    "star1": "1 star",
+    "star2": "2 stars",
+    "star3": "3 stars",
+    "star4": "4 stars",
+    "star5": "5 stars",
+    "send": "Send",
+    "back": "Back",
+    "close": "Close",
+    "fine": "Your answer is private: it goes only to Safe House Insurance and is never published."
+  },
+  "js": {
+    "sending": "Sending…",
+    "errStep": "Please check the fields marked in red.",
+    "errRate": "Too many answers from this connection. Please try again later.",
+    "errBot": "We could not confirm you are not a robot. Please refresh the page and try again.",
+    "errNetwork": "No connection. Check your internet and try again.",
+    "errServer": "Something went wrong on our side. Please try again in a moment.",
+    "doneGoodH": "Thank you!",
+    "doneGoodP": "We are glad we served you well. Thank you for trusting Safe House Insurance.",
+    "doneBadH": "Thank you for telling us",
+    "doneBadP": "Our team will read it and use it to do better.",
+    "doneBadCall": "Our team will read it and call you soon, during business hours."
+  }
+}
