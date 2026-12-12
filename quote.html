@@ -23,8 +23,9 @@
 
      Today every request goes to /api/quote-request on this same site
      (functions/api/quote-request.js → server/quote-request.js): it is saved,
-     contact@safehouseins.com gets a notice, and a licensed agent prepares the
-     quote by hand. No rater, no prices on screen, nothing sent to the AMS.
+     contact@safehouseins.com gets a notice, a copy goes to the AMS's Callback
+     Queue (server/quote-ams.js), and a licensed agent prepares the quote. No
+     rater and no prices on screen.
 
      The AMS rating path is kept below, switched off, for when the AMS and the
      new rater are connected. Turning it back on is these two lines:

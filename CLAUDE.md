@@ -190,8 +190,11 @@ per-request 32-character key in that link instead of a login. With `CUSTOMER_CON
 confirmation, in English unless `CUSTOMER_EMAIL_LANG=auto` (`server/customer-email.js`) — never their
 answers. Mail goes through Resend, on the account the AMS also uses, with the
 site's own API key. The visitor sees the confirmation only
-when both happened. Nothing goes to the AMS or a rater and no price is shown;
-the rater path is kept in `quote.html`, off (`SAFEHOUSE_RATER`). Never put a
+when both happened. Then, after the answer, `server/quote-ams.js` copies it to
+the AMS (`/web-quote`, same secret and host as client documents): it lands in the
+Callback Queue and, for a car, **⚡ Start Quote** opens the quote filled in. No
+rater runs and no price is shown; the rater path is kept in `quote.html`, off
+(`SAFEHOUSE_RATER`). Never put a
 licence number, date of birth, VIN or address in that email. A Staging version
 sends real notices marked `[TEST]`; automated tests send none (`X-Quote-Test`
 where `ALLOW_TEST_HEADER` is set, or `QUOTE_TEST_MODE`). Everything to configure

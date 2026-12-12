@@ -24,6 +24,7 @@
 // attribution also to attribution_audit with the previous value, the new
 // one, who, when and why.
 
+import { ensureAmsColumns, syncQuoteAms, amsQuoteOn } from './quote-ams.js';
 import { verifyAccess, Denied } from './agent.js';
 import { ensureSchema as ensureQuoteSchema } from './quote-request.js';
 import {
@@ -37,7 +38,7 @@ import { ensureDocsSchema, readFile as docFile, removeUpload as docRemove, deliv
 import { ensureCareersSchema, resume as jobResume, deliver as jobDeliver, noticeRows, STATUSES, STATUS_LABEL, OPTIONS as JOB_OPTIONS } from './careers.js';
 
 export const ROLES = {
-  owner: ['cards.view', 'cards.edit', 'cards.publish', 'stats.view', 'requests.view', 'attribution.correct',
+  owner: ['requests.ams', 'cards.view', 'cards.edit', 'cards.publish', 'stats.view', 'requests.view', 'attribution.correct',
     'settings.edit', 'log.view', 'site.publish', 'admins.manage', 'jobs.view', 'jobs.manage',
     'docs.view', 'docs.manage'],
 };
@@ -446,7 +447,7 @@ async function names(db) {
   return out;
 }
 
-async function requestsApi(db, who, method, rest, request, url) {
+async function requestsApi(db, who, method, rest, request, url, env, fetchImpl = fetch) {
   let m;
   if (method === 'GET' && rest === '') {
     need(who, 'requests.view');
@@ -462,7 +463,7 @@ async function requestsApi(db, who, method, rest, request, url) {
     const { results } = await db.prepare('SELECT a.*, q.first_name, q.last_name, q.line, q.lang, q.is_test FROM request_attribution a JOIN quote_requests q ON q.id = a.request_id WHERE ' + where + ' ORDER BY a.created_at DESC LIMIT 300').bind(...args).all();
     return json(200, { requests: results || [], agents: await names(db) });
   }
-  if (!(m = rest.match(/^\/(SH-\d{6}-[A-Z0-9]{6})(\/correct)?$/))) fail(404, 'No existe esa acción.');
+  if (!(m = rest.match(/^\/(SH-\d{6}-[A-Z0-9]{6})(\/correct|\/ams)?$/))) fail(404, 'No existe esa acción.');
   const id = m[1];
   const rec = await db.prepare('SELECT a.*, q.first_name, q.last_name, q.line, q.lang, q.is_test, q.view_key FROM request_attribution a JOIN quote_requests q ON q.id = a.request_id WHERE a.request_id = ?').bind(id).first();
   if (!rec) fail(404, 'No existe esa solicitud.');
@@ -470,9 +471,21 @@ async function requestsApi(db, who, method, rest, request, url) {
     need(who, 'requests.view');
     const { results } = await db.prepare('SELECT * FROM attribution_audit WHERE request_id = ? ORDER BY at DESC').bind(id).all();
     delete rec.view_key;
-    return json(200, { request: rec, audit: results || [], agents: await names(db) });
+    await ensureAmsColumns(db);
+    const q = await db.prepare('SELECT ams_status, ams_at, ams_error, is_test FROM quote_requests WHERE id = ?').bind(id).first();
+    const ams = { on: amsQuoteOn(env, q), status: q.ams_status, at: q.ams_at, error: q.ams_error, canSend: can(who, 'requests.ams') };
+    return json(200, { request: rec, audit: results || [], agents: await names(db), ams });
   }
-  if (method === 'POST' && m[2]) {
+  if (method === 'POST' && m[2] === '/ams') {
+    need(who, 'requests.ams');
+    const q = await db.prepare('SELECT * FROM quote_requests WHERE id = ?').bind(id).first();
+    if (!amsQuoteOn(env, q)) fail(400, q && q.is_test ? 'Las solicitudes de prueba no van al AMS.' : 'La conexión con el AMS no está configurada en esta versión.');
+    const status = await syncQuoteAms(env, db, q, fetchImpl);
+    await log(db, who, 'request.ams', id, { status });
+    if (status !== 'sent') fail(502, 'El AMS no la recibió. Intenta otra vez en un momento.');
+    return json(200, { ok: true });
+  }
+  if (method === 'POST' && m[2] === '/correct') {
     need(who, 'attribution.correct');
     const b = await request.json().catch(() => ({}));
     const reason = str(b.reason, 500);
@@ -762,7 +775,7 @@ async function api(request, env, fetchImpl) {
     const src = ['qr', 'link'].includes(url.searchParams.get('source')) ? url.searchParams.get('source') : '';
     return json(200, { ...(await stats(db, { from, to, agent: url.searchParams.get('agent') || '', source: src })), agents_index: await names(db) });
   }
-  if (path === '/requests' || path.startsWith('/requests/')) return requestsApi(db, who, method, path.slice(9), request, url);
+  if (path === '/requests' || path.startsWith('/requests/')) return requestsApi(db, who, method, path.slice(9), request, url, env, fetchImpl);
   if (method === 'GET' && path === '/settings') { need(who, 'settings.edit'); return json(200, { settings: await getSettings(db) }); }
   if (method === 'PUT' && path === '/settings') {
     need(who, 'settings.edit');

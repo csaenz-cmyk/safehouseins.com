@@ -21,15 +21,19 @@
 //      language (server/customer-email.js). Best effort: the request is
 //      received once the agency knows, so a bounce here never hides that.
 //
-// Nothing here is a rater. When the AMS and Quotemation are ready, deliver()
-// is the one function that changes: today it sends the notice; then it posts
-// `form` — already in the AMS contract's shape (docs/quote-api.md) — to the
-// AMS. The form and the record do not change.
+//   9. with AMS_DOCS_SECRET and the AMS address set (server/quote-ams.js), a
+//      copy to the AMS, where it waits in the Callback Queue with the quote
+//      form filled in. Best effort, after the answer: the visitor's request is
+//      already received, and a failure is recorded for the panel to resend.
+//
+// Nothing here is a rater: no price is shown, and the AMS does not rate it on
+// arrival either — an agent starts the quote.
 //
 // Logs carry the request number and status only, never what the person typed.
 
 import { customerEmail } from './customer-email.js';
 import { attribute, describe } from './attribution.js';
+import { amsQuoteOn, syncQuoteAms } from './quote-ams.js';
 
 export const LINES = ['car', 'home', 'moto', 'commercial', 'renters'];
 const MAX_BODY = 64 * 1024;
@@ -297,8 +301,15 @@ export async function config(env) {
   return json(200, { turnstileSiteKey: env.TURNSTILE_SITEKEY || null });
 }
 
-export async function submit(request, env, fetchImpl = fetch) {
+export async function submit(request, env, fetchImpl = fetch, waitUntil = null) {
   let id = null;
+  // The AMS copy runs after the answer when the platform allows it
+  // (waitUntil); without it — the tests — it is awaited first.
+  const toAms = async (db, rec) => {
+    if (!amsQuoteOn(env, rec) || rec.ams_status === 'sent') return;
+    const p = syncQuoteAms(env, db, rec, fetchImpl).catch((e) => console.warn('[quote-request] ams', rec.id, e && e.message));
+    if (waitUntil) waitUntil(p); else await p;
+  };
   try {
     const url = new URL(request.url);
     const origin = request.headers.get('Origin');
@@ -364,6 +375,7 @@ export async function submit(request, env, fetchImpl = fetch) {
     }
     id = rec.id;
     if (rec.delivery === 'sent' || rec.delivery === 'test') {
+      await toAms(db, rec);
       return json(200, { ok: true, id, confirmation: rec.customer_delivery === 'sent' });
     }
 
@@ -386,6 +398,7 @@ export async function submit(request, env, fetchImpl = fetch) {
     await db.prepare('UPDATE quote_requests SET customer_delivery = ?, customer_delivered_at = ? WHERE id = ?')
       .bind(cust, cust === 'sent' ? new Date().toISOString() : null, rec.id).run();
     console.log('[quote-request]', rec.id, status, 'customer:' + cust);
+    await toAms(db, rec);
     return json(200, { ok: true, id, confirmation: cust === 'sent' });
   } catch (e) {
     if (e instanceof Refusal) {

@@ -1,8 +1,9 @@
 # Quote requests — how Submit works (November 2026)
 
 The quote form no longer prices anything. A finished form becomes a **quote
-request** that a licensed agent prepares by hand. TurboRater is gone, the AMS
-is not connected, and Quotemation will come later through the AMS.
+request** that a licensed agent prepares by hand. TurboRater is gone. Since
+December 2026 each request is also copied to the AMS, where it waits in the
+Callback Queue with the quote form filled in (see "The AMS copy" below).
 
 ```
 browser ── POST /api/quote-request ──► Pages Function (server/quote-request.js)
@@ -56,17 +57,41 @@ them leaks into the notice.
 The table creates itself on first use. Logs carry only the request number and
 status.
 
-## Connecting the AMS and Quotemation later
+## The AMS copy (December 2026)
 
-`form_json` is already exactly what the AMS's `/public-quote` takes, and the
-consents map onto its `smsConsent*` and `disclosure` fields plus two new ones
-for marketing. The change is one function, `deliver()` in
-`server/quote-request.js`: post the stored form to the AMS (server to server,
-with its secret in a Pages secret) instead of, or as well as, sending the
-notice. The form, the record and the confirmation do not change. Requests
-already stored can be replayed into the AMS from D1. The old in-browser rating
-path is still in `quote.html`, switched off (`SAFEHOUSE_RATER`), if prices on
-screen ever come back.
+After a request is saved, the agency notified and the customer confirmed,
+`server/quote-ams.js` posts it to the AMS's `/web-quote`, server to server —
+after the answer (`waitUntil`), so the visitor never waits on it:
+
+```
+{ id: "SH-…", line, lang, createdAt,
+  contact: { firstName, lastName, email, phone },
+  form: <form_json, exactly as the browser built it>,
+  consents: { notice: {text, version, at}, sms: {accepted, text, at}, marketing: {accepted, version, at} } }
+```
+
+The AMS turns it into a Callback Queue entry `CB-WEB-<request number>`. For a
+car it carries the drivers and vehicles mapped by the same code that reads
+`/public-quote`, so **⚡ Start Quote** creates the lead (source Website, the
+language and the SMS consent the visitor gave) and opens the quote filled in;
+the agent rates it in Quotamation. Home, renters, motorcycle and commercial
+arrive as a callback with the answers listed. The AMS never files a request
+under an existing client by itself — a visitor's typed name and phone do not
+prove who they are.
+
+- **Settings:** none new. It uses the documents connection: `AMS_DOCS_SECRET`
+  and `AMS_DOCS_URL` with `/web-docs` replaced by `/web-quote` (or
+  `AMS_QUOTE_URL` to point elsewhere). The AMS checks the same
+  `WEB_DOCS_SECRET`. Production only — leave them unset on Staging.
+- **Never for a test request** (`is_test`).
+- **Recorded:** `ams_status` (`sent` / `failed` / `off`), `ams_at`, `ams_error`
+  on `quote_requests`, added on first use. A failure never changes what the
+  visitor sees.
+- **Sent again:** the same press repeated retries it; in the panel, a request
+  shows an AMS box with **Enviar al AMS** for a failed one (`requests.ams`). The
+  AMS ignores a duplicate, so a repeat cannot make a second entry.
+- Prices on screen are still off; the old in-browser rating path stays in
+  `quote.html`, switched off (`SAFEHOUSE_RATER`).
 
 ## Consent — what each piece is
 

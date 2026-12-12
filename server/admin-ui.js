@@ -304,6 +304,17 @@ function requests(){
     [].forEach.call(MAIN.querySelectorAll('tr.click'),function(tr){tr.onclick=tr.onkeydown=function(e){if(e.type==='keydown'&&e.key!=='Enter')return;location.hash='request/'+tr.getAttribute('data-id')}});
   });
 }
+// Where the request is in the AMS: the Callback Queue, CB-WEB-<number>.
+function reqAms(a){
+  if(!a)return '';
+  var st=a.status==='sent'?'<span class="pill ok">En el AMS</span>':a.status==='failed'?'<span class="pill bad">No llegó</span>':'<span class="pill">No se ha enviado</span>';
+  var body='<p style="margin:6px 0">'+st+(a.at?' <span class="meta">'+fmtDate(a.at)+'</span>':'')+'</p>';
+  if(a.status==='sent')body+='<p class="note">Está en el Callback Queue del AMS. Si es de carro, “Start Quote” abre la cotización ya llena.</p>';
+  if(a.status==='failed'&&a.error)body+='<p class="note">'+h(a.error)+'</p>';
+  if(!a.on)body+='<p class="note">Esta versión no está conectada con el AMS, o es una solicitud de prueba.</p>';
+  else if(a.canSend&&a.status!=='sent')body+='<div class="row"><button class="btn" id="rams">Enviar al AMS</button></div>';
+  return '<div class="box"><h2 style="margin-top:0">AMS</h2>'+body+'</div>';
+}
 var FIELD={official_agent:'Agente oficial',assigned_agent:'Agente asignado',review:'Revisión',official_rule:'Regla'};
 function request(id){
   return api('GET','/requests/'+id).then(function(d){
@@ -322,8 +333,10 @@ function request(id){
     +rw('Solicitud repetida',r.repeat_of?'<a href="#request/'+h(r.repeat_of)+'">'+h(r.repeat_of)+'</a> <span class="meta">(atribución independiente)</span>':'No')
     +'</tbody></table></div>'
     +'<h2>Historial de correcciones</h2>'+(d.audit.length?'<div class="tbl"><table><thead><tr><th>Fecha</th><th>Dato</th><th>Antes</th><th>Después</th><th>Usuario</th><th>Motivo</th></tr></thead><tbody>'+d.audit.map(function(x){var nm=function(v){return x.field==='official_rule'?(RULE[v]||v||'—'):x.field==='review'?(v||'resuelta'):an(v)};return '<tr><td>'+fmtDate(x.at)+'</td><td>'+h(FIELD[x.field]||x.field)+'</td><td>'+h(nm(x.old_value))+'</td><td>'+h(nm(x.new_value))+'</td><td>'+h(x.actor)+'</td><td>'+h(x.reason)+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="meta">Sin correcciones.</p>')
-    +'</div><div>'+(can('attribution.correct')?'<div class="box"><h2 style="margin-top:0">Corregir</h2><label class="f" for="cf">Dato</label><select id="cf"><option value="official_agent">Agente oficial</option><option value="assigned_agent">Agente asignado</option>'+(r.review?'<option value="review">Marcar revisión como resuelta</option>':'')+'</select>'
+    +'</div><div>'+reqAms(d.ams)+(can('attribution.correct')?'<div class="box"><h2 style="margin-top:0">Corregir</h2><label class="f" for="cf">Dato</label><select id="cf"><option value="official_agent">Agente oficial</option><option value="assigned_agent">Agente asignado</option>'+(r.review?'<option value="review">Marcar revisión como resuelta</option>':'')+'</select>'
       +'<div id="cvw"><label class="f" for="cv">Nuevo valor</label><select id="cv">'+opts+'</select></div><label class="f" for="cr">Motivo (obligatorio)</label><textarea id="cr" maxlength="500" placeholder="Por qué se corrige"></textarea><div class="row" style="margin-top:12px"><button class="btn pri" id="cgo">Guardar corrección</button></div><p class="note">Se guarda el valor anterior, el nuevo, tu usuario, la fecha y el motivo.</p></div>':'')+'</div></div>';
+    var ra=document.getElementById('rams');
+    if(ra)ra.onclick=function(){busy(this,api('POST','/requests/'+id+'/ams',{})).then(function(){toast('Enviada al AMS.');route()}).catch(oops)};
     var cf=document.getElementById('cf');if(!cf)return;
     cf.onchange=function(){document.getElementById('cvw').hidden=cf.value==='review'};
     document.getElementById('cgo').onclick=function(){busy(this,api('POST','/requests/'+id+'/correct',{field:cf.value,value:cf.value==='review'?null:document.getElementById('cv').value,reason:document.getElementById('cr').value})).then(function(){toast('Corrección guardada.');route()}).catch(oops)};
@@ -497,7 +510,7 @@ function doc(id){
 function docCount(){api('GET','/documents?show=pending').then(function(j){var e=document.getElementById('dnewc');e.textContent=j.pending||'';e.hidden=!j.pending}).catch(function(){})}
 
 // ----------------------------------------------------------------- log ---
-var ACT={'login':'Inició sesión','job.status':'Cambió estatus de candidato','job.note':'Agregó nota a candidato','job.resume':'Descargó currículum','job.resend':'Reenvió correo de empleo','doc.download':'Descargó documento','doc.handled':'Marcó documentos','doc.resend':'Reenvió aviso de documentos','doc.delete':'Borró envío de documentos','doc.ams':'Reenvió documentos al AMS','card.create':'Creó tarjeta','card.save':'Guardó borrador','card.publish':'Publicó tarjeta','card.deactivate':'Desactivó tarjeta','card.reactivate':'Reactivó tarjeta','card.archive':'Archivó tarjeta','card.restore':'Restauró tarjeta','card.delete':'Borró borrador','card.slug':'Cambió dirección','card.photo':'Subió foto','settings.save':'Guardó configuración','attribution.correct':'Corrigió atribución','attribution.recalculate':'Recalculó atribución'};
+var ACT={'login':'Inició sesión','job.status':'Cambió estatus de candidato','job.note':'Agregó nota a candidato','job.resume':'Descargó currículum','job.resend':'Reenvió correo de empleo','doc.download':'Descargó documento','doc.handled':'Marcó documentos','doc.resend':'Reenvió aviso de documentos','doc.delete':'Borró envío de documentos','doc.ams':'Reenvió documentos al AMS','request.ams':'Envió solicitud al AMS','card.create':'Creó tarjeta','card.save':'Guardó borrador','card.publish':'Publicó tarjeta','card.deactivate':'Desactivó tarjeta','card.reactivate':'Reactivó tarjeta','card.archive':'Archivó tarjeta','card.restore':'Restauró tarjeta','card.delete':'Borró borrador','card.slug':'Cambió dirección','card.photo':'Subió foto','settings.save':'Guardó configuración','attribution.correct':'Corrigió atribución','attribution.recalculate':'Recalculó atribución'};
 function logView(){
   return api('GET','/log').then(function(d){
     MAIN.innerHTML='<h1>Registro</h1><p class="sub">Los últimos 200 cambios hechos en el panel.</p><div class="tbl"><table><thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Sobre</th><th>Detalle</th></tr></thead><tbody>'
