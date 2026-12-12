@@ -248,6 +248,7 @@ def _panel_html(toggle):
       <a href="pay/">{pay}</a>
       <a href="claims/">{claim}</a>
       <a href="id-card/">{idcard}</a>
+      <a href="upload.html">{upload}</a>
       <a href="quote.html">{reshop}</a>
     </div>
     <div class="dcol">
@@ -284,6 +285,7 @@ def _panel_html(toggle):
         contact=t('common.menu.company.contact'),
         customer=t('common.menu.customerHead'), pay=t('common.menu.customer.pay'),
         claim=t('common.menu.customer.claim'), idcard=t('common.menu.customer.idcard'),
+        upload=t('common.menu.customer.upload'),
         reshop=t('common.menu.customer.reshop'),
         lenders=t('common.menu.lendersHead'), lienholder=t('common.menu.lienholder'),
         phone=_PHONE, chat=_CHAT, callus=t('common.menu.callus'),
@@ -319,7 +321,7 @@ def panel(up='', home=False, link=None):
         for f in ('index.html', 'about.html', 'careers.html', 'investors.html', 'contact.html',
                   'quote.html', 'auto-insurance.html', 'home-insurance.html',
                   'commercial-insurance.html', 'renters-insurance.html',
-                  'motorcycle-insurance.html', 'rideshare-insurance.html', 'pay/', 'claims/', 'id-card/', 'blog/',
+                  'motorcycle-insurance.html', 'rideshare-insurance.html', 'pay/', 'claims/', 'id-card/', 'upload.html', 'blog/',
                   'lienholder/'):
             out = out.replace('href="' + f, 'href="' + up + f)
     return out
