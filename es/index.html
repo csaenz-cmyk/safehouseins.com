@@ -542,7 +542,16 @@
   .hw[data-step="2"] .hwmsgs>:nth-child(5){transition-delay:2.5s}
   .hw[data-step="2"] .hwmsgs>:nth-child(6){transition-delay:3s}
   /* v3: covered */
-  .hwdone{position:relative;padding:0 10px;text-align:center}
+  /* The screen is centred top to bottom: at the top it left the lower half
+     of the phone empty, and on a phone that empty half is the last thing
+     seen as the story scrolls away. */
+  .hwv.v3{display:flex;flex-direction:column}
+  .hwdone{position:relative;padding:0 10px 8px;text-align:center;flex:1;display:flex;flex-direction:column;min-height:0}
+  /* spacers rather than justify-content:center: they shrink to nothing when
+     the Spanish runs long on a small phone, so the screen falls back to
+     starting at the top instead of spilling over both edges */
+  .hwdone::before,.hwdone::after{content:"";flex:1 1 0;min-height:0}
+  .hwdone::after{flex-grow:1.4}
   .hwok{width:54px;height:54px;border-radius:50%;margin:10px auto 6px;display:grid;place-items:center;background:#fff;
       box-shadow:0 0 0 8px rgba(255,255,255,.18),0 14px 26px -10px rgba(10,33,72,.6);transform:scale(.4) rotate(-20deg);
       transition:transform .6s cubic-bezier(.2,1.5,.4,1) .2s;position:relative;z-index:1}
@@ -582,7 +591,10 @@
   .hwacts .btn,.hwcta .btn{background:var(--blue);color:#fff;box-shadow:0 16px 30px -14px rgba(22,102,237,.85)}
   .hwcall{font-size:15px;font-weight:700;color:#fff}
   .hwcall b{color:#8DB8FF}
-  @media(max-height:700px) and (max-width:899px){ .hwph{width:min(54vw,196px)} .hwsticky{padding-top:52px} }
+  /* Phone: no empty band between the phone and the buttons once the story
+     scrolls away (December 2026). */
+  @media(max-width:899.98px){ .hwsticky{padding-bottom:0} .hwacts{margin-top:-28px} }
+  @media(max-height:700px) and (max-width:899px){ .hwph{width:min(54vw,196px)} .hwsticky{padding-top:52px} .hwacts{margin-top:-14px} }
   @media(prefers-reduced-motion:reduce){
     .hw *,.hw *::before,.hw *::after{transition:none!important;animation:none!important}
     .hw .hwconf{display:none}
