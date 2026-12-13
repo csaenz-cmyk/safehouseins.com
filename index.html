@@ -601,7 +601,10 @@
   }
 
   @media(min-width:900px){
-    .hw{padding-top:104px}
+    /* flow-root keeps .hwscroll's negative bottom margin inside the band:
+       collapsing through it, the margin pulled the photo below 80px up into
+       the dark band. overflow:clip (not hidden) keeps sticky working. */
+    .hw{padding-top:104px;display:flow-root;overflow:clip}
     .hw .hwin{padding:0 40px}
     .hwhead p{font-size:19px}
     .hwsticky{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:110px;padding:24px 40px}
@@ -644,7 +647,10 @@
   @media(min-width:900px) and (max-height:760px){ .hwph{transform:scale(1.08)} }
 
   /* ================= OWNERSHIP CARD ================= */
-  .own{padding:0 0 8px}
+  /* Breathing room above the photo: flush against the end of the dark "how
+     it works" band, its rounded corners sat on the seam and read as a
+     cut-off (December 2026). */
+  .own{padding:26px 0 8px}
   .owncard{position:relative;border-radius:26px;overflow:hidden;isolation:isolate;
       height:min(88svh,780px);display:flex;flex-direction:column;justify-content:flex-end;
       /* Framed on him rather than on the middle: at 46% the phone crop cut
@@ -1014,7 +1020,7 @@
     .agt{width:66px;height:66px}
     .agcard{left:14px;right:14px;bottom:14px;padding:16px 18px}
     .agtop b{font-size:20px}
-    .own{padding:0 0 16px}
+    .own{padding:44px 0 16px}
     .owncard{height:auto;aspect-ratio:2000/1600;border-radius:32px;
         background-image:url("assets/own.jpg");background-position:center 45%}
     .ownbub{top:28px;left:28px;right:auto;max-width:330px;padding:12px 15px;border-radius:18px}
