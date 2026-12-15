@@ -375,6 +375,47 @@ def chrome(up, link, title, desc, path, kick, h1, lede, crumbs):
         crumbs=crumbs, kick=kick, h1=h1, lede=lede)
 
 
+# Pages written since a guide was, on the same question from another side: the
+# SR-22 explainer hands on to the page for getting one filed in El Paso, the
+# lapse guide to the one about the first payment. Added as extra cards after
+# the six the guide always had, so nothing that was there moves. A path is a
+# guide's slug, or a landing page's key (tools/landings_data.py) after 'L:'.
+ALSO = {
+    'sr-22-texas-new-mexico': ['L:ep-sr22', 'high-risk-car-insurance'],
+    'mexico-auto-insurance': ['L:ep-mexico'],
+    'car-insurance-without-a-license': ['car-insurance-for-international-drivers',
+                                        'first-time-car-insurance'],
+    'car-insurance-after-a-lapse': ['low-down-payment-car-insurance',
+                                    'first-time-car-insurance'],
+    'car-insurance-after-a-dwi': ['high-risk-car-insurance', 'L:ep-sr22'],
+    'new-driver-car-insurance': ['adding-a-teen-driver', 'first-time-car-insurance'],
+    'non-owner-car-insurance': ['L:ep-sr22'],
+    'how-to-save-on-car-insurance': ['L:ep-cheap', 'low-down-payment-car-insurance'],
+    'compare-car-insurance-quotes': ['low-down-payment-car-insurance', 'L:ep-cheap'],
+    'car-insurance-discounts': ['car-insurance-for-seniors', 'adding-a-teen-driver'],
+    'how-car-insurance-is-calculated': ['car-insurance-after-a-ticket',
+                                        'car-insurance-after-an-accident'],
+    'texas-car-insurance-requirements': ['L:tx', 'same-day-car-insurance'],
+    'new-mexico-car-insurance-requirements': ['L:nm', 'L:lc'],
+    'rideshare-and-delivery-insurance': ['L:ep-commercial'],
+}
+
+
+def also_cards(slug):
+    out = []
+    for ref in ALSO.get(slug, ()):
+        if ref.startswith('L:'):
+            import genlanding
+            path, title, line = genlanding.resolve(ref)
+            out.append('      <a href="' + UP + path + '"><b>' + title + '</b><span>' + line
+                       + '</span></a>\n')
+        else:
+            o = guides_data.localized(next(x for x in GUIDES if x['slug'] == ref))
+            out.append('      <a href="' + UP1 + o['slug'] + '/"><b>' + o['nav']
+                       + '</b><span>' + o['card'] + '</span></a>\n')
+    return ''.join(out)
+
+
 def guide_page(g):
     g = guides_data.localized(g)
     t = i18n.t
@@ -399,6 +440,15 @@ def guide_page(g):
         "publisher": {"@type": "Organization", "name": "Safe House Insurance"},
         "inLanguage": i18n.LD_LANG[i18n.lang()]}
     import json
+    import html as _html
+    # The trail a reader sees above the headline, said again for a crawler.
+    plain = lambda x: _html.unescape(re.sub(r'<[^>]+>', '', x))
+    crumb_ld = {"@context": "https://schema.org", "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": n + 1, "name": plain(name), "item": i18n.url(where)}
+            for n, (where, name) in enumerate([
+                ('', t('common.home')), ('auto-insurance', t('guides.ui.crumbCar')),
+                ('learn/', t('guides.ui.crumbLearn')), (path, g['nav'])])]}
     return (
         chrome(UP, path, e(g['title']) + t('guides.ui.titleSuffix'), e(g['desc']), path,
             # The chip says which collection the page belongs to. A page
@@ -427,8 +477,10 @@ def guide_page(g):
         + '    <div class="mlist">\n'
         + ''.join('      <a href="' + UP1 + o['slug'] + '/"><b>' + o['nav']
                   + '</b><span>' + o['card'] + '</span></a>\n' for o in others)
+        + also_cards(g['slug'])
         + '    </div>\n  </section>\n'
         + '<script type="application/ld+json">' + json.dumps(art_ld) + '</script>\n'
+        + '<script type="application/ld+json">' + json.dumps(crumb_ld) + '</script>\n'
         + '<script type="application/ld+json">' + json.dumps(faq_ld) + '</script>\n'
         + rewrite(shell.footer().replace('</body>', menu.JS + '</body>'), 2))
 

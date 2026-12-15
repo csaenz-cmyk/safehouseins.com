@@ -1,0 +1,1879 @@
+{
+  "ui": {
+    "sources": "Official sources",
+    "sourcesNote": "Laws and company rules change. We reviewed these sources in December 2026; for a decision about your own policy, ask an agent.",
+    "related": "Keep reading",
+    "officeH": "Our office",
+    "officeP": "{address}. Call {call} or text {text}, Monday to Friday, 11am to 5pm Mountain Time. English and Spanish.",
+    "officeMap": "See it on Google Maps"
+  },
+  "kick": {
+    "state": "Where we are licensed",
+    "elpaso": "El Paso, TX",
+    "lascruces": "Las Cruces, NM",
+    "business": "Business insurance",
+    "home": "Home insurance"
+  },
+  "states": {
+    "tx": "Texas",
+    "nm": "New Mexico"
+  },
+  "service": {
+    "car": "Car insurance",
+    "sr22": "SR-22 insurance filing",
+    "home": "Homeowners insurance",
+    "renters": "Renters insurance",
+    "commercial": "Commercial auto insurance",
+    "moto": "Motorcycle insurance",
+    "mexico": "Mexico tourist auto insurance",
+    "business": "Business insurance",
+    "gl": "General liability insurance",
+    "bop": "Business owners policy",
+    "trucking": "Trucking insurance",
+    "wc": "Workers’ compensation insurance",
+    "pl": "Professional liability insurance",
+    "property": "Commercial property insurance",
+    "mobile": "Mobile home insurance"
+  },
+  "sources": {
+    "tdi-auto": "Texas Department of Insurance: Auto insurance guide",
+    "tdi-save": "Texas Department of Insurance: How to save money on car insurance",
+    "tdi-home": "Texas Department of Insurance: Home insurance guide",
+    "tdi-deductibles": "Texas Department of Insurance: How deductibles work",
+    "tdi-renters": "Texas Department of Insurance: Renters insurance",
+    "tdi-moto": "Texas Department of Insurance: Motorcycle insurance",
+    "tdi-mobile": "Texas Department of Insurance: Insurance for a manufactured home",
+    "tdi-business": "Texas Department of Insurance: Business insurance",
+    "tdi-gl": "Texas Department of Insurance: General liability insurance",
+    "tdi-wc": "Texas Department of Insurance: Workers’ compensation for employers",
+    "tdi-delivery": "Texas Department of Insurance: Auto insurance when you deliver for work",
+    "dps-sr22": "Texas Department of Public Safety: Financial Responsibility Insurance Certificate (SR-22)",
+    "tx-code-521": "Texas Transportation Code, chapter 521: driver licenses, including the exemption for nonresident military",
+    "txdmv-new": "Texas Department of Motor Vehicles: New to Texas",
+    "txdmv-carrier": "Texas Department of Motor Vehicles: Motor carrier registration and insurance minimums",
+    "txdmv-texassure": "Texas Department of Motor Vehicles: TexasSure insurance verification",
+    "nm-mvd-insurance": "New Mexico Motor Vehicle Division: Vehicle insurance",
+    "nm-mvd-minimum": "New Mexico Motor Vehicle Division: Required automobile insurance",
+    "nm-wca": "New Mexico Workers’ Compensation Administration: Frequently asked questions",
+    "fmcsa-387": "Code of Federal Regulations, title 49, part 387: minimum financial responsibility for motor carriers",
+    "state-mexico": "U.S. Department of State: Mexico travel information"
+  },
+  "links": {
+    "auto": {
+      "t": "Car insurance",
+      "d": "The main page: what we cover, the companies we compare and how a quote works."
+    },
+    "home": {
+      "t": "Home insurance",
+      "d": "Houses, condos and rental properties, compared across several companies."
+    },
+    "renters": {
+      "t": "Renters insurance",
+      "d": "Your belongings and your liability, for apartments and rental houses."
+    },
+    "moto": {
+      "t": "Motorcycle insurance",
+      "d": "Cruisers, sport bikes, scooters and off-road machines."
+    },
+    "commercial": {
+      "t": "Commercial and work truck insurance",
+      "d": "Work trucks, vans and fleets for businesses in Texas and New Mexico."
+    },
+    "rideshare": {
+      "t": "Rideshare and delivery insurance",
+      "d": "For drivers on Uber, Lyft, DoorDash and other apps."
+    },
+    "learn": {
+      "t": "Car Insurance 101",
+      "d": "Every guide, in plain words."
+    },
+    "tx-cities": {
+      "t": "Car insurance by Texas city",
+      "d": "The Texas cities we write car insurance in, each with its own page."
+    },
+    "nm-cities": {
+      "t": "Car insurance by New Mexico city",
+      "d": "The New Mexico cities we write car insurance in, each with its own page."
+    },
+    "ep-car": {
+      "t": "Car insurance in El Paso",
+      "d": "The El Paso page: ZIP codes, neighborhoods, what moves the price here and common questions."
+    },
+    "lc-car": {
+      "t": "Car insurance in Las Cruces",
+      "d": "The Las Cruces page: New Mexico limits and what moves the price there."
+    },
+    "horizon-car": {
+      "t": "Car insurance in Horizon City",
+      "d": "East of El Paso, with some of the longest commutes in the county."
+    },
+    "socorro-car": {
+      "t": "Car insurance in Socorro, TX",
+      "d": "In the Lower Valley, along Alameda and the border."
+    },
+    "sunland-car": {
+      "t": "Car insurance in Sunland Park, NM",
+      "d": "Across the state line from the West Side, under New Mexico rules."
+    },
+    "anthony-nm-car": {
+      "t": "Car insurance in Anthony, NM",
+      "d": "On the state line between El Paso and Las Cruces."
+    },
+    "contact": {
+      "t": "Contact us",
+      "d": "Call, text or visit the office on Montana Ave."
+    }
+  },
+  "items": {
+    "tx": {
+      "nav": "Texas",
+      "card": "Everything we insure in Texas, the state’s rules in plain words, and a guide for each situation.",
+      "title": "Insurance in Texas: Car, Home and Business",
+      "desc": "Safe House Insurance is an independent agency licensed in Texas: car, home, renters, motorcycle and business insurance, and the state’s rules in plain words.",
+      "h1": "Insurance in Texas",
+      "lede": "We are an independent agency based in El Paso and licensed across Texas. This page is the map: what we insure, what the state requires, and a guide for whatever situation brought you here.",
+      "sections": [
+        [
+          "What we insure in Texas",
+          "Each line is compared across several companies, and explained in English or Spanish."
+        ],
+        [
+          "Texas rules, in plain words",
+          "What the law requires, where it came from, and what happens when it is not met."
+        ],
+        [
+          "If this is your situation",
+          "The circumstances people are told are a problem. Most are not, and all of them are business we place."
+        ],
+        [
+          "Where to find us",
+          "One office, in El Paso, and customers across the state by phone, text and online."
+        ]
+      ],
+      "body": [
+        [
+          "Texas at a glance",
+          [
+            {
+              "ul": [
+                "<b>Car insurance minimum:</b> 30/60/25 liability. Companies must offer PIP and uninsured motorist coverage, and you reject them in writing if you do not want them.",
+                "<b>Proof:</b> the state verifies coverage electronically through TexasSure. An image of your ID card on your phone is valid proof.",
+                "<b>Motorcycles:</b> the same minimum liability as cars.",
+                "<b>Home insurance:</b> not required by state law, though lenders require it. Flood is never included, and many policies have a separate wind and hail deductible.",
+                "<b>Workers’ compensation:</b> not required for most private employers, but required by many contracts.",
+                "<b>Trucking:</b> Texas intrastate carriers register with the Texas DMV, which sets their insurance minimums."
+              ]
+            }
+          ]
+        ]
+      ],
+      "key": [],
+      "faq": [
+        [
+          "Do you insure people outside El Paso?",
+          "Yes. We are licensed for all of Texas and work by phone, text and online with customers in other cities."
+        ],
+        [
+          "Which companies do you work with?",
+          "Several, including national and regional companies. The list is on our <a href=\"/about.html\">About page</a>."
+        ],
+        [
+          "Is a quote free?",
+          "Yes, and there is no obligation to buy."
+        ],
+        [
+          "Do you work in Spanish?",
+          "Yes. Every agent works in English and Spanish."
+        ]
+      ]
+    },
+    "nm": {
+      "nav": "New Mexico",
+      "card": "What we insure in New Mexico, how its rules differ from Texas, and guides for each situation.",
+      "title": "Insurance in New Mexico: Car, Home and Business",
+      "desc": "Safe House Insurance is licensed in New Mexico. Car, home, renters and business insurance, New Mexico’s requirements in plain words, and how they differ from Texas.",
+      "h1": "Insurance in New Mexico",
+      "lede": "We are licensed in New Mexico and our office is in El Paso, a short drive from the state line. New Mexico has its own limits, its own rules and its own companies, and a New Mexico policy here is prepared by an agent who knows them.",
+      "sections": [
+        [
+          "What we insure in New Mexico",
+          "Compared across the companies that write in New Mexico, and explained in English or Spanish."
+        ],
+        [
+          "New Mexico rules, in plain words",
+          "What the state requires and how it checks."
+        ],
+        [
+          "If this is your situation",
+          "Guides for the circumstances that make insurance harder."
+        ],
+        [
+          "Where to find us",
+          "By phone, text and online, and at our El Paso office."
+        ]
+      ],
+      "body": [
+        [
+          "New Mexico at a glance",
+          [
+            {
+              "ul": [
+                "<b>Car insurance minimum:</b> 25/50/10 liability. The property damage limit is lower than in Texas.",
+                "<b>How the state checks:</b> New Mexico compares registrations against an insurance database. If a vehicle shows as uninsured, the Motor Vehicle Division sends a notice, and the registration can be suspended.",
+                "<b>After a DWI:</b> New Mexico requires an ignition interlock license, and you have to show proof of insurance for the vehicle with the device.",
+                "<b>Workers’ compensation:</b> generally required with three or more employees, and for construction regardless of the number.",
+                "<b>Living in one state and working in the other:</b> the policy follows where the car is kept overnight."
+              ]
+            }
+          ]
+        ]
+      ],
+      "key": [],
+      "faq": [
+        [
+          "Can I buy a New Mexico policy from an agency in El Paso?",
+          "Yes. We hold a New Mexico license. What matters is that the policy is a New Mexico policy, written for your New Mexico address."
+        ],
+        [
+          "Do I have to come to the office?",
+          "No. Most of our New Mexico customers do everything by phone, text and email."
+        ],
+        [
+          "I moved from Texas to New Mexico. What changes?",
+          "The policy has to be rewritten for New Mexico, with its limits and its companies. Tell us before you move so there is no gap."
+        ],
+        [
+          "Do you work in Spanish?",
+          "Yes. Every agent works in English and Spanish."
+        ]
+      ]
+    },
+    "ep": {
+      "nav": "El Paso",
+      "card": "Our home city: every kind of insurance we write in El Paso, and where to find the office.",
+      "title": "Insurance Agency in El Paso, TX: Car, Home and Business",
+      "desc": "A bilingual independent insurance agency on Montana Ave in El Paso. Car, home, renters, motorcycle, Mexico and business insurance, compared across companies.",
+      "h1": "Insurance in El Paso, from an agency that is here",
+      "lede": "Safe House Insurance is an independent, bilingual agency on Montana Avenue. We are not one insurance company. We compare several for you and stay with you after the sale, for the payment, the certificate and the claim.",
+      "sections": [
+        [
+          "Car insurance in El Paso",
+          "The everyday policy, and the situations that are especially common here."
+        ],
+        [
+          "Home, renters and more",
+          "For the place you live and what you keep in it."
+        ],
+        [
+          "For your business",
+          "Vehicles, liability and the certificates your contracts ask for."
+        ],
+        [
+          "Nearby",
+          "We write the same policies across the county and across the state line."
+        ]
+      ],
+      "body": [
+        [
+          "Why an independent agency",
+          [
+            "An agent who works for one company can offer that company’s price. We are appointed with several, so the same conversation produces several prices for the same coverage, and when one company raises your renewal we can move you to another without starting over.",
+            "It costs you nothing extra. The insurance company pays the agency, and the price is the same as going to that company directly."
+          ]
+        ],
+        [
+          "What makes El Paso different",
+          [
+            {
+              "ul": [
+                "<b>The border.</b> A US policy does not cover liability in Mexico, and many families here cross every week.",
+                "<b>Two states.</b> People live in one and work in the other. We are licensed in both.",
+                "<b>Fort Bliss.</b> Out-of-state plates, deployments and moves are routine for us.",
+                "<b>Two languages.</b> Everything is explained in English or Spanish, whichever you prefer."
+              ]
+            }
+          ]
+        ]
+      ],
+      "key": [],
+      "faq": [
+        [
+          "Where is your office?",
+          "At 6065 Montana Ave, Suite C8, in El Paso. You are welcome to visit during office hours, and you can also do everything by phone or text."
+        ],
+        [
+          "What are your hours?",
+          "Monday to Friday, 11am to 5pm Mountain Time. You can start a quote online at any hour."
+        ],
+        [
+          "Can I pay my policy at the office?",
+          "Yes. You can also pay your insurance company directly; see <a href=\"/pay/\">how to make a payment</a>."
+        ],
+        [
+          "Do you only insure people in El Paso?",
+          "No. We insure customers across Texas and New Mexico."
+        ]
+      ]
+    },
+    "lc": {
+      "nav": "Las Cruces",
+      "card": "Insurance for Las Cruces and Do&ntilde;a Ana County, written under New Mexico rules by an agency just down I-10.",
+      "title": "Insurance in Las Cruces, NM: Car, Home and Business",
+      "desc": "Car, home, renters and business insurance in Las Cruces from an independent agency licensed in New Mexico. Bilingual agents, and help if you work in El Paso.",
+      "h1": "Insurance in Las Cruces",
+      "lede": "We are licensed in New Mexico and our office is in El Paso, down I-10. For Las Cruces and Do&ntilde;a Ana County we compare the companies that write in New Mexico, by phone, text or email, in English or Spanish.",
+      "sections": [
+        [
+          "Car insurance in Las Cruces",
+          "New Mexico’s limits and rules are not the same as Texas’s. Start here."
+        ],
+        [
+          "Home, renters and business",
+          "The same agency for the rest of what you need to insure."
+        ]
+      ],
+      "body": [
+        [
+          "What to know if you live in Las Cruces",
+          [
+            {
+              "ul": [
+                "<b>The minimum is 25/50/10.</b> The $10,000 property damage limit is low for today’s vehicles. Ask what a higher limit costs before you choose the minimum.",
+                "<b>The state checks electronically.</b> If your insurance lapses, the Motor Vehicle Division can send a notice and suspend the registration.",
+                "<b>You work in El Paso.</b> Your New Mexico policy covers you in Texas. What matters is the address where the car is kept.",
+                "<b>You have a student at home.</b> Tell your company who drives which car, and ask about good student discounts.",
+                "<b>Your business works in both states.</b> Workers’ compensation and commercial policies have to list both. We are licensed in both."
+              ]
+            }
+          ]
+        ],
+        [
+          "How it works from Las Cruces",
+          [
+            "Call, text or start online. An agent prepares your New Mexico quote, not an automatic rater set up for another state, and sends you the options to compare. Documents are signed electronically, and proof of insurance arrives by email or text."
+          ]
+        ]
+      ],
+      "key": [],
+      "faq": [
+        [
+          "Do you have an office in Las Cruces?",
+          "No. Our office is in El Paso. We serve Las Cruces by phone, text and email, and you are welcome to visit."
+        ],
+        [
+          "Is a policy from an El Paso agency valid in New Mexico?",
+          "Yes. We hold a New Mexico license, and the policy is issued by a company authorized in New Mexico for your New Mexico address."
+        ],
+        [
+          "Can you file proof of insurance if the state sent me a notice?",
+          "We can issue the policy and give you the proof the Motor Vehicle Division asks for. Call us with the notice in hand."
+        ],
+        [
+          "Do you work in Spanish?",
+          "Yes. Every agent works in English and Spanish."
+        ]
+      ]
+    },
+    "biz": {
+      "nav": "Business Insurance",
+      "card": "General liability, business owners policies, property, workers’ compensation, professional liability and trucking.",
+      "title": "Business Insurance in Texas and New Mexico",
+      "desc": "Business insurance from an independent agency licensed in Texas and New Mexico: general liability, BOP, property, workers’ comp, trucking and commercial auto.",
+      "h1": "Business insurance in Texas and New Mexico",
+      "lede": "Most small businesses buy insurance because a lease, a client or a permit asked for it. Start from that requirement, and we build the rest around it: the right lines, the right limits, and certificates when you need them.",
+      "cta": [
+        "Tell us what the contract asks for",
+        "Call or text us, or send the insurance requirements from your lease or contract. We tell you what you need and what you do not."
+      ],
+      "sections": [
+        [
+          "The lines, one by one",
+          "What each policy pays for, in plain words."
+        ],
+        [
+          "In El Paso",
+          "The same lines, with what is specific to working on the border."
+        ],
+        [
+          "From the blog",
+          "Answers to the questions business owners ask us most."
+        ]
+      ],
+      "body": [
+        [
+          "Which policies does a small business need?",
+          [
+            {
+              "ul": [
+                "<b>You rent a location or sign contracts:</b> general liability, almost always.",
+                "<b>You own equipment, inventory or a building:</b> commercial property, or a business owners policy that combines it with liability.",
+                "<b>You have employees:</b> workers’ compensation. Optional for most private employers in Texas, generally required in New Mexico with three or more employees.",
+                "<b>You give advice or professional services:</b> professional liability.",
+                "<b>The business uses vehicles:</b> commercial auto. For-hire trucks need trucking coverage and filings."
+              ]
+            }
+          ]
+        ]
+      ],
+      "key": [],
+      "faq": [
+        [
+          "How fast can I get a certificate of insurance?",
+          "Usually the same day the policy is issued. Send us the exact wording the client or landlord asks for."
+        ],
+        [
+          "Can I buy all of it from one agency?",
+          "Yes. The policies may be with different companies, each chosen for that line, and we handle all of them."
+        ],
+        [
+          "Do you insure new businesses?",
+          "Yes. Some companies specialize in them."
+        ],
+        [
+          "Do you insure businesses in New Mexico?",
+          "Yes. We are licensed in Texas and New Mexico."
+        ]
+      ]
+    },
+    "ep-cheap": {
+      "nav": "Cheap Car Insurance in El Paso",
+      "card": "How to pay less in El Paso without quietly buying less: what moves the price here and what to ask for.",
+      "title": "Cheap Car Insurance in El Paso, TX: How to Pay Less",
+      "desc": "Looking for cheap, affordable car insurance in El Paso? A local independent agency compares several companies and shows what really lowers the price.",
+      "h1": "Cheap car insurance in El Paso, without the catch",
+      "lede": "Everybody in El Paso wants the same thing: a legal policy that costs as little as possible and still pays when something happens. The honest way to get there is to compare several companies on the same coverage, and to know which corners are safe to cut and which are not.",
+      "note": "No price on this page, on purpose: a rate depends on you, your car and your ZIP code. The quote is free and takes a few minutes.",
+      "body": [
+        [
+          "What \"cheap\" should mean",
+          [
+            "The cheapest policy you can legally carry in Texas is liability only at the state minimum, <b>30/60/25</b>. It pays for the other driver’s injuries and car, up to those limits. It pays nothing for your own car and nothing for your own injuries.",
+            "That is the right policy for some people: an older car that is paid off, a tight month, a second vehicle. It is the wrong policy if a bank still holds the title, because the lender will require collision and comprehensive.",
+            "So the useful question is not \"who is cheapest\". It is \"who is cheapest for the coverage I actually need\", and the answer changes from one driver to the next. <a href=\"/learn/texas-car-insurance-requirements/\">What Texas requires</a> explains the minimum in full."
+          ]
+        ],
+        [
+          "Why the same driver gets five different prices",
+          [
+            "Each insurance company weighs things its own way. One is easy on a lapse in coverage and hard on a ticket. Another is the opposite. One likes a newer car, one does not care. One counts your insurance history from Mexico, most do not.",
+            "That is why a single quote tells you almost nothing, and why the company your neighbor swears by can be the expensive one for you. As an independent agency we are appointed with several companies, so one conversation gets you several real prices on the same coverage instead of one.",
+            {
+              "es": "¿Buscas aseguranza barata en El Paso? Comparamos varias compañías contigo, en español."
+            }
+          ]
+        ],
+        [
+          "Six things that really lower the price",
+          [
+            {
+              "ul": [
+                "<b>Compare on purpose, once a year.</b> Prices move at every renewal. The company that was lowest two years ago may not be now.",
+                "<b>Keep coverage continuous.</b> A gap, even a short one, raises the price at most companies. If money is tight, lower the coverage before you let the policy cancel.",
+                "<b>Pick the deductible deliberately.</b> A higher deductible lowers the premium. Choose one you could actually pay the week of a claim.",
+                "<b>Ask for every discount.</b> Paperless, automatic payment, more than one car, home or renters with the same company, a defensive driving course. A quote form finds some of them; an agent asks about the rest.",
+                "<b>Look at how you pay.</b> Paying in full, or by automatic draft, usually costs less in fees than paying month to month by hand.",
+                "<b>Check the car before you buy it.</b> Two cars at the same price can be very different to insure. Ask us before you sign at the dealership."
+              ]
+            },
+            "More detail on each one is in <a href=\"/learn/how-to-save-on-car-insurance/\">How to save on car insurance</a> and <a href=\"/learn/car-insurance-discounts/\">the full list of discounts</a>."
+          ]
+        ],
+        [
+          "Where cutting costs you more later",
+          [
+            {
+              "ul": [
+                "<b>Dropping uninsured motorist coverage.</b> It protects you when the driver who hits you has no insurance or not enough. Texas makes companies offer it and makes you reject it in writing for a reason.",
+                "<b>Leaving a driver off the policy.</b> A household driver the company never knew about is the argument nobody wants at claim time.",
+                "<b>The wrong address or the wrong use.</b> A car that delivers food, or that is really parked in another ZIP code, has to be rated that way. A cheap price built on a wrong answer is not a price.",
+                "<b>Choosing by down payment alone.</b> A small first payment is not a low price. Compare the total for the whole term. Our guide to <a href=\"/learn/low-down-payment-car-insurance/\">down payments and monthly payments</a> explains the difference."
+              ]
+            }
+          ]
+        ],
+        [
+          "What is different about El Paso",
+          [
+            "A few local facts change which policy makes sense here, and they are worth telling an agent up front.",
+            {
+              "ul": [
+                "<b>You cross into Ju&aacute;rez.</b> Your Texas policy does not cover liability in Mexico. That is a separate, short-term Mexican policy, and it is cheap compared with the problem it prevents. See <a href=\"/texas/el-paso/mexico-auto-insurance/\">Mexico auto insurance in El Paso</a>.",
+                "<b>You are stationed at Fort Bliss.</b> Out-of-state plates, deployments and military discounts all change the quote. See <a href=\"/texas/el-paso/fort-bliss-car-insurance/\">car insurance for Fort Bliss</a>.",
+                "<b>You have a foreign license or no license yet.</b> Several companies we work with write this every day. See <a href=\"/learn/car-insurance-without-a-license/\">car insurance without a US license</a>.",
+                "<b>You live here and work in New Mexico.</b> The policy follows where the car sleeps, and it still covers you across the state line."
+              ]
+            }
+          ]
+        ],
+        [
+          "How a quote works with us",
+          [
+            "Start online or call. We ask about the drivers, the cars and the coverage you have now, run it with the companies that fit, and come back with the options side by side: same limits, same deductibles, different prices. You choose. If the cheapest option means giving something up, we tell you what.",
+            "Bring your current declarations page if you have one. It is the fastest way to compare like with like."
+          ]
+        ]
+      ],
+      "key": [
+        "The legal minimum in Texas is 30/60/25 liability. It does not cover your own car.",
+        "Prices differ by company for the same driver, so compare several on the same coverage.",
+        "Continuous coverage, the right deductible and every discount lower the price safely.",
+        "A small down payment is not the same as a low price."
+      ],
+      "faq": [
+        [
+          "Who has the cheapest car insurance in El Paso?",
+          "There is no single answer, and anyone who names one company for everybody is guessing. Which company is cheapest depends on your driving record, your car, your ZIP code and your insurance history. That is why we quote several companies for the same coverage and show you the results."
+        ],
+        [
+          "Is liability-only insurance enough?",
+          "It is enough to drive legally in Texas. It is not enough if your car is financed, and it leaves your own car and your own injuries unpaid after an accident you cause. For an older, paid-off car it can be a sensible choice."
+        ],
+        [
+          "Can I get insured today?",
+          "In most cases, yes. If you have the driver and vehicle information ready, a policy can usually start the same day and you receive proof of insurance by email or text. See <a href=\"/learn/same-day-car-insurance/\">same-day car insurance</a>."
+        ],
+        [
+          "Do you charge for quotes?",
+          "No. Comparing companies with us is free, and you are never obligated to buy."
+        ],
+        [
+          "I was told no by another company. Can you still help?",
+          "Often, yes. A ticket, an accident, a lapse or an SR-22 requirement closes some doors and not others. Placing drivers the first company declined is a large part of what an independent agency does."
+        ]
+      ]
+    },
+    "ep-fortbliss": {
+      "nav": "Fort Bliss Car Insurance",
+      "card": "For soldiers and families at Fort Bliss: out-of-state plates, deployments, and what to ask about military discounts.",
+      "title": "Fort Bliss Car Insurance for Soldiers and Families",
+      "desc": "Car insurance for Fort Bliss soldiers and families in El Paso: keeping home-state plates, what to do before a deployment or PCS, and how military discounts really work.",
+      "h1": "Car insurance for Fort Bliss soldiers and families",
+      "lede": "You just arrived, or you are about to leave, and the car is one more thing on the list. Here is what changes about car insurance when you are stationed at Fort Bliss, and what does not.",
+      "body": [
+        [
+          "Arriving at Fort Bliss",
+          [
+            "Tell your insurance company the car is now kept in El Paso. Insurance is priced by where the vehicle is garaged, and a policy still rated for your last duty station is rated on the wrong facts. Updating it is a phone call, and sometimes the price goes down.",
+            "If your current company does not write in Texas, or the new price is a surprise, that is the moment to compare. We are an independent agency a short drive from post, and we quote several companies for the same coverage.",
+            "Texas requires at least <b>30/60/25</b> liability on any vehicle driven here. If your policy from another state has lower limits, ask your company to confirm it meets the Texas minimum."
+          ]
+        ],
+        [
+          "Home-state plates and license",
+          [
+            "Active-duty service members stationed in Texas can generally keep a valid driver license and vehicle registration from their home state, and the same usually applies to a spouse and dependents. Check your own situation with the Texas Department of Public Safety, the Texas DMV or your unit, because the rule depends on your status.",
+            "What does not stay the same is the insurance address. Even with plates from another state, the company needs to know the car is in El Paso."
+          ]
+        ],
+        [
+          "Military discounts, honestly",
+          [
+            "Some insurance companies offer a discount for active-duty, Guard, Reserve or retired military, and some offer a separate reduction while you are deployed. The discount, who qualifies and the documents required differ by company and by state, and not every company has one.",
+            "We do not promise a military discount on a web page. We ask each company that fits you whether one applies, apply it when it does, and show you the final price next to the others. A company with no military discount is sometimes still the cheapest."
+          ]
+        ],
+        [
+          "Before a deployment or a long field exercise",
+          [
+            {
+              "ul": [
+                "<b>Do not just cancel.</b> A gap in coverage raises your price when you come back, and a financed car has to stay insured for the lender.",
+                "<b>Ask about storage.</b> If nobody will drive the car, many companies can reduce the policy to comprehensive only, which covers theft, hail and vandalism while it is parked. Ask your lender first if the car is financed.",
+                "<b>If someone else will drive it,</b> a spouse, a friend, a parent, they need to be listed on the policy.",
+                "<b>Set up automatic payment.</b> A missed payment from overseas is the most common way a good policy turns into a lapse.",
+                "<b>Leave someone authorized.</b> Give your agent the name of a person who can make changes for you, or a copy of your power of attorney."
+              ]
+            }
+          ]
+        ],
+        [
+          "PCS: moving in or out",
+          [
+            "Call before the move, not after. If you are leaving Texas, we can tell you whether your company writes in the new state. We are licensed in Texas and New Mexico only, so for any other state your policy moves with the company or to an agent there, and we help you time it so there is no gap.",
+            "If you are shipping a car or putting one in storage during the move, tell the agent. Both change what coverage makes sense."
+          ]
+        ],
+        [
+          "Driving into Ju&aacute;rez",
+          [
+            "A US auto policy does not cover liability in Mexico. Follow your command’s current travel guidance first. If you are cleared to go and you drive, you need a separate Mexican policy for those days. See <a href=\"/texas/el-paso/mexico-auto-insurance/\">Mexico auto insurance in El Paso</a>."
+          ]
+        ],
+        [
+          "More than the car",
+          [
+            "Living off post? The landlord’s insurance does not cover your belongings. <a href=\"/texas/el-paso/renters-insurance/\">Renters insurance in El Paso</a> usually costs little and can earn a discount on the car policy at the same company. We also write <a href=\"/texas/el-paso/motorcycle-insurance/\">motorcycle</a> and <a href=\"/texas/el-paso/home-insurance/\">home</a> insurance."
+          ]
+        ]
+      ],
+      "key": [
+        "Tell your company the car is now garaged in El Paso.",
+        "Texas requires at least 30/60/25 liability on any car driven here.",
+        "Military discounts depend on the company. We check each one instead of promising.",
+        "Before deploying, reduce or adjust the policy. Do not let it lapse."
+      ],
+      "faq": [
+        [
+          "Do I have to register my car in Texas while stationed at Fort Bliss?",
+          "Active-duty service members can generally keep their home-state registration and license while stationed in Texas. Confirm your own case with the Texas DMV or the Department of Public Safety. Either way, your insurance should show the El Paso address where the car is kept."
+        ],
+        [
+          "Which companies give a military discount?",
+          "It varies, and it changes. Some companies we represent offer one to eligible service members and some do not. We check eligibility with each company when we quote, and we show you the final price either way."
+        ],
+        [
+          "Can I pause my insurance while I am deployed?",
+          "You can usually reduce it rather than pause it. If the car is stored and nobody drives it, comprehensive-only coverage is a common option. A full cancellation creates a gap that raises your price later, and a lender will not allow it on a financed car."
+        ],
+        [
+          "I am under 25 and my quote is high. Is there anything to do?",
+          "Yes: compare. Companies price young drivers very differently. Being listed on a family policy, a good driving record, a defensive driving course and the car you choose all matter. See <a href=\"/learn/new-driver-car-insurance/\">car insurance for new drivers</a>."
+        ],
+        [
+          "Do you help military families in Spanish?",
+          "Yes. Every agent here works in English and Spanish."
+        ]
+      ]
+    },
+    "ep-sr22": {
+      "nav": "SR-22 Insurance in El Paso",
+      "card": "Need an SR-22 filed in El Paso? What to bring, how fast it can be filed, and how to keep it from restarting.",
+      "title": "SR-22 Insurance in El Paso, TX: Filed and Kept Active",
+      "desc": "Need an SR-22 in El Paso? A local independent agency shops the companies that write it, files it with Texas DPS and helps you keep it active. Car or no car.",
+      "h1": "SR-22 insurance in El Paso",
+      "lede": "If Texas DPS or a court told you that you need an SR-22, you need two things: a policy from a company that files them, and the filing itself. We do both, usually the same day, in English or Spanish.",
+      "note": "An SR-22 by itself does not give you back a license. DPS decides that, and charges its own reinstatement fee.",
+      "body": [
+        [
+          "What to do today",
+          [
+            {
+              "ul": [
+                "<b>Find your notice.</b> The letter from DPS or the court says what is required and from what date. Bring it or send us a photo.",
+                "<b>Tell us you need an SR-22 before we quote.</b> It changes which companies are worth asking. Not every company files them.",
+                "<b>Have your information ready:</b> your driver license or ID number, date of birth, address, and the vehicle if you have one.",
+                "<b>Choose the policy.</b> We show you the companies that will write it, side by side.",
+                "<b>The company files the SR-22</b> with the Texas Department of Public Safety. You get a copy for your records."
+              ]
+            },
+            "An SR-22 is a certificate, not a kind of insurance. The full explanation is in our guide, <a href=\"/learn/sr-22-texas-new-mexico/\">SR-22 filings, explained</a>."
+          ]
+        ],
+        [
+          "If you do not own a car",
+          [
+            "You can still get an SR-22. A non-owner policy covers your liability when you drive a car that is not yours, and it can carry the filing. It is how many people meet the requirement to get a license back before they buy a vehicle. See <a href=\"/learn/non-owner-car-insurance/\">non-owner car insurance</a>.",
+            "A non-owner policy does not fit if you own a car or have regular use of one in your household. Tell us the real situation and we will set it up the right way."
+          ]
+        ],
+        [
+          "Keeping it active is the whole job",
+          [
+            "Texas requires the SR-22 to stay in force for two years, counted from the date of the conviction or the judgment that made it necessary. Your notice from DPS has your dates. Your insurance company does not decide them.",
+            "If the policy cancels for any reason, the company must notify the state, and DPS can suspend your license and registration again. So the practical advice is simple:",
+            {
+              "ul": [
+                "Set up automatic payments the day the policy starts.",
+                "If a payment is going to be late, call us before the due date, not after.",
+                "If you change companies, start the new policy and filing before the old one ends.",
+                "When your requirement ends, tell us. It is the moment to shop the policy again."
+              ]
+            }
+          ]
+        ],
+        [
+          "Why the price differs so much",
+          [
+            "The higher premium comes from whatever caused the requirement, not from the form: a crash without insurance, repeated convictions for driving uninsured, a judgment, or another conviction that suspended the license. Companies treat each of those very differently, and some will not write them at all.",
+            "That spread is the reason to shop it. We place SR-22 policies regularly and know which of our companies want this business. If your case involves a DWI, see <a href=\"/learn/car-insurance-after-a-dwi/\">car insurance after a DWI</a>."
+          ]
+        ],
+        [
+          "Live in New Mexico, or moving there?",
+          [
+            "We are licensed in New Mexico too. Requirements after a suspension are different there, so tell us which state issued your notice and where you live now. If Texas requires the SR-22 and you move, the Texas requirement does not go away with the move."
+          ]
+        ]
+      ],
+      "key": [
+        "An SR-22 is a filing attached to a policy, not a separate insurance.",
+        "Not every company files them. Say you need one before you get quotes.",
+        "No car? A non-owner policy can carry the filing.",
+        "A cancelled policy is reported to the state. Use automatic payments."
+      ],
+      "faq": [
+        [
+          "How fast can I get an SR-22 in El Paso?",
+          "Often the same day you buy the policy. The company sends the filing to DPS, and DPS then needs time to process it on its side. Bring your notice so the dates and the filing type are right the first time."
+        ],
+        [
+          "How much does an SR-22 cost?",
+          "Insurance companies usually charge a small fee for the filing itself. What changes more is the premium, which depends on your record and differs a lot from one company to another. We do not publish a price because there is not one that is true for everybody."
+        ],
+        [
+          "How long do I need it?",
+          "In Texas, two years from the date of the conviction or judgment that requires it. Your DPS notice has your dates. If the policy lapses during that time, the suspension can come back."
+        ],
+        [
+          "Can I get an SR-22 without a driver license?",
+          "Yes. People usually need the SR-22 precisely to get the license back. We write the policy with your ID information and the company files it."
+        ],
+        [
+          "Does the SR-22 cover any car I drive?",
+          "It depends on the policy. An owner policy covers the vehicles listed on it. A non-owner policy covers your liability in cars you borrow now and then, not a car you own or use regularly."
+        ]
+      ]
+    },
+    "ep-home": {
+      "nav": "Home Insurance in El Paso",
+      "card": "Homeowners insurance for El Paso houses: wind and hail deductibles, what flood means here, and how we compare companies.",
+      "title": "Homeowners Insurance in El Paso, TX: Compare Locally",
+      "desc": "Homeowners insurance in El Paso from a local independent agency. We compare several companies and explain wind and hail deductibles and what is not covered.",
+      "h1": "Homeowners insurance in El Paso",
+      "lede": "Buying a house, refinancing, or opening a renewal that went up again? We compare home insurance from several companies for El Paso addresses and explain the parts of the policy that matter when the roof is the claim.",
+      "body": [
+        [
+          "What a home policy covers",
+          [
+            {
+              "ul": [
+                "<b>The house</b> and attached structures, for the causes of loss the policy names or does not exclude.",
+                "<b>Other structures:</b> a rock wall, a detached garage, a shed.",
+                "<b>Your belongings,</b> at home and usually away from home too.",
+                "<b>Living expenses</b> if a covered loss makes the house unlivable.",
+                "<b>Liability</b> if someone is hurt on your property and you are responsible, and medical payments for guests."
+              ]
+            },
+            "Texas companies use several policy forms, and they are not equal. Two quotes at very different prices are often two different levels of coverage. The detail is in <a href=\"/blog/what-does-homeowners-insurance-cover-texas/\">what homeowners insurance covers in Texas</a>."
+          ]
+        ],
+        [
+          "What matters most in El Paso",
+          [
+            {
+              "ul": [
+                "<b>Wind and hail.</b> Spring wind and summer storms are the weather that damages roofs here. Many Texas policies carry a separate wind and hail deductible, often a percentage of the home’s insured value rather than a flat amount. Know that number before you need it.",
+                "<b>The roof’s age and type.</b> Flat roofs and older roofs are common in El Paso, and companies differ on how they insure them: full replacement cost or a depreciated amount. Ask which one each quote gives you.",
+                "<b>Water from above, not from below.</b> A sudden pipe break is usually covered. Rising water from a storm is flood, and a home policy does not cover it.",
+                "<b>Replacement cost, not market price.</b> The house should be insured for what it costs to rebuild, which is a different number from what it would sell for."
+              ]
+            }
+          ]
+        ],
+        [
+          "Flood is a separate policy, and we do not sell it",
+          [
+            "Standard home insurance does not cover flood. Summer monsoon storms can flood streets and arroyos in parts of El Paso, and a lender may require flood insurance if the house is in a mapped flood zone.",
+            "We do not write flood insurance. You can get it through the National Flood Insurance Program at floodsmart.gov or from an agent who offers it. We will tell you plainly when you should look into it."
+          ]
+        ],
+        [
+          "Buying a house: the timeline",
+          [
+            "The lender will ask for proof of insurance before closing. Start the quote as soon as you have a contract, not the week you close. We need the address, the year built, the roof’s age if you know it, and the closing date. We send the proof to the lender or title company for you.",
+            "Paying through escrow? The company bills the lender. You still choose the company, and you can still change it later."
+          ]
+        ],
+        [
+          "When the renewal goes up",
+          [
+            "It does not always mean you should switch, and it does not mean you are stuck. Send us the renewal and the current declarations page. We compare the same coverage at other companies and tell you whether moving saves money or only moves the problem. See <a href=\"/blog/why-homeowners-insurance-premium-increased-texas/\">why a home premium increases</a>.",
+            "Putting the home and the cars with one company often earns a discount on both. Sometimes two separate companies are still cheaper. We check both ways."
+          ]
+        ],
+        [
+          "Not a typical house?",
+          [
+            "We also insure <a href=\"/mobile-home-insurance/\">mobile and manufactured homes</a>, rental houses you own, and <a href=\"/texas/el-paso/renters-insurance/\">renters</a>."
+          ]
+        ]
+      ],
+      "key": [
+        "Ask for the wind and hail deductible in dollars, not only as a percentage.",
+        "Ask whether the roof is covered at replacement cost.",
+        "Flood is never part of a home policy, and we do not sell flood insurance.",
+        "Start the quote when you sign the contract, not at closing."
+      ],
+      "faq": [
+        [
+          "Is home insurance required in Texas?",
+          "The state does not require it. A mortgage lender almost always does, and will ask for proof before closing."
+        ],
+        [
+          "Why are two quotes so far apart?",
+          "Usually because they are not the same coverage: a different policy form, a different deductible for wind and hail, or a roof paid at actual cash value instead of replacement cost. We line them up so you compare the same thing."
+        ],
+        [
+          "Does home insurance cover my foundation or a roof that is just old?",
+          "No. Insurance pays for sudden, accidental damage from a covered cause. Wear, settling and maintenance are the owner’s cost."
+        ],
+        [
+          "Can I change companies if I pay through escrow?",
+          "Yes. We send the new policy to your lender, and the old company refunds the unused premium to the escrow account or to you."
+        ],
+        [
+          "Do you insure houses in New Mexico?",
+          "Yes. We are licensed in New Mexico and write homes in Las Cruces, Sunland Park, Santa Teresa and the rest of the state."
+        ]
+      ]
+    },
+    "ep-renters": {
+      "nav": "Renters Insurance in El Paso",
+      "card": "Renters insurance for El Paso apartments and rental houses: what the landlord’s policy leaves out and how to show proof.",
+      "title": "Renters Insurance in El Paso, TX: Apartments and Houses",
+      "desc": "Renters insurance in El Paso for apartments and rental houses. What it covers, what your landlord’s policy does not, and how to send proof to the leasing office the same day.",
+      "h1": "Renters insurance in El Paso",
+      "lede": "The leasing office asked for proof of renters insurance, or you just realized that the landlord’s policy covers the building and not one thing you own. Either way, this is one of the least expensive policies there is and it takes minutes.",
+      "body": [
+        [
+          "What it covers",
+          [
+            {
+              "ul": [
+                "<b>Your belongings:</b> furniture, clothes, electronics, tools, after a fire, a theft and other covered causes. Often when they are stolen from your car, too.",
+                "<b>Liability:</b> if you are responsible for damage to the building or for someone getting hurt in your home. This is the part most leases actually require.",
+                "<b>A place to stay</b> if a covered loss makes your home unlivable."
+              ]
+            },
+            "It does not cover flood, your roommate’s things unless they are on the policy, or your car itself. More in <a href=\"/blog/what-renters-insurance-covers-texas/\">what renters insurance covers in Texas</a>."
+          ]
+        ],
+        [
+          "If your lease requires it",
+          [
+            "Texas does not require renters insurance by law, but a landlord can require it in the lease. Read what yours asks for: usually a minimum amount of liability, and the property listed as an \"interested party\" so the office is told if the policy cancels.",
+            "Tell us the name and address the leasing office gave you. We add it and send the proof, usually the same day. Our <a href=\"/blog/el-paso-renters-insurance-move-in-checklist/\">El Paso move-in checklist</a> walks through it."
+          ]
+        ],
+        [
+          "Who we write it for in El Paso",
+          [
+            {
+              "ul": [
+                "<b>Soldiers living off post.</b> Your belongings move with you, and the policy can move too.",
+                "<b>Students.</b> If you rent near campus, your parents’ home policy may cover little or nothing of what is in your apartment. Ask before you assume.",
+                "<b>Families renting a house.</b> A rental house needs the same policy as an apartment. The owner’s insurance is for the owner.",
+                "<b>Roommates.</b> Each person usually needs their own policy, unless you are both named on one."
+              ]
+            }
+          ]
+        ],
+        [
+          "Two choices that change what you are paid",
+          [
+            "<b>Replacement cost or actual cash value.</b> Replacement cost pays what it takes to buy the item new. Actual cash value subtracts for age, so a five-year-old sofa pays very little. Replacement cost costs a bit more and is usually worth it.",
+            "<b>The amount.</b> Add up what it would cost to replace everything you own. Most people guess low. A phone video of each room is the easiest inventory there is."
+          ]
+        ],
+        [
+          "Put it with your car insurance",
+          [
+            "Many companies give a discount on the car policy when you add renters insurance with them. Sometimes the discount covers a large part of what the renters policy costs. We quote it both ways and show you."
+          ]
+        ]
+      ],
+      "key": [
+        "The landlord’s policy covers the building, not your things.",
+        "Leases usually require liability and the property listed as an interested party.",
+        "Choose replacement cost if you can.",
+        "Adding renters to your car insurance can earn a discount."
+      ],
+      "faq": [
+        [
+          "Is renters insurance required in El Paso?",
+          "Not by law. Many apartment communities require it in the lease, and they can ask for proof before you get the keys."
+        ],
+        [
+          "How fast can I get proof for my apartment?",
+          "Usually the same day. Give us the name and address of the property as the leasing office wrote it, and we send the proof to you and to them."
+        ],
+        [
+          "Does it cover my things if my car is broken into?",
+          "Usually, yes, up to the policy’s limits and after the deductible. Damage to the car itself goes through your car insurance."
+        ],
+        [
+          "Does it cover water damage?",
+          "A sudden leak or a burst pipe is commonly covered. Flood from rising water is not, on any renters policy."
+        ],
+        [
+          "I am moving to another apartment. Do I need a new policy?",
+          "Usually we just change the address and the interested party. Tell us before the move date."
+        ]
+      ]
+    },
+    "ep-commercial": {
+      "nav": "Commercial Auto Insurance in El Paso",
+      "card": "Work trucks, vans and small fleets in El Paso: when a personal policy stops covering you and what a commercial one needs.",
+      "title": "Commercial Auto Insurance in El Paso, TX: Trucks and Vans",
+      "desc": "Commercial auto insurance in El Paso for work trucks, vans and small fleets: when a personal policy stops covering you, and certificates the same day.",
+      "h1": "Commercial auto insurance in El Paso",
+      "lede": "If the truck earns money, it probably needs a commercial policy. We insure contractors, landscapers, cleaning crews, delivery vans, food trucks and small fleets in El Paso, and we send certificates the day a job asks for one.",
+      "body": [
+        [
+          "Do you need commercial auto?",
+          [
+            "Personal car insurance is written for personal use. These are the usual signs that a vehicle has crossed the line:",
+            {
+              "ul": [
+                "It is titled to the business, or the business pays for it.",
+                "It carries tools, equipment, materials or goods for work.",
+                "Employees drive it.",
+                "You deliver, haul or transport for pay.",
+                "A client or a contract asks for a certificate of insurance with specific limits.",
+                "It pulls a work trailer."
+              ]
+            },
+            "Commuting to one job site in your own pickup is usually personal use. Using it as the company truck is not. If you are not sure, see <a href=\"/blog/personal-vs-commercial-auto-insurance-texas/\">personal or commercial auto insurance in Texas</a>, or ask us and we will tell you which side you are on."
+          ]
+        ],
+        [
+          "What the policy can include",
+          [
+            {
+              "ul": [
+                "<b>Liability</b> at the limits your contracts ask for. Many jobs ask for more than the state minimum.",
+                "<b>Collision and comprehensive</b> for the vehicle, including permanently attached equipment.",
+                "<b>Uninsured motorist and medical coverage</b> for you and your crew.",
+                "<b>Hired and non-owned auto,</b> for rented vehicles and for employees who run errands in their own cars.",
+                "<b>Trailers,</b> and coverage for tools or cargo where the company offers it. Tools often need their own coverage; ask.",
+                "<b>Certificates of insurance</b> and additional insureds for the people you work for."
+              ]
+            }
+          ]
+        ],
+        [
+          "What is specific to El Paso",
+          [
+            {
+              "ul": [
+                "<b>Jobs in New Mexico.</b> Las Cruces, Santa Teresa and Sunland Park are minutes away. Crossing a state line with a commercial vehicle can bring federal rules into play, depending on the vehicle’s weight and what you carry. Tell us where you really work.",
+                "<b>Crossing into Ju&aacute;rez.</b> A US commercial policy does not cover you in Mexico. Work trips need Mexican coverage written for commercial use.",
+                "<b>Fort Bliss and government contracts</b> often set their own insurance requirements. Send us the contract language and we match it.",
+                "<b>Heavy trucks and for-hire hauling</b> are a different product with state and federal filings. See <a href=\"/business-insurance/trucking-insurance/\">trucking insurance</a>."
+              ]
+            }
+          ]
+        ],
+        [
+          "What we need to quote",
+          [
+            {
+              "ul": [
+                "The business name, what it does, and how long it has been operating",
+                "Each vehicle: year, make, model, VIN, and what it is used for",
+                "Each driver: name, date of birth, license number",
+                "Where the vehicles are parked and how far they usually travel",
+                "Your current policy, if you have one, and any certificate requirements"
+              ]
+            },
+            "Our <a href=\"/blog/el-paso-commercial-auto-coverage-checklist/\">El Paso commercial auto checklist</a> has the full list."
+          ]
+        ],
+        [
+          "The rest of the business",
+          [
+            "A vehicle policy covers what happens with the vehicle. An injury at a job site or damage to a client’s property is <a href=\"/business-insurance/general-liability/\">general liability</a>. We write that too, along with the <a href=\"/business-insurance/\">other business lines</a>, so the certificates come from one place."
+          ]
+        ]
+      ],
+      "key": [
+        "A personal policy generally does not cover business use of a vehicle.",
+        "Contracts often require higher liability limits than the state minimum.",
+        "Tell us if you work in New Mexico or cross into Mexico.",
+        "We send certificates of insurance the same day in most cases."
+      ],
+      "faq": [
+        [
+          "My truck is in my name, not the company’s. Do I still need commercial auto?",
+          "It depends on how it is used, not on the title alone. If it carries tools and materials to jobs every day, or employees drive it, most personal policies will not respond. We ask a few questions and tell you."
+        ],
+        [
+          "Can I get a certificate of insurance today?",
+          "In most cases, yes, once the policy is in force. Send us the exact wording the client asks for."
+        ],
+        [
+          "Do you insure new businesses?",
+          "Yes. Some companies prefer a business with history and others write new ventures every day. Knowing which is which is part of our work."
+        ],
+        [
+          "Does my employee’s own car need to be on my policy?",
+          "Not the car, but your business can be liable when an employee drives for work. Non-owned auto coverage is what addresses that."
+        ],
+        [
+          "Do you write commercial auto in New Mexico?",
+          "Yes. We are licensed in Texas and New Mexico."
+        ]
+      ]
+    },
+    "ep-moto": {
+      "nav": "Motorcycle Insurance in El Paso",
+      "card": "Motorcycle insurance in El Paso: what Texas requires, what protects the rider, and riding into New Mexico or Mexico.",
+      "title": "Motorcycle Insurance in El Paso, TX: Compare and Ride",
+      "desc": "Motorcycle insurance in El Paso from a local independent agency: what Texas requires, coverage for rider and bike, and riding into New Mexico or Mexico.",
+      "h1": "Motorcycle insurance in El Paso",
+      "lede": "El Paso has riding weather most of the year, and Transmountain Road is twenty minutes from almost anywhere. We insure cruisers, sport bikes, touring bikes, scooters and off-road machines, and we compare several companies for each one.",
+      "body": [
+        [
+          "What Texas requires",
+          [
+            "A motorcycle ridden on public roads in Texas needs the same minimum liability insurance as a car: <b>30/60/25</b>. Liability pays for the injuries and damage you cause to others. It does not pay for your bike or for your own injuries.",
+            "The details, including license and helmet rules, are in <a href=\"/blog/motorcycle-insurance-requirements-texas/\">motorcycle insurance requirements in Texas</a>."
+          ]
+        ],
+        [
+          "What actually protects the rider",
+          [
+            {
+              "ul": [
+                "<b>Uninsured and underinsured motorist.</b> On a motorcycle, the other driver’s mistake is your injury. This is the coverage that pays when that driver has no insurance or too little.",
+                "<b>Medical payments or PIP,</b> for your own medical bills regardless of fault.",
+                "<b>Collision and comprehensive,</b> for the bike: a crash, a tip-over, theft, hail. Required if the bike is financed.",
+                "<b>Accessories and gear.</b> Custom parts, saddlebags, a helmet and riding gear are often limited unless you add coverage for them.",
+                "<b>Guest passenger liability,</b> if you ride two-up. Ask whether it is included.",
+                "<b>Roadside assistance</b> that knows how to tow a motorcycle."
+              ]
+            }
+          ]
+        ],
+        [
+          "What moves the price",
+          [
+            "The type of bike and its engine size, your age and riding experience, your driving record, where the bike is kept, and whether you have completed a motorcycle safety course. Companies weigh sport bikes and new riders very differently, which is why the same rider can see very different quotes.",
+            "Insuring the bike with the same company as your car or home often earns a discount. We check it both ways."
+          ]
+        ],
+        [
+          "Riding out of El Paso",
+          [
+            {
+              "ul": [
+                "<b>New Mexico.</b> Your Texas policy goes with you. New Mexico’s own rules apply to riders who live there; see <a href=\"/blog/motorcycle-insurance-requirements-new-mexico/\">motorcycle requirements in New Mexico</a>.",
+                "<b>Mexico.</b> A US motorcycle policy does not cover liability in Mexico. You need Mexican coverage for the days you are there. See <a href=\"/texas/el-paso/mexico-auto-insurance/\">Mexico insurance in El Paso</a>.",
+                "<b>Winter.</b> Do not cancel for the cold months. A gap costs more at the next renewal than the months you saved, and theft does not take the winter off. Ask about a lay-up option instead."
+              ]
+            }
+          ]
+        ]
+      ],
+      "key": [
+        "Texas requires the same 30/60/25 liability on a motorcycle as on a car.",
+        "Uninsured motorist and medical coverage are what protect the rider.",
+        "Custom parts and gear need their own coverage.",
+        "A US policy does not cover liability in Mexico."
+      ],
+      "faq": [
+        [
+          "Do I need insurance on a motorcycle in Texas?",
+          "Yes, if you ride it on public roads. The minimum is the same liability coverage required for cars."
+        ],
+        [
+          "Is my passenger covered?",
+          "Not automatically at every company. Guest passenger liability is sometimes included and sometimes an option. We check it on every quote."
+        ],
+        [
+          "Does a safety course lower the price?",
+          "At many companies, yes. Tell us if you have completed one and when."
+        ],
+        [
+          "Do you insure scooters, dirt bikes and ATVs?",
+          "Yes, in most cases. The coverage depends on whether it is street legal and how it is used."
+        ],
+        [
+          "My bike is financed. What do I need?",
+          "The lender will require collision and comprehensive, and will want to be listed on the policy. We send them the proof."
+        ]
+      ]
+    },
+    "ep-mexico": {
+      "nav": "Mexico Auto Insurance in El Paso",
+      "card": "Crossing to Ju&aacute;rez or driving further into Mexico? Get Mexican tourist auto insurance from El Paso before you reach the bridge.",
+      "title": "Mexico Auto Insurance in El Paso for Ju&aacute;rez and Beyond",
+      "desc": "Mexican tourist auto insurance from an El Paso agency: a day in Ju&aacute;rez or a trip into the interior, from authorized Mexican insurers, before you reach the bridge.",
+      "h1": "Mexico auto insurance in El Paso",
+      "lede": "Your US policy stops being liability insurance the moment you cross the bridge. If you drive to Ju&aacute;rez for the day, or to Chihuahua for the holidays, you need a Mexican policy for those dates. We write it from El Paso, by phone or text, before you go.",
+      "cta": [
+        "Crossing soon?",
+        "Call or text us with your dates, the vehicle and where you are going. Most policies are ready in minutes, and we send it to your phone and email."
+      ],
+      "body": [
+        [
+          "Why you need it",
+          [
+            "Mexico requires drivers to be able to pay for the damage and injuries they cause, and it recognizes insurance only from companies authorized in Mexico. A US insurance card does not meet that requirement.",
+            "After an accident, proof of Mexican insurance is what lets the authorities treat it as an insurance matter. Without it, the driver can be detained and the vehicle held until responsibility is settled. The full explanation is in our guide, <a href=\"/learn/mexico-auto-insurance/\">Driving into Mexico</a>."
+          ]
+        ],
+        [
+          "What we need to write it",
+          [
+            {
+              "ul": [
+                "The dates you enter and leave Mexico. Include the day you return.",
+                "The vehicle: year, make, model, VIN and plate.",
+                "The driver’s license of the person who will drive, and anyone else who might.",
+                "Where you are going: Ju&aacute;rez only, or further into the country.",
+                "Whether the vehicle is financed or leased, and its approximate value if you want it covered for damage and theft."
+              ]
+            }
+          ]
+        ],
+        [
+          "One day, a few days, or a year",
+          [
+            "Policies are sold by the day, for six months or for a year. If you cross often, to visit family, for the dentist, for work, an annual policy usually costs less than buying days one at a time, and it means you are never at the bridge without one.",
+            "We tell you which is cheaper for how you actually cross."
+          ]
+        ],
+        [
+          "Liability only, or the car too",
+          [
+            "<b>Liability only</b> meets the legal requirement: it pays for what you cause to others. <b>Full coverage</b> adds damage to and theft of your own vehicle in Mexico. Most policies can also include legal assistance, medical payments for the people in your car, and roadside help.",
+            "Some US policies extend damage coverage for your own car a short distance into Mexico. That is not liability insurance and it does not replace a Mexican policy. Check your declarations page, or send it to us."
+          ]
+        ],
+        [
+          "Before you leave",
+          [
+            {
+              "ul": [
+                "Buy it before you cross, not at the bridge.",
+                "Carry the policy printed, and keep the copy on your phone.",
+                "Make sure the vehicle on the policy is the one you are driving.",
+                "If the car is financed, ask the lender whether it needs a permission letter.",
+                "Driving beyond the border zone? Mexico requires a temporary import permit for the vehicle. That is a government permit, separate from insurance."
+              ]
+            }
+          ]
+        ],
+        [
+          "Work vehicles and Mexican-plated cars",
+          [
+            "A tourist policy is for personal trips. A company vehicle, or anything carrying goods or tools for work, needs coverage written for commercial use. Tell us and we quote the right one.",
+            "If your car has Mexican plates and you live or drive in El Paso, that is a different situation: Texas requires liability insurance valid here. Call us and we will tell you what the companies we work with can do."
+          ]
+        ]
+      ],
+      "key": [
+        "A US policy is not liability insurance in Mexico.",
+        "Buy the Mexican policy before you cross, for every day of the trip.",
+        "If you cross often, an annual policy usually costs less than daily ones.",
+        "Work trips need commercial coverage, not a tourist policy."
+      ],
+      "faq": [
+        [
+          "Do I need Mexican insurance just for Ju&aacute;rez?",
+          "Yes. The requirement starts at the border, not at a distance from it."
+        ],
+        [
+          "Can I buy it the same day?",
+          "Yes. With the vehicle and license information ready, most policies are issued in minutes. Call or text us before you leave."
+        ],
+        [
+          "Does it cover a rental car?",
+          "Many US rental contracts do not allow the car into Mexico at all. Read the contract first. If the rental company allows it, we can quote coverage for it."
+        ],
+        [
+          "Does my US policy cover anything in Mexico?",
+          "Some extend physical damage for your own car a limited distance from the border. None of that is the liability insurance Mexico requires."
+        ],
+        [
+          "Do you sell it in Spanish?",
+          "Yes. Every agent here works in English and Spanish."
+        ]
+      ]
+    },
+    "ep-business": {
+      "nav": "Business Insurance in El Paso",
+      "card": "General liability, business owners policies, workers’ compensation and more for El Paso businesses, from one local agency.",
+      "title": "Business Insurance in El Paso, TX: Liability and Property",
+      "desc": "Business insurance in El Paso from a local independent agency: general liability, BOP, workers’ compensation, professional liability and commercial auto.",
+      "h1": "Business insurance in El Paso",
+      "lede": "A landlord wants a certificate before you get the keys. A general contractor will not let your crew on site without one. Or you just opened and want to do it right. We insure small businesses in El Paso and place each line with a company that wants that kind of business.",
+      "cta": [
+        "Tell us what the contract asks for",
+        "Call or text us, or send the insurance requirements from your lease or contract. We tell you what you need, what you do not, and what it takes to issue the certificate."
+      ],
+      "body": [
+        [
+          "Start with what you were asked for",
+          [
+            "Most small businesses buy insurance because somebody required it: a lease, a client, a city permit, a lender. Send us that wording. It tells us the lines, the limits and who has to be named, and it keeps you from buying more than you need or less than the contract accepts."
+          ]
+        ],
+        [
+          "The lines, in plain words",
+          [
+            {
+              "ul": [
+                "<b><a href=\"/business-insurance/general-liability/\">General liability</a>:</b> a customer is hurt, or you damage someone’s property. The policy most contracts and leases ask for.",
+                "<b><a href=\"/business-insurance/business-owners-policy/\">Business owners policy (BOP)</a>:</b> general liability and property together, for shops, offices and restaurants.",
+                "<b><a href=\"/business-insurance/commercial-property/\">Commercial property</a>:</b> the building, the equipment, the inventory.",
+                "<b><a href=\"/business-insurance/workers-compensation/\">Workers’ compensation</a>:</b> your employees’ injuries on the job.",
+                "<b><a href=\"/business-insurance/professional-liability/\">Professional liability</a>:</b> a client says your advice or your work caused them a financial loss.",
+                "<b><a href=\"/texas/el-paso/commercial-auto-insurance/\">Commercial auto</a>:</b> the vehicles the business uses."
+              ]
+            }
+          ]
+        ],
+        [
+          "Who we insure here",
+          [
+            "Contractors and the trades, landscapers, cleaning and janitorial companies, restaurants and food trucks, retail shops, salons and barbers, offices and consultants, trucking and delivery, property owners with commercial tenants. If your business is not on the list, ask. With several companies available, most businesses have a home."
+          ]
+        ],
+        [
+          "What is specific to El Paso",
+          [
+            {
+              "ul": [
+                "<b>Work on both sides of the state line.</b> Texas and New Mexico have different rules, especially for workers’ compensation. We are licensed in both.",
+                "<b>Work in Mexico.</b> US policies generally stop at the border. Tell us if your people, vehicles or goods cross.",
+                "<b>Bilingual paperwork.</b> We explain the policy in English or Spanish. The policy itself is issued in English."
+              ]
+            }
+          ]
+        ],
+        [
+          "Certificates, the same day",
+          [
+            "Once a policy is in force, a certificate of insurance usually goes out the same day. If the client needs to be named as additional insured, tell us at the start: it is an endorsement on the policy, and some companies include it while others charge for it."
+          ]
+        ]
+      ],
+      "key": [
+        "Send us the insurance wording from your lease or contract first.",
+        "General liability is the line most contracts require.",
+        "Texas and New Mexico treat workers’ compensation differently.",
+        "Certificates usually go out the same day the policy starts."
+      ],
+      "faq": [
+        [
+          "Is business insurance required in Texas?",
+          "Texas does not require general liability by law for most businesses. Leases, contracts, permits and some licenses do. Commercial vehicles must carry liability insurance like any other vehicle."
+        ],
+        [
+          "How fast can I get a certificate?",
+          "Usually the same day the policy is issued. A new policy can often be issued the same day or the next, depending on the type of business."
+        ],
+        [
+          "I work from home. Do I need a business policy?",
+          "A homeowners or renters policy covers very little business property and usually no business liability. If clients visit, or you keep inventory or equipment at home, ask us."
+        ],
+        [
+          "Can you insure a business that just opened?",
+          "Yes. Some companies specialize in new businesses."
+        ],
+        [
+          "Do you insure businesses in New Mexico?",
+          "Yes. We are licensed in Texas and New Mexico."
+        ]
+      ]
+    },
+    "biz-gl": {
+      "nav": "General Liability Insurance",
+      "card": "The policy most leases and contracts ask for: customer injuries, property damage, and certificates of insurance.",
+      "title": "General Liability Insurance in Texas and New Mexico",
+      "desc": "General liability insurance for small businesses in Texas and New Mexico: what it covers, who asks for it, how limits and certificates work, and what it leaves out.",
+      "h1": "General liability insurance for small businesses",
+      "lede": "General liability is the policy a landlord, a client or a general contractor means when they say \"send me your insurance\". It pays when your business is responsible for someone’s injury or for damage to someone’s property.",
+      "body": [
+        [
+          "What it covers",
+          [
+            {
+              "ul": [
+                "<b>Bodily injury</b> to people who are not your employees: a customer slips in your shop, a passer-by is hurt at your job site.",
+                "<b>Property damage</b> you cause to others: your crew breaks a client’s window, a leak from your work ruins a floor.",
+                "<b>Completed work and products:</b> damage or injury that shows up after the job is finished or the product is sold.",
+                "<b>Personal and advertising injury:</b> claims such as libel or using someone’s image without permission.",
+                "<b>Legal defense</b> for covered claims, even when the claim has no merit."
+              ]
+            },
+            "Our article <a href=\"/blog/what-general-liability-insurance-covers-texas/\">what general liability covers in Texas</a> goes through each part."
+          ]
+        ],
+        [
+          "What it does not cover",
+          [
+            {
+              "ul": [
+                "Your own employees’ injuries. That is <a href=\"/business-insurance/workers-compensation/\">workers’ compensation</a>.",
+                "Your own building, tools and inventory. That is <a href=\"/business-insurance/commercial-property/\">commercial property</a>.",
+                "Vehicles. That is commercial auto.",
+                "Mistakes in professional advice or services. That is <a href=\"/business-insurance/professional-liability/\">professional liability</a>.",
+                "The cost of redoing your own faulty work."
+              ]
+            },
+            "The exclusions matter as much as the coverage. See <a href=\"/blog/general-liability-insurance-exclusions-texas/\">common general liability exclusions</a>."
+          ]
+        ],
+        [
+          "Is it required?",
+          [
+            "Texas does not require most businesses to carry general liability by law, and neither does New Mexico. In practice it is required all the time: by commercial leases, by general contractors, by clients, and by some licenses and permits. The contract sets the limits, so read it before you buy. More in <a href=\"/blog/is-general-liability-insurance-required-texas/\">is general liability required in Texas?</a>"
+          ]
+        ],
+        [
+          "Limits and certificates",
+          [
+            "A policy has a limit for each claim and a total limit for the policy year. Contracts usually name both numbers. They often also ask to be listed as an <b>additional insured</b>, which is an endorsement on your policy, not just a line on the certificate.",
+            "Send us the contract wording before we quote. A certificate that does not match what the client asked for is the most common reason a crew is kept off a job. See <a href=\"/blog/certificates-of-insurance-general-liability-texas/\">how certificates of insurance work</a>."
+          ]
+        ],
+        [
+          "What moves the price",
+          [
+            "The kind of work you do, your revenue or payroll, how long you have been in business, your claims history, the limits, and whether you use subcontractors. A roofer and a bookkeeper do not pay the same, and companies disagree with each other about most trades. That is the reason to compare.",
+            "If your subcontractors do not carry their own insurance, your company may charge you as if they were your employees. Collect their certificates."
+          ]
+        ],
+        [
+          "Liability alone, or a package",
+          [
+            "A shop, office or restaurant with equipment and inventory can often buy general liability and property together as a <a href=\"/business-insurance/business-owners-policy/\">business owners policy</a>, usually for less than the two separately. A contractor working at other people’s sites often needs general liability on its own."
+          ]
+        ]
+      ],
+      "key": [
+        "General liability pays for injuries and property damage your business causes to others.",
+        "It does not cover your employees, your property or your vehicles.",
+        "The law rarely requires it. Leases and contracts almost always do.",
+        "Send the contract’s insurance wording before you buy."
+      ],
+      "faq": [
+        [
+          "How fast can I get general liability?",
+          "For many small businesses, the same day or the next. Some trades take longer because fewer companies write them."
+        ],
+        [
+          "Does general liability cover my tools?",
+          "No. Tools and equipment need property or inland marine coverage. Ask us to add it."
+        ],
+        [
+          "Do I need it if I am a sole proprietor with no employees?",
+          "If you work at clients’ locations, rent a space or sign contracts, you will almost certainly be asked for it. Without it, a claim is paid from your own pocket."
+        ],
+        [
+          "What is the difference between general and professional liability?",
+          "General liability is about physical injury and property damage. Professional liability is about financial loss from your advice or services. Some businesses need both."
+        ],
+        [
+          "Do you write it in New Mexico?",
+          "Yes. We are licensed in Texas and New Mexico."
+        ]
+      ]
+    },
+    "biz-bop": {
+      "nav": "Business Owners Policy (BOP)",
+      "card": "Liability and property in one policy for shops, offices and restaurants, and who qualifies for one.",
+      "title": "Business Owners Policy (BOP) in Texas and New Mexico",
+      "desc": "A business owners policy (BOP) combines general liability and property insurance for small businesses. What it includes, who qualifies, and what still needs its own policy.",
+      "h1": "Business owners policy (BOP)",
+      "lede": "A business owners policy packages the two coverages most small businesses need, liability and property, into one policy at a price that is usually lower than buying them apart. It is built for shops, offices, restaurants and service businesses.",
+      "body": [
+        [
+          "What is inside a BOP",
+          [
+            {
+              "ul": [
+                "<b>General liability:</b> injuries and property damage your business causes to others.",
+                "<b>Property:</b> your building if you own it, and your equipment, furniture, inventory and improvements if you rent.",
+                "<b>Business income:</b> lost income and extra expenses when a covered loss, such as a fire, forces you to close for a time."
+              ]
+            },
+            "Most companies let you add options: equipment breakdown, spoiled food, money and theft, signs, data, and liability for hired and non-owned vehicles."
+          ]
+        ],
+        [
+          "Who it fits",
+          [
+            "Small and mid-sized businesses with a physical location and ordinary risks: retail stores, offices, salons, restaurants, small wholesalers, some contractors. Each company sets its own rules on size, revenue and type of work.",
+            "It fits less well when most of your work happens at other people’s sites, when you have unusual risks, or when you only need liability to satisfy a contract. Then separate policies are the better tool."
+          ]
+        ],
+        [
+          "What a BOP does not include",
+          [
+            {
+              "ul": [
+                "<a href=\"/business-insurance/workers-compensation/\">Workers’ compensation</a>",
+                "Commercial auto",
+                "<a href=\"/business-insurance/professional-liability/\">Professional liability</a>",
+                "Flood. No standard property policy covers it, and we do not sell flood insurance."
+              ]
+            }
+          ]
+        ],
+        [
+          "Two things to get right",
+          [
+            "<b>The property amount.</b> Insure equipment and inventory for what it costs to replace them today. Many policies reduce a claim when the amount insured is well below the real value.",
+            "<b>Business income.</b> Ask how long the policy pays and how the amount is set. A restaurant closed for three months after a kitchen fire needs this more than any other part of the policy."
+          ]
+        ],
+        [
+          "BOP or general liability alone?",
+          [
+            "If you have a location with things in it, compare both ways. Our article <a href=\"/blog/general-liability-vs-business-owners-policy-texas/\">general liability or a business owners policy</a> sets them side by side."
+          ]
+        ]
+      ],
+      "key": [
+        "A BOP is general liability plus property, usually with business income.",
+        "It is designed for small businesses with a physical location.",
+        "Workers’ compensation, vehicles and professional liability are separate.",
+        "Insure property at replacement cost."
+      ],
+      "faq": [
+        [
+          "Is a BOP cheaper than buying the policies separately?",
+          "Usually, for the businesses that qualify. We quote it both ways."
+        ],
+        [
+          "I rent my space. Do I need the property part?",
+          "The landlord’s policy covers the building, not your equipment, inventory or the improvements you paid for. Most leases also require you to carry liability."
+        ],
+        [
+          "Can a home-based business get a BOP?",
+          "Some companies offer one for home-based businesses. A homeowners policy covers very little business property and usually no business liability."
+        ],
+        [
+          "Does a BOP cover my employees if they get hurt?",
+          "No. That is workers’ compensation."
+        ]
+      ]
+    },
+    "biz-truck": {
+      "nav": "Trucking Insurance",
+      "card": "For owner-operators and small fleets: liability, cargo, physical damage and the state and federal filings.",
+      "title": "Trucking Insurance in Texas and New Mexico",
+      "desc": "Trucking insurance for owner-operators and small fleets in Texas and New Mexico: primary liability, cargo, physical damage and the state and federal filings.",
+      "h1": "Trucking insurance for owner-operators and small fleets",
+      "lede": "A truck that hauls for hire is regulated, and the insurance is part of the regulation. The policy has to be the right kind, with the right limits, and the filings have to be in place before the authority is active. We help owner-operators and small fleets based in El Paso and across Texas and New Mexico put that together.",
+      "cta": [
+        "Starting your authority, or shopping a renewal?",
+        "Call or start online. Tell us what you haul, where, and whether you run under your own authority or are leased on. We tell you what coverage and which filings you need."
+      ],
+      "body": [
+        [
+          "Start with how you operate",
+          [
+            {
+              "ul": [
+                "<b>Your own authority, crossing state lines.</b> You are regulated by the Federal Motor Carrier Safety Administration (FMCSA). El Paso to Las Cruces is interstate.",
+                "<b>Texas only.</b> Intrastate carriers register with the Texas Department of Motor Vehicles and file proof of insurance there.",
+                "<b>Leased on to another carrier.</b> The motor carrier’s policy usually covers liability while you are under dispatch. You cover the truck and the time you are not.",
+                "<b>Private carrier.</b> You haul your own goods. The rules are lighter, but a heavy truck still needs commercial coverage."
+              ]
+            }
+          ]
+        ],
+        [
+          "The coverages",
+          [
+            {
+              "ul": [
+                "<b>Primary liability.</b> Injury and damage you cause to others. This is the coverage the law sets a minimum for.",
+                "<b>Physical damage.</b> Collision and comprehensive for the tractor and trailer. Lenders require it.",
+                "<b>Motor truck cargo.</b> The freight you are responsible for. Shippers and brokers set the amount they want.",
+                "<b>Non-trucking liability or bobtail.</b> For leased owner-operators, when the truck is used off dispatch.",
+                "<b>Trailer interchange,</b> if you pull trailers you do not own under an interchange agreement.",
+                "<b>General liability</b> for the business itself, which many brokers and shippers also request.",
+                "<b>Occupational accident or workers’ compensation</b> for drivers."
+              ]
+            }
+          ]
+        ],
+        [
+          "Minimums and filings",
+          [
+            "For for-hire interstate carriers, federal rules set the minimum liability by what is hauled: <b>$750,000</b> for general freight in vehicles of 10,001 pounds or more, and higher amounts for certain hazardous materials. For Texas intrastate carriers, the Texas DMV sets <b>$500,000</b> for most vehicles over 26,000 pounds. Many brokers and shippers require $1,000,000 regardless.",
+            "The insurance company makes the filings that prove the coverage, to FMCSA for interstate authority and to the Texas DMV for Texas intrastate carriers. Your authority is not active until they are accepted, and it is suspended if the policy cancels. Not every company makes every filing, so tell us at the start. For Texas, see <a href=\"/blog/texas-motor-carrier-form-e-insurance/\">the Texas motor carrier insurance filing</a>."
+          ]
+        ],
+        [
+          "What underwriters look at",
+          [
+            "Years with a commercial driver license, each driver’s record, time in business, the age and value of the equipment, what you haul, how far you run, and your loss history. New authorities are written by fewer companies and cost more in the first years. A clean first term is the thing that most improves the next one."
+          ]
+        ],
+        [
+          "Running through El Paso",
+          [
+            {
+              "ul": [
+                "<b>Into Mexico.</b> US trucking policies do not cover liability in Mexico. Cross-border work needs its own arrangements; tell us exactly what the truck does at the border.",
+                "<b>Into New Mexico.</b> We are licensed there, and crossing the state line is what makes an operation interstate.",
+                "<b>Smaller vehicles.</b> Box trucks, hot shots, dump trucks and work pickups that do not need operating authority are written as <a href=\"/texas/el-paso/commercial-auto-insurance/\">commercial auto</a>."
+              ]
+            }
+          ]
+        ]
+      ],
+      "key": [
+        "Interstate for-hire carriers answer to FMCSA. Texas-only carriers file with the Texas DMV.",
+        "Federal minimum liability for general freight is $750,000. Brokers often require $1,000,000.",
+        "Your authority depends on the insurance filings staying active.",
+        "Leased owner-operators still need physical damage and non-trucking liability."
+      ],
+      "faq": [
+        [
+          "Can you insure a new authority?",
+          "Yes, with the companies that write new ventures. Expect fewer options and a higher price than an established carrier, and tell us your experience as a driver, because it counts."
+        ],
+        [
+          "How long does it take?",
+          "A quote usually takes a day or two because underwriters review each account. Once you choose, the policy and the filings can be done quickly."
+        ],
+        [
+          "What is an MCS-90?",
+          "An endorsement required on the policies of regulated interstate carriers. It guarantees that the public is paid, up to the required minimum, even when the policy would not otherwise respond. It does not replace proper coverage."
+        ],
+        [
+          "I am leased on. What do I need?",
+          "Usually physical damage for your truck and non-trucking liability, plus whatever your lease agreement asks for. Send us the lease."
+        ],
+        [
+          "Do you insure trucks that cross into Mexico?",
+          "Tell us what the operation is. Coverage inside Mexico is separate from a US policy, and what is available depends on the kind of work."
+        ]
+      ]
+    },
+    "biz-wc": {
+      "nav": "Workers’ Compensation",
+      "card": "Employee injuries on the job: why Texas and New Mexico treat it so differently, and what contracts require.",
+      "title": "Workers’ Compensation Insurance in Texas and New Mexico",
+      "desc": "Workers’ compensation for small businesses: Texas does not require most private employers to carry it, New Mexico usually does. What it covers.",
+      "h1": "Workers’ compensation insurance",
+      "lede": "Workers’ compensation pays for an employee’s medical care and part of their lost wages after an injury at work. Texas and New Mexico have very different rules about who must carry it, and a business working on both sides of the state line has to follow both.",
+      "cta": [
+        "Have a contract asking for workers’ comp?",
+        "Call or text us. Tell us the state, what your employees do and your estimated payroll, and send the wording from the contract."
+      ],
+      "body": [
+        [
+          "What it covers",
+          [
+            {
+              "ul": [
+                "Medical care for a work-related injury or illness",
+                "Part of the wages lost while the employee cannot work",
+                "Benefits for a permanent injury, and for the family after a death",
+                "Employer’s liability, for certain lawsuits related to a work injury"
+              ]
+            }
+          ]
+        ],
+        [
+          "Texas: optional for most, required for some",
+          [
+            "Texas does not require most private employers to carry workers’ compensation. An employer who goes without it is called a <b>non-subscriber</b>, must notify employees and the state, and loses important legal defenses if an injured employee sues.",
+            "It becomes required in practice by contract. Government construction projects require it, and most general contractors and many clients will not let you work without it."
+          ]
+        ],
+        [
+          "New Mexico: required for most employers",
+          [
+            "New Mexico generally requires workers’ compensation when a business has three or more employees, and construction businesses must carry it regardless of the number of employees. Check your own case with the New Mexico Workers’ Compensation Administration.",
+            "If your Texas business sends employees to work in New Mexico, the policy has to list New Mexico. Tell us before the job starts."
+          ]
+        ],
+        [
+          "How the price works",
+          [
+            "The premium is based on payroll and on the type of work each employee does. An office worker and a roofer are rated very differently. You estimate payroll at the start, and after the policy ends the company audits the real figures and adjusts.",
+            "Two things cause most audit surprises: payroll that grew, and uninsured subcontractors, who can be charged to your policy as if they were employees. Keep their certificates."
+          ]
+        ],
+        [
+          "Owners and family",
+          [
+            "Sole proprietors, partners and corporate officers can often choose to be included or excluded, and the rules differ by state and by business structure. Ask before you assume you are covered, or that you are not."
+          ]
+        ]
+      ],
+      "key": [
+        "Texas does not require most private employers to carry workers’ compensation. Contracts often do.",
+        "New Mexico generally requires it with three or more employees, and for construction.",
+        "The premium follows payroll and job type, and is audited at the end.",
+        "Uninsured subcontractors can be charged to your policy."
+      ],
+      "faq": [
+        [
+          "Is workers’ compensation mandatory in Texas?",
+          "Not for most private employers. It is required on government construction contracts and by many private contracts. Employers without it lose certain legal defenses if an employee sues over a work injury."
+        ],
+        [
+          "I have one employee. Do I need it?",
+          "In Texas it is your choice unless a contract requires it. In New Mexico the requirement generally starts at three employees, except in construction, where it applies from the first."
+        ],
+        [
+          "Does general liability cover my employees’ injuries?",
+          "No. General liability is for people who are not your employees."
+        ],
+        [
+          "What is a minimum-premium policy?",
+          "A small policy for a business with little or no payroll, bought mainly to meet a contract’s requirement. Ask us whether it fits your case."
+        ]
+      ]
+    },
+    "biz-pl": {
+      "nav": "Professional Liability (E&amp;O)",
+      "card": "When a client says your advice or your work cost them money: who needs errors and omissions coverage and how it works.",
+      "title": "Professional Liability (E&amp;O) in Texas and New Mexico",
+      "desc": "Professional liability (errors and omissions, E&O) covers claims that your advice or service cost a client money. Who needs it and how claims-made works.",
+      "h1": "Professional liability insurance (E&amp;O)",
+      "lede": "General liability covers a broken window or a broken wrist. Professional liability covers the claim that your work itself was wrong: a missed deadline, a mistake in a document, advice that cost a client money. It is also called errors and omissions, or E&amp;O.",
+      "cta": [
+        "Need E&amp;O for a contract or a license?",
+        "Call or text us with what your business does and the limit you were asked for. We place it with a company that writes your profession."
+      ],
+      "body": [
+        [
+          "What it covers",
+          [
+            {
+              "ul": [
+                "Claims of negligence, errors or omissions in your professional services",
+                "Legal defense, which is often the larger cost, even when you did nothing wrong",
+                "Settlements and judgments, up to the policy limit"
+              ]
+            },
+            "It does not cover bodily injury or property damage, which belong to <a href=\"/business-insurance/general-liability/\">general liability</a>, and it does not cover intentional wrongdoing."
+          ]
+        ],
+        [
+          "Who usually needs it",
+          [
+            "Anyone paid for knowledge, advice or a specialized service: consultants, bookkeepers and tax preparers, real estate and insurance professionals, notaries, designers, IT and marketing firms, inspectors, and many health and personal-care providers. Some licenses and many client contracts require it."
+          ]
+        ],
+        [
+          "Claims-made: the part to understand",
+          [
+            "Most professional liability policies are <b>claims-made</b>. The policy that responds is the one in force when the claim is made, and only for work done after the policy’s <b>retroactive date</b>.",
+            {
+              "ul": [
+                "Keep coverage continuous. If you let it lapse and start again, the retroactive date can move forward and your past work loses its coverage.",
+                "When you change companies, ask the new one to keep your original retroactive date.",
+                "If you close the business or retire, ask about an extended reporting period, often called tail coverage."
+              ]
+            }
+          ]
+        ],
+        [
+          "General or professional liability?",
+          [
+            "Many businesses need both, because they protect against different claims. Our article <a href=\"/blog/general-vs-professional-liability-texas/\">general or professional liability</a> compares them with examples."
+          ]
+        ]
+      ],
+      "key": [
+        "Professional liability covers financial loss from your advice or services.",
+        "General liability does not cover those claims.",
+        "Most policies are claims-made. Keep coverage continuous.",
+        "Protect your retroactive date when you switch companies."
+      ],
+      "faq": [
+        [
+          "Is E&amp;O the same as professional liability?",
+          "Yes. Errors and omissions is the name used in many professions. For medical providers it is usually called malpractice insurance."
+        ],
+        [
+          "Does my LLC protect me instead?",
+          "An LLC can protect personal assets from some business debts. It does not pay for a lawyer or a settlement, and it generally does not shield you from claims about your own professional mistakes."
+        ],
+        [
+          "How much coverage do I need?",
+          "Start with what your contracts or license require. Beyond that, it depends on the size of the projects you work on and what a mistake could cost a client."
+        ]
+      ]
+    },
+    "biz-prop": {
+      "nav": "Commercial Property Insurance",
+      "card": "The building, the equipment and the inventory: what a commercial property policy pays for and where it stops.",
+      "title": "Commercial Property Insurance in Texas and New Mexico",
+      "desc": "Commercial property insurance for buildings, equipment and inventory in Texas and New Mexico: what it covers, wind and hail deductibles, and tenants.",
+      "h1": "Commercial property insurance",
+      "lede": "Commercial property insurance pays to repair or replace the physical things your business depends on, the building, the equipment, the stock, after a fire, a storm, a theft or another covered loss.",
+      "body": [
+        [
+          "What it covers",
+          [
+            {
+              "ul": [
+                "<b>The building,</b> if you own it or the lease makes you responsible for it",
+                "<b>Business personal property:</b> equipment, furniture, computers, inventory",
+                "<b>Improvements</b> you made to a rented space",
+                "<b>Business income,</b> when it is added: income lost while you are closed after a covered loss"
+              ]
+            },
+            "The full walk-through is in <a href=\"/blog/what-commercial-property-insurance-covers-texas/\">what commercial property insurance covers in Texas</a>."
+          ]
+        ],
+        [
+          "Three choices that decide what a claim pays",
+          [
+            {
+              "ul": [
+                "<b>Replacement cost or actual cash value.</b> Replacement cost pays to buy new. Actual cash value subtracts for age and wear. See <a href=\"/blog/commercial-property-replacement-cost-vs-acv-texas/\">the difference</a>.",
+                "<b>The amount insured.</b> Many policies have a coinsurance clause: insure for too little and even a small claim is reduced.",
+                "<b>The wind and hail deductible.</b> In Texas it is often a percentage of the insured value, not a flat amount. See <a href=\"/blog/commercial-property-storm-wind-hail-texas/\">wind and hail on commercial property</a>."
+              ]
+            }
+          ]
+        ],
+        [
+          "What it does not cover",
+          [
+            {
+              "ul": [
+                "Flood. It is always a separate policy, and we do not sell flood insurance. See <a href=\"/blog/commercial-property-water-damage-flooding-texas/\">water damage and flooding</a>.",
+                "Wear, maintenance and gradual damage",
+                "Vehicles",
+                "Injuries and damage to others, which is <a href=\"/business-insurance/general-liability/\">general liability</a>"
+              ]
+            }
+          ]
+        ],
+        [
+          "If you rent your space",
+          [
+            "The landlord insures the building. You insure your equipment, your inventory and the improvements you paid for, and the lease usually requires liability coverage too. Read the insurance clause of the lease before you sign it, or send it to us. See <a href=\"/blog/commercial-property-insurance-business-tenants-texas/\">commercial property insurance for tenants</a>."
+          ]
+        ],
+        [
+          "Property alone, or a package",
+          [
+            "Many small businesses get property and liability together in a <a href=\"/business-insurance/business-owners-policy/\">business owners policy</a>. Larger buildings, landlords and unusual properties are usually written on their own."
+          ]
+        ]
+      ],
+      "key": [
+        "Insure buildings and contents for replacement cost.",
+        "Know your wind and hail deductible in dollars.",
+        "Flood is never included, and we do not sell flood insurance.",
+        "Tenants insure their own contents and improvements."
+      ],
+      "faq": [
+        [
+          "Does commercial property insurance cover theft?",
+          "Usually, for theft by outsiders. Employee theft and money are limited or need added coverage."
+        ],
+        [
+          "Do I need it if I work from home?",
+          "A homeowners policy gives very little coverage for business property. A small business policy or an endorsement fills the gap."
+        ],
+        [
+          "Does it cover a power outage or equipment failure?",
+          "Not by default. Equipment breakdown and utility interruption are options you can add."
+        ],
+        [
+          "Do you insure buildings I rent to others?",
+          "Yes. A building leased to commercial tenants needs a policy written for a landlord."
+        ]
+      ]
+    },
+    "mobile-home": {
+      "nav": "Mobile Home Insurance",
+      "card": "Insurance for mobile and manufactured homes in Texas and New Mexico, in a park or on your own land.",
+      "title": "Mobile Home Insurance in Texas and New Mexico",
+      "desc": "Insurance for mobile and manufactured homes in Texas and New Mexico, in a park or on your own land: what it covers and what to have ready for a quote.",
+      "h1": "Mobile and manufactured home insurance",
+      "lede": "A mobile or manufactured home is insured on its own kind of policy, by companies that specialize in it. Many standard home insurers will not write one at all, which is exactly where an independent agency is useful.",
+      "body": [
+        [
+          "What it covers",
+          [
+            {
+              "ul": [
+                "<b>The home,</b> including attached steps, porches and awnings",
+                "<b>Other structures:</b> a shed, a carport, a fence",
+                "<b>Your belongings</b>",
+                "<b>Liability,</b> if someone is hurt on your property",
+                "<b>Living expenses</b> if a covered loss makes the home unlivable"
+              ]
+            },
+            "Details are in <a href=\"/blog/mobile-home-insurance-texas/\">mobile home insurance in Texas</a>."
+          ]
+        ],
+        [
+          "What decides whether a company will write it",
+          [
+            {
+              "ul": [
+                "<b>Age.</b> Homes built before the federal construction standard of 1976 are written by very few companies. Older homes in general have fewer options.",
+                "<b>Condition and updates:</b> roof, wiring, plumbing, skirting.",
+                "<b>Tie-downs and foundation.</b>",
+                "<b>Where it sits:</b> a park, a leased lot, or land you own.",
+                "<b>How it is used:</b> your home, a rental, or seasonal."
+              ]
+            },
+            "See <a href=\"/blog/older-manufactured-home-insurance-texas/\">insuring an older manufactured home</a>."
+          ]
+        ],
+        [
+          "Choices that change what a claim pays",
+          [
+            {
+              "ul": [
+                "<b>Replacement cost or actual cash value.</b> Many mobile home policies pay actual cash value unless you choose otherwise, which means less money for an older home.",
+                "<b>Wind and hail.</b> Check whether it has its own deductible. See <a href=\"/blog/manufactured-home-wind-hail-insurance-texas/\">wind and hail coverage</a>.",
+                "<b>Flood.</b> Not included on any of these policies, and we do not sell flood insurance."
+              ]
+            }
+          ]
+        ],
+        [
+          "In a park, or on your land",
+          [
+            "In a park, the park’s insurance covers the park, not your home, and some parks require proof of your own coverage. On your own land, the land and anything else you build on it need to be considered too. See <a href=\"/blog/manufactured-home-park-ownership-insurance-texas/\">park or private land</a>."
+          ]
+        ],
+        [
+          "What to have ready",
+          [
+            {
+              "ul": [
+                "Year, manufacturer, and size (single or double wide)",
+                "The serial number or the HUD label number, if you have it",
+                "The address, and whether it is a park or your own land",
+                "The lender’s name, if it is financed",
+                "Any updates to the roof, wiring or plumbing, and when"
+              ]
+            },
+            "Buying one in El Paso? See <a href=\"/blog/el-paso-buying-manufactured-home-insurance/\">buying a manufactured home in El Paso</a>."
+          ]
+        ]
+      ],
+      "key": [
+        "Mobile homes are insured by specialist companies. We work with several.",
+        "The home’s age and condition decide who will write it.",
+        "Ask whether the policy pays replacement cost or actual cash value.",
+        "Flood is not included, and we do not sell flood insurance."
+      ],
+      "faq": [
+        [
+          "Is mobile home insurance required?",
+          "Not by state law. A lender will require it if the home is financed, and some parks require it in the lease."
+        ],
+        [
+          "Can you insure an older mobile home?",
+          "Often, yes, with fewer companies to choose from. Homes built before 1976 are the hardest to place. Tell us the year and the updates and we will tell you what is possible."
+        ],
+        [
+          "Is a manufactured home the same as a modular home?",
+          "No. A modular home is built to local building codes and is usually insured like a site-built house. See <a href=\"/blog/manufactured-vs-modular-home-insurance-texas/\">manufactured or modular</a>."
+        ],
+        [
+          "I rent out my mobile home. Is that covered?",
+          "Not on an owner-occupied policy. A rented home needs a policy written for a landlord."
+        ],
+        [
+          "Do you write them in New Mexico?",
+          "Yes. We are licensed in Texas and New Mexico."
+        ]
+      ]
+    }
+  }
+}

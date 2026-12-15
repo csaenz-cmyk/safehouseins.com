@@ -86,6 +86,21 @@ SITUATIONS = [
  {'group': 'situations', 'slug': 'car-insurance-after-a-dwi'},
  {'group': 'situations', 'slug': 'car-insurance-after-a-lapse'},
  {'group': 'situations', 'slug': 'rideshare-and-delivery-insurance'},
+ # Added December 2026, after the existing seven on purpose: each guide lists
+ # the first six of its own collection at its foot, so appending leaves every
+ # older page exactly as it was. Each answers a question no page had: the
+ # first payment, today, a first policy, a licence from abroad, the label
+ # "high risk", a crash, a ticket, age, and a parent adding a teenager (the
+ # new-driver guide above is written for the driver; this one for the parent).
+ {'group': 'situations', 'slug': 'low-down-payment-car-insurance'},
+ {'group': 'situations', 'slug': 'same-day-car-insurance'},
+ {'group': 'situations', 'slug': 'first-time-car-insurance'},
+ {'group': 'situations', 'slug': 'car-insurance-for-international-drivers'},
+ {'group': 'situations', 'slug': 'high-risk-car-insurance'},
+ {'group': 'situations', 'slug': 'car-insurance-after-an-accident'},
+ {'group': 'situations', 'slug': 'car-insurance-after-a-ticket'},
+ {'group': 'situations', 'slug': 'car-insurance-for-seniors'},
+ {'group': 'situations', 'slug': 'adding-a-teen-driver'},
 ]
 
 GUIDES = GUIDES + SITUATIONS

@@ -48,7 +48,7 @@ Run every generator, then the sitemap last. The sitemap walks what is on disk,
 so it has to see the finished pages:
 
 ```
-for g in genabout gencareers genupload genreview geninvestors genlegal genmakes genguides genblog genproduct gencities genlocale genpreview gencards; do
+for g in genabout gencareers genupload genreview geninvestors genlegal genmakes genguides genblog genproduct gencities genlanding genlocale genpreview gencards genllms; do
   python3 tools/$g.py || break
 done
 python3 tools/gensitemap.py
@@ -75,6 +75,8 @@ insurance hub *and* all 21 guide pages, because guides carry the strip too.
 | `i18n.py` | Languages, `t()`, page paths per language, hreflang, the EN \| ES switch. |
 | `genlocale.py` | The words and shared blocks of the hand-kept pages, both languages. |
 | `guides_data.py` | Guide structure. The copy is in `locales/*/guides.json`; rendering is `genguides.py`. |
+| `landings_data.py` / `genlanding.py` | The state, city and product landing pages: `/texas/`, `/texas/el-paso/<need>/`, `/new-mexico/`, `/business-insurance/<line>/`, `/mobile-home-insurance/`. The copy is in `locales/*/landings.json`. |
+| `genllms.py` | `/llms.txt`, the plain-text summary for AI assistants, from `nap.py`, the landings and the guides. |
 | `cities.py` / `places.py` | The city list and its per-city data; the copy is in `locales/*/cities.json`. |
 | `makes.py` / `lineup.py` | Vehicle makes and their data; the copy is in `locales/*/makes.json`. |
 | `states.py` | Statutory limits and state-level facts. |
@@ -272,6 +274,22 @@ README), never by pushing: do not push to `live`. Work on a version by
 committing to its `staging/<name>` branch. `.github/workflows/validate.yml`
 checks every push to those branches, and the panel will not publish a version
 whose latest commit has not passed.
+
+**Landing pages: one page per search intent, never one per place name.**
+`tools/landings_data.py` holds the pages under `/texas/`, `/new-mexico/`,
+`/business-insurance/` and `/mobile-home-insurance/`; `genlanding.py` renders
+them with the guides' design. A page goes there only when its content could not
+be another page with the city swapped — El Paso has pages for Fort Bliss, the
+bridges to Juárez and the office on Montana because those are true of El Paso
+and of nowhere else. Before adding one, check that no guide, city page or
+product page already answers the same search (the car-insurance city pages stay
+at `/car-insurance/<state>/<city>/` and the new El Paso pages link to them, not
+over them). Every legal fact names its official source in `SOURCES`, no page
+states a price or promises a discount, and a page whose product the quote form
+does not offer (Mexico, liability, BOP, workers' comp) leaves `quote` out and
+gets call and text buttons instead of a dead-end form. The agency does not sell
+flood, life or health insurance; no page may say otherwise. The build refuses a
+link to a page that does not exist.
 
 **The investor page states no financial figures, deliberately.** None has been
 established, and a number on an investor page is a representation somebody may

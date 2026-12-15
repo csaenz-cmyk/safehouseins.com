@@ -867,6 +867,37 @@ def say(p, key, **kw):
     return t('blog.' + key, **kw)
 
 
+# The page that sells what an article explains. Ten articles on general
+# liability had no page to send a reader to who was ready to buy it; these are
+# the landing pages of tools/landings_data.py, by article category, and by
+# slug for the articles written about El Paso. Listed with the guides, after
+# them.
+PILLAR_BY_CATEGORY = {'general-liability': 'biz-gl', 'commercial-property': 'biz-prop',
+                      'manufactured': 'mobile-home', 'commercial': 'biz'}
+PILLAR_BY_SLUG = {'el-paso-renters-insurance-move-in-checklist': 'ep-renters',
+                  'el-paso-commercial-auto-coverage-checklist': 'ep-commercial',
+                  'el-paso-buying-manufactured-home-insurance': 'ep-home',
+                  'compare-car-insurance-quotes-el-paso-texas': 'ep-cheap',
+                  'mobile-home-insurance-texas': 'mobile-home',
+                  'texas-motor-carrier-form-e-insurance': 'biz-truck',
+                  'general-liability-vs-business-owners-policy-texas': 'biz-bop',
+                  'general-vs-professional-liability-texas': 'biz-pl',
+                  'drive-texas-mexican-drivers-license': 'ep-mexico'}
+
+
+def pillar_items(p, up):
+    import genlanding
+    keys = []
+    for k in (PILLAR_BY_SLUG.get(p['slug']), PILLAR_BY_CATEGORY.get(p['category'])):
+        if k and k not in keys:
+            keys.append(k)
+    out = ''
+    for k in keys:
+        path, title, line = genlanding.resolve('L:' + k)
+        out += '<li><a href="%s%s">%s</a><span>%s</span></li>' % (up, path, title, line)
+    return out
+
+
 def guide_words(p, g, field):
     if i18n.lang() == 'es' and (p['es'] or {}).get('register') == 'formal' and i18n.has('blog.formal.guides.%s.%s' % (g, field)):
         return t('blog.formal.guides.%s.%s' % (g, field))
@@ -958,12 +989,13 @@ def post_page(p):
                    ''.join('<li>%s</li>' % (('<a href="%s" target="_blank" rel="noopener"%s>%s</a>'
                                              % (a(u), source_lang(p, code, l, u), e(l)))
                                             if u else e(l)) for l, u in w['sources'])))
-    if p['guides']:
+    pillars = pillar_items(p, up)
+    if p['guides'] or pillars:
         out += ('<aside class="gd" aria-labelledby="gdh"><h2 id="gdh">%s</h2><ul>%s</ul></aside>\n'
                 % (t('blog.post.guides'),
                    ''.join('<li><a href="%slearn/%s/">%s</a><span>%s</span></li>'
                            % (up, g, guide_words(p, g, 'nav'), guide_words(p, g, 'card'))
-                           for g in p['guides'])))
+                           for g in p['guides']) + pillars))
     out += ('<div class="bio"><img src="%sassets/safehouse-heart.png" alt="" width="52" height="52">'
             '<div><b>%s</b><p>%s</p></div></div>\n'
             % (up, author, t('blog.authors.%s.bio' % p['author'])))

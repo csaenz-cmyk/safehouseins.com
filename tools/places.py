@@ -169,7 +169,8 @@ PLACES = {
   zips=['88001', '88003', '88005', '88007', '88011', '88012'],
   factors=['road', 'border', 'user'],
   intents=['cheaper', 'renewal', 'bought', 'newdriver', 'mexico', 'noprior', 'switch', 'sr22'],
-  links=['../../../quote.html', '../', '../../texas/el-paso/', '../../makes/'],
+  links=['../../../quote.html', '../', '../../texas/el-paso/', '../../makes/',
+         '../../../new-mexico/las-cruces/'],
 ),
 
 # ---------------------------------------------------------------- Santa Fe ---
@@ -209,6 +210,11 @@ PLACES = {
   links=[
     '../../../quote.html', '../', '../../makes/', '../../ford/', '../../chevrolet/',
     '../../toyota/',
+    # The El Paso pages tools/genlanding.py writes: one need each, so this page
+    # stays the general one and hands the specific question on.
+    '../../../texas/el-paso/', '../../../texas/el-paso/cheap-car-insurance/',
+    '../../../texas/el-paso/sr-22-insurance/', '../../../texas/el-paso/fort-bliss-car-insurance/',
+    '../../../texas/el-paso/mexico-auto-insurance/',
   ],
 ),
 }

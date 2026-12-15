@@ -1332,7 +1332,8 @@
         "Cotiza tu seguro de auto",
         "Seguro de auto en Nuevo México",
         "Seguro de auto en El Paso",
-        "Seguro por marca"
+        "Seguro por marca",
+        "Todos los seguros en Las Cruces"
       ]
     },
     "new-mexico-santa-fe": {
@@ -1601,7 +1602,12 @@
         "Seguro de auto por marca",
         "Seguro para Ford",
         "Seguro para Chevrolet",
-        "Seguro para Toyota"
+        "Seguro para Toyota",
+        "Todos los seguros en El Paso",
+        "Seguro de auto barato en El Paso",
+        "Seguro con SR-22 en El Paso",
+        "Seguro de auto para Fort Bliss",
+        "Seguro para México en El Paso"
       ]
     }
   },

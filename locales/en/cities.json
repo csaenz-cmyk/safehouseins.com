@@ -1332,7 +1332,8 @@
         "Get a car insurance quote",
         "Car insurance in New Mexico",
         "Car insurance in El Paso",
-        "Insurance by make"
+        "Insurance by make",
+        "All insurance in Las Cruces"
       ]
     },
     "new-mexico-santa-fe": {
@@ -1601,7 +1602,12 @@
         "Car insurance by vehicle make",
         "Ford insurance",
         "Chevrolet insurance",
-        "Toyota insurance"
+        "Toyota insurance",
+        "All insurance in El Paso",
+        "Cheap car insurance in El Paso",
+        "SR-22 insurance in El Paso",
+        "Fort Bliss car insurance",
+        "Mexico auto insurance in El Paso"
       ]
     }
   },

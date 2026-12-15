@@ -1,0 +1,1879 @@
+{
+  "ui": {
+    "sources": "Fuentes oficiales",
+    "sourcesNote": "Las leyes y las reglas de las compañías cambian. Revisamos estas fuentes en diciembre de 2026; para una decisión sobre tu propia póliza, pregúntale a un agente.",
+    "related": "Sigue leyendo",
+    "officeH": "Nuestra oficina",
+    "officeP": "{address}. Llama al {call} o manda un mensaje al {text}, de lunes a viernes, de 11 a. m. a 5 p. m., hora de la montaña. Inglés y español.",
+    "officeMap": "Verla en Google Maps"
+  },
+  "kick": {
+    "state": "Dónde tenemos licencia",
+    "elpaso": "El Paso, TX",
+    "lascruces": "Las Cruces, NM",
+    "business": "Seguros para negocios",
+    "home": "Seguro de casa"
+  },
+  "states": {
+    "tx": "Texas",
+    "nm": "Nuevo México"
+  },
+  "service": {
+    "car": "Seguro de auto",
+    "sr22": "Trámite de seguro con SR-22",
+    "home": "Seguro de casa",
+    "renters": "Seguro para inquilinos",
+    "commercial": "Seguro de auto comercial",
+    "moto": "Seguro de motocicleta",
+    "mexico": "Seguro de auto para turistas en México",
+    "business": "Seguros para negocios",
+    "gl": "Seguro de responsabilidad civil general",
+    "bop": "Póliza para dueños de negocio (BOP)",
+    "trucking": "Seguro para transportistas",
+    "wc": "Seguro de compensación para trabajadores",
+    "pl": "Seguro de responsabilidad civil profesional",
+    "property": "Seguro de propiedad comercial",
+    "mobile": "Seguro de casa móvil"
+  },
+  "sources": {
+    "tdi-auto": "Departamento de Seguros de Texas (TDI): guía de seguro de auto (en inglés)",
+    "tdi-save": "Departamento de Seguros de Texas (TDI): cómo ahorrar en el seguro de auto (en inglés)",
+    "tdi-home": "Departamento de Seguros de Texas (TDI): guía de seguro de casa (en inglés)",
+    "tdi-deductibles": "Departamento de Seguros de Texas (TDI): cómo funcionan los deducibles (en inglés)",
+    "tdi-renters": "Departamento de Seguros de Texas (TDI): seguro para inquilinos (en inglés)",
+    "tdi-moto": "Departamento de Seguros de Texas (TDI): seguro de motocicleta (en inglés)",
+    "tdi-mobile": "Departamento de Seguros de Texas (TDI): seguro para una casa prefabricada (en inglés)",
+    "tdi-business": "Departamento de Seguros de Texas (TDI): seguros para negocios (en inglés)",
+    "tdi-gl": "Departamento de Seguros de Texas (TDI): seguro de responsabilidad civil general (en inglés)",
+    "tdi-wc": "Departamento de Seguros de Texas (TDI): compensación para trabajadores, para empleadores (en inglés)",
+    "tdi-delivery": "Departamento de Seguros de Texas (TDI): seguro de auto cuando haces entregas por trabajo (en inglés)",
+    "dps-sr22": "Departamento de Seguridad Pública de Texas (DPS): certificado de seguro de responsabilidad financiera (SR-22) (en inglés)",
+    "tx-code-521": "Código de Transporte de Texas, capítulo 521: licencias de manejo, incluida la exención para militares no residentes (en inglés)",
+    "txdmv-new": "DMV de Texas: si acabas de llegar a Texas (en inglés)",
+    "txdmv-carrier": "DMV de Texas: registro de transportistas y mínimos de seguro (en inglés)",
+    "txdmv-texassure": "DMV de Texas: verificación de seguro TexasSure (en inglés)",
+    "nm-mvd-insurance": "División de Vehículos Motorizados de Nuevo México (MVD): seguro de vehículos (en inglés)",
+    "nm-mvd-minimum": "División de Vehículos Motorizados de Nuevo México (MVD): seguro de auto obligatorio (en inglés)",
+    "nm-wca": "Administración de Compensación para Trabajadores de Nuevo México: preguntas frecuentes (en inglés)",
+    "fmcsa-387": "Código de Regulaciones Federales, título 49, parte 387: responsabilidad financiera mínima para transportistas (en inglés)",
+    "state-mexico": "Departamento de Estado de EE. UU.: información para viajar a México (en inglés)"
+  },
+  "links": {
+    "auto": {
+      "t": "Seguro de auto",
+      "d": "La página principal: qué cubrimos, las compañías que comparamos y cómo funciona una cotización."
+    },
+    "home": {
+      "t": "Seguro de casa",
+      "d": "Casas, condominios y propiedades en renta, comparados entre varias compañías."
+    },
+    "renters": {
+      "t": "Seguro para inquilinos",
+      "d": "Tus pertenencias y tu responsabilidad civil, en departamentos y casas rentadas."
+    },
+    "moto": {
+      "t": "Seguro de motocicleta",
+      "d": "Motos cruiser, deportivas, scooters y vehículos todoterreno."
+    },
+    "commercial": {
+      "t": "Seguro comercial y para camionetas de trabajo",
+      "d": "Camionetas de trabajo, vans y flotillas para negocios en Texas y Nuevo México."
+    },
+    "rideshare": {
+      "t": "Seguro para viajes con apps y entregas",
+      "d": "Para quienes manejan con Uber, Lyft, DoorDash y otras apps."
+    },
+    "learn": {
+      "t": "Seguro de auto 101",
+      "d": "Todas las guías, en palabras sencillas."
+    },
+    "tx-cities": {
+      "t": "Seguro de auto por ciudad de Texas",
+      "d": "Las ciudades de Texas donde aseguramos autos, cada una con su propia página."
+    },
+    "nm-cities": {
+      "t": "Seguro de auto por ciudad de Nuevo México",
+      "d": "Las ciudades de Nuevo México donde aseguramos autos, cada una con su propia página."
+    },
+    "ep-car": {
+      "t": "Seguro de auto en El Paso",
+      "d": "La página de El Paso: códigos postales, colonias, qué mueve el precio aquí y preguntas comunes."
+    },
+    "lc-car": {
+      "t": "Seguro de auto en Las Cruces",
+      "d": "La página de Las Cruces: los límites de Nuevo México y qué mueve el precio allá."
+    },
+    "horizon-car": {
+      "t": "Seguro de auto en Horizon City",
+      "d": "Al este de El Paso, con algunos de los trayectos al trabajo más largos del condado."
+    },
+    "socorro-car": {
+      "t": "Seguro de auto en Socorro, TX",
+      "d": "En el Valle Bajo, a lo largo de Alameda y la frontera."
+    },
+    "sunland-car": {
+      "t": "Seguro de auto en Sunland Park, NM",
+      "d": "Al otro lado de la línea estatal desde el lado oeste, bajo las reglas de Nuevo México."
+    },
+    "anthony-nm-car": {
+      "t": "Seguro de auto en Anthony, NM",
+      "d": "En la línea estatal entre El Paso y Las Cruces."
+    },
+    "contact": {
+      "t": "Contáctanos",
+      "d": "Llama, manda un mensaje o visita la oficina en Montana Ave."
+    }
+  },
+  "items": {
+    "tx": {
+      "nav": "Texas",
+      "card": "Todo lo que aseguramos en Texas, las reglas del estado en palabras sencillas y una guía para cada situación.",
+      "title": "Seguros en Texas: auto, casa y negocio",
+      "desc": "Safe House Insurance, agencia independiente con licencia en Texas: seguro de auto, casa, inquilinos, moto y negocio, las reglas del estado y guías para cada situación.",
+      "h1": "Seguros en Texas",
+      "lede": "Somos una agencia independiente con sede en El Paso y licencia en todo Texas. Esta página es el mapa: qué aseguramos, qué exige el estado y una guía para la situación que te trajo hasta aquí, sea cual sea.",
+      "sections": [
+        [
+          "Qué aseguramos en Texas",
+          "Cada tipo de seguro se compara entre varias compañías y se explica en inglés o en español."
+        ],
+        [
+          "Las reglas de Texas, en palabras sencillas",
+          "Qué exige la ley, de dónde viene y qué pasa cuando no se cumple."
+        ],
+        [
+          "Si esta es tu situación",
+          "Las circunstancias que, según les dicen a muchas personas, son un problema. La mayoría no lo son, y para todas conseguimos seguro."
+        ],
+        [
+          "Dónde encontrarnos",
+          "Una oficina, en El Paso, y clientes en todo el estado por teléfono, mensaje y en línea."
+        ]
+      ],
+      "body": [
+        [
+          "Texas de un vistazo",
+          [
+            {
+              "ul": [
+                "<b>Mínimo de seguro de auto:</b> 30/60/25 de responsabilidad civil. Las compañías deben ofrecerte PIP y cobertura de conductor sin seguro, y si no las quieres, las rechazas por escrito.",
+                "<b>Comprobante:</b> el estado verifica la cobertura electrónicamente por medio de TexasSure. Una imagen de tu tarjeta de seguro en el celular es un comprobante válido.",
+                "<b>Motocicletas:</b> la misma responsabilidad civil mínima que los autos.",
+                "<b>Seguro de casa:</b> la ley estatal no lo exige, aunque los bancos y las financieras sí. Las inundaciones nunca están incluidas, y muchas pólizas tienen un deducible aparte para viento y granizo.",
+                "<b>Compensación para trabajadores:</b> no es obligatoria para la mayoría de los empleadores privados, pero muchos contratos la exigen.",
+                "<b>Transportistas:</b> los que operan solo dentro de Texas se registran ante el DMV de Texas, que fija sus mínimos de seguro."
+              ]
+            }
+          ]
+        ]
+      ],
+      "key": [],
+      "faq": [
+        [
+          "¿Aseguran a personas fuera de El Paso?",
+          "Sí. Tenemos licencia para todo Texas y trabajamos por teléfono, mensaje y en línea con clientes de otras ciudades."
+        ],
+        [
+          "¿Con qué compañías trabajan?",
+          "Con varias, entre ellas compañías nacionales y regionales. La lista está en nuestra <a href=\"/about.html\">página Quiénes somos</a>."
+        ],
+        [
+          "¿La cotización es gratis?",
+          "Sí, y no hay ninguna obligación de comprar."
+        ],
+        [
+          "¿Atienden en español?",
+          "Sí. Todos nuestros agentes atienden en inglés y en español."
+        ]
+      ]
+    },
+    "nm": {
+      "nav": "Nuevo México",
+      "card": "Qué aseguramos en Nuevo México, en qué se diferencian sus reglas de las de Texas y guías para cada situación.",
+      "title": "Seguros en Nuevo México: auto, casa y negocio",
+      "desc": "Safe House Insurance tiene licencia en Nuevo México: seguro de auto, casa, inquilinos y negocio, sus requisitos en palabras sencillas y en qué difieren de los de Texas.",
+      "h1": "Seguros en Nuevo México",
+      "lede": "Tenemos licencia en Nuevo México y nuestra oficina está en El Paso, a poca distancia de la línea estatal. Nuevo México tiene sus propios límites, sus propias reglas y sus propias compañías, y aquí una póliza de Nuevo México la prepara un agente que los conoce.",
+      "sections": [
+        [
+          "Qué aseguramos en Nuevo México",
+          "Comparado entre las compañías que aseguran en Nuevo México y explicado en inglés o en español."
+        ],
+        [
+          "Las reglas de Nuevo México, en palabras sencillas",
+          "Qué exige el estado y cómo lo verifica."
+        ],
+        [
+          "Si esta es tu situación",
+          "Guías para las circunstancias que hacen más difícil conseguir seguro."
+        ],
+        [
+          "Dónde encontrarnos",
+          "Por teléfono, mensaje y en línea, y en nuestra oficina de El Paso."
+        ]
+      ],
+      "body": [
+        [
+          "Nuevo México de un vistazo",
+          [
+            {
+              "ul": [
+                "<b>Mínimo de seguro de auto:</b> 25/50/10 de responsabilidad civil. El límite de daños a la propiedad es más bajo que en Texas.",
+                "<b>Cómo verifica el estado:</b> Nuevo México compara los registros de vehículos con una base de datos de seguros. Si un vehículo aparece sin seguro, la División de Vehículos Motorizados (MVD) envía un aviso, y el registro puede quedar suspendido.",
+                "<b>Después de un DWI:</b> Nuevo México exige una licencia con dispositivo de bloqueo de encendido (ignition interlock), y tienes que presentar comprobante de seguro del vehículo que lleva el dispositivo.",
+                "<b>Compensación para trabajadores:</b> por lo general es obligatoria con tres o más empleados, y en la construcción sin importar cuántos sean.",
+                "<b>Vivir en un estado y trabajar en el otro:</b> la póliza corresponde al lugar donde el carro pasa la noche."
+              ]
+            }
+          ]
+        ]
+      ],
+      "key": [],
+      "faq": [
+        [
+          "¿Puedo comprar una póliza de Nuevo México con una agencia de El Paso?",
+          "Sí. Tenemos licencia de Nuevo México. Lo que importa es que la póliza sea de Nuevo México, hecha para tu domicilio en Nuevo México."
+        ],
+        [
+          "¿Tengo que ir a la oficina?",
+          "No. La mayoría de nuestros clientes de Nuevo México hacen todo por teléfono, mensaje y correo electrónico."
+        ],
+        [
+          "Me mudé de Texas a Nuevo México. ¿Qué cambia?",
+          "La póliza tiene que hacerse de nuevo para Nuevo México, con sus límites y sus compañías. Avísanos antes de mudarte para que no quedes ni un día sin cobertura."
+        ],
+        [
+          "¿Atienden en español?",
+          "Sí. Todos nuestros agentes atienden en inglés y en español."
+        ]
+      ]
+    },
+    "ep": {
+      "nav": "El Paso",
+      "card": "Nuestra ciudad: todos los seguros que ofrecemos en El Paso y dónde encontrar la oficina.",
+      "title": "Agencia de seguros en El Paso, TX: auto, casa y negocio",
+      "desc": "Safe House Insurance, agencia independiente y bilingüe en Montana Ave, El Paso. Seguro de auto, casa, inquilinos, moto, México y negocio, comparado entre varias compañías.",
+      "h1": "Seguros en El Paso, con una agencia que está aquí",
+      "lede": "Safe House Insurance es una agencia independiente y bilingüe en Montana Avenue. No somos una sola compañía de seguros. Comparamos varias por ti y seguimos contigo después de la venta: para el pago, el certificado y el reclamo.",
+      "sections": [
+        [
+          "Seguro de auto en El Paso",
+          "La póliza de todos los días y las situaciones que son especialmente comunes aquí."
+        ],
+        [
+          "Casa, inquilinos y más",
+          "Para el lugar donde vives y lo que guardas en él."
+        ],
+        [
+          "Para tu negocio",
+          "Vehículos, responsabilidad civil y los certificados que piden tus contratos."
+        ],
+        [
+          "Cerca de aquí",
+          "Ofrecemos las mismas pólizas en todo el condado y al otro lado de la línea estatal."
+        ]
+      ],
+      "body": [
+        [
+          "Por qué una agencia independiente",
+          [
+            "Un agente que trabaja para una sola compañía puede ofrecerte el precio de esa compañía. Nosotros tenemos contrato con varias, así que de la misma conversación salen varios precios por la misma cobertura, y cuando una compañía te sube la renovación podemos cambiarte a otra sin empezar de cero.",
+            "No te cuesta nada extra. La compañía de seguros le paga a la agencia, y el precio es el mismo que si fueras directamente con esa compañía."
+          ]
+        ],
+        [
+          "Qué hace diferente a El Paso",
+          [
+            {
+              "ul": [
+                "<b>La frontera.</b> Una póliza de Estados Unidos no cubre la responsabilidad civil en México, y muchas familias de aquí cruzan cada semana.",
+                "<b>Dos estados.</b> Hay quien vive en uno y trabaja en el otro. Tenemos licencia en los dos.",
+                "<b>Fort Bliss.</b> Placas de otro estado, despliegues y mudanzas son cosa de todos los días para nosotros.",
+                "<b>Dos idiomas.</b> Todo se explica en inglés o en español, como tú prefieras."
+              ]
+            }
+          ]
+        ]
+      ],
+      "key": [],
+      "faq": [
+        [
+          "¿Dónde está su oficina?",
+          "En 6065 Montana Ave, Suite C8, en El Paso. Puedes visitarnos en horario de oficina, y también puedes hacer todo por teléfono o por mensaje."
+        ],
+        [
+          "¿Cuál es su horario?",
+          "De lunes a viernes, de 11 a. m. a 5 p. m., hora de la montaña. Puedes empezar una cotización en línea a cualquier hora."
+        ],
+        [
+          "¿Puedo pagar mi póliza en la oficina?",
+          "Sí. También puedes pagarle directamente a tu compañía de seguros; consulta <a href=\"/pay/\">cómo hacer un pago</a>."
+        ],
+        [
+          "¿Solo aseguran a personas de El Paso?",
+          "No. Aseguramos a clientes en todo Texas y Nuevo México."
+        ]
+      ]
+    },
+    "lc": {
+      "nav": "Las Cruces",
+      "card": "Seguros para Las Cruces y el condado de Do&ntilde;a Ana, hechos bajo las reglas de Nuevo México por una agencia que está a un tramo de la I-10.",
+      "title": "Seguros en Las Cruces, NM: auto, casa y negocio",
+      "desc": "Seguro de auto, casa, inquilinos y negocio en Las Cruces, con una agencia independiente con licencia en Nuevo México. Agentes bilingües.",
+      "h1": "Seguros en Las Cruces",
+      "lede": "Tenemos licencia en Nuevo México y nuestra oficina está en El Paso, siguiendo la I-10. Para Las Cruces y el condado de Do&ntilde;a Ana comparamos las compañías que aseguran en Nuevo México, por teléfono, mensaje o correo electrónico, en inglés o en español.",
+      "sections": [
+        [
+          "Seguro de auto en Las Cruces",
+          "Los límites y las reglas de Nuevo México no son los mismos que los de Texas. Empieza aquí."
+        ],
+        [
+          "Casa, inquilinos y negocio",
+          "La misma agencia para todo lo demás que necesitas asegurar."
+        ]
+      ],
+      "body": [
+        [
+          "Lo que debes saber si vives en Las Cruces",
+          [
+            {
+              "ul": [
+                "<b>El mínimo es 25/50/10.</b> El límite de $10,000 de daños a la propiedad es bajo para los vehículos de hoy. Pregunta cuánto cuesta un límite más alto antes de elegir el mínimo.",
+                "<b>El estado verifica electrónicamente.</b> Si tu seguro se vence, la División de Vehículos Motorizados (MVD) puede enviarte un aviso y suspender el registro.",
+                "<b>Trabajas en El Paso.</b> Tu póliza de Nuevo México te cubre en Texas. Lo que importa es el domicilio donde se guarda el carro.",
+                "<b>Tienes estudiante en casa.</b> Dile a tu compañía quién maneja cada carro y pregunta por los descuentos por buenas calificaciones.",
+                "<b>Tu negocio trabaja en los dos estados.</b> La compensación para trabajadores y las pólizas comerciales tienen que incluir los dos. Tenemos licencia en ambos."
+              ]
+            }
+          ]
+        ],
+        [
+          "Cómo funciona desde Las Cruces",
+          [
+            "Llama, manda un mensaje o empieza en línea. Tu cotización de Nuevo México la prepara un agente, no un cotizador automático configurado para otro estado, y te manda las opciones para que las compares. Los documentos se firman electrónicamente, y el comprobante de seguro te llega por correo electrónico o por mensaje."
+          ]
+        ]
+      ],
+      "key": [],
+      "faq": [
+        [
+          "¿Tienen oficina en Las Cruces?",
+          "No. Nuestra oficina está en El Paso. Atendemos a Las Cruces por teléfono, mensaje y correo electrónico, y puedes visitarnos cuando quieras."
+        ],
+        [
+          "¿Una póliza de una agencia de El Paso es válida en Nuevo México?",
+          "Sí. Tenemos licencia de Nuevo México, y la póliza la emite una compañía autorizada en Nuevo México para tu domicilio en Nuevo México."
+        ],
+        [
+          "¿Pueden presentar el comprobante de seguro si el estado me mandó un aviso?",
+          "Podemos emitir la póliza y darte el comprobante que pide la División de Vehículos Motorizados (MVD). Llámanos con el aviso en la mano."
+        ],
+        [
+          "¿Atienden en español?",
+          "Sí. Todos nuestros agentes atienden en inglés y en español."
+        ]
+      ]
+    },
+    "biz": {
+      "nav": "Seguros para negocios",
+      "card": "Responsabilidad civil general, pólizas para dueños de negocio (BOP), propiedad, compensación para trabajadores, responsabilidad civil profesional y transportistas.",
+      "title": "Seguros para negocios en Texas y Nuevo México",
+      "desc": "Agencia independiente con licencia en Texas y Nuevo México: responsabilidad civil general, BOP, propiedad, compensación para trabajadores y auto comercial.",
+      "h1": "Seguros para negocios en Texas y Nuevo México",
+      "lede": "La mayoría de los negocios pequeños compran seguro porque se lo pidió un contrato de renta, un cliente o un permiso. Empieza por ese requisito y nosotros armamos lo demás a su alrededor: los seguros correctos, los límites correctos y los certificados cuando los necesites.",
+      "cta": [
+        "Dinos qué pide el contrato",
+        "Llámanos, mándanos un mensaje o envíanos los requisitos de seguro de tu contrato o de tu contrato de renta. Te decimos qué necesitas y qué no."
+      ],
+      "sections": [
+        [
+          "Los seguros, uno por uno",
+          "Qué paga cada póliza, en palabras sencillas."
+        ],
+        [
+          "En El Paso",
+          "Los mismos seguros, con lo que es propio de trabajar en la frontera."
+        ],
+        [
+          "Del blog",
+          "Respuestas a las preguntas que más nos hacen los dueños de negocios."
+        ]
+      ],
+      "body": [
+        [
+          "¿Qué pólizas necesita un negocio pequeño?",
+          [
+            {
+              "ul": [
+                "<b>Rentas un local o firmas contratos:</b> responsabilidad civil general, casi siempre.",
+                "<b>Eres dueño de equipo, inventario o un edificio:</b> seguro de propiedad comercial, o una póliza para dueños de negocio (BOP) que lo combina con responsabilidad civil.",
+                "<b>Tienes empleados:</b> compensación para trabajadores. Es opcional para la mayoría de los empleadores privados en Texas y, por lo general, obligatoria en Nuevo México con tres o más empleados.",
+                "<b>Das asesoría o servicios profesionales:</b> responsabilidad civil profesional.",
+                "<b>El negocio usa vehículos:</b> seguro de auto comercial. Los camiones que transportan carga por pago necesitan cobertura para transportistas y los registros correspondientes."
+              ]
+            }
+          ]
+        ]
+      ],
+      "key": [],
+      "faq": [
+        [
+          "¿Qué tan rápido puedo tener un certificado de seguro?",
+          "Normalmente el mismo día en que se emite la póliza. Mándanos el texto exacto que pide el cliente o el dueño del local."
+        ],
+        [
+          "¿Puedo comprar todo con una sola agencia?",
+          "Sí. Las pólizas pueden estar con distintas compañías, cada una elegida para ese tipo de seguro, y nosotros nos encargamos de todas."
+        ],
+        [
+          "¿Aseguran negocios nuevos?",
+          "Sí. Algunas compañías se especializan en ellos."
+        ],
+        [
+          "¿Aseguran negocios en Nuevo México?",
+          "Sí. Tenemos licencia en Texas y Nuevo México."
+        ]
+      ]
+    },
+    "ep-cheap": {
+      "nav": "Seguro de auto barato en El Paso",
+      "card": "Cómo pagar menos en El Paso sin comprar menos cobertura sin darte cuenta: qué mueve el precio aquí y qué pedir.",
+      "title": "Aseguranza barata en El Paso, TX: cómo pagar menos",
+      "desc": "¿Buscas aseguranza barata en El Paso? Una agencia local e independiente compara varias compañías por ti y te muestra qué baja el precio. En español e inglés.",
+      "h1": "Aseguranza barata en El Paso, sin letras chiquitas",
+      "lede": "En El Paso todos queremos lo mismo: un seguro de auto legal, al precio más bajo, que sí pague cuando pasa algo. La manera honesta de lograrlo es comparar varias compañías con la misma cobertura, y saber dónde se puede recortar sin riesgo y dónde no.",
+      "note": "En esta página no hay precios, y es a propósito: el precio depende de ti, de tu carro y de tu código postal. La cotización es gratis y toma unos minutos.",
+      "body": [
+        [
+          "Qué debería significar “barato”",
+          [
+            "La póliza más barata que puedes tener legalmente en Texas es la de solo responsabilidad civil con el mínimo del estado, <b>30/60/25</b>. Paga las lesiones y el carro del otro conductor, hasta esos límites. No paga nada por tu propio carro ni por tus propias lesiones.",
+            "Para algunas personas es la póliza correcta: un carro viejito que ya está pagado, un mes apretado, un segundo vehículo. No lo es si el banco todavía tiene el título, porque la financiera te va a exigir cobertura de colisión (collision) y cobertura integral (comprehensive).",
+            "Por eso la pregunta útil no es “quién es el más barato”. Es “quién es el más barato para la cobertura que de verdad necesito”, y la respuesta cambia de un conductor a otro. En <a href=\"/learn/texas-car-insurance-requirements/\">Qué exige Texas</a> explicamos el mínimo completo."
+          ]
+        ],
+        [
+          "Por qué al mismo conductor le dan cinco precios distintos",
+          [
+            "Cada aseguradora pesa las cosas a su manera. Una es flexible con un periodo sin seguro y dura con una multa. Otra es al revés. A una le gustan los carros más nuevos, a otra le da igual. Una toma en cuenta tu historial de seguro en México, la mayoría no.",
+            "Por eso una sola cotización no te dice casi nada, y por eso la compañía que tu vecino recomienda con los ojos cerrados puede ser la cara para ti. Como agencia independiente tenemos contrato con varias compañías, así que en una sola plática recibes varios precios reales para la misma cobertura, en lugar de uno.",
+            {
+              "es": "¿Buscas aseguranza barata en El Paso? Llámanos: comparamos varias compañías contigo y te atendemos en español."
+            }
+          ]
+        ],
+        [
+          "Seis cosas que de verdad bajan el precio",
+          [
+            {
+              "ul": [
+                "<b>Compara a propósito, una vez al año.</b> Los precios se mueven en cada renovación. La compañía que era la más barata hace dos años quizá ya no lo sea.",
+                "<b>No te quedes sin seguro.</b> Un periodo sin cobertura, aunque sea corto, sube el precio en casi todas las compañías. Si el dinero no alcanza, baja la cobertura antes de dejar que la póliza se cancele.",
+                "<b>Elige el deducible con cuidado.</b> Un deducible más alto baja lo que pagas por el seguro. Escoge uno que sí podrías pagar la semana del reclamo.",
+                "<b>Pide todos los descuentos.</b> Documentos en línea, pago automático, más de un carro, seguro de casa o para inquilinos con la misma compañía, un curso de manejo defensivo. Un formulario de cotización encuentra algunos; un agente pregunta por los demás.",
+                "<b>Fíjate en cómo pagas.</b> Pagar de contado, o con cargo automático, normalmente cuesta menos en cargos que pagar mes con mes por tu cuenta.",
+                "<b>Revisa el carro antes de comprarlo.</b> Dos carros del mismo precio pueden costar muy distinto de asegurar. Pregúntanos antes de firmar en la agencia de autos."
+              ]
+            },
+            "Hay más detalle de cada punto en <a href=\"/learn/how-to-save-on-car-insurance/\">Cómo ahorrar en el seguro de auto</a> y en <a href=\"/learn/car-insurance-discounts/\">la lista completa de descuentos</a>."
+          ]
+        ],
+        [
+          "Dónde recortar te sale más caro después",
+          [
+            {
+              "ul": [
+                "<b>Quitar la cobertura de conductor sin seguro.</b> Te protege cuando quien te choca no tiene seguro o no tiene suficiente. Por algo Texas obliga a las compañías a ofrecerla y a ti a rechazarla por escrito.",
+                "<b>Dejar a un conductor fuera de la póliza.</b> Un conductor de la casa del que la compañía nunca supo es la discusión que nadie quiere tener a la hora de un reclamo.",
+                "<b>La dirección o el uso equivocados.</b> Un carro que reparte comida, o que en realidad se queda en otro código postal, tiene que cotizarse así. Un precio barato armado sobre una respuesta equivocada no es un precio.",
+                "<b>Escoger solo por el enganche.</b> Un primer pago chico no es un precio bajo. Compara el total de todo el plazo. Nuestra guía sobre <a href=\"/learn/low-down-payment-car-insurance/\">enganches y pagos mensuales</a> explica la diferencia."
+              ]
+            }
+          ]
+        ],
+        [
+          "Qué tiene de distinto El Paso",
+          [
+            "Aquí hay algunas cosas que cambian cuál póliza te conviene, y vale la pena decírselas al agente desde el principio.",
+            {
+              "ul": [
+                "<b>Cruzas a Juárez.</b> Tu póliza de Texas no cubre la responsabilidad civil en México. Para eso hay una póliza mexicana aparte, por pocos días, y es barata comparada con el problema que evita. Consulta <a href=\"/texas/el-paso/mexico-auto-insurance/\">seguro de auto para México en El Paso</a>.",
+                "<b>Estás asignado a Fort Bliss.</b> Las placas de otro estado, los despliegues y los descuentos militares cambian la cotización. Consulta <a href=\"/texas/el-paso/fort-bliss-car-insurance/\">seguro de auto para Fort Bliss</a>.",
+                "<b>Tienes licencia extranjera o todavía no tienes licencia.</b> Varias de las compañías con las que trabajamos aseguran estos casos todos los días. Consulta <a href=\"/learn/car-insurance-without-a-license/\">seguro de auto sin licencia de Estados Unidos</a>.",
+                "<b>Vives aquí y trabajas en Nuevo México.</b> La póliza va con el lugar donde duerme el carro, y te sigue cubriendo al cruzar la línea estatal."
+              ]
+            }
+          ]
+        ],
+        [
+          "Cómo funciona una cotización con nosotros",
+          [
+            "Empieza en línea o llámanos. Te preguntamos por los conductores, los carros y la cobertura que tienes ahora, lo cotizamos con las compañías que te quedan y regresamos con las opciones lado a lado: mismos límites, mismos deducibles, distintos precios. Tú eliges. Si el precio más bajo significa renunciar a algo, te decimos a qué.",
+            "Si tienes tu hoja de declaraciones (dec page) actual, tráela. Es la forma más rápida de comparar lo mismo con lo mismo."
+          ]
+        ]
+      ],
+      "key": [
+        "El mínimo legal en Texas es responsabilidad civil 30/60/25. No cubre tu propio carro.",
+        "El precio cambia de una compañía a otra para el mismo conductor, así que compara varias con la misma cobertura.",
+        "No quedarte sin seguro, el deducible correcto y todos los descuentos bajan el precio sin riesgo.",
+        "Un enganche chico no es lo mismo que un precio bajo."
+      ],
+      "faq": [
+        [
+          "¿Quién tiene el seguro de auto más barato en El Paso?",
+          "No hay una sola respuesta, y quien nombra una compañía para todo el mundo está adivinando. El precio más bajo depende de tu historial de manejo, tu carro, tu código postal y tu historial de seguro. Por eso cotizamos varias compañías con la misma cobertura y te enseñamos los resultados."
+        ],
+        [
+          "¿Basta con un seguro de solo responsabilidad civil?",
+          "Basta para manejar legalmente en Texas. No basta si tu carro está financiado, y deja sin pagar tu propio carro y tus propias lesiones después de un accidente en el que tengas la culpa. Para un carro viejito y ya pagado puede ser una decisión sensata."
+        ],
+        [
+          "¿Puedo tener seguro hoy mismo?",
+          "En la mayoría de los casos, sí. Si tienes a la mano los datos de los conductores y del vehículo, la póliza normalmente puede empezar el mismo día y recibes tu comprobante de seguro por correo electrónico o por mensaje de texto. Consulta <a href=\"/learn/same-day-car-insurance/\">seguro de auto el mismo día</a>."
+        ],
+        [
+          "¿Cobran por las cotizaciones?",
+          "No. Comparar compañías con nosotros es gratis, y nunca tienes la obligación de comprar."
+        ],
+        [
+          "Otra compañía me dijo que no. ¿Aun así me pueden ayudar?",
+          "Muchas veces, sí. Una multa, un accidente, un periodo sin seguro o el requisito de un SR-22 cierran unas puertas y otras no. Encontrarle lugar a quien la primera compañía rechazó es buena parte de lo que hace una agencia independiente."
+        ]
+      ]
+    },
+    "ep-fortbliss": {
+      "nav": "Seguro de auto para Fort Bliss",
+      "card": "Para soldados y familias de Fort Bliss: placas de otro estado, despliegues y qué preguntar sobre los descuentos militares.",
+      "title": "Seguro de auto para militares y familias de Fort Bliss",
+      "desc": "Seguro de auto para soldados y familias de Fort Bliss en El Paso: placas de tu estado, qué hacer antes de un despliegue o PCS y los descuentos militares.",
+      "h1": "Seguro de auto para soldados y familias de Fort Bliss",
+      "lede": "Acabas de llegar, o estás por irte, y el carro es un pendiente más en la lista. Esto es lo que cambia en tu seguro de auto cuando te asignan a Fort Bliss, y lo que no.",
+      "body": [
+        [
+          "Al llegar a Fort Bliss",
+          [
+            "Avísale a tu aseguradora que el carro ahora está en El Paso. El seguro se cobra según el lugar donde se guarda el vehículo, y una póliza que sigue calculada para tu base anterior está calculada con datos equivocados. Actualizarla es una llamada, y a veces el precio baja.",
+            "Si tu compañía actual no vende seguros en Texas, o el nuevo precio te toma por sorpresa, ese es el momento de comparar. Somos una agencia independiente a unos minutos de la base, y cotizamos varias compañías con la misma cobertura.",
+            "Texas exige por lo menos <b>30/60/25</b> de responsabilidad civil en cualquier vehículo que se maneje aquí. Si tu póliza de otro estado tiene límites más bajos, pídele a tu compañía que confirme que cumple con el mínimo de Texas."
+          ]
+        ],
+        [
+          "Placas y licencia de tu estado",
+          [
+            "Los militares en servicio activo asignados a Texas por lo general pueden conservar la licencia de manejo y el registro del vehículo vigentes de su estado, y normalmente lo mismo aplica para su cónyuge y sus dependientes. Revisa tu caso con el Departamento de Seguridad Pública de Texas (DPS), el DMV de Texas o tu unidad, porque la regla depende de tu situación.",
+            "Lo que sí cambia es la dirección del seguro. Aunque traigas placas de otro estado, la compañía necesita saber que el carro está en El Paso."
+          ]
+        ],
+        [
+          "Descuentos militares, con honestidad",
+          [
+            "Algunas aseguradoras dan un descuento a militares en servicio activo, de la Guardia, de la Reserva o retirados, y algunas ofrecen una reducción aparte mientras estás en un despliegue. El descuento, quién califica y los documentos que piden cambian según la compañía y el estado, y no todas las compañías tienen uno.",
+            "No prometemos un descuento militar en una página web. A cada compañía que te queda le preguntamos si aplica alguno, lo aplicamos cuando sí, y te enseñamos el precio final junto a los demás. A veces una compañía sin descuento militar sigue siendo la del precio más bajo."
+          ]
+        ],
+        [
+          "Antes de un despliegue o de un ejercicio de campo largo",
+          [
+            {
+              "ul": [
+                "<b>No canceles nada más.</b> Un periodo sin seguro te sube el precio cuando regreses, y un carro financiado tiene que seguir asegurado por la financiera.",
+                "<b>Pregunta por el seguro para carro guardado.</b> Si nadie va a manejar el carro, muchas compañías pueden reducir la póliza a solo cobertura integral (comprehensive), que cubre robo, granizo y vandalismo mientras está estacionado. Si el carro está financiado, pregúntale primero a tu financiera.",
+                "<b>Si alguien más lo va a manejar,</b> tu cónyuge, una amistad, tu mamá o tu papá, tiene que aparecer en la póliza.",
+                "<b>Activa el pago automático.</b> Un pago que se te pasa estando en el extranjero es la forma más común en que una buena póliza termina en un periodo sin seguro.",
+                "<b>Deja a alguien con autorización.</b> Dale a tu agente el nombre de una persona que pueda hacer cambios por ti, o una copia de tu carta poder."
+              ]
+            }
+          ]
+        ],
+        [
+          "PCS: cuando llegas o te vas",
+          [
+            "Llama antes de la mudanza, no después. Si te vas de Texas, te podemos decir si tu compañía vende seguros en el nuevo estado. Solo tenemos licencia en Texas y Nuevo México, así que para cualquier otro estado tu póliza se va con la compañía o pasa a un agente de allá, y te ayudamos a coordinar las fechas para que no te quedes sin seguro ni un día.",
+            "Si vas a enviar un carro o a dejar uno guardado durante la mudanza, díselo al agente. Las dos cosas cambian la cobertura que te conviene."
+          ]
+        ],
+        [
+          "Manejar a Juárez",
+          [
+            "Una póliza de auto de Estados Unidos no cubre la responsabilidad civil en México. Primero sigue las indicaciones de viaje vigentes de tu mando. Si tienes permiso de ir y vas manejando, necesitas una póliza mexicana aparte para esos días. Consulta <a href=\"/texas/el-paso/mexico-auto-insurance/\">seguro de auto para México en El Paso</a>."
+          ]
+        ],
+        [
+          "Más que el carro",
+          [
+            "¿Vives fuera de la base? El seguro del dueño de la vivienda no cubre tus pertenencias. El <a href=\"/texas/el-paso/renters-insurance/\">seguro para inquilinos en El Paso</a> normalmente cuesta poco y te puede dar un descuento en la póliza del carro con la misma compañía. También vendemos seguro de <a href=\"/texas/el-paso/motorcycle-insurance/\">motocicleta</a> y de <a href=\"/texas/el-paso/home-insurance/\">casa</a>."
+          ]
+        ]
+      ],
+      "key": [
+        "Avísale a tu compañía que el carro ahora se guarda en El Paso.",
+        "Texas exige por lo menos 30/60/25 de responsabilidad civil en cualquier carro que se maneje aquí.",
+        "Los descuentos militares dependen de la compañía. Revisamos cada una en lugar de prometer.",
+        "Antes de un despliegue, reduce o ajusta la póliza. No dejes que se venza."
+      ],
+      "faq": [
+        [
+          "¿Tengo que registrar mi carro en Texas mientras estoy asignado a Fort Bliss?",
+          "Los militares en servicio activo por lo general pueden conservar el registro y la licencia de su estado mientras están asignados a Texas. Confirma tu caso con el DMV de Texas o con el Departamento de Seguridad Pública (DPS). De cualquier forma, tu seguro debe mostrar la dirección de El Paso donde se guarda el carro."
+        ],
+        [
+          "¿Qué compañías dan descuento militar?",
+          "Depende, y cambia. Algunas de las compañías que representamos lo ofrecen a los militares que califican y otras no. Revisamos con cada compañía si calificas al cotizar, y en cualquier caso te enseñamos el precio final."
+        ],
+        [
+          "¿Puedo poner en pausa mi seguro mientras estoy en un despliegue?",
+          "Normalmente lo puedes reducir en lugar de ponerlo en pausa. Si el carro está guardado y nadie lo maneja, dejar solo la cobertura integral (comprehensive) es una opción común. Cancelar por completo crea un periodo sin cobertura que después te sube el precio, y la financiera no lo permite en un carro financiado."
+        ],
+        [
+          "Tengo menos de 25 años y mi cotización salió alta. ¿Se puede hacer algo?",
+          "Sí: comparar. Las compañías cobran muy distinto a los conductores jóvenes. Estar en la póliza de tu familia, un buen historial de manejo, un curso de manejo defensivo y el carro que elijas, todo cuenta. Consulta <a href=\"/learn/new-driver-car-insurance/\">seguro de auto para conductores nuevos</a>."
+        ],
+        [
+          "¿Atienden en español a las familias militares?",
+          "Sí. Todos nuestros agentes atienden en español y en inglés."
+        ]
+      ]
+    },
+    "ep-sr22": {
+      "nav": "Seguro con SR-22 en El Paso",
+      "card": "¿Necesitas que te registren un SR-22 en El Paso? Qué traer, qué tan rápido se puede registrar y cómo evitar que el plazo vuelva a empezar.",
+      "title": "Seguro con SR-22 en El Paso, TX: trámite y vigencia",
+      "desc": "¿Necesitas un SR-22 en El Paso? Una agencia local compara las compañías que lo aseguran, lo registra ante el DPS de Texas y te ayuda a mantenerlo. Con o sin carro.",
+      "h1": "Seguro con SR-22 en El Paso",
+      "lede": "Si el DPS de Texas o un tribunal te dijo que necesitas un SR-22, necesitas dos cosas: una póliza de una compañía que los registre, y el registro en sí. Hacemos las dos, normalmente el mismo día, en español o en inglés.",
+      "note": "Un SR-22 por sí solo no te devuelve la licencia. Eso lo decide el DPS, que además cobra su propio cargo de restablecimiento.",
+      "body": [
+        [
+          "Qué hacer hoy",
+          [
+            {
+              "ul": [
+                "<b>Busca tu aviso.</b> La carta del DPS o del tribunal dice qué te piden y desde qué fecha. Tráela o mándanos una foto.",
+                "<b>Dinos que necesitas un SR-22 antes de cotizar.</b> Cambia a cuáles compañías vale la pena preguntarles. No todas los registran.",
+                "<b>Ten tus datos a la mano:</b> el número de tu licencia de manejo o de tu identificación, fecha de nacimiento, dirección y el vehículo, si tienes uno.",
+                "<b>Elige la póliza.</b> Te enseñamos lado a lado las compañías que sí te aseguran.",
+                "<b>La compañía registra el SR-22</b> ante el Departamento de Seguridad Pública de Texas (DPS). Tú recibes una copia para tus archivos."
+              ]
+            },
+            "Un SR-22 es un certificado, no un tipo de seguro. La explicación completa está en nuestra guía, <a href=\"/learn/sr-22-texas-new-mexico/\">El SR-22, explicado</a>."
+          ]
+        ],
+        [
+          "Si no tienes carro",
+          [
+            "Aun así puedes obtener un SR-22. Una póliza para no propietarios (non-owner) cubre tu responsabilidad civil cuando manejas un carro que no es tuyo, y puede llevar el SR-22. Así cumplen muchas personas el requisito para recuperar la licencia antes de comprar un vehículo. Consulta <a href=\"/learn/non-owner-car-insurance/\">seguro de auto para no propietarios</a>.",
+            "Una póliza para no propietarios no te sirve si tienes carro o si usas con regularidad uno de tu casa. Cuéntanos cómo está la situación en realidad y lo dejamos bien hecho."
+          ]
+        ],
+        [
+          "Mantenerlo vigente es todo el trabajo",
+          [
+            "Texas exige que el SR-22 siga vigente durante dos años, contados desde la fecha de la condena o de la sentencia que lo hizo necesario. Tus fechas vienen en el aviso del DPS. No las decide tu aseguradora.",
+            "Si la póliza se cancela por cualquier motivo, la compañía tiene que avisarle al estado, y el DPS puede volver a suspender tu licencia y tu registro. Así que el consejo práctico es sencillo:",
+            {
+              "ul": [
+                "Activa los pagos automáticos el día que empieza la póliza.",
+                "Si un pago se va a atrasar, llámanos antes de la fecha de vencimiento, no después.",
+                "Si cambias de compañía, empieza la nueva póliza y el nuevo SR-22 antes de que termine la anterior.",
+                "Cuando termine tu requisito, avísanos. Es el momento de volver a comparar la póliza."
+              ]
+            }
+          ]
+        ],
+        [
+          "Por qué el precio cambia tanto",
+          [
+            "Lo que sube el precio del seguro es lo que causó el requisito, no el formulario: un choque sin seguro, varias condenas por manejar sin seguro, una sentencia u otra condena que suspendió la licencia. Las compañías tratan cada caso de forma muy distinta, y algunas de plano no los aseguran.",
+            "Esa diferencia es la razón para comparar. Colocamos pólizas con SR-22 con frecuencia y sabemos cuáles de nuestras compañías quieren estos casos. Si en el tuyo hay un DWI, consulta <a href=\"/learn/car-insurance-after-a-dwi/\">seguro de auto después de un DWI</a>."
+          ]
+        ],
+        [
+          "¿Vives en Nuevo México o te vas a mudar para allá?",
+          [
+            "También tenemos licencia en Nuevo México. Allá los requisitos después de una suspensión son distintos, así que dinos qué estado emitió tu aviso y dónde vives ahora. Si Texas exige el SR-22 y te mudas, el requisito de Texas no desaparece con la mudanza."
+          ]
+        ]
+      ],
+      "key": [
+        "Un SR-22 es un registro que va unido a una póliza, no un seguro aparte.",
+        "No todas las compañías los registran. Di que necesitas uno antes de pedir cotizaciones.",
+        "¿No tienes carro? Una póliza para no propietarios puede llevar el SR-22.",
+        "Una póliza cancelada se le reporta al estado. Usa pagos automáticos."
+      ],
+      "faq": [
+        [
+          "¿Qué tan rápido puedo obtener un SR-22 en El Paso?",
+          "Muchas veces el mismo día que compras la póliza. La compañía envía el SR-22 al DPS, y luego el DPS necesita tiempo para procesarlo por su lado. Trae tu aviso para que las fechas y el tipo de registro queden bien desde la primera vez."
+        ],
+        [
+          "¿Cuánto cuesta un SR-22?",
+          "Las aseguradoras suelen cobrar un cargo pequeño por el registro en sí. Lo que más cambia es el precio del seguro, que depende de tu historial y varía mucho de una compañía a otra. No publicamos un precio porque no hay uno que sea cierto para todo el mundo."
+        ],
+        [
+          "¿Por cuánto tiempo lo necesito?",
+          "En Texas, dos años desde la fecha de la condena o sentencia que lo exige. Tus fechas vienen en el aviso del DPS. Si la póliza se cancela durante ese tiempo, la suspensión puede regresar."
+        ],
+        [
+          "¿Puedo obtener un SR-22 sin licencia de manejo?",
+          "Sí. Normalmente la gente necesita el SR-22 justamente para recuperar la licencia. Hacemos la póliza con los datos de tu identificación y la compañía lo registra."
+        ],
+        [
+          "¿El SR-22 cubre cualquier carro que maneje?",
+          "Depende de la póliza. Una póliza de propietario cubre los vehículos que aparecen en ella. Una póliza para no propietarios cubre tu responsabilidad civil en carros que te prestan de vez en cuando, no en un carro que es tuyo o que usas con regularidad."
+        ]
+      ]
+    },
+    "ep-home": {
+      "nav": "Seguro de casa en El Paso",
+      "card": "Seguro de casa para viviendas en El Paso: deducibles de viento y granizo, qué significa inundación aquí y cómo comparamos compañías.",
+      "title": "Seguro de casa en El Paso, TX: compara con agencia local",
+      "desc": "Seguro de casa en El Paso con una agencia independiente local. Comparamos varias compañías y te explicamos los deducibles de viento y granizo.",
+      "h1": "Seguro de casa en El Paso",
+      "lede": "¿Vas a comprar casa, a refinanciar, o abriste una renovación que volvió a subir? Comparamos el seguro de casa de varias compañías para direcciones en El Paso y te explicamos las partes de la póliza que importan cuando el reclamo es el techo.",
+      "body": [
+        [
+          "Qué cubre una póliza de casa",
+          [
+            {
+              "ul": [
+                "<b>La casa</b> y las estructuras unidas a ella, por las causas de pérdida que la póliza nombra o no excluye.",
+                "<b>Otras estructuras:</b> una barda de piedra, una cochera separada, un cuarto de herramientas.",
+                "<b>Tus pertenencias,</b> en casa y por lo general también fuera de ella.",
+                "<b>Gastos de vivienda</b> si una pérdida cubierta deja la casa inhabitable.",
+                "<b>Responsabilidad civil</b> si alguien se lastima en tu propiedad y la responsabilidad es tuya, y gastos médicos para tus visitas."
+              ]
+            },
+            "Las compañías de Texas usan varios formularios de póliza, y no son iguales. Dos cotizaciones con precios muy distintos suelen ser dos niveles de cobertura distintos. El detalle está en <a href=\"/blog/what-does-homeowners-insurance-cover-texas/\">qué cubre el seguro de casa en Texas</a>."
+          ]
+        ],
+        [
+          "Lo que más importa en El Paso",
+          [
+            {
+              "ul": [
+                "<b>Viento y granizo.</b> Los vientos de primavera y las tormentas de verano son el clima que daña los techos aquí. Muchas pólizas de Texas traen un deducible aparte para viento y granizo, que a menudo es un porcentaje del valor asegurado de la casa y no una cantidad fija. Conoce ese número antes de necesitarlo.",
+                "<b>La edad y el tipo de techo.</b> Los techos planos y los techos viejos son comunes en El Paso, y cada compañía los asegura a su manera: a valor de reposición completo (replacement cost) o por una cantidad depreciada. Pregunta cuál de las dos te da cada cotización.",
+                "<b>Agua que viene de arriba, no de abajo.</b> Una tubería que se rompe de repente por lo general está cubierta. El agua que sube por una tormenta es inundación, y una póliza de casa no la cubre.",
+                "<b>Costo de reconstrucción, no precio de mercado.</b> La casa debe asegurarse por lo que cuesta volver a construirla, que es un número distinto de aquel en que se vendería."
+              ]
+            }
+          ]
+        ],
+        [
+          "La inundación es una póliza aparte, y nosotros no la vendemos",
+          [
+            "El seguro de casa estándar no cubre inundación. Las tormentas del monzón de verano pueden inundar calles y arroyos en partes de El Paso, y la financiera o el banco puede exigir seguro contra inundación si la casa está en una zona de inundación señalada en los mapas.",
+            "No vendemos seguro contra inundación. Puedes obtenerlo por medio del National Flood Insurance Program en floodsmart.gov o con un agente que lo ofrezca. Te diremos con claridad cuándo te conviene averiguarlo."
+          ]
+        ],
+        [
+          "Vas a comprar casa: los tiempos",
+          [
+            "La financiera o el banco te pedirá el comprobante de seguro antes del cierre. Empieza la cotización en cuanto tengas contrato, no la semana en que cierras. Necesitamos la dirección, el año de construcción, la edad del techo si la sabes y la fecha de cierre. Nosotros le mandamos el comprobante a la financiera o a la compañía de títulos por ti.",
+            "¿Pagas por medio de la cuenta de depósito en garantía (escrow)? La compañía le cobra a la financiera. De todos modos tú eliges la compañía, y puedes cambiarla después."
+          ]
+        ],
+        [
+          "Cuando la renovación sube",
+          [
+            "No siempre significa que debas cambiarte, y tampoco que no tengas salida. Mándanos la renovación y la hoja de declaraciones (dec page) actual. Comparamos la misma cobertura en otras compañías y te decimos si cambiarte ahorra dinero o solo mueve el problema de lugar. Consulta <a href=\"/blog/why-homeowners-insurance-premium-increased-texas/\">por qué sube la prima de una casa</a>.",
+            "Poner la casa y los carros con una sola compañía muchas veces da un descuento en ambos. A veces dos compañías separadas siguen saliendo más baratas. Revisamos las dos opciones."
+          ]
+        ],
+        [
+          "¿No es una casa típica?",
+          [
+            "También aseguramos <a href=\"/mobile-home-insurance/\">casas móviles y prefabricadas</a>, casas de renta de las que eres dueño y a <a href=\"/texas/el-paso/renters-insurance/\">inquilinos</a>."
+          ]
+        ]
+      ],
+      "key": [
+        "Pide el deducible de viento y granizo en dólares, no solo como porcentaje.",
+        "Pregunta si el techo está cubierto a valor de reposición.",
+        "La inundación nunca es parte de una póliza de casa, y no vendemos seguro contra inundación.",
+        "Empieza la cotización cuando firmes el contrato, no en el cierre."
+      ],
+      "faq": [
+        [
+          "¿Es obligatorio el seguro de casa en Texas?",
+          "El estado no lo exige. La financiera o el banco de la hipoteca casi siempre sí, y pedirá el comprobante antes del cierre."
+        ],
+        [
+          "¿Por qué dos cotizaciones salen tan distintas?",
+          "Por lo general porque no son la misma cobertura: otro formulario de póliza, otro deducible de viento y granizo, o un techo que se paga a valor real en efectivo (actual cash value) en lugar de a valor de reposición (replacement cost). Las ponemos lado a lado para que compares lo mismo."
+        ],
+        [
+          "¿El seguro de casa cubre los cimientos o un techo que simplemente ya está viejo?",
+          "No. El seguro paga daños repentinos y accidentales por una causa cubierta. El desgaste, los asentamientos y el mantenimiento corren por cuenta del dueño."
+        ],
+        [
+          "¿Puedo cambiar de compañía si pago por medio de escrow?",
+          "Sí. Le mandamos la póliza nueva a tu financiera, y la compañía anterior reembolsa la prima no utilizada a la cuenta de escrow o a ti."
+        ],
+        [
+          "¿Aseguran casas en Nuevo México?",
+          "Sí. Tenemos licencia en Nuevo México y aseguramos casas en Las Cruces, Sunland Park, Santa Teresa y el resto del estado."
+        ]
+      ]
+    },
+    "ep-renters": {
+      "nav": "Seguro para inquilinos en El Paso",
+      "card": "Seguro para inquilinos en departamentos y casas de renta de El Paso: lo que la póliza del arrendador deja fuera y cómo presentar el comprobante.",
+      "title": "Seguro para inquilinos en El Paso, TX: casa o departamento",
+      "desc": "Seguro para inquilinos en El Paso, para departamentos y casas de renta: qué cubre, qué no cubre la póliza del arrendador y el comprobante el mismo día.",
+      "h1": "Seguro para inquilinos en El Paso",
+      "lede": "La oficina de rentas te pidió un comprobante de seguro para inquilinos, o acabas de darte cuenta de que la póliza del arrendador cubre el edificio y ni una sola de tus cosas. En cualquier caso, esta es una de las pólizas más económicas que existen y se hace en minutos.",
+      "body": [
+        [
+          "Qué cubre",
+          [
+            {
+              "ul": [
+                "<b>Tus pertenencias:</b> muebles, ropa, aparatos electrónicos, herramientas, después de un incendio, un robo y otras causas cubiertas. Muchas veces también cuando te las roban del carro.",
+                "<b>Responsabilidad civil:</b> si eres responsable de daños al edificio o de que alguien se lastime en tu vivienda. Esta es la parte que en realidad exige la mayoría de los contratos de renta.",
+                "<b>Un lugar donde quedarte</b> si una pérdida cubierta deja tu vivienda inhabitable."
+              ]
+            },
+            "No cubre inundación, ni las cosas de tu compañero de vivienda a menos que esté en la póliza, ni tu carro en sí. Más información en <a href=\"/blog/what-renters-insurance-covers-texas/\">qué cubre el seguro para inquilinos en Texas</a>."
+          ]
+        ],
+        [
+          "Si tu contrato de renta lo exige",
+          [
+            "Texas no exige por ley el seguro para inquilinos, pero un arrendador puede exigirlo en el contrato. Lee lo que pide el tuyo: por lo general un monto mínimo de responsabilidad civil, y que la propiedad aparezca como “parte interesada” (interested party) para que le avisen a la oficina si la póliza se cancela.",
+            "Dinos el nombre y la dirección que te dio la oficina de rentas. Los agregamos y mandamos el comprobante, por lo general el mismo día. Nuestra <a href=\"/blog/el-paso-renters-insurance-move-in-checklist/\">lista para mudarte en El Paso</a> te lleva paso a paso."
+          ]
+        ],
+        [
+          "A quiénes aseguramos en El Paso",
+          [
+            {
+              "ul": [
+                "<b>Militares que viven fuera de la base.</b> Tus pertenencias se mudan contigo, y la póliza también puede hacerlo.",
+                "<b>Estudiantes.</b> Si rentas cerca del campus, puede que la póliza de casa de tus papás cubra poco o nada de lo que hay en tu departamento. Pregunta antes de darlo por hecho.",
+                "<b>Familias que rentan una casa.</b> Una casa de renta necesita la misma póliza que un departamento. El seguro del dueño es para el dueño.",
+                "<b>Compañeros de vivienda.</b> Por lo general cada persona necesita su propia póliza, a menos que ambos estén nombrados en una sola."
+              ]
+            }
+          ]
+        ],
+        [
+          "Dos decisiones que cambian lo que te pagan",
+          [
+            "<b>Valor de reposición (replacement cost) o valor real en efectivo (actual cash value).</b> El valor de reposición paga lo que cuesta comprar el artículo nuevo. El valor real en efectivo descuenta por antigüedad, así que por un sofá de cinco años se paga muy poco. El valor de reposición cuesta un poco más y casi siempre vale la pena.",
+            "<b>El monto.</b> Suma lo que costaría reponer todo lo que tienes. La mayoría de la gente calcula de menos. Un video de cada cuarto con el celular es el inventario más fácil que hay."
+          ]
+        ],
+        [
+          "Júntalo con tu seguro de auto",
+          [
+            "Muchas compañías dan un descuento en la póliza del carro cuando agregas con ellas el seguro para inquilinos. A veces el descuento cubre buena parte de lo que cuesta la póliza para inquilinos. Lo cotizamos de las dos formas y te lo mostramos."
+          ]
+        ]
+      ],
+      "key": [
+        "La póliza del arrendador cubre el edificio, no tus cosas.",
+        "Los contratos de renta suelen exigir responsabilidad civil y que la propiedad aparezca como parte interesada.",
+        "Elige valor de reposición si puedes.",
+        "Agregar el seguro para inquilinos a tu seguro de auto puede darte un descuento."
+      ],
+      "faq": [
+        [
+          "¿Es obligatorio el seguro para inquilinos en El Paso?",
+          "Por ley, no. Muchos complejos de departamentos lo exigen en el contrato, y pueden pedirte el comprobante antes de entregarte las llaves."
+        ],
+        [
+          "¿Qué tan rápido puedo tener el comprobante para mi departamento?",
+          "Por lo general el mismo día. Danos el nombre y la dirección de la propiedad tal como los escribió la oficina de rentas, y te mandamos el comprobante a ti y a ellos."
+        ],
+        [
+          "¿Cubre mis cosas si se meten a robar a mi carro?",
+          "Por lo general sí, hasta los límites de la póliza y después del deducible. Los daños al carro en sí se atienden con tu seguro de auto."
+        ],
+        [
+          "¿Cubre daños por agua?",
+          "Una fuga repentina o una tubería reventada suelen estar cubiertas. La inundación por agua que sube no lo está, en ninguna póliza para inquilinos."
+        ],
+        [
+          "Me voy a mudar a otro departamento. ¿Necesito una póliza nueva?",
+          "Por lo general solo cambiamos la dirección y la parte interesada. Avísanos antes de la fecha de la mudanza."
+        ]
+      ]
+    },
+    "ep-commercial": {
+      "nav": "Seguro de auto comercial en El Paso",
+      "card": "Camionetas de trabajo, vans y flotillas pequeñas en El Paso: cuándo una póliza personal deja de cubrirte y qué necesita una comercial.",
+      "title": "Seguro de auto comercial en El Paso, TX: camionetas y vans",
+      "desc": "Seguro de auto comercial en El Paso para camionetas de trabajo, vans y flotillas: cuándo la póliza personal deja de cubrirte y certificados el mismo día.",
+      "h1": "Seguro de auto comercial en El Paso",
+      "lede": "Si la camioneta genera dinero, probablemente necesita una póliza comercial. Aseguramos a contratistas, jardineros, cuadrillas de limpieza, vans de reparto, food trucks y flotillas pequeñas en El Paso, y mandamos los certificados el mismo día en que un trabajo los pide.",
+      "body": [
+        [
+          "¿Necesitas seguro de auto comercial?",
+          [
+            "El seguro de auto personal está hecho para uso personal. Estas son las señales más comunes de que un vehículo ya cruzó esa línea:",
+            {
+              "ul": [
+                "Está a nombre del negocio, o el negocio lo paga.",
+                "Lleva herramientas, equipo, materiales o mercancía para el trabajo.",
+                "Lo manejan empleados.",
+                "Haces entregas, acarreos o transportes a cambio de un pago.",
+                "Un cliente o un contrato pide un certificado de seguro (certificate of insurance) con límites específicos.",
+                "Jala un remolque de trabajo."
+              ]
+            },
+            "Ir y venir a un solo lugar de trabajo en tu propia pickup por lo general es uso personal. Usarla como la camioneta de la empresa no lo es. Si tienes dudas, consulta <a href=\"/blog/personal-vs-commercial-auto-insurance-texas/\">seguro de auto personal o comercial en Texas</a>, o pregúntanos y te decimos de qué lado estás."
+          ]
+        ],
+        [
+          "Lo que puede incluir la póliza",
+          [
+            {
+              "ul": [
+                "<b>Responsabilidad civil</b> con los límites que piden tus contratos. Muchos trabajos piden más que el mínimo del estado.",
+                "<b>Cobertura de colisión (collision) y cobertura integral (comprehensive)</b> para el vehículo, incluido el equipo instalado de forma permanente.",
+                "<b>Conductor sin seguro y cobertura médica</b> para ti y tu cuadrilla.",
+                "<b>Autos rentados y ajenos (hired and non-owned auto),</b> para vehículos rentados y para empleados que hacen mandados en sus propios carros.",
+                "<b>Remolques,</b> y cobertura para herramientas o carga donde la compañía la ofrezca. Las herramientas muchas veces necesitan su propia cobertura; pregunta.",
+                "<b>Certificados de seguro</b> y asegurados adicionales (additional insureds) para las personas para quienes trabajas."
+              ]
+            }
+          ]
+        ],
+        [
+          "Lo que es particular de El Paso",
+          [
+            {
+              "ul": [
+                "<b>Trabajos en Nuevo México.</b> Las Cruces, Santa Teresa y Sunland Park están a unos minutos. Cruzar una línea estatal con un vehículo comercial puede hacer que apliquen reglas federales, según el peso del vehículo y lo que lleves. Dinos dónde trabajas en realidad.",
+                "<b>Cruzar a Juárez.</b> Una póliza comercial de Estados Unidos no te cubre en México. Los viajes de trabajo necesitan cobertura mexicana hecha para uso comercial.",
+                "<b>Fort Bliss y los contratos de gobierno</b> muchas veces fijan sus propios requisitos de seguro. Mándanos el texto del contrato y lo igualamos.",
+                "<b>Los camiones pesados y el transporte de carga por contrato</b> son un producto distinto, con registros estatales y federales. Consulta <a href=\"/business-insurance/trucking-insurance/\">seguro para transportistas</a>."
+              ]
+            }
+          ]
+        ],
+        [
+          "Lo que necesitamos para cotizar",
+          [
+            {
+              "ul": [
+                "El nombre del negocio, a qué se dedica y cuánto tiempo lleva operando",
+                "Cada vehículo: año, marca, modelo, VIN y para qué se usa",
+                "Cada conductor: nombre, fecha de nacimiento, número de licencia",
+                "Dónde se estacionan los vehículos y qué tan lejos suelen viajar",
+                "Tu póliza actual, si tienes una, y cualquier requisito de certificados"
+              ]
+            },
+            "Nuestra <a href=\"/blog/el-paso-commercial-auto-coverage-checklist/\">lista de auto comercial para El Paso</a> trae la lista completa."
+          ]
+        ],
+        [
+          "El resto del negocio",
+          [
+            "Una póliza de vehículo cubre lo que pasa con el vehículo. Una lesión en un lugar de trabajo o un daño a la propiedad de un cliente es <a href=\"/business-insurance/general-liability/\">responsabilidad civil general (general liability)</a>. También la manejamos, junto con las <a href=\"/business-insurance/\">demás líneas para negocios</a>, para que los certificados salgan de un solo lugar."
+          ]
+        ]
+      ],
+      "key": [
+        "Una póliza personal por lo general no cubre el uso de un vehículo para el negocio.",
+        "Los contratos muchas veces exigen límites de responsabilidad civil más altos que el mínimo del estado.",
+        "Dinos si trabajas en Nuevo México o cruzas a México.",
+        "Mandamos los certificados de seguro el mismo día en la mayoría de los casos."
+      ],
+      "faq": [
+        [
+          "Mi camioneta está a mi nombre, no al de la empresa. ¿Aun así necesito seguro de auto comercial?",
+          "Depende de cómo se usa, no solo del título. Si lleva herramientas y materiales a los trabajos todos los días, o la manejan empleados, la mayoría de las pólizas personales no van a responder. Te hacemos unas preguntas y te decimos."
+        ],
+        [
+          "¿Puedo obtener un certificado de seguro hoy?",
+          "En la mayoría de los casos sí, una vez que la póliza está vigente. Mándanos el texto exacto que pide el cliente."
+        ],
+        [
+          "¿Aseguran negocios nuevos?",
+          "Sí. Algunas compañías prefieren un negocio con historial y otras aseguran negocios nuevos todos los días. Saber cuál es cuál es parte de nuestro trabajo."
+        ],
+        [
+          "¿El carro de mi empleado tiene que estar en mi póliza?",
+          "El carro no, pero tu negocio puede ser responsable cuando un empleado maneja por trabajo. La cobertura de autos ajenos (non-owned auto) es la que atiende eso."
+        ],
+        [
+          "¿Manejan seguro de auto comercial en Nuevo México?",
+          "Sí. Tenemos licencia en Texas y Nuevo México."
+        ]
+      ]
+    },
+    "ep-moto": {
+      "nav": "Seguro de motocicleta en El Paso",
+      "card": "Seguro de motocicleta en El Paso: lo que exige Texas, lo que protege a quien maneja la moto y los paseos a Nuevo México o a México.",
+      "title": "Seguro de motocicleta en El Paso, TX: compara y circula",
+      "desc": "Seguro de motocicleta en El Paso con una agencia local: lo que exige Texas, coberturas para ti y tu moto, y qué cambia al ir a Nuevo México o a México.",
+      "h1": "Seguro de motocicleta en El Paso",
+      "lede": "En El Paso hay clima para andar en moto casi todo el año, y Transmountain Road queda a veinte minutos de casi cualquier parte. Aseguramos motos cruiser, deportivas, de turismo, scooters y vehículos todoterreno, y comparamos varias compañías para cada una.",
+      "body": [
+        [
+          "Lo que exige Texas",
+          [
+            "Una motocicleta que circula por vías públicas en Texas necesita el mismo seguro mínimo de responsabilidad civil que un carro: <b>30/60/25</b>. La responsabilidad civil paga las lesiones y los daños que les causes a otras personas. No paga tu moto ni tus propias lesiones.",
+            "Los detalles, incluidas las reglas de licencia y de casco, están en <a href=\"/blog/motorcycle-insurance-requirements-texas/\">requisitos del seguro de motocicleta en Texas</a>."
+          ]
+        ],
+        [
+          "Lo que de verdad protege al motociclista",
+          [
+            {
+              "ul": [
+                "<b>Conductor sin seguro y con seguro insuficiente.</b> En una moto, el error del otro conductor es tu lesión. Esta es la cobertura que paga cuando ese conductor no tiene seguro o tiene muy poco.",
+                "<b>Gastos médicos o PIP,</b> para tus propias cuentas médicas sin importar quién tuvo la culpa.",
+                "<b>Cobertura de colisión (collision) y cobertura integral (comprehensive),</b> para la moto: un choque, una caída estando parada, robo, granizo. Son obligatorias si la moto está financiada.",
+                "<b>Accesorios y equipo.</b> Las piezas personalizadas, las alforjas, el casco y el equipo de protección muchas veces tienen un límite a menos que les agregues cobertura.",
+                "<b>Responsabilidad civil por pasajero,</b> si llevas acompañante. Pregunta si está incluida.",
+                "<b>Asistencia vial</b> que sepa cómo remolcar una motocicleta."
+              ]
+            }
+          ]
+        ],
+        [
+          "Lo que mueve el precio",
+          [
+            "El tipo de moto y el tamaño del motor, tu edad y tu experiencia en moto, tu historial de manejo, dónde se guarda la moto y si completaste un curso de seguridad para motociclistas. Las compañías valoran de forma muy distinta las motos deportivas y a quienes apenas empiezan, y por eso la misma persona puede recibir cotizaciones muy diferentes.",
+            "Asegurar la moto con la misma compañía que tu carro o tu casa muchas veces da un descuento. Lo revisamos de las dos formas."
+          ]
+        ],
+        [
+          "Salir de El Paso en moto",
+          [
+            {
+              "ul": [
+                "<b>Nuevo México.</b> Tu póliza de Texas va contigo. Las reglas propias de Nuevo México aplican a los motociclistas que viven allá; consulta <a href=\"/blog/motorcycle-insurance-requirements-new-mexico/\">requisitos para motocicletas en Nuevo México</a>.",
+                "<b>México.</b> Una póliza de motocicleta de Estados Unidos no cubre la responsabilidad civil en México. Necesitas cobertura mexicana para los días que estés allá. Consulta <a href=\"/texas/el-paso/mexico-auto-insurance/\">seguro para México en El Paso</a>.",
+                "<b>Invierno.</b> No canceles durante los meses de frío. Un periodo sin seguro cuesta más en la siguiente renovación que los meses que te ahorraste, y el robo no descansa en invierno. Mejor pregunta por una opción de suspensión por temporada (lay-up)."
+              ]
+            }
+          ]
+        ]
+      ],
+      "key": [
+        "Texas exige en una motocicleta la misma responsabilidad civil 30/60/25 que en un carro.",
+        "La cobertura de conductor sin seguro y la cobertura médica son las que protegen al motociclista.",
+        "Las piezas personalizadas y el equipo necesitan su propia cobertura.",
+        "Una póliza de Estados Unidos no cubre la responsabilidad civil en México."
+      ],
+      "faq": [
+        [
+          "¿Necesito seguro para una motocicleta en Texas?",
+          "Sí, si la usas en vías públicas. El mínimo es la misma cobertura de responsabilidad civil que se exige para los carros."
+        ],
+        [
+          "¿Mi pasajero está cubierto?",
+          "No de forma automática en todas las compañías. La responsabilidad civil por pasajero a veces viene incluida y a veces es opcional. La revisamos en cada cotización."
+        ],
+        [
+          "¿Un curso de seguridad baja el precio?",
+          "En muchas compañías, sí. Dinos si completaste uno y cuándo."
+        ],
+        [
+          "¿Aseguran scooters, motos de terracería y cuatrimotos?",
+          "Sí, en la mayoría de los casos. La cobertura depende de si puede circular legalmente por la calle y de cómo se usa."
+        ],
+        [
+          "Mi moto está financiada. ¿Qué necesito?",
+          "La financiera o el banco exigirá cobertura de colisión e integral, y querrá aparecer en la póliza. Nosotros le mandamos el comprobante."
+        ]
+      ]
+    },
+    "ep-mexico": {
+      "nav": "Seguro de auto para México en El Paso",
+      "card": "¿Vas a cruzar a Juárez o a manejar más adentro de México? Consigue en El Paso tu seguro de auto mexicano para turistas antes de llegar al puente.",
+      "title": "Seguro de auto para México en El Paso: Juárez y más allá",
+      "desc": "Seguro de auto mexicano para turistas con una agencia de El Paso: un día en Juárez o un viaje al interior, con aseguradoras mexicanas autorizadas.",
+      "h1": "Seguro de auto para México en El Paso",
+      "lede": "Tu póliza de Estados Unidos deja de ser seguro de responsabilidad civil en el momento en que cruzas el puente. Si manejas a Juárez por el día, o a Chihuahua para las fiestas, necesitas una póliza mexicana para esas fechas. La hacemos desde El Paso, por teléfono o por mensaje, antes de que salgas.",
+      "cta": [
+        "¿Vas a cruzar pronto?",
+        "Llámanos o mándanos un mensaje con tus fechas, el vehículo y a dónde vas. La mayoría de las pólizas quedan listas en minutos, y te la mandamos a tu celular y a tu correo."
+      ],
+      "body": [
+        [
+          "Por qué la necesitas",
+          [
+            "México exige que quien maneja pueda pagar los daños y las lesiones que cause, y solo reconoce el seguro de compañías autorizadas en México. Una tarjeta de seguro de Estados Unidos no cumple ese requisito.",
+            "Después de un accidente, el comprobante de seguro mexicano es lo que permite que las autoridades lo traten como un asunto de seguros. Sin él, pueden detener al conductor y retener el vehículo hasta que se resuelva la responsabilidad. La explicación completa está en nuestra guía, <a href=\"/learn/mexico-auto-insurance/\">Manejar a México</a>."
+          ]
+        ],
+        [
+          "Lo que necesitamos para hacerla",
+          [
+            {
+              "ul": [
+                "Las fechas en que entras y sales de México. Incluye el día en que regresas.",
+                "El vehículo: año, marca, modelo, VIN y placa.",
+                "La licencia de manejo de la persona que va a manejar, y de cualquier otra que pudiera hacerlo.",
+                "A dónde vas: solo a Juárez, o más adentro del país.",
+                "Si el vehículo está financiado o arrendado (lease), y su valor aproximado si quieres cubrirlo por daños y robo."
+              ]
+            }
+          ]
+        ],
+        [
+          "Un día, unos días o un año",
+          [
+            "Las pólizas se venden por día, por seis meses o por un año. Si cruzas seguido, para visitar a la familia, para ir al dentista, por trabajo, una póliza anual por lo general cuesta menos que comprar los días de uno en uno, y así nunca estás en el puente sin póliza.",
+            "Te decimos cuál sale más barata según cómo cruzas en realidad."
+          ]
+        ],
+        [
+          "Solo responsabilidad civil, o también el carro",
+          [
+            "<b>Solo responsabilidad civil</b> cumple con el requisito legal: paga lo que les causes a otras personas. <b>La cobertura completa</b> agrega los daños a tu propio vehículo y su robo en México. La mayoría de las pólizas también pueden incluir asistencia legal, gastos médicos para las personas que van en tu carro y asistencia vial.",
+            "Algunas pólizas de Estados Unidos extienden la cobertura de daños a tu propio carro una distancia corta dentro de México. Eso no es seguro de responsabilidad civil y no reemplaza una póliza mexicana. Revisa tu hoja de declaraciones (dec page), o mándanosla."
+          ]
+        ],
+        [
+          "Antes de salir",
+          [
+            {
+              "ul": [
+                "Cómprala antes de cruzar, no en el puente.",
+                "Lleva la póliza impresa, y guarda la copia en tu celular.",
+                "Verifica que el vehículo de la póliza sea el que vas manejando.",
+                "Si el carro está financiado, pregúntale a la financiera o al banco si necesita una carta de permiso.",
+                "¿Vas a manejar más allá de la franja fronteriza? México exige un permiso de importación temporal para el vehículo. Es un permiso del gobierno, aparte del seguro."
+              ]
+            }
+          ]
+        ],
+        [
+          "Vehículos de trabajo y carros con placas mexicanas",
+          [
+            "Una póliza de turista es para viajes personales. Un vehículo de la empresa, o cualquiera que lleve mercancía o herramientas para el trabajo, necesita cobertura hecha para uso comercial. Dinos y cotizamos la correcta.",
+            "Si tu carro tiene placas mexicanas y vives o manejas en El Paso, esa es otra situación: Texas exige seguro de responsabilidad civil válido aquí. Llámanos y te decimos qué pueden hacer las compañías con las que trabajamos."
+          ]
+        ]
+      ],
+      "key": [
+        "Una póliza de Estados Unidos no es seguro de responsabilidad civil en México.",
+        "Compra la póliza mexicana antes de cruzar, para cada día del viaje.",
+        "Si cruzas seguido, una póliza anual por lo general cuesta menos que las diarias.",
+        "Los viajes de trabajo necesitan cobertura comercial, no una póliza de turista."
+      ],
+      "faq": [
+        [
+          "¿Necesito aseguranza mexicana solo para ir a Juárez?",
+          "Sí. El requisito empieza en la frontera, no a cierta distancia de ella."
+        ],
+        [
+          "¿Puedo comprarla el mismo día?",
+          "Sí. Con los datos del vehículo y de la licencia a la mano, la mayoría de las pólizas se emiten en minutos. Llámanos o mándanos un mensaje antes de salir."
+        ],
+        [
+          "¿Cubre un carro rentado?",
+          "Muchos contratos de renta de Estados Unidos no permiten que el carro entre a México para nada. Lee primero el contrato. Si la arrendadora lo permite, podemos cotizarle cobertura."
+        ],
+        [
+          "¿Mi póliza de Estados Unidos cubre algo en México?",
+          "Algunas extienden los daños físicos a tu propio carro a una distancia limitada de la frontera. Nada de eso es el seguro de responsabilidad civil que México exige."
+        ],
+        [
+          "¿La venden en español?",
+          "Sí. Todos los agentes aquí trabajan en inglés y en español."
+        ]
+      ]
+    },
+    "ep-business": {
+      "nav": "Seguro para negocios en El Paso",
+      "card": "Responsabilidad civil general, pólizas para dueños de negocio, compensación para trabajadores y más para negocios de El Paso, con una sola agencia local.",
+      "title": "Seguro para negocios en El Paso, TX: una agencia local",
+      "desc": "Seguro para negocios en El Paso con una agencia local: responsabilidad civil general, BOP, compensación para trabajadores y auto comercial.",
+      "h1": "Seguro para negocios en El Paso",
+      "lede": "El dueño del local quiere un certificado antes de darte las llaves. Un contratista general no deja entrar a tu cuadrilla a la obra sin uno. O acabas de abrir y quieres hacer las cosas bien. Aseguramos negocios pequeños en El Paso y colocamos cada línea con una compañía que sí quiere ese tipo de negocio.",
+      "cta": [
+        "Dinos qué pide el contrato",
+        "Llámanos o mándanos un mensaje, o envíanos los requisitos de seguro de tu contrato de renta o de trabajo. Te decimos qué necesitas, qué no y qué hace falta para emitir el certificado."
+      ],
+      "body": [
+        [
+          "Empieza por lo que te pidieron",
+          [
+            "La mayoría de los negocios pequeños compran seguro porque alguien se lo exigió: un contrato de renta, un cliente, un permiso de la ciudad, una financiera o un banco. Mándanos ese texto. Nos dice las líneas, los límites y a quién hay que nombrar, y evita que compres más de lo que necesitas o menos de lo que el contrato acepta."
+          ]
+        ],
+        [
+          "Las líneas, en palabras sencillas",
+          [
+            {
+              "ul": [
+                "<b><a href=\"/business-insurance/general-liability/\">Responsabilidad civil general (general liability)</a>:</b> un cliente se lastima, o dañas la propiedad de alguien. Es la póliza que piden la mayoría de los contratos y los contratos de renta.",
+                "<b><a href=\"/business-insurance/business-owners-policy/\">Póliza para dueños de negocio (BOP)</a>:</b> responsabilidad civil general y propiedad juntas, para tiendas, oficinas y restaurantes.",
+                "<b><a href=\"/business-insurance/commercial-property/\">Propiedad comercial</a>:</b> el edificio, el equipo, el inventario.",
+                "<b><a href=\"/business-insurance/workers-compensation/\">Compensación para trabajadores (workers’ compensation)</a>:</b> las lesiones de tus empleados en el trabajo.",
+                "<b><a href=\"/business-insurance/professional-liability/\">Responsabilidad civil profesional (professional liability)</a>:</b> un cliente dice que tu asesoría o tu trabajo le causó una pérdida económica.",
+                "<b><a href=\"/texas/el-paso/commercial-auto-insurance/\">Auto comercial</a>:</b> los vehículos que usa el negocio."
+              ]
+            }
+          ]
+        ],
+        [
+          "A quiénes aseguramos aquí",
+          [
+            "Contratistas y oficios, jardineros, empresas de limpieza y conserjería, restaurantes y food trucks, tiendas, salones de belleza y barberías, oficinas y consultores, transporte de carga y reparto, dueños de propiedades con inquilinos comerciales. Si tu negocio no está en la lista, pregunta. Con varias compañías disponibles, la mayoría de los negocios encuentran lugar."
+          ]
+        ],
+        [
+          "Lo que es particular de El Paso",
+          [
+            {
+              "ul": [
+                "<b>Trabajo en ambos lados de la línea estatal.</b> Texas y Nuevo México tienen reglas distintas, sobre todo en compensación para trabajadores. Tenemos licencia en los dos.",
+                "<b>Trabajo en México.</b> Las pólizas de Estados Unidos por lo general terminan en la frontera. Dinos si tu gente, tus vehículos o tu mercancía cruzan.",
+                "<b>Papeleo bilingüe.</b> Te explicamos la póliza en inglés o en español. La póliza en sí se emite en inglés."
+              ]
+            }
+          ]
+        ],
+        [
+          "Certificados, el mismo día",
+          [
+            "Una vez que la póliza está vigente, el certificado de seguro (certificate of insurance) por lo general sale el mismo día. Si hay que nombrar al cliente como asegurado adicional (additional insured), dinos desde el principio: es un endoso en la póliza, y algunas compañías lo incluyen mientras que otras lo cobran."
+          ]
+        ]
+      ],
+      "key": [
+        "Mándanos primero el texto sobre seguros de tu contrato de renta o de trabajo.",
+        "La responsabilidad civil general es la línea que exige la mayoría de los contratos.",
+        "Texas y Nuevo México tratan de forma distinta la compensación para trabajadores.",
+        "Los certificados por lo general salen el mismo día en que empieza la póliza."
+      ],
+      "faq": [
+        [
+          "¿Es obligatorio el seguro para negocios en Texas?",
+          "Texas no exige por ley la responsabilidad civil general a la mayoría de los negocios. Los contratos de renta, los contratos, los permisos y algunas licencias sí. Los vehículos comerciales deben tener seguro de responsabilidad civil como cualquier otro vehículo."
+        ],
+        [
+          "¿Qué tan rápido puedo tener un certificado?",
+          "Por lo general el mismo día en que se emite la póliza. Una póliza nueva muchas veces puede emitirse el mismo día o al siguiente, según el tipo de negocio."
+        ],
+        [
+          "Trabajo desde casa. ¿Necesito una póliza de negocio?",
+          "Una póliza de casa o para inquilinos cubre muy poca propiedad del negocio y por lo general nada de su responsabilidad civil. Si te visitan clientes, o guardas inventario o equipo en casa, pregúntanos."
+        ],
+        [
+          "¿Pueden asegurar un negocio que acaba de abrir?",
+          "Sí. Algunas compañías se especializan en negocios nuevos."
+        ],
+        [
+          "¿Aseguran negocios en Nuevo México?",
+          "Sí. Tenemos licencia en Texas y Nuevo México."
+        ]
+      ]
+    },
+    "biz-gl": {
+      "nav": "Responsabilidad civil general",
+      "card": "La póliza que piden casi todos los contratos de renta y de trabajo: lesiones de clientes, daños a la propiedad y certificados de seguro.",
+      "title": "Responsabilidad civil general en Texas y Nuevo México",
+      "desc": "Seguro de responsabilidad civil general para negocios pequeños en Texas y Nuevo México: qué cubre, quién lo pide, límites, certificados y qué deja fuera.",
+      "h1": "Seguro de responsabilidad civil general para negocios pequeños",
+      "lede": "La responsabilidad civil general (general liability) es la póliza a la que se refiere el dueño del local, un cliente o un contratista general cuando te dice “mándame tu seguro”. Paga cuando tu negocio es responsable de la lesión de una persona o de daños a la propiedad de alguien más.",
+      "body": [
+        [
+          "Qué cubre",
+          [
+            {
+              "ul": [
+                "<b>Lesiones corporales</b> de personas que no son tus empleados: un cliente se resbala en tu local, alguien que va pasando se lastima en tu obra.",
+                "<b>Daños a la propiedad</b> de otros causados por ti: tu cuadrilla rompe la ventana de un cliente, una fuga de tu trabajo arruina un piso.",
+                "<b>Trabajos terminados y productos:</b> daños o lesiones que aparecen después de terminar el trabajo o de vender el producto.",
+                "<b>Daños personales y publicitarios:</b> reclamos como difamación o usar la imagen de alguien sin permiso.",
+                "<b>Defensa legal</b> en los reclamos cubiertos, aunque el reclamo no tenga fundamento."
+              ]
+            },
+            "Nuestro artículo <a href=\"/blog/what-general-liability-insurance-covers-texas/\">qué cubre la responsabilidad civil general en Texas</a> explica cada parte."
+          ]
+        ],
+        [
+          "Qué no cubre",
+          [
+            {
+              "ul": [
+                "Las lesiones de tus propios empleados. Eso es <a href=\"/business-insurance/workers-compensation/\">compensación para trabajadores (workers’ compensation)</a>.",
+                "Tu propio edificio, tus herramientas y tu inventario. Eso es <a href=\"/business-insurance/commercial-property/\">seguro de propiedad comercial</a>.",
+                "Los vehículos. Eso es seguro de auto comercial.",
+                "Los errores en asesorías o servicios profesionales. Eso es <a href=\"/business-insurance/professional-liability/\">responsabilidad civil profesional (professional liability)</a>.",
+                "El costo de rehacer tu propio trabajo mal hecho."
+              ]
+            },
+            "Las exclusiones importan tanto como la cobertura. Consulta <a href=\"/blog/general-liability-insurance-exclusions-texas/\">las exclusiones más comunes de la responsabilidad civil general</a>."
+          ]
+        ],
+        [
+          "¿Es obligatorio?",
+          [
+            "La ley de Texas no obliga a la mayoría de los negocios a tener responsabilidad civil general, y la de Nuevo México tampoco. En la práctica te lo exigen todo el tiempo: los contratos de renta comerciales, los contratistas generales, los clientes y algunas licencias y permisos. El contrato fija los límites, así que léelo antes de comprar. Más información en <a href=\"/blog/is-general-liability-insurance-required-texas/\">¿es obligatoria la responsabilidad civil general en Texas?</a>"
+          ]
+        ],
+        [
+          "Límites y certificados",
+          [
+            "Una póliza tiene un límite por cada reclamo y un límite total por año de póliza. Los contratos casi siempre indican las dos cantidades. Muchas veces también piden aparecer como <b>asegurado adicional (additional insured)</b>, que es un endoso en tu póliza y no solo un renglón en el certificado.",
+            "Mándanos el texto del contrato antes de que coticemos. Un certificado que no coincide con lo que pidió el cliente es la razón más común por la que a una cuadrilla no la dejan entrar a una obra. Consulta <a href=\"/blog/certificates-of-insurance-general-liability-texas/\">cómo funcionan los certificados de seguro</a>."
+          ]
+        ],
+        [
+          "Qué cambia el precio",
+          [
+            "El tipo de trabajo que haces, tus ingresos o tu nómina, cuánto tiempo lleva tu negocio, tu historial de reclamos, los límites y si usas subcontratistas. Quien pone techos y quien lleva contabilidad no pagan lo mismo, y las aseguradoras no se ponen de acuerdo entre ellas sobre la mayoría de los oficios. Por eso conviene comparar.",
+            "Si tus subcontratistas no tienen su propio seguro, tu aseguradora puede cobrarte como si fueran tus empleados. Pídeles sus certificados y guárdalos."
+          ]
+        ],
+        [
+          "Solo responsabilidad civil, o un paquete",
+          [
+            "Un local, una oficina o un restaurante con equipo e inventario muchas veces puede comprar la responsabilidad civil general y la propiedad juntas en una <a href=\"/business-insurance/business-owners-policy/\">póliza para dueños de negocio (BOP)</a>, por lo general por menos que las dos por separado. Un contratista que trabaja en sitios ajenos muchas veces necesita la responsabilidad civil general sola."
+          ]
+        ]
+      ],
+      "key": [
+        "La responsabilidad civil general paga las lesiones y los daños a la propiedad que tu negocio cause a otros.",
+        "No cubre a tus empleados, tu propiedad ni tus vehículos.",
+        "La ley rara vez la exige. Los contratos de renta y de trabajo casi siempre sí.",
+        "Manda el texto del contrato sobre seguros antes de comprar."
+      ],
+      "faq": [
+        [
+          "¿Qué tan rápido puedo tener responsabilidad civil general?",
+          "Para muchos negocios pequeños, el mismo día o al día siguiente. Algunos oficios tardan más porque menos aseguradoras los aceptan."
+        ],
+        [
+          "¿La responsabilidad civil general cubre mis herramientas?",
+          "No. Las herramientas y el equipo necesitan cobertura de propiedad o de inland marine. Pídenos que la agreguemos."
+        ],
+        [
+          "¿La necesito si trabajo por mi cuenta y no tengo empleados?",
+          "Si trabajas en el domicilio de tus clientes, rentas un local o firmas contratos, es casi un hecho que te la van a pedir. Sin ella, un reclamo se paga de tu bolsillo."
+        ],
+        [
+          "¿Cuál es la diferencia entre responsabilidad civil general y profesional?",
+          "La responsabilidad civil general trata de lesiones físicas y daños a la propiedad. La profesional trata de pérdidas económicas por tus asesorías o servicios. Algunos negocios necesitan las dos."
+        ],
+        [
+          "¿La ofrecen en Nuevo México?",
+          "Sí. Tenemos licencia en Texas y en Nuevo México."
+        ]
+      ]
+    },
+    "biz-bop": {
+      "nav": "Póliza para dueños de negocio (BOP)",
+      "card": "Responsabilidad civil y propiedad en una sola póliza para tiendas, oficinas y restaurantes, y qué negocios califican.",
+      "title": "Póliza BOP para negocios en Texas y Nuevo México",
+      "desc": "La póliza para dueños de negocio (BOP) junta responsabilidad civil general y propiedad para negocios pequeños. Qué incluye, quién califica y qué va en otra póliza.",
+      "h1": "Póliza para dueños de negocio (BOP)",
+      "lede": "Una póliza para dueños de negocio (BOP) junta las dos coberturas que más necesitan los negocios pequeños, responsabilidad civil y propiedad, en una sola póliza y a un precio que por lo general es más bajo que comprarlas por separado. Está hecha para tiendas, oficinas, restaurantes y negocios de servicios.",
+      "body": [
+        [
+          "Qué trae una BOP",
+          [
+            {
+              "ul": [
+                "<b>Responsabilidad civil general (general liability):</b> lesiones y daños a la propiedad que tu negocio cause a otros.",
+                "<b>Propiedad:</b> tu edificio si es tuyo, y tu equipo, muebles, inventario y mejoras si rentas.",
+                "<b>Ingresos del negocio (business income):</b> los ingresos perdidos y los gastos extra cuando una pérdida cubierta, como un incendio, te obliga a cerrar por un tiempo."
+              ]
+            },
+            "La mayoría de las aseguradoras te deja agregar opciones: avería de equipo, comida echada a perder, dinero y robo, letreros, datos y responsabilidad civil por vehículos rentados y ajenos."
+          ]
+        ],
+        [
+          "Para quién es",
+          [
+            "Negocios pequeños y medianos con un local y riesgos comunes: tiendas, oficinas, salones de belleza, restaurantes, mayoristas pequeños, algunos contratistas. Cada aseguradora pone sus propias reglas de tamaño, ingresos y tipo de trabajo.",
+            "Queda menos bien cuando casi todo tu trabajo se hace en sitios ajenos, cuando tienes riesgos poco comunes o cuando solo necesitas responsabilidad civil para cumplir con un contrato. En esos casos, las pólizas por separado son la mejor herramienta."
+          ]
+        ],
+        [
+          "Qué no incluye una BOP",
+          [
+            {
+              "ul": [
+                "<a href=\"/business-insurance/workers-compensation/\">Compensación para trabajadores (workers’ compensation)</a>",
+                "Seguro de auto comercial",
+                "<a href=\"/business-insurance/professional-liability/\">Responsabilidad civil profesional (professional liability)</a>",
+                "Inundación. Ninguna póliza de propiedad estándar la cubre, y nosotros no vendemos seguro contra inundaciones."
+              ]
+            }
+          ]
+        ],
+        [
+          "Dos cosas que hay que hacer bien",
+          [
+            "<b>La cantidad asegurada de la propiedad.</b> Asegura el equipo y el inventario por lo que cuesta reponerlos hoy. Muchas pólizas reducen el pago de un reclamo cuando la cantidad asegurada queda muy por debajo del valor real.",
+            "<b>Ingresos del negocio.</b> Pregunta por cuánto tiempo paga la póliza y cómo se fija la cantidad. Un restaurante cerrado tres meses después de un incendio en la cocina necesita esto más que cualquier otra parte de la póliza."
+          ]
+        ],
+        [
+          "¿BOP o solo responsabilidad civil general?",
+          [
+            "Si tienes un local con cosas adentro, compara las dos opciones. Nuestro artículo <a href=\"/blog/general-liability-vs-business-owners-policy-texas/\">responsabilidad civil general o póliza para dueños de negocio</a> las pone lado a lado."
+          ]
+        ]
+      ],
+      "key": [
+        "Una BOP es responsabilidad civil general más propiedad, por lo general con ingresos del negocio.",
+        "Está diseñada para negocios pequeños con un local.",
+        "La compensación para trabajadores, los vehículos y la responsabilidad civil profesional van aparte.",
+        "Asegura la propiedad a valor de reposición (replacement cost)."
+      ],
+      "faq": [
+        [
+          "¿Una BOP sale más barata que comprar las pólizas por separado?",
+          "Por lo general sí, para los negocios que califican. La cotizamos de las dos formas."
+        ],
+        [
+          "Rento mi local. ¿Necesito la parte de propiedad?",
+          "La póliza del dueño del local cubre el edificio, no tu equipo, tu inventario ni las mejoras que tú pagaste. La mayoría de los contratos de renta también te exigen tener responsabilidad civil."
+        ],
+        [
+          "¿Un negocio que opera desde casa puede tener una BOP?",
+          "Algunas aseguradoras ofrecen una para negocios que operan desde casa. Un seguro de casa cubre muy poca propiedad del negocio y por lo general nada de su responsabilidad civil."
+        ],
+        [
+          "¿Una BOP cubre a mis empleados si se lastiman?",
+          "No. Eso es compensación para trabajadores (workers’ compensation)."
+        ]
+      ]
+    },
+    "biz-truck": {
+      "nav": "Seguro para transportistas",
+      "card": "Para operadores dueños de su camión y flotillas pequeñas: responsabilidad civil, carga, daños físicos y los registros estatales y federales.",
+      "title": "Seguro para transportistas en Texas y Nuevo México",
+      "desc": "Seguro para operadores dueños de su camión y flotillas pequeñas en Texas y Nuevo México: responsabilidad civil primaria, carga, daños físicos y registros.",
+      "h1": "Seguro para transportistas: operadores dueños de su camión y flotillas pequeñas",
+      "lede": "Un camión que transporta carga por pago está regulado, y el seguro es parte de esa regulación. La póliza tiene que ser del tipo correcto, con los límites correctos, y los registros (filings) tienen que estar hechos antes de que la autoridad para operar quede activa. Ayudamos a operadores dueños de su camión (owner-operators) y a flotillas pequeñas con base en El Paso y en todo Texas y Nuevo México a dejar todo eso en orden.",
+      "cta": [
+        "¿Vas a sacar tu autoridad o estás comparando para tu renovación?",
+        "Llámanos o empieza en línea. Dinos qué transportas, por dónde, y si operas con tu propia autoridad o arrendado a otro transportista (leased on). Te decimos qué cobertura y cuáles registros necesitas."
+      ],
+      "body": [
+        [
+          "Empieza por cómo operas",
+          [
+            {
+              "ul": [
+                "<b>Tu propia autoridad, cruzando líneas estatales.</b> Te regula la Administración Federal de Seguridad de Autotransportes (FMCSA). De El Paso a Las Cruces ya es interestatal.",
+                "<b>Solo en Texas.</b> Los transportistas intraestatales se registran ante el Departamento de Vehículos Motorizados de Texas (el DMV de Texas) y ahí presentan su comprobante de seguro.",
+                "<b>Arrendado a otro transportista (leased on).</b> La póliza de ese transportista por lo general cubre la responsabilidad civil mientras andas bajo su despacho. Tú cubres el camión y el tiempo en que no lo estás.",
+                "<b>Transportista privado.</b> Transportas tu propia mercancía. Las reglas son más ligeras, pero un camión pesado de todos modos necesita cobertura comercial."
+              ]
+            }
+          ]
+        ],
+        [
+          "Las coberturas",
+          [
+            {
+              "ul": [
+                "<b>Responsabilidad civil primaria (primary liability).</b> Las lesiones y los daños que causes a otros. Es la cobertura para la que la ley fija un mínimo.",
+                "<b>Daños físicos (physical damage).</b> Colisión y cobertura integral para el tractocamión y el remolque. La financiera o el banco la exigen.",
+                "<b>Carga (motor truck cargo).</b> La mercancía de la que eres responsable. Los embarcadores y los brokers fijan la cantidad que quieren.",
+                "<b>Responsabilidad civil fuera de servicio (non-trucking liability) o bobtail.</b> Para operadores arrendados a otro transportista, cuando el camión se usa fuera de despacho.",
+                "<b>Intercambio de remolques (trailer interchange),</b> si jalas remolques que no son tuyos bajo un acuerdo de intercambio.",
+                "<b>Responsabilidad civil general (general liability)</b> para el negocio en sí, que muchos brokers y embarcadores también piden.",
+                "<b>Accidentes ocupacionales (occupational accident) o compensación para trabajadores (workers’ compensation)</b> para los conductores."
+              ]
+            }
+          ]
+        ],
+        [
+          "Mínimos y registros",
+          [
+            "Para los transportistas interestatales que llevan carga por pago, las reglas federales fijan el mínimo de responsabilidad civil según lo que se transporta: <b>$750,000</b> para carga general en vehículos de 10,001 libras o más, y cantidades más altas para ciertos materiales peligrosos. Para los transportistas intraestatales de Texas, el DMV de Texas fija <b>$500,000</b> para la mayoría de los vehículos de más de 26,000 libras. Muchos brokers y embarcadores exigen $1,000,000 de todos modos.",
+            "La aseguradora hace los registros que comprueban la cobertura, ante la FMCSA para la autoridad interestatal y ante el DMV de Texas para los transportistas intraestatales de Texas. Tu autoridad no queda activa hasta que los aceptan, y se suspende si la póliza se cancela. No todas las aseguradoras hacen todos los registros, así que dínoslo desde el principio. Para Texas, consulta <a href=\"/blog/texas-motor-carrier-form-e-insurance/\">el registro de seguro para transportistas de Texas</a>."
+          ]
+        ],
+        [
+          "En qué se fijan las aseguradoras",
+          [
+            "Los años con licencia de manejo comercial, el historial de cada conductor, el tiempo que lleva el negocio, la edad y el valor del equipo, lo que transportas, qué tan lejos corres y tu historial de pérdidas. A las autoridades nuevas las aceptan menos aseguradoras y cuestan más los primeros años. Un primer periodo limpio es lo que más mejora el siguiente."
+          ]
+        ],
+        [
+          "Si pasas por El Paso",
+          [
+            {
+              "ul": [
+                "<b>Hacia México.</b> Las pólizas para transportistas de Estados Unidos no cubren la responsabilidad civil en México. El trabajo transfronterizo necesita sus propios arreglos; dinos exactamente qué hace el camión en la frontera.",
+                "<b>Hacia Nuevo México.</b> Tenemos licencia ahí, y cruzar la línea estatal es lo que vuelve interestatal una operación.",
+                "<b>Vehículos más chicos.</b> Los camiones de caja, los hot shots, los camiones de volteo y las camionetas de trabajo que no necesitan autoridad para operar se aseguran con <a href=\"/texas/el-paso/commercial-auto-insurance/\">seguro de auto comercial</a>."
+              ]
+            }
+          ]
+        ]
+      ],
+      "key": [
+        "Los transportistas interestatales que llevan carga por pago responden ante la FMCSA. Los que solo operan en Texas se registran ante el DMV de Texas.",
+        "El mínimo federal de responsabilidad civil para carga general es de $750,000. Los brokers muchas veces exigen $1,000,000.",
+        "Tu autoridad depende de que los registros del seguro sigan activos.",
+        "Los operadores arrendados a otro transportista de todos modos necesitan daños físicos y non-trucking liability."
+      ],
+      "faq": [
+        [
+          "¿Pueden asegurar una autoridad nueva?",
+          "Sí, con las aseguradoras que aceptan negocios nuevos. Espera menos opciones y un precio más alto que el de un transportista establecido, y cuéntanos tu experiencia como conductor, porque cuenta."
+        ],
+        [
+          "¿Cuánto tarda?",
+          "Una cotización por lo general tarda uno o dos días porque la aseguradora revisa cada cuenta. Una vez que eliges, la póliza y los registros se pueden hacer rápido."
+        ],
+        [
+          "¿Qué es un MCS-90?",
+          "Un endoso obligatorio en las pólizas de los transportistas interestatales regulados. Garantiza que al público se le pague, hasta el mínimo exigido, incluso cuando la póliza de otro modo no respondería. No sustituye una cobertura adecuada."
+        ],
+        [
+          "Trabajo arrendado a otro transportista. ¿Qué necesito?",
+          "Por lo general, daños físicos para tu camión y non-trucking liability, además de lo que pida tu contrato de arrendamiento. Mándanos el contrato."
+        ],
+        [
+          "¿Aseguran camiones que cruzan a México?",
+          "Cuéntanos cómo es la operación. La cobertura dentro de México va aparte de una póliza de Estados Unidos, y lo que hay disponible depende del tipo de trabajo."
+        ]
+      ]
+    },
+    "biz-wc": {
+      "nav": "Compensación para trabajadores",
+      "card": "Lesiones de empleados en el trabajo: por qué Texas y Nuevo México la tratan tan distinto, y qué exigen los contratos.",
+      "title": "Compensación para trabajadores en Texas y Nuevo México",
+      "desc": "Compensación para trabajadores: Texas no obliga a la mayoría de los empleadores privados a tenerla; Nuevo México casi siempre sí. Qué cubre y qué piden los contratos.",
+      "h1": "Seguro de compensación para trabajadores",
+      "lede": "La compensación para trabajadores (workers’ compensation) paga la atención médica de un empleado y parte del salario que pierde después de una lesión en el trabajo. Texas y Nuevo México tienen reglas muy distintas sobre quién debe tenerla, y un negocio que trabaja de los dos lados de la línea estatal tiene que cumplir con las dos.",
+      "cta": [
+        "¿Tienes un contrato que pide compensación para trabajadores?",
+        "Llámanos o mándanos un mensaje. Dinos el estado, qué hacen tus empleados y tu nómina estimada, y mándanos el texto del contrato."
+      ],
+      "body": [
+        [
+          "Qué cubre",
+          [
+            {
+              "ul": [
+                "Atención médica por una lesión o enfermedad relacionada con el trabajo",
+                "Parte del salario perdido mientras el empleado no puede trabajar",
+                "Beneficios por una lesión permanente, y para la familia después de un fallecimiento",
+                "Responsabilidad civil patronal (employer’s liability), para ciertas demandas relacionadas con una lesión de trabajo"
+              ]
+            }
+          ]
+        ],
+        [
+          "Texas: opcional para la mayoría, obligatoria para algunos",
+          [
+            "Texas no obliga a la mayoría de los empleadores privados a tener compensación para trabajadores. Al empleador que no la tiene se le llama <b>no suscriptor (non-subscriber)</b>, debe avisar a sus empleados y al estado, y pierde defensas legales importantes si un empleado lesionado lo demanda.",
+            "En la práctica se vuelve obligatoria por contrato. Los proyectos de construcción del gobierno la exigen, y la mayoría de los contratistas generales y muchos clientes no te dejan trabajar sin ella."
+          ]
+        ],
+        [
+          "Nuevo México: obligatoria para la mayoría de los empleadores",
+          [
+            "Nuevo México por lo general exige compensación para trabajadores cuando un negocio tiene tres empleados o más, y los negocios de construcción deben tenerla sin importar cuántos empleados tengan. Revisa tu caso con la New Mexico Workers’ Compensation Administration.",
+            "Si tu negocio de Texas manda empleados a trabajar a Nuevo México, la póliza tiene que incluir Nuevo México. Avísanos antes de que empiece el trabajo."
+          ]
+        ],
+        [
+          "Cómo funciona el precio",
+          [
+            "La prima se basa en la nómina y en el tipo de trabajo que hace cada empleado. A alguien de oficina y a alguien que pone techos se les califica de forma muy distinta. Al principio estimas tu nómina, y cuando termina la póliza la aseguradora audita las cifras reales y hace el ajuste.",
+            "Dos cosas causan la mayoría de las sorpresas en la auditoría: una nómina que creció y los subcontratistas sin seguro, que te pueden cobrar en tu póliza como si fueran empleados. Guarda sus certificados."
+          ]
+        ],
+        [
+          "Dueños y familiares",
+          [
+            "Los dueños únicos, los socios y los directivos de una corporación muchas veces pueden elegir si quedan incluidos o excluidos, y las reglas cambian según el estado y la estructura del negocio. Pregunta antes de dar por hecho que tienes cobertura, o que no la tienes."
+          ]
+        ]
+      ],
+      "key": [
+        "Texas no obliga a la mayoría de los empleadores privados a tener compensación para trabajadores. Los contratos muchas veces sí.",
+        "Nuevo México por lo general la exige con tres empleados o más, y en la construcción.",
+        "La prima depende de la nómina y del tipo de trabajo, y se audita al final.",
+        "Los subcontratistas sin seguro te los pueden cobrar en tu póliza."
+      ],
+      "faq": [
+        [
+          "¿La compensación para trabajadores es obligatoria en Texas?",
+          "No para la mayoría de los empleadores privados. Es obligatoria en los contratos de construcción del gobierno y la exigen muchos contratos privados. Los empleadores que no la tienen pierden ciertas defensas legales si un empleado los demanda por una lesión de trabajo."
+        ],
+        [
+          "Tengo un solo empleado. ¿La necesito?",
+          "En Texas tú decides, a menos que un contrato la exija. En Nuevo México el requisito por lo general empieza con tres empleados, excepto en la construcción, donde aplica desde el primero."
+        ],
+        [
+          "¿La responsabilidad civil general cubre las lesiones de mis empleados?",
+          "No. La responsabilidad civil general es para personas que no son tus empleados."
+        ],
+        [
+          "¿Qué es una póliza de prima mínima?",
+          "Una póliza pequeña para un negocio con poca nómina o sin nómina, que se compra sobre todo para cumplir con el requisito de un contrato. Pregúntanos si te conviene en tu caso."
+        ]
+      ]
+    },
+    "biz-pl": {
+      "nav": "Responsabilidad civil profesional (E&amp;O)",
+      "card": "Cuando un cliente dice que tu asesoría o tu trabajo le costó dinero: quién necesita cobertura de errores y omisiones y cómo funciona.",
+      "title": "Responsabilidad profesional (E&amp;O) en Texas y Nuevo México",
+      "desc": "Responsabilidad profesional, o errores y omisiones (E&O): cubre reclamos de que tu servicio causó una pérdida económica. Quién la necesita.",
+      "h1": "Seguro de responsabilidad civil profesional (E&amp;O)",
+      "lede": "La responsabilidad civil general cubre una ventana rota o una muñeca rota. La responsabilidad civil profesional (professional liability) cubre el reclamo de que tu trabajo en sí estuvo mal: una fecha límite que se pasó, un error en un documento, una asesoría que le costó dinero a un cliente. También se le llama errores y omisiones, o E&amp;O.",
+      "cta": [
+        "¿Necesitas E&amp;O para un contrato o una licencia?",
+        "Llámanos o mándanos un mensaje con lo que hace tu negocio y el límite que te pidieron. La colocamos con una aseguradora que acepta tu profesión."
+      ],
+      "body": [
+        [
+          "Qué cubre",
+          [
+            {
+              "ul": [
+                "Reclamos por negligencia, errores u omisiones en tus servicios profesionales",
+                "La defensa legal, que muchas veces es el costo más grande, aunque no hayas hecho nada mal",
+                "Acuerdos y sentencias, hasta el límite de la póliza"
+              ]
+            },
+            "No cubre lesiones corporales ni daños a la propiedad, que le tocan a la <a href=\"/business-insurance/general-liability/\">responsabilidad civil general (general liability)</a>, y no cubre actos indebidos intencionales."
+          ]
+        ],
+        [
+          "Quién la necesita normalmente",
+          [
+            "Cualquier persona a la que le pagan por sus conocimientos, su asesoría o un servicio especializado: consultores, contadores y preparadores de impuestos, profesionales de bienes raíces y de seguros, notarios, diseñadores, empresas de tecnología y de mercadotecnia, inspectores y muchos proveedores de servicios de salud y de cuidado personal. Algunas licencias y muchos contratos con clientes la exigen."
+          ]
+        ],
+        [
+          "Por reclamos presentados (claims-made): la parte que hay que entender",
+          [
+            "La mayoría de las pólizas de responsabilidad civil profesional son <b>por reclamos presentados (claims-made)</b>. La póliza que responde es la que está vigente cuando se presenta el reclamo, y solo por el trabajo hecho después de la <b>fecha retroactiva</b> de la póliza.",
+            {
+              "ul": [
+                "Mantén la cobertura sin interrupciones. Si dejas que se venza y empiezas de nuevo, la fecha retroactiva puede recorrerse hacia adelante y tu trabajo anterior se queda sin cobertura.",
+                "Cuando cambies de aseguradora, pídele a la nueva que conserve tu fecha retroactiva original.",
+                "Si cierras el negocio o te retiras, pregunta por un periodo extendido para reportar reclamos, que muchas veces se conoce como cobertura extendida (tail)."
+              ]
+            }
+          ]
+        ],
+        [
+          "¿Responsabilidad civil general o profesional?",
+          [
+            "Muchos negocios necesitan las dos, porque protegen contra reclamos distintos. Nuestro artículo <a href=\"/blog/general-vs-professional-liability-texas/\">responsabilidad civil general o profesional</a> las compara con ejemplos."
+          ]
+        ]
+      ],
+      "key": [
+        "La responsabilidad civil profesional cubre pérdidas económicas por tus asesorías o servicios.",
+        "La responsabilidad civil general no cubre esos reclamos.",
+        "La mayoría de las pólizas son por reclamos presentados (claims-made). Mantén la cobertura sin interrupciones.",
+        "Protege tu fecha retroactiva cuando cambies de aseguradora."
+      ],
+      "faq": [
+        [
+          "¿E&amp;O es lo mismo que responsabilidad civil profesional?",
+          "Sí. Errores y omisiones es el nombre que se usa en muchas profesiones. Para los proveedores de servicios médicos por lo general se llama seguro de mala práctica médica (malpractice)."
+        ],
+        [
+          "¿Mi LLC me protege en su lugar?",
+          "Una LLC puede proteger tus bienes personales de algunas deudas del negocio. No paga un abogado ni un acuerdo, y por lo general no te protege de reclamos por tus propios errores profesionales."
+        ],
+        [
+          "¿Cuánta cobertura necesito?",
+          "Empieza por lo que exijan tus contratos o tu licencia. Más allá de eso, depende del tamaño de los proyectos en los que trabajas y de lo que un error podría costarle a un cliente."
+        ]
+      ]
+    },
+    "biz-prop": {
+      "nav": "Seguro de propiedad comercial",
+      "card": "El edificio, el equipo y el inventario: qué paga una póliza de propiedad comercial y hasta dónde llega.",
+      "title": "Seguro de propiedad comercial en Texas y Nuevo México",
+      "desc": "Seguro de propiedad comercial para edificios, equipo e inventario en Texas y Nuevo México: qué cubre, viento y granizo, valor de reposición y qué necesita quien renta.",
+      "h1": "Seguro de propiedad comercial",
+      "lede": "El seguro de propiedad comercial paga la reparación o la reposición de las cosas físicas de las que depende tu negocio, el edificio, el equipo, la mercancía, después de un incendio, una tormenta, un robo u otra pérdida cubierta.",
+      "body": [
+        [
+          "Qué cubre",
+          [
+            {
+              "ul": [
+                "<b>El edificio,</b> si es tuyo o si el contrato de renta te hace responsable de él",
+                "<b>Los bienes del negocio:</b> equipo, muebles, computadoras, inventario",
+                "<b>Las mejoras</b> que le hiciste a un local rentado",
+                "<b>Ingresos del negocio (business income),</b> cuando se agrega: los ingresos perdidos mientras estás cerrado después de una pérdida cubierta"
+              ]
+            },
+            "La explicación completa está en <a href=\"/blog/what-commercial-property-insurance-covers-texas/\">qué cubre el seguro de propiedad comercial en Texas</a>."
+          ]
+        ],
+        [
+          "Tres decisiones que definen cuánto paga un reclamo",
+          [
+            {
+              "ul": [
+                "<b>Valor de reposición (replacement cost) o valor real en efectivo (actual cash value).</b> El valor de reposición paga lo que cuesta comprar nuevo. El valor real en efectivo descuenta por la edad y el desgaste. Consulta <a href=\"/blog/commercial-property-replacement-cost-vs-acv-texas/\">la diferencia</a>.",
+                "<b>La cantidad asegurada.</b> Muchas pólizas tienen una cláusula de coaseguro (coinsurance): si aseguras por muy poco, hasta un reclamo pequeño se reduce.",
+                "<b>El deducible de viento y granizo.</b> En Texas muchas veces es un porcentaje del valor asegurado, no una cantidad fija. Consulta <a href=\"/blog/commercial-property-storm-wind-hail-texas/\">viento y granizo en la propiedad comercial</a>."
+              ]
+            }
+          ]
+        ],
+        [
+          "Qué no cubre",
+          [
+            {
+              "ul": [
+                "Inundación. Siempre es una póliza aparte, y nosotros no vendemos seguro contra inundaciones. Consulta <a href=\"/blog/commercial-property-water-damage-flooding-texas/\">daños por agua e inundaciones</a>.",
+                "Desgaste, mantenimiento y daños graduales",
+                "Vehículos",
+                "Lesiones y daños a otros, que le tocan a la <a href=\"/business-insurance/general-liability/\">responsabilidad civil general (general liability)</a>"
+              ]
+            }
+          ]
+        ],
+        [
+          "Si rentas tu local",
+          [
+            "El dueño del local asegura el edificio. Tú aseguras tu equipo, tu inventario y las mejoras que pagaste, y el contrato de renta por lo general también exige cobertura de responsabilidad civil. Lee la cláusula de seguros del contrato antes de firmarlo, o mándanoslo. Consulta <a href=\"/blog/commercial-property-insurance-business-tenants-texas/\">seguro de propiedad comercial para quienes rentan</a>."
+          ]
+        ],
+        [
+          "Solo propiedad, o un paquete",
+          [
+            "Muchos negocios pequeños obtienen propiedad y responsabilidad civil juntas en una <a href=\"/business-insurance/business-owners-policy/\">póliza para dueños de negocio (BOP)</a>. Los edificios más grandes, los arrendadores y las propiedades poco comunes por lo general se aseguran por separado."
+          ]
+        ]
+      ],
+      "key": [
+        "Asegura los edificios y su contenido a valor de reposición (replacement cost).",
+        "Conoce tu deducible de viento y granizo en dólares.",
+        "La inundación nunca está incluida, y nosotros no vendemos seguro contra inundaciones.",
+        "Quienes rentan aseguran su propio contenido y sus mejoras."
+      ],
+      "faq": [
+        [
+          "¿El seguro de propiedad comercial cubre el robo?",
+          "Por lo general sí, cuando el robo lo comete gente de fuera. El robo por parte de empleados y el dinero tienen límites o necesitan cobertura adicional."
+        ],
+        [
+          "¿Lo necesito si trabajo desde casa?",
+          "Un seguro de casa da muy poca cobertura para la propiedad del negocio. Una póliza pequeña para negocios o un endoso cubre ese hueco."
+        ],
+        [
+          "¿Cubre un apagón o una falla del equipo?",
+          "No de entrada. La avería de equipo y la interrupción de servicios públicos son opciones que puedes agregar."
+        ],
+        [
+          "¿Aseguran edificios que les rento a otros?",
+          "Sí. Un edificio rentado a inquilinos comerciales necesita una póliza hecha para arrendadores."
+        ]
+      ]
+    },
+    "mobile-home": {
+      "nav": "Seguro para casas móviles",
+      "card": "Seguro para casas móviles y prefabricadas en Texas y Nuevo México, en un parque o en tu propio terreno.",
+      "title": "Seguro para casas móviles en Texas y Nuevo México",
+      "desc": "Seguro para casas móviles y prefabricadas en Texas y Nuevo México, en parque o en tu terreno. Qué cubre, por qué cuesta más colocar una casa vieja y qué tener listo.",
+      "h1": "Seguro para casas móviles y prefabricadas",
+      "lede": "Una casa móvil o prefabricada (manufactured home) se asegura con su propio tipo de póliza, con aseguradoras que se especializan en ellas. Muchas aseguradoras de casas tradicionales de plano no las aceptan, y ahí es justo donde sirve una agencia independiente.",
+      "body": [
+        [
+          "Qué cubre",
+          [
+            {
+              "ul": [
+                "<b>La casa,</b> incluidos los escalones, porches y toldos que estén fijos a ella",
+                "<b>Otras estructuras:</b> un cobertizo, una cochera techada, una cerca",
+                "<b>Tus pertenencias</b>",
+                "<b>Responsabilidad civil,</b> si alguien se lastima en tu propiedad",
+                "<b>Gastos de vivienda</b> si una pérdida cubierta deja la casa inhabitable"
+              ]
+            },
+            "Los detalles están en <a href=\"/blog/mobile-home-insurance-texas/\">seguro para casas móviles en Texas</a>."
+          ]
+        ],
+        [
+          "Qué define si una aseguradora la acepta",
+          [
+            {
+              "ul": [
+                "<b>La edad.</b> Muy pocas aseguradoras aceptan casas construidas antes de la norma federal de construcción de 1976. Las casas viejas en general tienen menos opciones.",
+                "<b>El estado de la casa y sus mejoras:</b> techo, instalación eléctrica, plomería, faldón.",
+                "<b>Los anclajes y la cimentación.</b>",
+                "<b>Dónde está:</b> en un parque, en un lote rentado o en un terreno tuyo.",
+                "<b>Cómo se usa:</b> es tu hogar, la rentas o es de temporada."
+              ]
+            },
+            "Consulta <a href=\"/blog/older-manufactured-home-insurance-texas/\">cómo asegurar una casa prefabricada vieja</a>."
+          ]
+        ],
+        [
+          "Decisiones que cambian cuánto paga un reclamo",
+          [
+            {
+              "ul": [
+                "<b>Valor de reposición (replacement cost) o valor real en efectivo (actual cash value).</b> Muchas pólizas para casas móviles pagan el valor real en efectivo a menos que elijas otra cosa, lo que significa menos dinero por una casa vieja.",
+                "<b>Viento y granizo.</b> Revisa si tiene su propio deducible. Consulta <a href=\"/blog/manufactured-home-wind-hail-insurance-texas/\">cobertura de viento y granizo</a>.",
+                "<b>Inundación.</b> No está incluida en ninguna de estas pólizas, y nosotros no vendemos seguro contra inundaciones."
+              ]
+            }
+          ]
+        ],
+        [
+          "En un parque, o en tu terreno",
+          [
+            "En un parque, el seguro del parque cubre el parque, no tu casa, y algunos parques exigen comprobante de tu propia cobertura. En tu propio terreno, también hay que tomar en cuenta el terreno y cualquier otra cosa que construyas en él. Consulta <a href=\"/blog/manufactured-home-park-ownership-insurance-texas/\">parque o terreno propio</a>."
+          ]
+        ],
+        [
+          "Qué tener a la mano",
+          [
+            {
+              "ul": [
+                "Año, fabricante y tamaño (sencilla o doble)",
+                "El número de serie o el número de la etiqueta HUD, si lo tienes",
+                "La dirección, y si es un parque o tu propio terreno",
+                "El nombre de la financiera o el banco, si está financiada",
+                "Cualquier mejora al techo, a la instalación eléctrica o a la plomería, y cuándo se hizo"
+              ]
+            },
+            "¿Vas a comprar una en El Paso? Consulta <a href=\"/blog/el-paso-buying-manufactured-home-insurance/\">comprar una casa prefabricada en El Paso</a>."
+          ]
+        ]
+      ],
+      "key": [
+        "Las casas móviles las aseguran compañías especializadas. Trabajamos con varias.",
+        "La edad y el estado de la casa definen quién la acepta.",
+        "Pregunta si la póliza paga valor de reposición (replacement cost) o valor real en efectivo (actual cash value).",
+        "La inundación no está incluida, y nosotros no vendemos seguro contra inundaciones."
+      ],
+      "faq": [
+        [
+          "¿Es obligatorio el seguro para casas móviles?",
+          "No por ley estatal. La financiera o el banco lo va a exigir si la casa está financiada, y algunos parques lo exigen en el contrato de renta."
+        ],
+        [
+          "¿Pueden asegurar una casa móvil vieja?",
+          "Muchas veces sí, con menos aseguradoras para escoger. Las casas construidas antes de 1976 son las más difíciles de colocar. Dinos el año y las mejoras y te decimos qué es posible."
+        ],
+        [
+          "¿Una casa prefabricada es lo mismo que una casa modular?",
+          "No. Una casa modular se construye conforme a los códigos de construcción locales y por lo general se asegura como una casa construida en el terreno. Consulta <a href=\"/blog/manufactured-vs-modular-home-insurance-texas/\">prefabricada o modular</a>."
+        ],
+        [
+          "Rento mi casa móvil a otra persona. ¿Eso está cubierto?",
+          "No con una póliza para dueños que viven en la casa. Una casa rentada necesita una póliza hecha para arrendadores."
+        ],
+        [
+          "¿Las aseguran en Nuevo México?",
+          "Sí. Tenemos licencia en Texas y en Nuevo México."
+        ]
+      ]
+    }
+  }
+}
