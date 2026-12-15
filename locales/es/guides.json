@@ -15,7 +15,10 @@
     "more": "Más de Seguro de auto 101",
     "read": "Leer &rarr;",
     "titleSuffix": " · Safe House Insurance",
-    "breadcrumb": "Ruta de navegación"
+    "breadcrumb": "Ruta de navegación",
+    "whoHead": "Quién está detrás de esta página",
+    "whoBody": "Escrita y mantenida al día por Safe House Insurance LLC, agencia de seguros independiente en 6065 Montana Ave, El Paso, con licencia en Texas y Nuevo México. Puedes confirmar la licencia tú mismo: busca el nombre de la agencia en el buscador oficial de cada estado, el del <a href=\"{tx}\" target=\"_blank\" rel=\"noopener\">Departamento de Seguros de Texas</a> y el de la <a href=\"{nm}\" target=\"_blank\" rel=\"noopener\">Oficina del Superintendente de Seguros de Nuevo México</a> (ambos en inglés).",
+    "whoReviewed": "Última revisión: 15 de diciembre de 2026. Esta página explica cómo funciona el seguro; no es una cotización, y lo que ofrece cada compañía depende de sus propias reglas y de tus datos. ¿Ves algo desactualizado? Escríbenos a <a href=\"mailto:contact@safehouseins.com\">contact@safehouseins.com</a>."
   },
   "hub": {
     "title": "El seguro de auto, explicado",
@@ -1748,17 +1751,17 @@
     },
     "low-down-payment-car-insurance": {
       "nav": "Enganche y pagos mensuales",
-      "card": "Qué es en realidad el primer pago, por qué nadie puede prometer honestamente cero de enganche y cómo mantener baja la mensualidad.",
+      "card": "Qué es en realidad el primer pago, por qué no prometemos cero de enganche y cómo mantener baja la mensualidad.",
       "title": "Seguro de auto con enganche bajo y pagos mensuales",
-      "desc": "Cómo funcionan el enganche y los pagos mensuales del seguro de auto en Texas y Nuevo México, por qué “sin enganche” no es real y cómo pagar menos para empezar.",
+      "desc": "Cómo funcionan el enganche y los pagos mensuales del seguro de auto en Texas y Nuevo México, por qué no prometemos seguro “sin enganche” y cómo pagar menos para empezar.",
       "h1": "Seguro de auto con enganche bajo, y cómo funcionan los pagos mensuales",
       "lede": "Cuando el dinero no alcanza, la pregunta no es cuánto cuesta el seguro al año. Es cuánto necesitas hoy para manejar legalmente, y cuánto cada mes después de eso. Aquí te explicamos cómo funciona y cómo lograr que el primer pago sea lo más bajo que honestamente puede ser.",
       "body": [
         [
           "No existe el seguro sin primer pago",
           [
-            "El seguro se paga por adelantado. Una póliza empieza cuando la compañía recibe el primer pago, así que todas las pólizas tienen uno. Los anuncios de seguro “sin enganche” o “$0 down” normalmente quieren decir que el primer pago es simplemente el primer mes, no un depósito adicional encima de ese mes.",
-            "No prometemos seguro sin primer pago, porque no existe. Lo que sí podemos hacer es encontrar las compañías que te piden el primer pago más bajo, y enseñarte cuánto cuesta esa opción durante todo el plazo de la póliza."
+            "El seguro se paga por adelantado. Una póliza empieza cuando la compañía recibe el primer pago, así que cada póliza que vendemos tiene uno. Los anuncios de seguro “sin enganche” o “$0 down” normalmente quieren decir que el primer pago es simplemente el primer mes, no un depósito adicional encima de ese mes.",
+            "No prometemos seguro sin primer pago: ninguna de las compañías con las que trabajamos lo ofrece. Lo que sí podemos hacer es buscar las compañías que te piden el primer pago más bajo, y enseñarte cuánto cuesta esa opción durante todo el plazo de la póliza."
           ]
         ],
         [
@@ -1811,7 +1814,7 @@
         ]
       ],
       "key": [
-        "Toda póliza necesita un primer pago. Nadie puede prometer honestamente cero de enganche.",
+        "Las pólizas que vendemos empiezan con un primer pago. No prometemos cero de enganche.",
         "Pide tres números: lo de hoy, lo de cada mes y el total del plazo.",
         "El comprobante de tu seguro anterior y el pago automático normalmente bajan el primer pago.",
         "Si el dinero no alcanza, reduce la cobertura antes de dejar que la póliza se cancele."
@@ -1819,7 +1822,7 @@
       "faq": [
         [
           "¿Puedo sacar aseguranza sin enganche?",
-          "No. En todas las compañías la cobertura empieza con un primer pago. Lo que cambia es de cuánto es. En algunas compañías es solo el primer mes, y esas son las que buscamos cuando eso es lo que necesitas."
+          "Con nosotros, no. En las compañías con las que trabajamos, la cobertura empieza con un primer pago. Lo que cambia es de cuánto es. En algunas compañías es solo el primer mes, y esas son las que buscamos cuando eso es lo que necesitas."
         ],
         [
           "¿Sale más caro pagar por mes?",
@@ -1845,7 +1848,7 @@
       "title": "Seguro de auto el mismo día en Texas y Nuevo México",
       "desc": "¿Necesitas seguro de auto hoy? Qué tener a la mano para empezar una póliza el mismo día en Texas o Nuevo México, qué cuenta como comprobante y qué puede retrasarlo.",
       "h1": "Seguro de auto el mismo día: cómo quedar con cobertura hoy",
-      "lede": "Estás en la agencia de autos, ya se vence el registro o te acabas de enterar de que la póliza anterior se canceló. En la mayoría de los casos una póliza puede empezar el mismo día, y el comprobante de seguro llega a tu celular en minutos. Aquí te decimos cómo lograrlo al primer intento.",
+      "lede": "Estás en la agencia de autos, ya se vence el registro o te acabas de enterar de que la póliza anterior se canceló. En la mayoría de los casos una póliza puede empezar el mismo día, y el comprobante de seguro se te manda al celular en cuanto se emite la póliza. Aquí te decimos cómo lograrlo al primer intento.",
       "body": [
         [
           "Qué tener a la mano",

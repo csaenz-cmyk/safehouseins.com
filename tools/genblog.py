@@ -882,7 +882,8 @@ PILLAR_BY_SLUG = {'el-paso-renters-insurance-move-in-checklist': 'ep-renters',
                   'texas-motor-carrier-form-e-insurance': 'biz-truck',
                   'general-liability-vs-business-owners-policy-texas': 'biz-bop',
                   'general-vs-professional-liability-texas': 'biz-pl',
-                  'drive-texas-mexican-drivers-license': 'ep-mexico'}
+                  'drive-texas-mexican-drivers-license': 'ep-mexico',
+                  'what-is-sr22-texas': 'ep-sr22'}
 
 
 def pillar_items(p, up):

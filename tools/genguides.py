@@ -89,7 +89,15 @@ CSS = """
   *{margin:0;padding:0;box-sizing:border-box}
   """ + TOKENS + """
   html{scroll-behavior:smooth;scroll-padding-top:90px}
-  body{font-family:'Figtree',system-ui,-apple-system,sans-serif;color:var(--pnavy);
+  /* Until Figtree arrives the text is set in a stand-in cut to the same width:
+     Arial, a little smaller. Without it a headline took one more line in the
+     system font and the page jumped when the real one loaded (CLS 0.13 on the
+     Spanish Mexico page). Where there is no Arial the next family applies.
+     For the same reason the text widths below are in em, not ch: a ch is the
+     width of this font's zero, so the column changed width with the font. */
+  @font-face{font-family:'Figtree Fallback';src:local('Arial'),local('Liberation Sans');size-adjust:101%}
+  @font-face{font-family:'Figtree Fallback';font-weight:600 900;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');size-adjust:96%}
+  body{font-family:'Figtree','Figtree Fallback',system-ui,-apple-system,sans-serif;color:var(--pnavy);
        background:#fff;-webkit-font-smoothing:antialiased;line-height:1.65}
   a{color:inherit;text-decoration:none}
   img{max-width:100%;display:block}
@@ -140,7 +148,7 @@ CSS = """
   h1{margin-top:16px;font-size:clamp(30px,5vw,50px);line-height:1.06;font-weight:900;
       letter-spacing:-.034em;color:var(--pnavy);text-wrap:balance}
   .glede{margin-top:18px;font-size:clamp(16.5px,1.7vw,19.5px);line-height:1.65;
-      color:#3B4A63;font-weight:500;max-width:56ch}
+      color:#3B4A63;font-weight:500;max-width:36em}
 
   /* ---- article ---- */
   main{max-width:820px;margin:0 auto;padding:0 20px}
@@ -168,6 +176,13 @@ CSS = """
       background:#F4F8FF;border-radius:0 12px 12px 0;font-size:16px;font-weight:600;
       color:var(--pnavy)}
 
+  /* ---- who is behind the page ---- */
+  .who{margin-top:32px;border:1.5px solid var(--pline);border-radius:16px;padding:20px 22px;background:#F8FAFE}
+  .who b.t{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+      font-weight:900;color:#5C7AA8;margin-bottom:8px}
+  .who p{margin:0;font-size:14.5px;line-height:1.65;color:#4A5A74;font-weight:500}
+  .who p + p{margin-top:8px}
+  .who a{color:var(--pblue);font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
   /* ---- takeaways ---- */
   .key{margin-top:52px;background:linear-gradient(160deg,#F2F7FF,#E9F1FE);
       border:1px solid #D9E6FA;border-radius:22px;padding:26px 24px}
@@ -200,7 +215,7 @@ CSS = """
   @media(min-width:760px){ .gcta{padding:52px 40px;border-radius:30px} }
   .gcta h2{font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.03em;
       line-height:1.12;color:#fff}
-  .gcta p{margin:14px auto 24px;max-width:48ch;font-size:16px;line-height:1.65;
+  .gcta p{margin:14px auto 24px;max-width:30.86em;font-size:16px;line-height:1.65;
       color:rgba(255,255,255,.92);font-weight:500}
   .gcta .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
   .gcta a{border-radius:99px;padding:16px 28px;font-size:16px;font-weight:800;
@@ -229,7 +244,7 @@ CSS = """
   .hsec{font-size:clamp(22px,2.8vw,30px);font-weight:900;letter-spacing:-.028em;
       color:var(--pnavy);margin-top:52px}
   .hsec:first-child{margin-top:0}
-  .hsub2{margin:10px 0 22px;max-width:58ch;font-size:16px;line-height:1.66;
+  .hsub2{margin:10px 0 22px;max-width:37.29em;font-size:16px;line-height:1.66;
       color:#3B4A63;font-weight:500}
   .hgrid{display:grid;gap:14px;grid-template-columns:1fr}
   @media(min-width:760px){ .hgrid{grid-template-columns:1fr 1fr;gap:16px} }
@@ -391,6 +406,7 @@ ALSO = {
     'new-driver-car-insurance': ['adding-a-teen-driver', 'first-time-car-insurance'],
     'non-owner-car-insurance': ['L:ep-sr22'],
     'how-to-save-on-car-insurance': ['L:ep-cheap', 'low-down-payment-car-insurance'],
+    'low-down-payment-car-insurance': ['how-to-save-on-car-insurance', 'same-day-car-insurance'],
     'compare-car-insurance-quotes': ['low-down-payment-car-insurance', 'L:ep-cheap'],
     'car-insurance-discounts': ['car-insurance-for-seniors', 'adding-a-teen-driver'],
     'how-car-insurance-is-calculated': ['car-insurance-after-a-ticket',
@@ -416,6 +432,32 @@ def also_cards(slug):
     return ''.join(out)
 
 
+# Where a reader can check the licence for themselves. The agency publishes no
+# licence number (nap.py says why), so the page names the two regulators' own
+# search pages instead of asking to be taken on trust.
+LICENSE_LOOKUP = {'tx': 'https://www.tdi.texas.gov/agent/agent-lookup.html',
+                  'nm': 'https://www.osi.state.nm.us/en/insurance-professionals/license-status-verification/'}
+# The guides added in December 2026. Only these say when they were last
+# reviewed: the older ones were not re-read then, and a date on them would be
+# a claim nobody can back.
+REVIEWED = ('low-down-payment-car-insurance', 'same-day-car-insurance', 'first-time-car-insurance',
+            'car-insurance-for-international-drivers', 'high-risk-car-insurance',
+            'car-insurance-after-an-accident', 'car-insurance-after-a-ticket',
+            'car-insurance-for-seniors', 'adding-a-teen-driver')
+REVIEWED_ON = '2026-12-15'
+
+
+def who():
+    """Who wrote the page, where the licence can be checked, when it was last
+    read against its sources, and where to send a correction. No person is
+    named: the agency has not designated a named reviewer, and inventing one
+    would be the opposite of the point."""
+    t = i18n.t
+    return ('    <div class="who">\n      <b class="t">' + t('guides.ui.whoHead') + '</b>\n'
+            '      <p>' + t('guides.ui.whoBody', tx=LICENSE_LOOKUP['tx'], nm=LICENSE_LOOKUP['nm']) + '</p>\n'
+            '      <p>' + t('guides.ui.whoReviewed') + '</p>\n    </div>\n')
+
+
 def guide_page(g):
     g = guides_data.localized(g)
     t = i18n.t
@@ -439,6 +481,8 @@ def guide_page(g):
         "author": {"@type": "Organization", "name": "Safe House Insurance"},
         "publisher": {"@type": "Organization", "name": "Safe House Insurance"},
         "inLanguage": i18n.LD_LANG[i18n.lang()]}
+    if g['slug'] in REVIEWED:
+        art_ld["dateModified"] = REVIEWED_ON
     import json
     import html as _html
     # The trail a reader sees above the headline, said again for a crawler.
@@ -465,6 +509,7 @@ def guide_page(g):
         + ''.join('<li><span class="tk">' + TICK + '</span><span>' + k + '</span></li>'
                   for k in g['key'])
         + '</ul>\n    </div>\n'
+        + (who() if g['slug'] in REVIEWED else '')
         + '  </article>\n\n'
         + '  <section class="gfaq petal2" aria-labelledby="gfaqh">\n'
         + '    <h2 id="gfaqh">' + t('guides.ui.faqH2') + '</h2>\n'

@@ -1618,7 +1618,8 @@
     "lede": "Safe House Insurance tiene licencia en {state} y compara varias aseguradoras por ti. Escoge tu ciudad, o empieza la cotización de una vez &mdash; es el mismo formulario de todos modos.",
     "cta": "Obtén tu cotización gratis",
     "h2": "Ciudades donde aseguramos en {state}",
-    "lead": "Aquí el mínimo del estado es <strong>{min}</strong> de responsabilidad civil. Cada página de abajo explica qué cubre eso y qué no."
+    "lead": "Aquí el mínimo del estado es <strong>{min}</strong> de responsabilidad civil. Cada página de abajo explica qué cubre eso y qué no.",
+    "all": "¿Necesitas algo más que el seguro de auto? Mira <a href=\"{href}\">todo lo que aseguramos en {state}</a>: casa, inquilinos, moto y negocio."
   },
   "hub": {
     "title": "Seguro de auto por ciudad",

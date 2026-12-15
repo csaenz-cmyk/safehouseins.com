@@ -31,7 +31,15 @@
          --ice2:#DCEAFF; --grad:linear-gradient(115deg,#1666ED,#00C2FF); }}
 
   html{scroll-behavior:smooth;scroll-padding-top:90px}
-  body{font-family:'Figtree',system-ui,-apple-system,sans-serif;color:var(--pnavy);
+  /* Until Figtree arrives the text is set in a stand-in cut to the same width:
+     Arial, a little smaller. Without it a headline took one more line in the
+     system font and the page jumped when the real one loaded (CLS 0.13 on the
+     Spanish Mexico page). Where there is no Arial the next family applies.
+     For the same reason the text widths below are in em, not ch: a ch is the
+     width of this font's zero, so the column changed width with the font. */
+  @font-face{font-family:'Figtree Fallback';src:local('Arial'),local('Liberation Sans');size-adjust:101%}
+  @font-face{font-family:'Figtree Fallback';font-weight:600 900;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');size-adjust:96%}
+  body{font-family:'Figtree','Figtree Fallback',system-ui,-apple-system,sans-serif;color:var(--pnavy);
        background:#fff;-webkit-font-smoothing:antialiased;line-height:1.65}
   a{color:inherit;text-decoration:none}
   img{max-width:100%;display:block}
@@ -82,7 +90,7 @@
   h1{margin-top:16px;font-size:clamp(30px,5vw,50px);line-height:1.06;font-weight:900;
       letter-spacing:-.034em;color:var(--pnavy);text-wrap:balance}
   .glede{margin-top:18px;font-size:clamp(16.5px,1.7vw,19.5px);line-height:1.65;
-      color:#3B4A63;font-weight:500;max-width:56ch}
+      color:#3B4A63;font-weight:500;max-width:36em}
 
   /* ---- article ---- */
   main{max-width:820px;margin:0 auto;padding:0 20px}
@@ -110,6 +118,13 @@
       background:#F4F8FF;border-radius:0 12px 12px 0;font-size:16px;font-weight:600;
       color:var(--pnavy)}
 
+  /* ---- who is behind the page ---- */
+  .who{margin-top:32px;border:1.5px solid var(--pline);border-radius:16px;padding:20px 22px;background:#F8FAFE}
+  .who b.t{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+      font-weight:900;color:#5C7AA8;margin-bottom:8px}
+  .who p{margin:0;font-size:14.5px;line-height:1.65;color:#4A5A74;font-weight:500}
+  .who p + p{margin-top:8px}
+  .who a{color:var(--pblue);font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
   /* ---- takeaways ---- */
   .key{margin-top:52px;background:linear-gradient(160deg,#F2F7FF,#E9F1FE);
       border:1px solid #D9E6FA;border-radius:22px;padding:26px 24px}
@@ -142,7 +157,7 @@
   @media(min-width:760px){ .gcta{padding:52px 40px;border-radius:30px} }
   .gcta h2{font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.03em;
       line-height:1.12;color:#fff}
-  .gcta p{margin:14px auto 24px;max-width:48ch;font-size:16px;line-height:1.65;
+  .gcta p{margin:14px auto 24px;max-width:30.86em;font-size:16px;line-height:1.65;
       color:rgba(255,255,255,.92);font-weight:500}
   .gcta .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
   .gcta a{border-radius:99px;padding:16px 28px;font-size:16px;font-weight:800;
@@ -171,7 +186,7 @@
   .hsec{font-size:clamp(22px,2.8vw,30px);font-weight:900;letter-spacing:-.028em;
       color:var(--pnavy);margin-top:52px}
   .hsec:first-child{margin-top:0}
-  .hsub2{margin:10px 0 22px;max-width:58ch;font-size:16px;line-height:1.66;
+  .hsub2{margin:10px 0 22px;max-width:37.29em;font-size:16px;line-height:1.66;
       color:#3B4A63;font-weight:500}
   .hgrid{display:grid;gap:14px;grid-template-columns:1fr}
   @media(min-width:760px){ .hgrid{grid-template-columns:1fr 1fr;gap:16px} }
@@ -797,6 +812,11 @@
       <ul><li><a href="https://www.tdi.texas.gov/general/business-insurance.html" target="_blank" rel="noopener">Departamento de Seguros de Texas (TDI): seguros para negocios (en inglés)</a></li><li><a href="https://www.tdi.texas.gov/wc/employer/index.html" target="_blank" rel="noopener">Departamento de Seguros de Texas (TDI): compensación para trabajadores, para empleadores (en inglés)</a></li></ul>
       <p>Las leyes y las reglas de las compañías cambian. Revisamos estas fuentes en diciembre de 2026; para una decisión sobre tu propia póliza, pregúntale a un agente.</p>
     </div>
+    <div class="who">
+      <b class="t">Quién está detrás de esta página</b>
+      <p>Escrita y mantenida al día por Safe House Insurance LLC, agencia de seguros independiente en 6065 Montana Ave, El Paso, con licencia en Texas y Nuevo México. Puedes confirmar la licencia tú mismo: busca el nombre de la agencia en el buscador oficial de cada estado, el del <a href="https://www.tdi.texas.gov/agent/agent-lookup.html" target="_blank" rel="noopener">Departamento de Seguros de Texas</a> y el de la <a href="https://www.osi.state.nm.us/en/insurance-professionals/license-status-verification/" target="_blank" rel="noopener">Oficina del Superintendente de Seguros de Nuevo México</a> (ambos en inglés).</p>
+      <p>Última revisión: 15 de diciembre de 2026. Esta página explica cómo funciona el seguro; no es una cotización, y lo que ofrece cada compañía depende de sus propias reglas y de tus datos. ¿Ves algo desactualizado? Escríbenos a <a href="mailto:contact@safehouseins.com">contact@safehouseins.com</a>.</p>
+    </div>
   </article>
 
   <section class="gfaq petal2" aria-labelledby="gfaqh">
@@ -826,7 +846,7 @@
     </div>
   </section>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Texas","item":"https://www.safehouseins.com/es/texas/"},{"@type":"ListItem","position":2,"name":"El Paso","item":"https://www.safehouseins.com/es/texas/el-paso/"},{"@type":"ListItem","position":3,"name":"Seguro para negocios en El Paso","item":"https://www.safehouseins.com/es/texas/el-paso/business-insurance/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"InsuranceAgency","@id":"https://www.safehouseins.com/#agency","name":"Safe House Insurance","legalName":"Safe House Insurance LLC","url":"https://www.safehouseins.com/","logo":"https://www.safehouseins.com/assets/safehouse-logo.png","image":"https://www.safehouseins.com/assets/safehouse-logo.png","telephone":"+19155031207","email":"contact@safehouseins.com","address":{"@type":"PostalAddress","streetAddress":"6065 Montana Ave Ste C8","addressLocality":"El Paso","addressRegion":"TX","postalCode":"79925","addressCountry":"US"},"areaServed":[{"@type":"State","name":"Texas"},{"@type":"State","name":"New Mexico"}],"knowsLanguage":["en","es"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"11:00","closes":"17:00"}],"sameAs":["https://maps.google.com/?cid=9791616154088810738"]},{"@type":"WebPage","@id":"https://www.safehouseins.com/es/texas/el-paso/business-insurance/#page","url":"https://www.safehouseins.com/es/texas/el-paso/business-insurance/","name":"Seguro para negocios en El Paso","description":"Seguro para negocios en El Paso con una agencia local: responsabilidad civil general, BOP, compensación para trabajadores y auto comercial.","inLanguage":"es-MX","about":{"@id":"https://www.safehouseins.com/#agency"}},{"@type":"Service","@id":"https://www.safehouseins.com/es/texas/el-paso/business-insurance/#service","name":"Seguro para negocios en El Paso","serviceType":"Seguros para negocios","url":"https://www.safehouseins.com/es/texas/el-paso/business-insurance/","provider":{"@id":"https://www.safehouseins.com/#agency"},"areaServed":{"@type":"City","name":"El Paso","containedInPlace":{"@type":"State","name":"Texas"}}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"InsuranceAgency","@id":"https://www.safehouseins.com/#agency","name":"Safe House Insurance","legalName":"Safe House Insurance LLC","url":"https://www.safehouseins.com/","logo":"https://www.safehouseins.com/assets/safehouse-logo.png","image":"https://www.safehouseins.com/assets/safehouse-logo.png","telephone":"+19155031207","email":"contact@safehouseins.com","address":{"@type":"PostalAddress","streetAddress":"6065 Montana Ave Ste C8","addressLocality":"El Paso","addressRegion":"TX","postalCode":"79925","addressCountry":"US"},"areaServed":[{"@type":"State","name":"Texas"},{"@type":"State","name":"New Mexico"}],"knowsLanguage":["en","es"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"11:00","closes":"17:00"}],"sameAs":["https://maps.google.com/?cid=9791616154088810738"]},{"@type":"WebPage","@id":"https://www.safehouseins.com/es/texas/el-paso/business-insurance/#page","url":"https://www.safehouseins.com/es/texas/el-paso/business-insurance/","name":"Seguro para negocios en El Paso","description":"Seguro para negocios en El Paso con una agencia local: responsabilidad civil general, BOP, compensación para trabajadores y auto comercial.","inLanguage":"es-MX","dateModified":"2026-12-15","publisher":{"@id":"https://www.safehouseins.com/#agency"},"about":{"@id":"https://www.safehouseins.com/#agency"}},{"@type":"Service","@id":"https://www.safehouseins.com/es/texas/el-paso/business-insurance/#service","name":"Seguro para negocios en El Paso","serviceType":"Seguros para negocios","url":"https://www.safehouseins.com/es/texas/el-paso/business-insurance/","provider":{"@id":"https://www.safehouseins.com/#agency"},"areaServed":{"@type":"City","name":"El Paso","containedInPlace":{"@type":"State","name":"Texas"}}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Es obligatorio el seguro para negocios en Texas?","acceptedAnswer":{"@type":"Answer","text":"Texas no exige por ley la responsabilidad civil general a la mayoría de los negocios. Los contratos de renta, los contratos, los permisos y algunas licencias sí. Los vehículos comerciales deben tener seguro de responsabilidad civil como cualquier otro vehículo."}},{"@type":"Question","name":"¿Qué tan rápido puedo tener un certificado?","acceptedAnswer":{"@type":"Answer","text":"Por lo general el mismo día en que se emite la póliza. Una póliza nueva muchas veces puede emitirse el mismo día o al siguiente, según el tipo de negocio."}},{"@type":"Question","name":"Trabajo desde casa. ¿Necesito una póliza de negocio?","acceptedAnswer":{"@type":"Answer","text":"Una póliza de casa o para inquilinos cubre muy poca propiedad del negocio y por lo general nada de su responsabilidad civil. Si te visitan clientes, o guardas inventario o equipo en casa, pregúntanos."}},{"@type":"Question","name":"¿Pueden asegurar un negocio que acaba de abrir?","acceptedAnswer":{"@type":"Answer","text":"Sí. Algunas compañías se especializan en negocios nuevos."}},{"@type":"Question","name":"¿Aseguran negocios en Nuevo México?","acceptedAnswer":{"@type":"Answer","text":"Sí. Tenemos licencia en Texas y Nuevo México."}}]}</script>
 
 </main>

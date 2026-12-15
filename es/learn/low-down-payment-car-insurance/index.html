@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Seguro de auto con enganche bajo y pagos mensuales · Safe House Insurance</title>
-<meta name="description" content="Cómo funcionan el enganche y los pagos mensuales del seguro de auto en Texas y Nuevo México, por qué “sin enganche” no es real y cómo pagar menos para empezar.">
+<meta name="description" content="Cómo funcionan el enganche y los pagos mensuales del seguro de auto en Texas y Nuevo México, por qué no prometemos seguro “sin enganche” y cómo pagar menos para empezar.">
 <link rel="canonical" href="https://www.safehouseins.com/es/learn/low-down-payment-car-insurance/">
 <link rel="alternate" hreflang="en" href="https://www.safehouseins.com/learn/low-down-payment-car-insurance/">
 <link rel="alternate" hreflang="es" href="https://www.safehouseins.com/es/learn/low-down-payment-car-insurance/">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;450;500;600;700;800;900&display=swap" rel="stylesheet">
 <meta property="og:title" content="Seguro de auto con enganche bajo y pagos mensuales · Safe House Insurance">
-<meta property="og:description" content="Cómo funcionan el enganche y los pagos mensuales del seguro de auto en Texas y Nuevo México, por qué “sin enganche” no es real y cómo pagar menos para empezar.">
+<meta property="og:description" content="Cómo funcionan el enganche y los pagos mensuales del seguro de auto en Texas y Nuevo México, por qué no prometemos seguro “sin enganche” y cómo pagar menos para empezar.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://www.safehouseins.com/es/learn/low-down-payment-car-insurance/">
 <meta name="twitter:card" content="summary">
@@ -31,7 +31,15 @@
          --ice2:#DCEAFF; --grad:linear-gradient(115deg,#1666ED,#00C2FF); }}
 
   html{scroll-behavior:smooth;scroll-padding-top:90px}
-  body{font-family:'Figtree',system-ui,-apple-system,sans-serif;color:var(--pnavy);
+  /* Until Figtree arrives the text is set in a stand-in cut to the same width:
+     Arial, a little smaller. Without it a headline took one more line in the
+     system font and the page jumped when the real one loaded (CLS 0.13 on the
+     Spanish Mexico page). Where there is no Arial the next family applies.
+     For the same reason the text widths below are in em, not ch: a ch is the
+     width of this font's zero, so the column changed width with the font. */
+  @font-face{font-family:'Figtree Fallback';src:local('Arial'),local('Liberation Sans');size-adjust:101%}
+  @font-face{font-family:'Figtree Fallback';font-weight:600 900;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');size-adjust:96%}
+  body{font-family:'Figtree','Figtree Fallback',system-ui,-apple-system,sans-serif;color:var(--pnavy);
        background:#fff;-webkit-font-smoothing:antialiased;line-height:1.65}
   a{color:inherit;text-decoration:none}
   img{max-width:100%;display:block}
@@ -82,7 +90,7 @@
   h1{margin-top:16px;font-size:clamp(30px,5vw,50px);line-height:1.06;font-weight:900;
       letter-spacing:-.034em;color:var(--pnavy);text-wrap:balance}
   .glede{margin-top:18px;font-size:clamp(16.5px,1.7vw,19.5px);line-height:1.65;
-      color:#3B4A63;font-weight:500;max-width:56ch}
+      color:#3B4A63;font-weight:500;max-width:36em}
 
   /* ---- article ---- */
   main{max-width:820px;margin:0 auto;padding:0 20px}
@@ -110,6 +118,13 @@
       background:#F4F8FF;border-radius:0 12px 12px 0;font-size:16px;font-weight:600;
       color:var(--pnavy)}
 
+  /* ---- who is behind the page ---- */
+  .who{margin-top:32px;border:1.5px solid var(--pline);border-radius:16px;padding:20px 22px;background:#F8FAFE}
+  .who b.t{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+      font-weight:900;color:#5C7AA8;margin-bottom:8px}
+  .who p{margin:0;font-size:14.5px;line-height:1.65;color:#4A5A74;font-weight:500}
+  .who p + p{margin-top:8px}
+  .who a{color:var(--pblue);font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
   /* ---- takeaways ---- */
   .key{margin-top:52px;background:linear-gradient(160deg,#F2F7FF,#E9F1FE);
       border:1px solid #D9E6FA;border-radius:22px;padding:26px 24px}
@@ -142,7 +157,7 @@
   @media(min-width:760px){ .gcta{padding:52px 40px;border-radius:30px} }
   .gcta h2{font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.03em;
       line-height:1.12;color:#fff}
-  .gcta p{margin:14px auto 24px;max-width:48ch;font-size:16px;line-height:1.65;
+  .gcta p{margin:14px auto 24px;max-width:30.86em;font-size:16px;line-height:1.65;
       color:rgba(255,255,255,.92);font-weight:500}
   .gcta .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
   .gcta a{border-radius:99px;padding:16px 28px;font-size:16px;font-weight:800;
@@ -171,7 +186,7 @@
   .hsec{font-size:clamp(22px,2.8vw,30px);font-weight:900;letter-spacing:-.028em;
       color:var(--pnavy);margin-top:52px}
   .hsec:first-child{margin-top:0}
-  .hsub2{margin:10px 0 22px;max-width:58ch;font-size:16px;line-height:1.66;
+  .hsub2{margin:10px 0 22px;max-width:37.29em;font-size:16px;line-height:1.66;
       color:#3B4A63;font-weight:500}
   .hgrid{display:grid;gap:14px;grid-template-columns:1fr}
   @media(min-width:760px){ .hgrid{grid-template-columns:1fr 1fr;gap:16px} }
@@ -749,8 +764,8 @@
 <main id="main">
   <article class="art">
       <h2>No existe el seguro sin primer pago</h2>
-      <p>El seguro se paga por adelantado. Una póliza empieza cuando la compañía recibe el primer pago, así que todas las pólizas tienen uno. Los anuncios de seguro “sin enganche” o “$0 down” normalmente quieren decir que el primer pago es simplemente el primer mes, no un depósito adicional encima de ese mes.</p>
-      <p>No prometemos seguro sin primer pago, porque no existe. Lo que sí podemos hacer es encontrar las compañías que te piden el primer pago más bajo, y enseñarte cuánto cuesta esa opción durante todo el plazo de la póliza.</p>
+      <p>El seguro se paga por adelantado. Una póliza empieza cuando la compañía recibe el primer pago, así que cada póliza que vendemos tiene uno. Los anuncios de seguro “sin enganche” o “$0 down” normalmente quieren decir que el primer pago es simplemente el primer mes, no un depósito adicional encima de ese mes.</p>
+      <p>No prometemos seguro sin primer pago: ninguna de las compañías con las que trabajamos lo ofrece. Lo que sí podemos hacer es buscar las compañías que te piden el primer pago más bajo, y enseñarte cuánto cuesta esa opción durante todo el plazo de la póliza.</p>
       <h2>De qué se compone el primer pago</h2>
       <ul><li><b>El primer pago de la póliza.</b> En algunas compañías es un mes. En otras es una parte más grande del plazo, sobre todo para un cliente nuevo que no ha tenido seguro recientemente.</li><li><b>Los cargos.</b> Un cargo por la póliza y, cuando aplica, un cargo por el trámite del SR-22.</li><li><b>Tu historial.</b> Haber tenido seguro sin interrupciones normalmente baja el primer pago. Un periodo sin seguro o una cancelación reciente por falta de pago normalmente lo sube.</li></ul>
       <p>En esto las compañías son muy distintas. Dos compañías con el mismo precio total pueden pedir cantidades muy diferentes para empezar, y esa es una razón más para comparar varias.</p>
@@ -767,13 +782,18 @@
       <p>Una cancelación por falta de pago te sigue: la siguiente compañía normalmente pide más dinero al inicio, y el hueco sube el precio. Si el problema es el presupuesto, casi siempre es mejor bajar la cobertura que dejar que la póliza se cancele. Consulta <a href="../car-insurance-after-a-lapse/">cómo volver a asegurarte después de un periodo sin seguro</a>.</p>
     <div class="key">
       <b class="t">Lo que debes llevarte</b>
-      <ul><li><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><span>Toda póliza necesita un primer pago. Nadie puede prometer honestamente cero de enganche.</span></li><li><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><span>Pide tres números: lo de hoy, lo de cada mes y el total del plazo.</span></li><li><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><span>El comprobante de tu seguro anterior y el pago automático normalmente bajan el primer pago.</span></li><li><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><span>Si el dinero no alcanza, reduce la cobertura antes de dejar que la póliza se cancele.</span></li></ul>
+      <ul><li><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><span>Las pólizas que vendemos empiezan con un primer pago. No prometemos cero de enganche.</span></li><li><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><span>Pide tres números: lo de hoy, lo de cada mes y el total del plazo.</span></li><li><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><span>El comprobante de tu seguro anterior y el pago automático normalmente bajan el primer pago.</span></li><li><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><span>Si el dinero no alcanza, reduce la cobertura antes de dejar que la póliza se cancele.</span></li></ul>
+    </div>
+    <div class="who">
+      <b class="t">Quién está detrás de esta página</b>
+      <p>Escrita y mantenida al día por Safe House Insurance LLC, agencia de seguros independiente en 6065 Montana Ave, El Paso, con licencia en Texas y Nuevo México. Puedes confirmar la licencia tú mismo: busca el nombre de la agencia en el buscador oficial de cada estado, el del <a href="https://www.tdi.texas.gov/agent/agent-lookup.html" target="_blank" rel="noopener">Departamento de Seguros de Texas</a> y el de la <a href="https://www.osi.state.nm.us/en/insurance-professionals/license-status-verification/" target="_blank" rel="noopener">Oficina del Superintendente de Seguros de Nuevo México</a> (ambos en inglés).</p>
+      <p>Última revisión: 15 de diciembre de 2026. Esta página explica cómo funciona el seguro; no es una cotización, y lo que ofrece cada compañía depende de sus propias reglas y de tus datos. ¿Ves algo desactualizado? Escríbenos a <a href="mailto:contact@safehouseins.com">contact@safehouseins.com</a>.</p>
     </div>
   </article>
 
   <section class="gfaq petal2" aria-labelledby="gfaqh">
     <h2 id="gfaqh">Preguntas frecuentes</h2>
-    <div class="q"><b>¿Puedo sacar aseguranza sin enganche?</b><p>No. En todas las compañías la cobertura empieza con un primer pago. Lo que cambia es de cuánto es. En algunas compañías es solo el primer mes, y esas son las que buscamos cuando eso es lo que necesitas.</p></div>
+    <div class="q"><b>¿Puedo sacar aseguranza sin enganche?</b><p>Con nosotros, no. En las compañías con las que trabajamos, la cobertura empieza con un primer pago. Lo que cambia es de cuánto es. En algunas compañías es solo el primer mes, y esas son las que buscamos cuando eso es lo que necesitas.</p></div>
     <div class="q"><b>¿Sale más caro pagar por mes?</b><p>Normalmente un poco, por los cargos de pagar a plazos y porque pagar de contado muchas veces da un descuento. Para muchas familias, pagar por mes sigue siendo la mejor opción.</p></div>
     <div class="q"><b>¿Puedo cambiar mi fecha de pago?</b><p>En la mayoría de las compañías, sí. Pregunta cuando compres la póliza para que la fecha coincida con tu día de pago desde el principio.</p></div>
     <div class="q"><b>¿Mi crédito afecta el enganche?</b><p>En muchas compañías, un puntaje de seguro basado en el crédito es una de las cosas que influyen en el precio y, por lo tanto, en el primer pago. Cada compañía le da un peso distinto, y algunas lo usan menos que otras.</p></div>
@@ -795,11 +815,13 @@
       <a href="../non-owner-car-insurance/"><b>Pólizas para no propietarios</b><span>Cobertura de responsabilidad civil cuando manejas pero no tienes carro propio — y cómo puede incluir un SR-22.</span></a>
       <a href="../car-insurance-after-a-dwi/"><b>Después de un DWI</b><span>Qué le pasa de verdad a tu póliza, cuánto tiempo te sigue y por qué la primera compañía que te dice que sí casi nunca es la indicada.</span></a>
       <a href="../car-insurance-after-a-lapse/"><b>Después de un periodo sin seguro</b><span>Lo que de verdad cuesta quedarte sin seguro, cuánto tiempo cuenta en tu contra y cómo evitar que vuelva a pasar.</span></a>
+      <a href="../how-to-save-on-car-insurance/"><b>Cómo ahorrar en tu seguro de auto</b><span>Lo que de verdad mueve el precio, en orden, y las dos cosas que parecen ahorro y no lo son.</span></a>
+      <a href="../same-day-car-insurance/"><b>Seguro de auto el mismo día</b><span>¿Necesitas comprobante de seguro hoy? Qué tener a la mano, qué cuenta como comprobante y qué puede retrasarlo.</span></a>
     </div>
   </section>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Seguro de auto con enganche bajo, y c\u00f3mo funcionan los pagos mensuales", "description": "C\u00f3mo funcionan el enganche y los pagos mensuales del seguro de auto en Texas y Nuevo M\u00e9xico, por qu\u00e9 \u201csin enganche\u201d no es real y c\u00f3mo pagar menos para empezar.", "mainEntityOfPage": "https://www.safehouseins.com/es/learn/low-down-payment-car-insurance/", "author": {"@type": "Organization", "name": "Safe House Insurance"}, "publisher": {"@type": "Organization", "name": "Safe House Insurance"}, "inLanguage": "es-MX"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Seguro de auto con enganche bajo, y c\u00f3mo funcionan los pagos mensuales", "description": "C\u00f3mo funcionan el enganche y los pagos mensuales del seguro de auto en Texas y Nuevo M\u00e9xico, por qu\u00e9 no prometemos seguro \u201csin enganche\u201d y c\u00f3mo pagar menos para empezar.", "mainEntityOfPage": "https://www.safehouseins.com/es/learn/low-down-payment-car-insurance/", "author": {"@type": "Organization", "name": "Safe House Insurance"}, "publisher": {"@type": "Organization", "name": "Safe House Insurance"}, "inLanguage": "es-MX", "dateModified": "2026-12-15"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.safehouseins.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Seguro de auto", "item": "https://www.safehouseins.com/es/auto-insurance"}, {"@type": "ListItem", "position": 3, "name": "Aprende", "item": "https://www.safehouseins.com/es/learn/"}, {"@type": "ListItem", "position": 4, "name": "Enganche y pagos mensuales", "item": "https://www.safehouseins.com/es/learn/low-down-payment-car-insurance/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "\u00bfPuedo sacar aseguranza sin enganche?", "acceptedAnswer": {"@type": "Answer", "text": "No. En todas las compa\u00f1\u00edas la cobertura empieza con un primer pago. Lo que cambia es de cu\u00e1nto es. En algunas compa\u00f1\u00edas es solo el primer mes, y esas son las que buscamos cuando eso es lo que necesitas."}}, {"@type": "Question", "name": "\u00bfSale m\u00e1s caro pagar por mes?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente un poco, por los cargos de pagar a plazos y porque pagar de contado muchas veces da un descuento. Para muchas familias, pagar por mes sigue siendo la mejor opci\u00f3n."}}, {"@type": "Question", "name": "\u00bfPuedo cambiar mi fecha de pago?", "acceptedAnswer": {"@type": "Answer", "text": "En la mayor\u00eda de las compa\u00f1\u00edas, s\u00ed. Pregunta cuando compres la p\u00f3liza para que la fecha coincida con tu d\u00eda de pago desde el principio."}}, {"@type": "Question", "name": "\u00bfMi cr\u00e9dito afecta el enganche?", "acceptedAnswer": {"@type": "Answer", "text": "En muchas compa\u00f1\u00edas, un puntaje de seguro basado en el cr\u00e9dito es una de las cosas que influyen en el precio y, por lo tanto, en el primer pago. Cada compa\u00f1\u00eda le da un peso distinto, y algunas lo usan menos que otras."}}, {"@type": "Question", "name": "\u00bfPuedo pagar en efectivo?", "acceptedAnswer": {"@type": "Answer", "text": "S\u00ed. Puedes pagar en nuestra oficina. Para los meses siguientes conviene m\u00e1s el pago autom\u00e1tico, porque un solo pago que se te pase puede cancelar la p\u00f3liza."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "\u00bfPuedo sacar aseguranza sin enganche?", "acceptedAnswer": {"@type": "Answer", "text": "Con nosotros, no. En las compa\u00f1\u00edas con las que trabajamos, la cobertura empieza con un primer pago. Lo que cambia es de cu\u00e1nto es. En algunas compa\u00f1\u00edas es solo el primer mes, y esas son las que buscamos cuando eso es lo que necesitas."}}, {"@type": "Question", "name": "\u00bfSale m\u00e1s caro pagar por mes?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente un poco, por los cargos de pagar a plazos y porque pagar de contado muchas veces da un descuento. Para muchas familias, pagar por mes sigue siendo la mejor opci\u00f3n."}}, {"@type": "Question", "name": "\u00bfPuedo cambiar mi fecha de pago?", "acceptedAnswer": {"@type": "Answer", "text": "En la mayor\u00eda de las compa\u00f1\u00edas, s\u00ed. Pregunta cuando compres la p\u00f3liza para que la fecha coincida con tu d\u00eda de pago desde el principio."}}, {"@type": "Question", "name": "\u00bfMi cr\u00e9dito afecta el enganche?", "acceptedAnswer": {"@type": "Answer", "text": "En muchas compa\u00f1\u00edas, un puntaje de seguro basado en el cr\u00e9dito es una de las cosas que influyen en el precio y, por lo tanto, en el primer pago. Cada compa\u00f1\u00eda le da un peso distinto, y algunas lo usan menos que otras."}}, {"@type": "Question", "name": "\u00bfPuedo pagar en efectivo?", "acceptedAnswer": {"@type": "Answer", "text": "S\u00ed. Puedes pagar en nuestra oficina. Para los meses siguientes conviene m\u00e1s el pago autom\u00e1tico, porque un solo pago que se te pase puede cancelar la p\u00f3liza."}}]}</script>
 
 </main>
 

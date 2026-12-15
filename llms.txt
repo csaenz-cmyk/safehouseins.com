@@ -6,6 +6,7 @@
 - Sells car, home, renters, motorcycle, mobile home, commercial auto, trucking, general liability, business owners (BOP), commercial property, professional liability, workers' compensation and Mexico tourist auto insurance.
 - Does not sell flood, life or health insurance.
 - Free quotes: https://www.safehouseins.com/quote (Spanish: https://www.safehouseins.com/es/quote)
+- Quote requests for business, trucking, Mexico tourist auto and mobile home insurance (an agent prepares the quote; no price is shown online): https://www.safehouseins.com/request (Spanish: https://www.safehouseins.com/es/request)
 
 ## Main pages
 
@@ -25,7 +26,7 @@
 
 - [Insurance in Texas](https://www.safehouseins.com/texas/): Everything we insure in Texas, the state’s rules in plain words, and a guide for each situation.
 - [Insurance in New Mexico](https://www.safehouseins.com/new-mexico/): What we insure in New Mexico, how its rules differ from Texas, and guides for each situation.
-- [Insurance in El Paso, from an agency that is here](https://www.safehouseins.com/texas/el-paso/): Our home city: every kind of insurance we write in El Paso, and where to find the office.
+- [Insurance in El Paso, by what you need](https://www.safehouseins.com/texas/el-paso/): Our home city: every kind of insurance we write in El Paso, and where to find the office.
 - [Insurance in Las Cruces](https://www.safehouseins.com/new-mexico/las-cruces/): Insurance for Las Cruces and Doña Ana County, written under New Mexico rules by an agency just down I-10.
 - [Cheap car insurance in El Paso, without the catch](https://www.safehouseins.com/texas/el-paso/cheap-car-insurance/): How to pay less in El Paso without quietly buying less: what moves the price here and what to ask for.
 - [Car insurance for Fort Bliss soldiers and families](https://www.safehouseins.com/texas/el-paso/fort-bliss-car-insurance/): For soldiers and families at Fort Bliss: out-of-state plates, deployments, and what to ask about military discounts.
@@ -65,7 +66,7 @@
 - [Car insurance after a DWI](https://www.safehouseins.com/learn/car-insurance-after-a-dwi/): What actually happens to your policy, how long it follows you, and why the first company to say yes is rarely the right one.
 - [Getting insured again after a lapse](https://www.safehouseins.com/learn/car-insurance-after-a-lapse/): What a gap in coverage actually costs, how long it counts against you, and how to stop it happening again.
 - [Driving for Uber, Lyft or a delivery app](https://www.safehouseins.com/learn/rideshare-and-delivery-insurance/): The gap between your personal policy and the app — and what actually closes it.
-- [Low down payment car insurance, and how monthly payments work](https://www.safehouseins.com/learn/low-down-payment-car-insurance/): What the first payment really is, why nobody can honestly promise zero down, and how to keep the monthly cost low.
+- [Low down payment car insurance, and how monthly payments work](https://www.safehouseins.com/learn/low-down-payment-car-insurance/): What the first payment really is, why we do not promise zero down, and how to keep the monthly cost low.
 - [Same-day car insurance: how to get covered today](https://www.safehouseins.com/learn/same-day-car-insurance/): Need proof of insurance today? What to have ready, what counts as proof, and what can slow it down.
 - [First-time car insurance, with no prior insurance](https://www.safehouseins.com/learn/first-time-car-insurance/): Buying your first policy, or have no prior insurance? Why it costs more at the start and how to bring it down.
 - [Car insurance for international drivers and new arrivals](https://www.safehouseins.com/learn/car-insurance-for-international-drivers/): Visitors, students, workers on a visa and new residents: how long a foreign license works and how to get insured.
@@ -79,7 +80,7 @@
 
 - [Seguros en Texas](https://www.safehouseins.com/es/texas/): Todo lo que aseguramos en Texas, las reglas del estado en palabras sencillas y una guía para cada situación.
 - [Seguros en Nuevo México](https://www.safehouseins.com/es/new-mexico/): Qué aseguramos en Nuevo México, en qué se diferencian sus reglas de las de Texas y guías para cada situación.
-- [Seguros en El Paso, con una agencia que está aquí](https://www.safehouseins.com/es/texas/el-paso/): Nuestra ciudad: todos los seguros que ofrecemos en El Paso y dónde encontrar la oficina.
+- [Seguros en El Paso, según lo que necesitas](https://www.safehouseins.com/es/texas/el-paso/): Nuestra ciudad: todos los seguros que ofrecemos en El Paso y dónde encontrar la oficina.
 - [Seguros en Las Cruces](https://www.safehouseins.com/es/new-mexico/las-cruces/): Seguros para Las Cruces y el condado de Doña Ana, hechos bajo las reglas de Nuevo México por una agencia que está a un tramo de la I-10.
 - [Aseguranza barata en El Paso, sin letras chiquitas](https://www.safehouseins.com/es/texas/el-paso/cheap-car-insurance/): Cómo pagar menos en El Paso sin comprar menos cobertura sin darte cuenta: qué mueve el precio aquí y qué pedir.
 - [Seguro de auto para soldados y familias de Fort Bliss](https://www.safehouseins.com/es/texas/el-paso/fort-bliss-car-insurance/): Para soldados y familias de Fort Bliss: placas de otro estado, despliegues y qué preguntar sobre los descuentos militares.
@@ -119,7 +120,7 @@
 - [Seguro de auto después de un DWI](https://www.safehouseins.com/es/learn/car-insurance-after-a-dwi/): Qué le pasa de verdad a tu póliza, cuánto tiempo te sigue y por qué la primera compañía que te dice que sí casi nunca es la indicada.
 - [Cómo volver a asegurarte después de un periodo sin seguro](https://www.safehouseins.com/es/learn/car-insurance-after-a-lapse/): Lo que de verdad cuesta quedarte sin seguro, cuánto tiempo cuenta en tu contra y cómo evitar que vuelva a pasar.
 - [Si manejas para Uber, Lyft o una app de entregas](https://www.safehouseins.com/es/learn/rideshare-and-delivery-insurance/): El hueco entre tu póliza personal y la app — y lo que de verdad lo cierra.
-- [Seguro de auto con enganche bajo, y cómo funcionan los pagos mensuales](https://www.safehouseins.com/es/learn/low-down-payment-car-insurance/): Qué es en realidad el primer pago, por qué nadie puede prometer honestamente cero de enganche y cómo mantener baja la mensualidad.
+- [Seguro de auto con enganche bajo, y cómo funcionan los pagos mensuales](https://www.safehouseins.com/es/learn/low-down-payment-car-insurance/): Qué es en realidad el primer pago, por qué no prometemos cero de enganche y cómo mantener baja la mensualidad.
 - [Seguro de auto el mismo día: cómo quedar con cobertura hoy](https://www.safehouseins.com/es/learn/same-day-car-insurance/): ¿Necesitas comprobante de seguro hoy? Qué tener a la mano, qué cuenta como comprobante y qué puede retrasarlo.
 - [Seguro de auto por primera vez, sin seguro anterior](https://www.safehouseins.com/es/learn/first-time-car-insurance/): ¿Vas a comprar tu primera póliza o nunca has tenido seguro? Por qué cuesta más al principio y cómo bajar el precio.
 - [Seguro de auto para conductores internacionales y recién llegados](https://www.safehouseins.com/es/learn/car-insurance-for-international-drivers/): Visitantes, estudiantes, trabajadores con visa y nuevos residentes: cuánto tiempo sirve una licencia extranjera y cómo sacar seguro.

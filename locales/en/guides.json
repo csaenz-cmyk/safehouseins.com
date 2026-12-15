@@ -1730,17 +1730,17 @@
     },
     "low-down-payment-car-insurance": {
       "nav": "Down Payments and Monthly Payments",
-      "card": "What the first payment really is, why nobody can honestly promise zero down, and how to keep the monthly cost low.",
+      "card": "What the first payment really is, why we do not promise zero down, and how to keep the monthly cost low.",
       "title": "Low Down Payment Car Insurance and Monthly Payments",
-      "desc": "How down payments and monthly payments work on car insurance in Texas and New Mexico, why \"no down payment\" is not real, and how to lower what you pay to start.",
+      "desc": "How down payments and monthly payments work on car insurance in Texas and New Mexico, why we do not promise \"no down payment\", and how to lower what you pay to start.",
       "h1": "Low down payment car insurance, and how monthly payments work",
       "lede": "When money is tight, the question is not the yearly price. It is how much you need today to drive legally, and how much every month after that. Here is how that works, and how to make the first payment as small as it can honestly be.",
       "body": [
         [
           "There is no such thing as nothing down",
           [
-            "Insurance is paid in advance. A policy starts when the company receives the first payment, so every policy has one. Ads for \"no down payment\" or \"$0 down\" insurance usually mean that the first payment is simply the first month, not an extra deposit on top of it.",
-            "We do not promise insurance with no first payment, because it does not exist. What we can do is find the companies whose first payment is lowest for you, and show you what that choice costs over the whole term."
+            "Insurance is paid in advance. A policy starts when the company receives the first payment, so each policy we sell has one. Ads for \"no down payment\" or \"$0 down\" insurance usually mean that the first payment is simply the first month, not an extra deposit on top of it.",
+            "We do not promise insurance with no first payment: none of the companies we work with offers it. What we can do is look for the companies whose first payment is lowest for you, and show you what that choice costs over the whole term."
           ]
         ],
         [
@@ -1793,7 +1793,7 @@
         ]
       ],
       "key": [
-        "Every policy needs a first payment. Nobody can honestly promise zero down.",
+        "The policies we sell start with a first payment. We do not promise zero down.",
         "Ask for three numbers: today, each month, and the total for the term.",
         "Proof of prior insurance and autopay usually lower the first payment.",
         "If money is short, reduce coverage before you let the policy cancel."
@@ -1801,7 +1801,7 @@
       "faq": [
         [
           "Can I get car insurance with no down payment?",
-          "No. Coverage starts with a first payment at every company. What varies is how large it is. At some companies it is just the first month, and we look for those when that is what you need."
+          "Not through us. At the companies we work with, coverage starts with a first payment. What varies is how large it is. At some companies it is just the first month, and we look for those when that is what you need."
         ],
         [
           "Is paying monthly more expensive?",
@@ -1827,7 +1827,7 @@
       "title": "Same-Day Car Insurance in Texas and New Mexico",
       "desc": "Need car insurance today? What to have ready to start a policy the same day in Texas or New Mexico, what counts as proof of insurance, and what can slow it down.",
       "h1": "Same-day car insurance: how to get covered today",
-      "lede": "You are at the dealership, the registration is due, or you just found out the old policy cancelled. In most cases a policy can start the same day, and the proof of insurance reaches your phone in minutes. Here is how to make that happen on the first try.",
+      "lede": "You are at the dealership, the registration is due, or you just found out the old policy cancelled. In most cases a policy can start the same day, and the proof of insurance is sent to your phone once the policy is issued. Here is how to make that happen on the first try.",
       "body": [
         [
           "What to have ready",
@@ -2587,6 +2587,9 @@
     "more": "More from Car Insurance 101",
     "read": "Read &rarr;",
     "titleSuffix": " · Safe House Insurance",
-    "breadcrumb": "Breadcrumb"
+    "breadcrumb": "Breadcrumb",
+    "whoHead": "Who is behind this page",
+    "whoBody": "Written and kept up to date by Safe House Insurance LLC, an independent insurance agency at 6065 Montana Ave in El Paso, licensed in Texas and New Mexico. You can confirm the license yourself by searching the agency&rsquo;s name in each state&rsquo;s own lookup: the <a href=\"{tx}\" target=\"_blank\" rel=\"noopener\">Texas Department of Insurance</a> and the <a href=\"{nm}\" target=\"_blank\" rel=\"noopener\">New Mexico Office of Superintendent of Insurance</a>.",
+    "whoReviewed": "Last reviewed on December 15, 2026. This page explains how the insurance works; it is not a quote, and what a company offers depends on its own rules and on your details. See something out of date? Write to <a href=\"mailto:contact@safehouseins.com\">contact@safehouseins.com</a>."
   }
 }

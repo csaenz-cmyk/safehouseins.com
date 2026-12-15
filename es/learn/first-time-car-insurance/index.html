@@ -31,7 +31,15 @@
          --ice2:#DCEAFF; --grad:linear-gradient(115deg,#1666ED,#00C2FF); }}
 
   html{scroll-behavior:smooth;scroll-padding-top:90px}
-  body{font-family:'Figtree',system-ui,-apple-system,sans-serif;color:var(--pnavy);
+  /* Until Figtree arrives the text is set in a stand-in cut to the same width:
+     Arial, a little smaller. Without it a headline took one more line in the
+     system font and the page jumped when the real one loaded (CLS 0.13 on the
+     Spanish Mexico page). Where there is no Arial the next family applies.
+     For the same reason the text widths below are in em, not ch: a ch is the
+     width of this font's zero, so the column changed width with the font. */
+  @font-face{font-family:'Figtree Fallback';src:local('Arial'),local('Liberation Sans');size-adjust:101%}
+  @font-face{font-family:'Figtree Fallback';font-weight:600 900;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');size-adjust:96%}
+  body{font-family:'Figtree','Figtree Fallback',system-ui,-apple-system,sans-serif;color:var(--pnavy);
        background:#fff;-webkit-font-smoothing:antialiased;line-height:1.65}
   a{color:inherit;text-decoration:none}
   img{max-width:100%;display:block}
@@ -82,7 +90,7 @@
   h1{margin-top:16px;font-size:clamp(30px,5vw,50px);line-height:1.06;font-weight:900;
       letter-spacing:-.034em;color:var(--pnavy);text-wrap:balance}
   .glede{margin-top:18px;font-size:clamp(16.5px,1.7vw,19.5px);line-height:1.65;
-      color:#3B4A63;font-weight:500;max-width:56ch}
+      color:#3B4A63;font-weight:500;max-width:36em}
 
   /* ---- article ---- */
   main{max-width:820px;margin:0 auto;padding:0 20px}
@@ -110,6 +118,13 @@
       background:#F4F8FF;border-radius:0 12px 12px 0;font-size:16px;font-weight:600;
       color:var(--pnavy)}
 
+  /* ---- who is behind the page ---- */
+  .who{margin-top:32px;border:1.5px solid var(--pline);border-radius:16px;padding:20px 22px;background:#F8FAFE}
+  .who b.t{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+      font-weight:900;color:#5C7AA8;margin-bottom:8px}
+  .who p{margin:0;font-size:14.5px;line-height:1.65;color:#4A5A74;font-weight:500}
+  .who p + p{margin-top:8px}
+  .who a{color:var(--pblue);font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
   /* ---- takeaways ---- */
   .key{margin-top:52px;background:linear-gradient(160deg,#F2F7FF,#E9F1FE);
       border:1px solid #D9E6FA;border-radius:22px;padding:26px 24px}
@@ -142,7 +157,7 @@
   @media(min-width:760px){ .gcta{padding:52px 40px;border-radius:30px} }
   .gcta h2{font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.03em;
       line-height:1.12;color:#fff}
-  .gcta p{margin:14px auto 24px;max-width:48ch;font-size:16px;line-height:1.65;
+  .gcta p{margin:14px auto 24px;max-width:30.86em;font-size:16px;line-height:1.65;
       color:rgba(255,255,255,.92);font-weight:500}
   .gcta .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
   .gcta a{border-radius:99px;padding:16px 28px;font-size:16px;font-weight:800;
@@ -171,7 +186,7 @@
   .hsec{font-size:clamp(22px,2.8vw,30px);font-weight:900;letter-spacing:-.028em;
       color:var(--pnavy);margin-top:52px}
   .hsec:first-child{margin-top:0}
-  .hsub2{margin:10px 0 22px;max-width:58ch;font-size:16px;line-height:1.66;
+  .hsub2{margin:10px 0 22px;max-width:37.29em;font-size:16px;line-height:1.66;
       color:#3B4A63;font-weight:500}
   .hgrid{display:grid;gap:14px;grid-template-columns:1fr}
   @media(min-width:760px){ .hgrid{grid-template-columns:1fr 1fr;gap:16px} }
@@ -765,6 +780,11 @@
       <b class="t">Lo que debes llevarte</b>
       <ul><li><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><span>No haber tenido seguro no es un periodo sin seguro. Dile al agente cuál es tu caso.</span></li><li><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><span>Haber estado en una póliza familiar puede contar como historial. Pide una carta.</span></li><li><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><span>La diferencia de precio entre compañías es más grande para quien compra por primera vez.</span></li><li><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><span>Vuelve a comparar en la primera renovación, cuando ya tengas seis meses de historial.</span></li></ul>
     </div>
+    <div class="who">
+      <b class="t">Quién está detrás de esta página</b>
+      <p>Escrita y mantenida al día por Safe House Insurance LLC, agencia de seguros independiente en 6065 Montana Ave, El Paso, con licencia en Texas y Nuevo México. Puedes confirmar la licencia tú mismo: busca el nombre de la agencia en el buscador oficial de cada estado, el del <a href="https://www.tdi.texas.gov/agent/agent-lookup.html" target="_blank" rel="noopener">Departamento de Seguros de Texas</a> y el de la <a href="https://www.osi.state.nm.us/en/insurance-professionals/license-status-verification/" target="_blank" rel="noopener">Oficina del Superintendente de Seguros de Nuevo México</a> (ambos en inglés).</p>
+      <p>Última revisión: 15 de diciembre de 2026. Esta página explica cómo funciona el seguro; no es una cotización, y lo que ofrece cada compañía depende de sus propias reglas y de tus datos. ¿Ves algo desactualizado? Escríbenos a <a href="mailto:contact@safehouseins.com">contact@safehouseins.com</a>.</p>
+    </div>
   </article>
 
   <section class="gfaq petal2" aria-labelledby="gfaqh">
@@ -793,7 +813,7 @@
       <a href="../car-insurance-after-a-lapse/"><b>Después de un periodo sin seguro</b><span>Lo que de verdad cuesta quedarte sin seguro, cuánto tiempo cuenta en tu contra y cómo evitar que vuelva a pasar.</span></a>
     </div>
   </section>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Seguro de auto por primera vez, sin seguro anterior", "description": "\u00bfCompras seguro de auto por primera vez o sin haber tenido seguro antes? Por qu\u00e9 las compa\u00f1\u00edas cobran m\u00e1s al principio, qu\u00e9 cuenta como historial y c\u00f3mo bajar el precio.", "mainEntityOfPage": "https://www.safehouseins.com/es/learn/first-time-car-insurance/", "author": {"@type": "Organization", "name": "Safe House Insurance"}, "publisher": {"@type": "Organization", "name": "Safe House Insurance"}, "inLanguage": "es-MX"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Seguro de auto por primera vez, sin seguro anterior", "description": "\u00bfCompras seguro de auto por primera vez o sin haber tenido seguro antes? Por qu\u00e9 las compa\u00f1\u00edas cobran m\u00e1s al principio, qu\u00e9 cuenta como historial y c\u00f3mo bajar el precio.", "mainEntityOfPage": "https://www.safehouseins.com/es/learn/first-time-car-insurance/", "author": {"@type": "Organization", "name": "Safe House Insurance"}, "publisher": {"@type": "Organization", "name": "Safe House Insurance"}, "inLanguage": "es-MX", "dateModified": "2026-12-15"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.safehouseins.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Seguro de auto", "item": "https://www.safehouseins.com/es/auto-insurance"}, {"@type": "ListItem", "position": 3, "name": "Aprende", "item": "https://www.safehouseins.com/es/learn/"}, {"@type": "ListItem", "position": 4, "name": "Seguro de auto por primera vez", "item": "https://www.safehouseins.com/es/learn/first-time-car-insurance/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "\u00bfPor qu\u00e9 me sale tan cara la aseguranza la primera vez?", "acceptedAnswer": {"@type": "Answer", "text": "Sin historial, la compa\u00f1\u00eda no puede ver c\u00f3mo manejas ni c\u00f3mo pagas, as\u00ed que te pone precio con cautela. Algunas compa\u00f1\u00edas son mucho m\u00e1s cautelosas que otras, y por eso comparar importa m\u00e1s que nunca al principio."}}, {"@type": "Question", "name": "\u00bfEl precio baja despu\u00e9s?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente s\u00ed, conforme juntas tiempo con seguro continuo, sin reclamos ni multas. No es autom\u00e1tico en todas las compa\u00f1\u00edas, as\u00ed que vuelve a comparar en la renovaci\u00f3n."}}, {"@type": "Question", "name": "\u00bfNecesito historial de cr\u00e9dito?", "acceptedAnswer": {"@type": "Answer", "text": "No. Muchas compa\u00f1\u00edas usan un puntaje de seguro basado en el cr\u00e9dito cuando existe, pero todos los d\u00edas se asegura a personas que no tienen historial de cr\u00e9dito."}}, {"@type": "Question", "name": "Acabo de llegar a Estados Unidos. \u00bfPuedo sacar una p\u00f3liza?", "acceptedAnswer": {"@type": "Answer", "text": "S\u00ed, con las compa\u00f1\u00edas que aceptan estos casos. Consulta seguro de auto para conductores internacionales."}}, {"@type": "Question", "name": "\u00bfCu\u00e1nto tiempo tarda?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente, el mismo d\u00eda. Consulta seguro de auto el mismo d\u00eda."}}]}</script>
 

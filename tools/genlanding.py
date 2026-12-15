@@ -299,6 +299,8 @@ def structured(p, w):
             'name': html.unescape(strip_tags(w['h1'])),
             'description': html.unescape(strip_tags(w['desc'])),
             'inLanguage': i18n.LD_LANG[i18n.lang()],
+            'dateModified': genguides.REVIEWED_ON,
+            'publisher': {'@id': nap.SITE + '/#agency'},
             'about': {'@id': nap.SITE + '/#agency'}}
     graph = [nap.agency_schema(), page]
     if p.get('service'):
@@ -346,7 +348,7 @@ def page(p):
     article = ''
     if body or w.get('key') or p.get('sources'):
         article = ('  <article class="art">\n' + body + takeaways(w) + sources(p)
-                   + '  </article>\n\n')
+                   + genguides.who() + '  </article>\n\n')
     if p['kind'] == 'hub':
         main = grids(p, w, up) + office(p) + article
     else:

@@ -31,7 +31,15 @@
          --ice2:#DCEAFF; --grad:linear-gradient(115deg,#1666ED,#00C2FF); }}
 
   html{scroll-behavior:smooth;scroll-padding-top:90px}
-  body{font-family:'Figtree',system-ui,-apple-system,sans-serif;color:var(--pnavy);
+  /* Until Figtree arrives the text is set in a stand-in cut to the same width:
+     Arial, a little smaller. Without it a headline took one more line in the
+     system font and the page jumped when the real one loaded (CLS 0.13 on the
+     Spanish Mexico page). Where there is no Arial the next family applies.
+     For the same reason the text widths below are in em, not ch: a ch is the
+     width of this font's zero, so the column changed width with the font. */
+  @font-face{font-family:'Figtree Fallback';src:local('Arial'),local('Liberation Sans');size-adjust:101%}
+  @font-face{font-family:'Figtree Fallback';font-weight:600 900;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');size-adjust:96%}
+  body{font-family:'Figtree','Figtree Fallback',system-ui,-apple-system,sans-serif;color:var(--pnavy);
        background:#fff;-webkit-font-smoothing:antialiased;line-height:1.65}
   a{color:inherit;text-decoration:none}
   img{max-width:100%;display:block}
@@ -82,7 +90,7 @@
   h1{margin-top:16px;font-size:clamp(30px,5vw,50px);line-height:1.06;font-weight:900;
       letter-spacing:-.034em;color:var(--pnavy);text-wrap:balance}
   .glede{margin-top:18px;font-size:clamp(16.5px,1.7vw,19.5px);line-height:1.65;
-      color:#3B4A63;font-weight:500;max-width:56ch}
+      color:#3B4A63;font-weight:500;max-width:36em}
 
   /* ---- article ---- */
   main{max-width:820px;margin:0 auto;padding:0 20px}
@@ -110,6 +118,13 @@
       background:#F4F8FF;border-radius:0 12px 12px 0;font-size:16px;font-weight:600;
       color:var(--pnavy)}
 
+  /* ---- who is behind the page ---- */
+  .who{margin-top:32px;border:1.5px solid var(--pline);border-radius:16px;padding:20px 22px;background:#F8FAFE}
+  .who b.t{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+      font-weight:900;color:#5C7AA8;margin-bottom:8px}
+  .who p{margin:0;font-size:14.5px;line-height:1.65;color:#4A5A74;font-weight:500}
+  .who p + p{margin-top:8px}
+  .who a{color:var(--pblue);font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
   /* ---- takeaways ---- */
   .key{margin-top:52px;background:linear-gradient(160deg,#F2F7FF,#E9F1FE);
       border:1px solid #D9E6FA;border-radius:22px;padding:26px 24px}
@@ -142,7 +157,7 @@
   @media(min-width:760px){ .gcta{padding:52px 40px;border-radius:30px} }
   .gcta h2{font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.03em;
       line-height:1.12;color:#fff}
-  .gcta p{margin:14px auto 24px;max-width:48ch;font-size:16px;line-height:1.65;
+  .gcta p{margin:14px auto 24px;max-width:30.86em;font-size:16px;line-height:1.65;
       color:rgba(255,255,255,.92);font-weight:500}
   .gcta .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
   .gcta a{border-radius:99px;padding:16px 28px;font-size:16px;font-weight:800;
@@ -171,7 +186,7 @@
   .hsec{font-size:clamp(22px,2.8vw,30px);font-weight:900;letter-spacing:-.028em;
       color:var(--pnavy);margin-top:52px}
   .hsec:first-child{margin-top:0}
-  .hsub2{margin:10px 0 22px;max-width:58ch;font-size:16px;line-height:1.66;
+  .hsub2{margin:10px 0 22px;max-width:37.29em;font-size:16px;line-height:1.66;
       color:#3B4A63;font-weight:500}
   .hgrid{display:grid;gap:14px;grid-template-columns:1fr}
   @media(min-width:760px){ .hgrid{grid-template-columns:1fr 1fr;gap:16px} }
@@ -798,6 +813,11 @@
       <ul><li><a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-387" target="_blank" rel="noopener">Código de Regulaciones Federales, título 49, parte 387: responsabilidad financiera mínima para transportistas (en inglés)</a></li><li><a href="https://www.txdmv.gov/motor-carriers/txdmv-number" target="_blank" rel="noopener">DMV de Texas: registro de transportistas y mínimos de seguro (en inglés)</a></li></ul>
       <p>Las leyes y las reglas de las compañías cambian. Revisamos estas fuentes en diciembre de 2026; para una decisión sobre tu propia póliza, pregúntale a un agente.</p>
     </div>
+    <div class="who">
+      <b class="t">Quién está detrás de esta página</b>
+      <p>Escrita y mantenida al día por Safe House Insurance LLC, agencia de seguros independiente en 6065 Montana Ave, El Paso, con licencia en Texas y Nuevo México. Puedes confirmar la licencia tú mismo: busca el nombre de la agencia en el buscador oficial de cada estado, el del <a href="https://www.tdi.texas.gov/agent/agent-lookup.html" target="_blank" rel="noopener">Departamento de Seguros de Texas</a> y el de la <a href="https://www.osi.state.nm.us/en/insurance-professionals/license-status-verification/" target="_blank" rel="noopener">Oficina del Superintendente de Seguros de Nuevo México</a> (ambos en inglés).</p>
+      <p>Última revisión: 15 de diciembre de 2026. Esta página explica cómo funciona el seguro; no es una cotización, y lo que ofrece cada compañía depende de sus propias reglas y de tus datos. ¿Ves algo desactualizado? Escríbenos a <a href="mailto:contact@safehouseins.com">contact@safehouseins.com</a>.</p>
+    </div>
   </article>
 
   <section class="gfaq petal2" aria-labelledby="gfaqh">
@@ -827,7 +847,7 @@
     </div>
   </section>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Seguros para negocios","item":"https://www.safehouseins.com/es/business-insurance/"},{"@type":"ListItem","position":2,"name":"Seguro para transportistas","item":"https://www.safehouseins.com/es/business-insurance/trucking-insurance/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"InsuranceAgency","@id":"https://www.safehouseins.com/#agency","name":"Safe House Insurance","legalName":"Safe House Insurance LLC","url":"https://www.safehouseins.com/","logo":"https://www.safehouseins.com/assets/safehouse-logo.png","image":"https://www.safehouseins.com/assets/safehouse-logo.png","telephone":"+19155031207","email":"contact@safehouseins.com","address":{"@type":"PostalAddress","streetAddress":"6065 Montana Ave Ste C8","addressLocality":"El Paso","addressRegion":"TX","postalCode":"79925","addressCountry":"US"},"areaServed":[{"@type":"State","name":"Texas"},{"@type":"State","name":"New Mexico"}],"knowsLanguage":["en","es"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"11:00","closes":"17:00"}],"sameAs":["https://maps.google.com/?cid=9791616154088810738"]},{"@type":"WebPage","@id":"https://www.safehouseins.com/es/business-insurance/trucking-insurance/#page","url":"https://www.safehouseins.com/es/business-insurance/trucking-insurance/","name":"Seguro para transportistas: operadores dueños de su camión y flotillas pequeñas","description":"Seguro para operadores dueños de su camión y flotillas pequeñas en Texas y Nuevo México: responsabilidad civil primaria, carga, daños físicos y registros.","inLanguage":"es-MX","about":{"@id":"https://www.safehouseins.com/#agency"}},{"@type":"Service","@id":"https://www.safehouseins.com/es/business-insurance/trucking-insurance/#service","name":"Seguro para transportistas: operadores dueños de su camión y flotillas pequeñas","serviceType":"Seguro para transportistas","url":"https://www.safehouseins.com/es/business-insurance/trucking-insurance/","provider":{"@id":"https://www.safehouseins.com/#agency"},"areaServed":[{"@type":"State","name":"Texas"},{"@type":"State","name":"Nuevo México"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"InsuranceAgency","@id":"https://www.safehouseins.com/#agency","name":"Safe House Insurance","legalName":"Safe House Insurance LLC","url":"https://www.safehouseins.com/","logo":"https://www.safehouseins.com/assets/safehouse-logo.png","image":"https://www.safehouseins.com/assets/safehouse-logo.png","telephone":"+19155031207","email":"contact@safehouseins.com","address":{"@type":"PostalAddress","streetAddress":"6065 Montana Ave Ste C8","addressLocality":"El Paso","addressRegion":"TX","postalCode":"79925","addressCountry":"US"},"areaServed":[{"@type":"State","name":"Texas"},{"@type":"State","name":"New Mexico"}],"knowsLanguage":["en","es"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"11:00","closes":"17:00"}],"sameAs":["https://maps.google.com/?cid=9791616154088810738"]},{"@type":"WebPage","@id":"https://www.safehouseins.com/es/business-insurance/trucking-insurance/#page","url":"https://www.safehouseins.com/es/business-insurance/trucking-insurance/","name":"Seguro para transportistas: operadores dueños de su camión y flotillas pequeñas","description":"Seguro para operadores dueños de su camión y flotillas pequeñas en Texas y Nuevo México: responsabilidad civil primaria, carga, daños físicos y registros.","inLanguage":"es-MX","dateModified":"2026-12-15","publisher":{"@id":"https://www.safehouseins.com/#agency"},"about":{"@id":"https://www.safehouseins.com/#agency"}},{"@type":"Service","@id":"https://www.safehouseins.com/es/business-insurance/trucking-insurance/#service","name":"Seguro para transportistas: operadores dueños de su camión y flotillas pequeñas","serviceType":"Seguro para transportistas","url":"https://www.safehouseins.com/es/business-insurance/trucking-insurance/","provider":{"@id":"https://www.safehouseins.com/#agency"},"areaServed":[{"@type":"State","name":"Texas"},{"@type":"State","name":"Nuevo México"}]}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Pueden asegurar una autoridad nueva?","acceptedAnswer":{"@type":"Answer","text":"Sí, con las aseguradoras que aceptan negocios nuevos. Espera menos opciones y un precio más alto que el de un transportista establecido, y cuéntanos tu experiencia como conductor, porque cuenta."}},{"@type":"Question","name":"¿Cuánto tarda?","acceptedAnswer":{"@type":"Answer","text":"Una cotización por lo general tarda uno o dos días porque la aseguradora revisa cada cuenta. Una vez que eliges, la póliza y los registros se pueden hacer rápido."}},{"@type":"Question","name":"¿Qué es un MCS-90?","acceptedAnswer":{"@type":"Answer","text":"Un endoso obligatorio en las pólizas de los transportistas interestatales regulados. Garantiza que al público se le pague, hasta el mínimo exigido, incluso cuando la póliza de otro modo no respondería. No sustituye una cobertura adecuada."}},{"@type":"Question","name":"Trabajo arrendado a otro transportista. ¿Qué necesito?","acceptedAnswer":{"@type":"Answer","text":"Por lo general, daños físicos para tu camión y non-trucking liability, además de lo que pida tu contrato de arrendamiento. Mándanos el contrato."}},{"@type":"Question","name":"¿Aseguran camiones que cruzan a México?","acceptedAnswer":{"@type":"Answer","text":"Cuéntanos cómo es la operación. La cobertura dentro de México va aparte de una póliza de Estados Unidos, y lo que hay disponible depende del tipo de trabajo."}}]}</script>
 
 </main>

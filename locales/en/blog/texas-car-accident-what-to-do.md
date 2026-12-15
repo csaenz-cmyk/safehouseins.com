@@ -12,6 +12,7 @@ image_alt: Two drivers calmly exchanging information beside cars after a minor T
 seo_title: What to Do After a Car Accident in Texas: A Practical Checklist
 seo_description: After a Texas car crash, learn how to stay safe, exchange information, document damage, report the accident and start an insurance claim.
 status: published
+guides: car-insurance-after-an-accident
 related: texas-auto-hail-damage-insurance, buying-first-car-texas-insurance-title-registration
 sources:
   - TDI — Were you in a wreck? Tips for auto insurance claims | https://www.tdi.texas.gov/tips/what-to-do-after-a-wreck.html

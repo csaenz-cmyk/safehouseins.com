@@ -860,6 +860,7 @@ def state_page(st):
   <div class="narrow"><h2>""" + t('cities.statePage.h2', state=state) + """</h2>
   <p class="lead">""" + t('cities.statePage.lead', min=d['min']) + """</p></div>
   <div class="ctys">""" + links + """</div>
+  <p class="lead" style="margin-top:28px">""" + t('cities.statePage.all', state=state, href='../../' + st + '/') + """</p>
 </div></section>
 """ + rewrite(shell.footer(), 2)
 

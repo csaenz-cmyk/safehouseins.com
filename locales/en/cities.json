@@ -1618,7 +1618,8 @@
     "lede": "Safe House Insurance is licensed in {state} and shops a shelf of carriers on your\n     behalf. Pick your city, or just start the quote &mdash; it is the same form either way.",
     "cta": "Get my free quote",
     "h2": "Cities we write in {state}",
-    "lead": "The state minimum here is <strong>{min}</strong> in liability.\n     Every page below explains what that covers and what it does not."
+    "lead": "The state minimum here is <strong>{min}</strong> in liability.\n     Every page below explains what that covers and what it does not.",
+    "all": "Need more than car insurance? See <a href=\"{href}\">everything we insure in {state}</a>: home, renters, motorcycle and business."
   },
   "hub": {
     "title": "Car insurance by city",
