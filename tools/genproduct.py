@@ -467,7 +467,7 @@ CSS = """
   .mfig .tick svg{width:10px;height:10px;stroke:#fff;stroke-width:3.2;fill:none;
       stroke-linecap:round;stroke-linejoin:round}
   .mfig .lab{font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:900;
-      color:#8C9BB2;margin-bottom:10px}
+      color:#66758F;margin-bottom:10px}
   .mfig .opt{display:flex;align-items:center;gap:10px;background:#fff;
       border:1.5px solid var(--pline);border-radius:11px;padding:10px 12px;
       font-size:13px;line-height:1.35;font-weight:700;color:#5A6B85}
@@ -523,7 +523,7 @@ CSS = """
       stroke-linecap:round;stroke-linejoin:round}
   .pkcard .top b{font-size:16px;font-weight:800;color:var(--pnavy);letter-spacing:-.02em}
   .pkcard .lab{margin-top:18px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
-      font-weight:900;color:#8C9BB2}
+      font-weight:900;color:#66758F}
   .pkcard ul{list-style:none;margin-top:12px;display:grid;gap:11px}
   .pkcard li{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;line-height:1.5;
       font-weight:600;color:#31415C}
@@ -628,7 +628,7 @@ CSS = """
   @media(min-width:900px){ .ezwell.shot{margin-left:-30px;margin-right:-30px} }
   .ezwell.shot img{border-radius:0}
   .ezcap{margin-top:10px;text-align:center;font-size:11px;font-weight:700;
-      color:#8C9BB2;line-height:1.45}
+      color:#66758F;line-height:1.45}
 
   /* ---- the drawn fallback ---- */
   .ezfield{display:flex;align-items:center;gap:10px;background:#fff;
