@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solicita una cotización de seguro · Safe House Insurance</title>
+<meta name="description" content="Pide a Safe House Insurance una cotización de seguro para negocios, transportistas, auto para México o casas móviles. Un agente con licencia la prepara y te contacta.">
+<link rel="icon" href="../assets/safehouse-heart.png">
+<link rel="canonical" href="https://www.safehouseins.com/es/request">
+<link rel="alternate" hreflang="en" href="https://www.safehouseins.com/request">
+<link rel="alternate" hreflang="es" href="https://www.safehouseins.com/es/request">
+<link rel="alternate" hreflang="x-default" href="https://www.safehouseins.com/request">
+<meta property="og:locale" content="es_MX">
+<meta property="og:locale:alternate" content="en_US">
+<script>(function(){try{var p=localStorage.getItem("shi-lang")||(document.cookie.match(/(?:^|; )shi-lang=(en|es)/)||[])[1];if(p&&p!=="es")location.replace("../request.html"+location.search+location.hash)}catch(e){}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* Visually hidden until focused, then a real, visible control. Somebody on a
+     keyboard should not tab through the whole nav on every page to reach the
+     content, and it costs the design nothing because it is off-screen until
+     it matters. */
+  .skip{position:absolute;left:-9999px;top:0;z-index:100;background:#1666ED;color:#fff;
+      padding:12px 20px;border-radius:0 0 12px 0;font-weight:800;font-size:15px;
+      text-decoration:none}
+  .skip:focus{left:0}
+  :target{scroll-margin-top:90px}
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--blue:#1666ED;--blue-d:#0F4FBF;--cyan:#00C2FF;--navy:#0A2148;--ink:#0E1726;
+        --muted:#5C6A80;--line:#E5EBF6;--ice:#EFF5FF;--ice2:#DCEAFF;
+        --grad:linear-gradient(115deg,#1666ED,#00C2FF)}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{font-family:'Figtree',system-ui,-apple-system,sans-serif;color:var(--ink);
+       background:#fff;-webkit-font-smoothing:antialiased;line-height:1.6}
+  img{max-width:100%;display:block}
+  a{color:var(--blue);font-weight:700;text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  .narrow{max-width:760px;margin:0 auto}
+
+  nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.93);
+      backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:70px}
+  /* The logo keeps its shape at every width. It used to be the flex item that
+     gave way, and with its height fixed it was squeezed flat: 49px wide
+     instead of 95 on a 320px phone in Spanish, whose quote button is the
+     longer one, and still narrowed at 390. */
+  nav .wrap>a:first-child{flex:none}
+  nav .logo{height:38px;max-width:none}
+  nav .nr{display:flex;align-items:center;gap:12px}
+  nav .nl a{font-size:14.5px;font-weight:700;color:var(--ink)}
+  nav .cta{background:var(--grad);color:#fff;border-radius:99px;padding:10px 20px;
+      font-size:14.5px;font-weight:800;white-space:nowrap}
+  nav .cta:hover{text-decoration:none}
+  /* The link row is gone; the panel below is the menu at every width. Kept
+     as a rule so a stale page hides it rather than printing a bare list. */
+  nav .nl{display:none}
+  /* The quote button carries a long and a short label. On a phone the header
+     also has to hold the language switch, and "Get my free quote" plus the
+     switch plus the menu button is wider than a 390px screen — in Spanish by
+     a lot. The short label is the same promise in fewer letters. */
+  nav .cta .ctas{display:none}
+  @media(max-width:520px){
+    nav .cta .ctal{display:none}
+    nav .cta .ctas{display:inline}
+  }
+  @media(max-width:420px){
+    nav .wrap{padding:0 16px;gap:10px}
+    nav .nr{gap:8px}
+    nav .cta{padding:10px 14px}
+  }
+  @media(max-width:374.98px){ nav .logo{height:34px} }
+  /* Under 360px the logo, the language switch, the quote button and the menu
+     no longer fit at a size anyone can read, and the quote button is the one
+     that steps aside: every page has its own in the page, and the menu has
+     one. */
+  @media(max-width:359.98px){ nav .cta{display:none} nav .logo{height:38px} }
+  @media(min-width:900px){ nav .logo{height:44px} }
+
+  .burger{width:44px;height:44px;border-radius:14px;background:#fff;
+      border:1.5px solid var(--line);display:flex;flex-direction:column;gap:5px;
+      align-items:center;justify-content:center;flex:0 0 auto;cursor:pointer;padding:0;
+      transition:border-color .16s,opacity .25s,visibility .25s}
+  .burger:hover{border-color:#C6D8F5}
+  .burger span{display:block;width:17px;height:2.2px;background:var(--navy);border-radius:2px;
+      transition:transform .25s,opacity .2s}
+  .burger.on span:nth-child(1){transform:translateY(7.2px) rotate(45deg)}
+  .burger.on span:nth-child(2){opacity:0}
+  .burger.on span:nth-child(3){transform:translateY(-7.2px) rotate(-45deg)}
+  body.locked .burger{opacity:0;visibility:hidden}
+  /* ---- the menu panel ----
+     A panel that comes in from the right rather than a sheet that drops from
+     the top, and the same panel at every width — one menu to maintain instead
+     of a desktop bar plus a phone drawer that drift apart.
+
+     Full width on a phone, a little over half the screen on a laptop, with the
+     photograph still visible beside it so it reads as a layer over the page
+     and not as a different page. */
+  /* ---- the menu panel ----
+     A panel that comes in from the right rather than a sheet that drops from
+     the top, and the same panel at every width — one menu to maintain instead
+     of a desktop bar plus a phone drawer that drift apart.
+
+     Full width on a phone, a little over half the screen on a laptop, with the
+     photograph still visible beside it so it reads as a layer over the page
+     and not as a different page. */
+  /* ---- the menu panel ----
+     A panel that comes in from the right rather than a sheet that drops from
+     the top, and the same panel at every width — one menu to maintain instead
+     of a desktop bar plus a phone drawer that drift apart.
+
+     Full width on a phone, a little over half the screen on a laptop, with the
+     photograph still visible beside it so it reads as a layer over the page
+     and not as a different page. */
+  /* Above the nav, not below it. header nav is z-index:70, so at 59/60 the
+     panel opened *underneath* the hamburger — and the panel's close button
+     lands in exactly the corner the hamburger occupies, so the X was
+     unclickable and the burger was painting on top of an open menu. Found by a
+     click that timed out, not by looking at it. */
+  /* The panel carries its own palette.
+
+     It has to. ../assets/styles.css defines --ink/--muted/--line/--soft and no
+     --navy, --ice or --ice2 at all; shell.py defines a third set. Written
+     against the host's tokens the same rules produced white text on white on
+     eleven pages, silently, because an undefined custom property does not
+     error — it just yields nothing and the colour is inherited.
+
+     Prefixed --m* so nothing here can collide with a host token of the same
+     name, and set on .drawer and .scrim rather than :root so the panel cannot
+     leak its palette into the page it is sitting on. */
+  .scrim,.drawer{--mnavy:#0A2148;--mblue:#1666ED;--mblue-d:#0F4FBF;
+      --mice:#EFF5FF;--mice2:#DCEAFF;--mline:#E5EBF6;--mmuted:#5C6A80;
+      --mgrad:linear-gradient(115deg,#1666ED,#00C2FF)}
+  .scrim{position:fixed;inset:0;z-index:79;background:rgba(4,10,24,.55);
+      -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+      opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+  .scrim.on{opacity:1;visibility:visible}
+  .drawer{position:fixed;top:0;right:0;bottom:0;z-index:80;width:min(100%,560px);
+      background:#fff;display:flex;flex-direction:column;overflow-y:auto;
+      padding:22px 26px 30px;transform:translateX(101%);
+      transition:transform .38s cubic-bezier(.2,.8,.2,1);visibility:hidden;
+      text-align:left;box-shadow:-30px 0 70px -30px rgba(4,10,24,.5)}
+  .drawer.on{transform:none;visibility:visible}
+  body.locked{overflow:hidden}
+
+  .dtop{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-bottom:26px}
+  /* On a phone the switch, the quote button and the close button do not fit
+     on one line (see tools/menu.py): the quote button takes a line of its own. */
+  @media(max-width:439.98px){
+    .dtop{flex-wrap:wrap;row-gap:14px}
+    .dtop .dcta{order:3;flex:1 1 100%}
+  }
+  .dtop .lsw{margin-right:auto}
+  .dcta{display:inline-flex;align-items:center;justify-content:center;
+      background:var(--mgrad);color:#fff;border-radius:99px;padding:13px 24px;
+      font-size:14.5px;font-weight:800;text-decoration:none;white-space:nowrap;
+      box-shadow:0 12px 24px -12px rgba(22,102,237,.9)}
+  .dcta:hover{text-decoration:none;filter:brightness(1.05)}
+  .dclose{width:44px;height:44px;flex:0 0 auto;border-radius:99px;border:1.5px solid var(--mline);
+      background:#fff;color:var(--mnavy);font-size:20px;line-height:1;cursor:pointer;
+      display:grid;place-items:center;transition:background .16s,border-color .16s}
+  .dclose:hover{background:var(--mice);border-color:#CFE0F8}
+
+  /* The three products, at the size of the decision they are. */
+  /* Everything in here is pinned to static on purpose.
+
+     The panel is dropped into three stylesheets that all style bare elements.
+     It used a <nav> for the three product links, and both hosts style that one
+     — ../assets/styles.css as position:absolute, shell.py as position:sticky — so
+     the links lifted out of the flow and landed on top of the columns below
+     them. It is a <div role="navigation"> now, and these are here so the next
+     host rule cannot do the same thing again. */
+  .dtop,.dbig,.dcols,.dcol,.dfoot{position:static}
+  .dbig{display:flex;flex-direction:column}
+  .dbig a{display:flex;align-items:center;justify-content:space-between;gap:16px;
+      padding:15px 0;border-bottom:1px solid var(--mline);
+      font-size:clamp(27px,5.4vw,34px);font-weight:900;letter-spacing:-.03em;
+      color:var(--mnavy);text-transform:uppercase;line-height:1.1;transition:color .16s}
+  .dbig a:hover{color:var(--mblue)}
+  .dbig a svg{width:26px;height:26px;flex:0 0 auto;stroke:currentColor;stroke-width:2;fill:none}
+
+  .dcols{display:grid;grid-template-columns:1fr;gap:26px;margin-top:30px}
+  @media(min-width:460px){ .dcols{grid-template-columns:1fr 1fr} }
+  .dcol h6{font-size:11px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;
+      color:#9fb0c6;margin-bottom:11px}
+  .dcol a{display:block;font-size:16px;font-weight:700;color:#33415a;padding:7px 0;transition:color .16s}
+  .dcol a:hover{color:var(--mblue)}
+
+  /* Two rows, full width, with the number as the loudest thing on them. They
+     were a pair of thin outlined boxes in a two-column grid — the shape of a
+     form field, not of a button somebody is meant to press. The email line came
+     out with them: on a phone, in a menu, nobody is composing an email. */
+  .dfoot{margin-top:auto;padding-top:26px}
+  .dway{display:flex;align-items:center;gap:13px;border-radius:18px;padding:15px 17px;
+      margin-top:10px;transition:transform .16s,filter .16s,box-shadow .16s}
+  .dway:hover{transform:translateY(-2px);filter:brightness(1.04)}
+  .dway.call{background:var(--mgrad);box-shadow:0 14px 28px -14px rgba(22,102,237,.85)}
+  .dway.text{background:var(--mice);border:1.5px solid var(--mice2)}
+  .dway .i{width:40px;height:40px;flex:0 0 auto;border-radius:13px;display:grid;place-items:center}
+  .dway.call .i{background:rgba(255,255,255,.20)}
+  .dway.text .i{background:#fff}
+  .dway .i svg{width:19px;height:19px;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .dway.call .i svg{stroke:#fff}
+  .dway.text .i svg{stroke:var(--mblue)}
+  .dway .t{flex:1;min-width:0}
+  .dway s{display:block;text-decoration:none;font-size:11.5px;font-weight:700;letter-spacing:.04em}
+  .dway.call s{color:rgba(255,255,255,.82)}
+  .dway.text s{color:var(--mmuted)}
+  .dway b{display:block;font-size:20px;font-weight:900;letter-spacing:-.02em;line-height:1.15}
+  .dway.call b{color:#fff}
+  .dway.text b{color:var(--mnavy)}
+  .dway .ar{flex:0 0 auto;font-size:19px;font-weight:800;opacity:.75}
+  .dway.call .ar{color:#fff}
+  .dway.text .ar{color:var(--mblue)}
+  .des{margin-top:14px;text-align:center;font-size:12.5px;font-weight:700;color:#9fb0c6}
+
+
+
+
+
+  header.pg{background:linear-gradient(180deg,var(--ice),#fff);padding:52px 0 40px;
+      border-bottom:1px solid var(--line)}
+  header.pg .kick{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:900;
+      letter-spacing:.12em;text-transform:uppercase;color:var(--blue-d);
+      background:#fff;border:1.5px solid var(--ice2);border-radius:99px;padding:7px 15px}
+  header.pg h1{font-size:clamp(30px,6vw,54px);font-weight:900;letter-spacing:-.03em;
+      color:var(--navy);line-height:1.08;margin-top:18px}
+  header.pg p{font-size:clamp(16px,2.2vw,19.5px);color:var(--muted);font-weight:600;
+      margin-top:16px;max-width:640px}
+
+  section.blk{padding:52px 0}
+  section.blk.tint{background:var(--ice)}
+  h2{font-size:clamp(24px,3.6vw,36px);font-weight:900;letter-spacing:-.025em;color:var(--navy);
+     line-height:1.12}
+  h3{font-size:19px;font-weight:900;color:var(--navy);margin-bottom:6px}
+  p.lead{font-size:17px;color:var(--muted);font-weight:600;margin-top:14px}
+  section.blk p{font-size:16px;color:#25344b;margin-top:14px}
+  section.blk ul{margin:14px 0 0 20px}
+  section.blk li{font-size:16px;color:#25344b;margin:7px 0}
+  strong{font-weight:800;color:var(--navy)}
+
+  .grid{display:grid;gap:14px;margin-top:26px}
+  @media(min-width:760px){ .grid.c2{grid-template-columns:1fr 1fr}
+                           .grid.c3{grid-template-columns:repeat(3,1fr)} }
+  .card{border:1.5px solid var(--line);border-radius:20px;padding:22px;background:#fff}
+  .card p{font-size:15px;margin-top:8px;color:var(--muted);font-weight:600}
+  .card .n{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;
+      background:var(--ice);color:var(--blue-d);font-weight:900;font-size:15px;margin-bottom:12px}
+
+  .people{display:grid;gap:12px;margin-top:26px}
+  @media(min-width:680px){ .people{grid-template-columns:repeat(2,1fr)} }
+  @media(min-width:1000px){ .people{grid-template-columns:repeat(3,1fr)} }
+  .person{display:flex;gap:14px;align-items:center;border:1.5px solid var(--line);
+      border-radius:18px;padding:14px;background:#fff}
+  .person img{width:62px;height:62px;border-radius:16px;object-fit:cover;flex:0 0 auto}
+  .person b{display:block;font-size:16px;font-weight:900;color:var(--navy)}
+  .person small{display:block;font-size:13px;color:var(--muted);font-weight:700;margin-top:2px}
+  .person em{display:block;font-size:12.5px;color:#9fb0c6;font-weight:700;font-style:normal;margin-top:3px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+  .chips span{font-size:13.5px;font-weight:800;color:var(--navy);background:#fff;
+      border:1.5px solid var(--line);border-radius:99px;padding:8px 15px}
+
+  /* text-align and balance: a label that wraps on a small phone (the Spanish
+     ones do: "Cotiza tu Grand Marquis →") stays centred in the pill and
+     splits evenly. */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+      background:var(--grad);color:#fff;border:0;border-radius:99px;padding:15px 28px;
+      font:inherit;font-size:16px;font-weight:800;cursor:pointer;
+      text-align:center;text-wrap:balance;
+      box-shadow:0 18px 34px -18px rgba(22,102,237,.9)}
+  .btn:hover{text-decoration:none;filter:brightness(1.05)}
+  .btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line);box-shadow:none}
+  .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+
+  /* ---------------- footer ----------------
+     Three bands with hairlines between them, the way a footer this wide has to
+     be read: where to go, how to reach a person, and the legal line.
+
+     It used to be a left-aligned link deck followed by a centred sign-off that
+     repeated the phone numbers, the email and four of the same links. The
+     address was also #C7DBF5 — a pale blue written for the dark navy footer
+     this one replaced — which on white was barely readable. Both fixed. */
+  body>footer{padding:0 0 34px;border-top:1px solid var(--line);background:#FBFCFE}
+  body>footer .fshell{max-width:1180px;margin:0 auto;padding:0 22px}
+  body>footer .fband{padding:34px 0;border-bottom:1px solid var(--line)}
+  body>footer .fband:last-of-type{border-bottom:0}
+
+  /* band 2 — reach a person */
+  body>footer .fmid{display:grid;gap:34px;grid-template-columns:1fr}
+  @media(min-width:760px){ body>footer .fmid{grid-template-columns:1.4fr 1fr} }
+  /* Company reads as a list, not a column of eight lonely words. */
+  body>footer .fcols{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+  @media(max-width:520px){ body>footer .fcols{grid-template-columns:1fr} }
+  body>footer .fways{display:grid;gap:20px;grid-template-columns:1fr}
+  @media(min-width:520px){ body>footer .fways{grid-template-columns:1fr 1fr} }
+  body>footer .fway .ic{width:30px;height:30px;border-radius:9px;background:var(--ice);
+      display:grid;place-items:center;margin-bottom:9px}
+  body>footer .fway .ic svg{width:15px;height:15px;fill:none;stroke:var(--blue);
+      stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  body>footer .fway b{display:block;font-size:11.5px;font-weight:900;letter-spacing:.1em;
+      text-transform:uppercase;color:var(--muted)}
+  body>footer .fway a.big{display:block;font-size:17px;font-weight:800;color:var(--navy);
+      margin-top:3px;letter-spacing:-.01em}
+  body>footer .fway a.big:hover{color:var(--blue)}
+  body>footer .fway small{display:block;font-size:12.5px;color:var(--muted);
+      font-weight:600;margin-top:3px;line-height:1.5}
+  body>footer address{font-style:normal;font-size:15px;line-height:1.65;
+      color:var(--navy);font-weight:600;margin-top:3px}
+  body>footer .fhours{font-size:13px;color:var(--muted);font-weight:700;margin-top:7px}
+
+  /* band 3 — the sign-off */
+  body>footer .fend{padding-top:26px;text-align:center}
+  body>footer .logo{height:28px;filter:none;margin:0 auto}
+  body>footer .fend .es{font-size:13.5px;color:var(--muted);font-weight:700;margin-top:10px}
+  body>footer .disc{font-size:12px;color:#8A99AE;line-height:1.7;margin-top:14px;
+      max-width:72ch;margin-left:auto;margin-right:auto}
+  body>footer .legal{margin-top:12px;font-size:13.5px;font-weight:800}
+  body>footer .legal a{color:var(--blue)}
+  body>footer .fdeck{display:grid;gap:30px;text-align:left;
+      border-bottom:1px solid var(--line);display:grid;gap:26px}
+  @media(min-width:680px){ body>footer .fdeck{grid-template-columns:repeat(2,1fr)} }
+  @media(min-width:1000px){ body>footer .fdeck{grid-template-columns:repeat(4,1fr)} }
+  body>footer h5{font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;
+      color:var(--navy);margin-bottom:12px}
+  body>footer .fdeck .c2{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}
+  body>footer .fdeck a,
+  body>footer .fcols a{display:block;font-size:14px;font-weight:600;color:var(--muted);padding:3px 0}
+
+  /* Phone ergonomics: a 28px footer row against a 44px touch guideline. Not a
+     small font — a tight row — so the height is bought back with padding, which
+     grows the target without changing a type size or reflowing the column. */
+  @media(max-width:760px){
+    body>footer .fcols a,footer .fcols a{padding:9px 0}
+  }
+  body>footer .fdeck a:hover,
+  body>footer .fcols a:hover{color:var(--blue)}
+  body>footer .fdeck .more{font-weight:800;color:var(--blue);margin-top:8px}
+  body>footer .fway a:not(.big){display:inline-block;font-size:13px;font-weight:800;
+      color:var(--blue);margin-top:7px}
+
+  /* ---- the language switch ----
+     Two segments, the current language filled. A segmented control rather
+     than a drop-down: there are two languages, both labels fit, and one tap
+     switches — a menu that has to be opened first is a second step for
+     nothing. Same height as the menu button beside it so the pair reads as
+     one row of controls. */
+  .lsw{display:inline-flex;align-items:center;flex:0 0 auto;gap:2px;height:44px;
+      padding:4px;border-radius:99px;background:#fff;border:1.5px solid #E5EBF6;
+      font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:.06em;
+      line-height:1;position:static}
+  .lsw>a,.lsw>span{display:inline-flex;align-items:center;justify-content:center;
+      min-width:34px;height:100%;padding:0 9px;border-radius:99px;
+      text-decoration:none;white-space:nowrap}
+  .lsw>a{color:#5C6A80;transition:background .16s,color .16s}
+  .lsw>a:hover{background:#EFF5FF;color:#1666ED;text-decoration:none}
+  .lsw>span{background:#0A2148;color:#fff}
+  .lsw>a:focus-visible{outline:2.5px solid #1666ED;outline-offset:2px}
+  .lsw .lvh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);
+      white-space:nowrap}
+  /* On a photograph or a navy header: glass, like the menu button there. */
+  .lsw.dk{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.34);
+      -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .lsw.dk>a{color:rgba(255,255,255,.88)}
+  .lsw.dk>a:hover{background:rgba(255,255,255,.18);color:#fff}
+  .lsw.dk>span{background:#fff;color:#0A2148}
+  .lsw.dk>a:focus-visible{outline-color:#fff}
+  /* In the menu panel there is room for the names themselves. */
+  .lsw.full{height:40px;font-size:13px;letter-spacing:.01em}
+  .lsw.full>a,.lsw.full>span{padding:0 14px}
+
+  /* In the header on a phone the switch shows only the language it goes to:
+     one segment, one tap. The row has no room for both, and the page itself
+     already says which language it is in. */
+  @media(max-width:520px){ nav .lsw.tight>span{display:none} }
+</style>
+<style data-nobreak>.nw{display:contents!important;white-space:nowrap!important}</style>
+</head>
+<body>
+
+<!-- First focusable thing on the page. Somebody navigating by keyboard should
+     not have to tab through the whole nav on every page to reach the content;
+     it is invisible until it takes focus, so it costs the design nothing. -->
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<nav><div class="wrap">
+  <a href="index.html" aria-label="Inicio de Safe House Insurance"><img class="logo" src="../assets/safehouse-logo.png" alt="Safe House Insurance"></a>
+  <span class="nr">
+    <div class="lsw tight" role="group" aria-label="Idioma / Language"><a href="../request.html" hreflang="en" lang="en" data-lang="en" title="View this page in English"><span aria-hidden="true">EN</span><span class="lvh">English</span></a><span lang="es-MX" aria-current="true"><span aria-hidden="true">ES</span><span class="lvh">Español</span></span></div>
+    <a class="cta" href="quote.html"><span class="ctal">Obtén tu cotización gratis</span><span class="ctas">Cotiza gratis</span></a>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+  </span>
+</div></nav>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menú">
+  <div class="dtop">
+    <div class="lsw full" role="group" aria-label="Idioma / Language"><a href="../request.html" hreflang="en" lang="en" data-lang="en" title="View this page in English">English</a><span lang="es-MX" aria-current="true">Español</span></div>
+    <a class="dcta" href="quote.html">Cotiza gratis</a>
+    <button class="dclose" id="dclose" type="button" aria-label="Cerrar menú">&#10005;</button>
+  </div>
+
+  <div class="dbig" role="navigation" aria-label="Lo que aseguramos">
+    <a href="auto-insurance.html">Auto <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="home-insurance.html">Casa <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="commercial-insurance.html">Comercial <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+
+  <div class="dcols">
+    <div class="dcol">
+      <h6>Tipos de seguro</h6>
+      <a href="auto-insurance.html">Auto</a>
+      <a href="home-insurance.html">Casa propia</a>
+      <a href="renters-insurance.html">Inquilinos</a>
+      <a href="motorcycle-insurance.html">Motocicleta</a>
+      <a href="rideshare-insurance.html">Uber, Lyft y entregas</a>
+      <a href="commercial-insurance.html">Camionetas de trabajo y flotillas</a>
+      <a href="business-insurance/">Negocios</a>
+      <a href="mobile-home-insurance/">Casas m&oacute;viles</a>
+    </div>
+    <div class="dcol">
+      <h6>D&oacute;nde aseguramos</h6>
+      <a href="texas/">Texas</a>
+      <a href="new-mexico/">Nuevo M&eacute;xico</a>
+      <a href="texas/el-paso/">El Paso</a>
+    </div>
+    <div class="dcol">
+      <h6>La agencia</h6>
+      <a href="about.html">Quiénes somos</a>
+      <a href="blog/">Blog</a>
+      <a href="index.html#reviews">Reseñas</a>
+      <a href="index.html#faq">Preguntas frecuentes</a>
+      <a href="careers.html">Empleos</a>
+      <a href="investors.html">Inversionistas</a>
+      <a href="contact.html">Contacto</a>
+    </div>
+    <div class="dcol">
+      <h6>Si ya eres cliente</h6>
+      <a href="pay/">Hacer un pago</a>
+      <a href="claims/">Reportar un reclamo</a>
+      <a href="id-card/">Pedir tu tarjeta de seguro</a>
+      <a href="upload.html">Envíanos documentos</a>
+      <a href="quote.html">Volver a comparar tu precio</a>
+    </div>
+    <div class="dcol">
+      <h6>Para financieras</h6>
+      <a href="lienholder/">Solicitudes de acreedores</a>
+    </div>
+  </div>
+
+  <div class="dfoot">
+    <a class="dway call" href="tel:+19155031207">
+      <span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
+      <span class="t"><s>Llámanos</s><b><span class="nw">915-503-1207</span></b></span>
+      <span class="ar" aria-hidden="true">&rarr;</span></a>
+    <a class="dway text" href="sms:+19155943777">
+      <span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-4-.9L3 20.5l1.4-4.6a8.9 8.9 0 0 1-.9-4 8.4 8.4 0 0 1 8.4-9 8.4 8.4 0 0 1 9 8.6z"/></svg></span>
+      <span class="t"><s>Mándanos un mensaje</s><b><span class="nw">915-594-3777</span></b></span>
+      <span class="ar" aria-hidden="true">&rarr;</span></a>
+    <p class="des">Te atendemos en español &middot; lun. a vie., 11&nbsp;a.&nbsp;m. a 5&nbsp;p.&nbsp;m. (hora de la montaña)</p>
+  </div>
+</div>
+<script>
+(function(){
+  /* The menu panel.
+
+     No padding-top measured off the nav any more: the panel comes in from the
+     side and starts at the top of the window, so it does not have to duck
+     under anything. It closes on the X, on the scrim, on Escape, and on any
+     link inside it — a menu that stays open behind the page you just asked for
+     is the most common way one of these gets left broken. */
+  var burger=document.getElementById('burger'),
+      drawer=document.getElementById('drawer'),
+      scrim=document.getElementById('scrim'),
+      dclose=document.getElementById('dclose'),
+      // The two labels are read off the buttons rather than written in here,
+      // so this script is the same in English and in Spanish.
+      openLabel=burger.getAttribute('aria-label'),
+      closeLabel=dclose.getAttribute('aria-label');
+  function setMenu(open){
+    burger.classList.toggle('on',open);
+    drawer.classList.toggle('on',open);
+    scrim.hidden=false;
+    scrim.classList.toggle('on',open);
+    document.body.classList.toggle('locked',open);
+    burger.setAttribute('aria-expanded',open);
+    burger.setAttribute('aria-label',open?closeLabel:openLabel);
+    // Focus follows the panel, or the panel is invisible to a keyboard.
+    if(open) dclose.focus();
+    else burger.focus({preventScroll:true});
+  }
+  burger.addEventListener('click',function(){setMenu(!drawer.classList.contains('on'));});
+  dclose.addEventListener('click',function(){setMenu(false);});
+  scrim.addEventListener('click',function(){setMenu(false);});
+  drawer.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
+  addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
+
+})();
+</script><script>
+(function(){
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[data-lang]');
+    if(!a) return;
+    var l=a.getAttribute('data-lang');
+    try{localStorage.setItem('shi-lang',l);}catch(_){}
+    try{document.cookie='shi-lang='+l+';path=/;max-age=31536000;samesite=lax';}catch(_){}
+    if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    e.preventDefault();
+    try{document.dispatchEvent(new CustomEvent('shi:lang',{detail:l}));}catch(_){}
+    location.href=a.href.split('#')[0].split('?')[0]+location.search+location.hash;
+  });
+})();
+</script>
+
+<!-- One main landmark per page. Screen readers use it to jump straight to the
+     content, and it is what the skip link above targets. -->
+<main id="main">
+
+<header class="pg rq-hero"><div class="wrap">
+  <span class="kick">Solicitud de cotización</span>
+  <h1>Cuéntanos qué necesitas asegurar</h1>
+  <p>Unas cuantas preguntas, y un agente con licencia prepara tu cotización y te contacta. Este formulario no muestra un precio: estas pólizas las cotiza una persona, compañía por compañía.</p>
+</div></header>
+
+<section class="blk rq-blk"><div class="wrap rq-grid">
+  <div class="rq-card" id="rqCard">
+    <form id="rqForm" novalidate>
+      <div class="fl q"><label for="rqLine">¿Para qué necesitas la cotización?</label>
+        <select id="rqLine" name="line" required><option value="">Elige una opción</option><option value="gl">Responsabilidad civil general</option><option value="bop">Póliza para dueños de negocio (BOP)</option><option value="wc">Compensación para trabajadores</option><option value="pl">Responsabilidad civil profesional (E&amp;O)</option><option value="property">Propiedad comercial</option><option value="trucking">Transportistas</option><option value="mexico">Auto para México (turista)</option><option value="mobilehome">Casa móvil</option></select><p class="fe"></p></div>
+
+    <div id="rqRest" hidden>
+      <h2 class="rq-h">Sobre tu solicitud</h2>
+    <div class="rq-line" data-line="gl" hidden>
+      <div class="fl q"><label for="gl-businessName">Nombre del negocio</label><input id="gl-businessName" name="businessName" maxlength="120" autocomplete="organization" required><p class="fe"></p></div>
+      <div class="fl q"><label for="gl-whatYouDo">A qué se dedica el negocio</label><input id="gl-whatYouDo" name="whatYouDo" maxlength="120" autocomplete="off" required><span class="hint">Por ejemplo: jardinería, un camión de tacos, un servicio de limpieza.</span><p class="fe"></p></div>
+      <div class="fl q"><label for="gl-years">Tiempo con el negocio <span class="opt">(opcional)</span></label><select id="gl-years" name="years"><option value="">Elige una opción</option><option value="New business">Negocio nuevo</option><option value="1 to 2 years">De 1 a 2 años</option><option value="3 to 5 years">De 3 a 5 años</option><option value="More than 5 years">Más de 5 años</option></select><p class="fe"></p></div>
+      <div class="fl q"><label for="gl-employees">Personas que trabajan en el negocio <span class="opt">(opcional)</span></label><select id="gl-employees" name="employees"><option value="">Elige una opción</option><option value="Just me">Solo yo</option><option value="2 to 5">De 2 a 5</option><option value="6 to 20">De 6 a 20</option><option value="More than 20">Más de 20</option></select><p class="fe"></p></div>
+      <div class="fl q"><label for="gl-certificate">¿Necesitas un certificado de seguro? <span class="opt">(opcional)</span></label><select id="gl-certificate" name="certificate"><option value="">Elige una opción</option><option value="Yes">Sí</option><option value="No">No</option><option value="Not sure">No estoy seguro</option></select><p class="fe"></p></div>
+    </div>
+    <div class="rq-line" data-line="bop" hidden>
+      <div class="fl q"><label for="bop-businessName">Nombre del negocio</label><input id="bop-businessName" name="businessName" maxlength="120" autocomplete="organization" required><p class="fe"></p></div>
+      <div class="fl q"><label for="bop-whatYouDo">A qué se dedica el negocio</label><input id="bop-whatYouDo" name="whatYouDo" maxlength="120" autocomplete="off" required><span class="hint">Por ejemplo: jardinería, un camión de tacos, un servicio de limpieza.</span><p class="fe"></p></div>
+      <div class="fl q"><label for="bop-space">Dónde trabaja el negocio <span class="opt">(opcional)</span></label><select id="bop-space" name="space"><option value="">Elige una opción</option><option value="Owns the building">El edificio es mío</option><option value="Rents the space">Rento el local</option><option value="Works from home">Trabajo desde casa</option><option value="At customers or job sites">Con los clientes o en obras</option></select><p class="fe"></p></div>
+      <div class="fl q"><label for="bop-employees">Personas que trabajan en el negocio <span class="opt">(opcional)</span></label><select id="bop-employees" name="employees"><option value="">Elige una opción</option><option value="Just me">Solo yo</option><option value="2 to 5">De 2 a 5</option><option value="6 to 20">De 6 a 20</option><option value="More than 20">Más de 20</option></select><p class="fe"></p></div>
+    </div>
+    <div class="rq-line" data-line="wc" hidden>
+      <div class="fl q"><label for="wc-businessName">Nombre del negocio</label><input id="wc-businessName" name="businessName" maxlength="120" autocomplete="organization" required><p class="fe"></p></div>
+      <div class="fl q"><label for="wc-whatYouDo">A qué se dedica el negocio</label><input id="wc-whatYouDo" name="whatYouDo" maxlength="120" autocomplete="off" required><span class="hint">Por ejemplo: jardinería, un camión de tacos, un servicio de limpieza.</span><p class="fe"></p></div>
+      <div class="fl q"><label for="wc-employees">Personas que trabajan en el negocio</label><select id="wc-employees" name="employees" required><option value="">Elige una opción</option><option value="Just me">Solo yo</option><option value="2 to 5">De 2 a 5</option><option value="6 to 20">De 6 a 20</option><option value="More than 20">Más de 20</option></select><p class="fe"></p></div>
+      <div class="fl q"><label for="wc-statesWorked">Dónde trabajan tus empleados <span class="opt">(opcional)</span></label><select id="wc-statesWorked" name="statesWorked"><option value="">Elige una opción</option><option value="Texas">Texas</option><option value="New Mexico">Nuevo México</option><option value="Both">En los dos</option></select><p class="fe"></p></div>
+    </div>
+    <div class="rq-line" data-line="pl" hidden>
+      <div class="fl q"><label for="pl-businessName">Nombre del negocio</label><input id="pl-businessName" name="businessName" maxlength="120" autocomplete="organization" required><p class="fe"></p></div>
+      <div class="fl q"><label for="pl-profession">Tu profesión o servicio</label><input id="pl-profession" name="profession" maxlength="120" autocomplete="off" required><p class="fe"></p></div>
+      <div class="fl q"><label for="pl-years">Tiempo con el negocio <span class="opt">(opcional)</span></label><select id="pl-years" name="years"><option value="">Elige una opción</option><option value="New business">Negocio nuevo</option><option value="1 to 2 years">De 1 a 2 años</option><option value="3 to 5 years">De 3 a 5 años</option><option value="More than 5 years">Más de 5 años</option></select><p class="fe"></p></div>
+      <div class="fl q"><label for="pl-priorCoverage">¿Tienes esta cobertura ahora? <span class="opt">(opcional)</span></label><select id="pl-priorCoverage" name="priorCoverage"><option value="">Elige una opción</option><option value="Yes">Sí</option><option value="No">No</option><option value="Not sure">No estoy seguro</option></select><p class="fe"></p></div>
+    </div>
+    <div class="rq-line" data-line="property" hidden>
+      <div class="fl q"><label for="property-businessName">Nombre del negocio</label><input id="property-businessName" name="businessName" maxlength="120" autocomplete="organization" required><p class="fe"></p></div>
+      <div class="fl q"><label for="property-insureWhat">¿Qué quieres asegurar?</label><select id="property-insureWhat" name="insureWhat" required><option value="">Elige una opción</option><option value="The building">El edificio</option><option value="Equipment and inventory">Equipo e inventario</option><option value="Both">Las dos cosas</option></select><p class="fe"></p></div>
+      <div class="fl q"><label for="property-space">Dónde trabaja el negocio <span class="opt">(opcional)</span></label><select id="property-space" name="space"><option value="">Elige una opción</option><option value="Owns the building">El edificio es mío</option><option value="Rents the space">Rento el local</option><option value="Works from home">Trabajo desde casa</option><option value="At customers or job sites">Con los clientes o en obras</option></select><p class="fe"></p></div>
+    </div>
+    <div class="rq-line" data-line="trucking" hidden>
+      <div class="fl q"><label for="trucking-businessName">Nombre del negocio</label><input id="trucking-businessName" name="businessName" maxlength="120" autocomplete="organization" required><p class="fe"></p></div>
+      <div class="fl q"><label for="trucking-operation">¿Cómo operas?</label><select id="trucking-operation" name="operation" required><option value="">Elige una opción</option><option value="Own authority">Con mi propia autoridad</option><option value="Leased to a carrier">Arrendado a un transportista</option><option value="Private carrier">Transporte privado, mi propia mercancía</option><option value="Not sure">No estoy seguro</option></select><p class="fe"></p></div>
+      <div class="fl q"><label for="trucking-trucks">Camiones</label><select id="trucking-trucks" name="trucks" required><option value="">Elige una opción</option><option value="1">1</option><option value="2 to 5">De 2 a 5</option><option value="6 or more">6 o más</option></select><p class="fe"></p></div>
+      <div class="fl q"><label for="trucking-haul">Qué transportas <span class="opt">(opcional)</span></label><input id="trucking-haul" name="haul" maxlength="120" autocomplete="off"><p class="fe"></p></div>
+      <div class="fl q"><label for="trucking-radius">Por dónde circulas <span class="opt">(opcional)</span></label><select id="trucking-radius" name="radius"><option value="">Elige una opción</option><option value="Local">Local</option><option value="Texas only">Solo en Texas</option><option value="Other states">Otros estados</option><option value="Crosses into Mexico">Cruza a México</option></select><p class="fe"></p></div>
+      <div class="fl q"><label for="trucking-usdot">Número USDOT <span class="opt">(opcional)</span></label><input id="trucking-usdot" name="usdot" maxlength="120" autocomplete="off"><span class="hint">Si ya tienes uno.</span><p class="fe"></p></div>
+    </div>
+    <div class="rq-line" data-line="mexico" hidden>
+      <div class="fl q"><label for="mexico-startDate">Día en que entras a México</label><input id="mexico-startDate" name="startDate" type="date" required><p class="fe"></p></div>
+      <div class="fl q"><label for="mexico-endDate">Día en que regresas</label><input id="mexico-endDate" name="endDate" type="date" required><p class="fe"></p></div>
+      <div class="fl q"><label for="mexico-vehicle">Vehículo</label><input id="mexico-vehicle" name="vehicle" maxlength="120" autocomplete="off" required><span class="hint">Año, marca y modelo.</span><p class="fe"></p></div>
+      <div class="fl q"><label for="mexico-destination">A dónde vas</label><select id="mexico-destination" name="destination" required><option value="">Elige una opción</option><option value="Juarez or the border zone">Juárez o la zona fronteriza</option><option value="Farther into Mexico">Más adentro de México</option></select><p class="fe"></p></div>
+      <div class="fl q"><label for="mexico-mexCoverage">Cobertura que quieres <span class="opt">(opcional)</span></label><select id="mexico-mexCoverage" name="mexCoverage"><option value="">Elige una opción</option><option value="Liability only">Solo responsabilidad civil</option><option value="Liability plus damage and theft">Responsabilidad civil más daños y robo</option><option value="Not sure">No estoy seguro</option></select><p class="fe"></p></div>
+    </div>
+    <div class="rq-line" data-line="mobilehome" hidden>
+      <div class="fl q"><label for="mobilehome-homeYear">Año en que se fabricó la casa</label><input id="mobilehome-homeYear" name="homeYear" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" required><p class="fe"></p></div>
+      <div class="fl q"><label for="mobilehome-sits">Dónde está la casa</label><select id="mobilehome-sits" name="sits" required><option value="">Elige una opción</option><option value="In a park">En un parque</option><option value="On own land">En mi propio terreno</option></select><p class="fe"></p></div>
+      <div class="fl q"><label for="mobilehome-homeUse">Cómo se usa la casa <span class="opt">(opcional)</span></label><select id="mobilehome-homeUse" name="homeUse"><option value="">Elige una opción</option><option value="Owner lives in it">Vivo en ella</option><option value="Rented out">La rento</option><option value="Seasonal or second home">De temporada o segunda casa</option></select><p class="fe"></p></div>
+      <div class="fl q"><label for="mobilehome-financed">¿La casa está pagada? <span class="opt">(opcional)</span></label><select id="mobilehome-financed" name="financed"><option value="">Elige una opción</option><option value="Paid off">Pagada</option><option value="Financed">Financiada</option></select><p class="fe"></p></div>
+    </div>
+      <div class="g2">
+      <div class="fl q"><label for="rq-zip">Código postal</label><input id="rq-zip" name="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" required><p class="fe"></p></div>
+      <div class="fl q"><label for="rq-state">Estado</label><select id="rq-state" name="state" required><option value="">Elige una opción</option><option value="TX">Texas</option><option value="NM">Nuevo México</option></select><p class="fe"></p></div>
+      </div>
+      <div class="fl q"><label for="rq-needBy">¿Para cuándo la necesitas? <span class="opt">(opcional)</span></label><select id="rq-needBy" name="needBy"><option value="">Elige una opción</option><option value="As soon as possible">Lo antes posible</option><option value="This month">Este mes</option><option value="Just comparing">Solo estoy comparando</option></select><p class="fe"></p></div>
+      <div class="fl q"><label for="rq-notes">Algo más que debamos saber <span class="opt">(opcional)</span></label>
+        <textarea id="rq-notes" name="notes" maxlength="1500" placeholder="Una fecha límite, lo que pide un contrato, una póliza que ya tienes."></textarea></div>
+
+      <h2 class="rq-h">Cómo contactarte</h2>
+      <div class="g2">
+        <div class="fl q"><label for="rq-firstName">Nombre</label><input id="rq-firstName" name="firstName" autocomplete="given-name" maxlength="60" required><p class="fe"></p></div>
+        <div class="fl q"><label for="rq-lastName">Apellido</label><input id="rq-lastName" name="lastName" autocomplete="family-name" maxlength="60" required><p class="fe"></p></div>
+        <div class="fl q"><label for="rq-phone">Teléfono celular</label><input id="rq-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(915) 000-0000" maxlength="20" required><p class="fe"></p></div>
+        <div class="fl q"><label for="rq-email">Correo electrónico</label><input id="rq-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required><p class="fe"></p></div>
+      </div>
+
+      <!-- The same three consents as the quote form, in the same words
+           (locales/*/quote.json), each on its own: the text-message consent
+           and the promotions consent start unchecked and are never required. -->
+      <label class="consent" for="rqSms"><input type="checkbox" id="rqSms" name="smsConsent" value="yes">
+        <span class="tx"><span id="rqSmsTx">Acepto recibir mensajes de texto de Safe House Insurance sobre mi cotización y mi póliza al número que proporcioné. Pueden aplicar tarifas por mensajes y datos. La frecuencia de los mensajes varía. Responde STOP para cancelarlos o HELP para obtener ayuda.</span> Consulta nuestros <a href="sms-terms.html" target="_blank" rel="noopener">Términos de SMS</a> y nuestro <a href="privacy.html" target="_blank" rel="noopener">Aviso de privacidad</a>.</span></label>
+      <p class="consent-note">Opcional. Un agente te contactará de cualquier forma.</p>
+      <label class="consent" for="rqMkt"><input type="checkbox" id="rqMkt" name="marketingConsent" value="yes">
+        <span class="tx"><span id="rqMktTx">Acepto recibir correos electrónicos, mensajes de texto y comunicaciones promocionales de Safe House Insurance en el correo y el teléfono que proporcioné, incluidos mensajes enviados con tecnología automatizada. Aceptar no es condición para ninguna compra. La frecuencia de los mensajes varía. Pueden aplicar tarifas por mensajes y datos. Responde STOP para cancelar los mensajes de texto o HELP para obtener ayuda, y date de baja de los correos en cualquier momento.</span> Consulta nuestros <a href="sms-terms.html" target="_blank" rel="noopener">Términos de SMS</a> y nuestro <a href="privacy.html" target="_blank" rel="noopener">Aviso de privacidad</a>.</span></label>
+      <p class="consent-note">Opcional. Puedes enviar tu solicitud sin aceptarlo.</p>
+      <p class="reqnotice" id="rqNotice">Al seleccionar &ldquo;Enviar mi solicitud&rdquo;, le pides a Safe House Insurance que prepare una cotización de seguro y aceptas que nuestros agentes con licencia te contacten sobre esta solicitud por llamada telefónica o correo electrónico con los datos que proporcionaste, y por mensaje de texto solo si marcaste esa casilla arriba. Estos contactos son únicamente para atender y dar seguimiento a tu solicitud de cotización &mdash; no son publicidad. Solo recibirás promociones si marcaste la casilla de promociones. Consulta nuestro <a href="privacy.html" target="_blank" rel="noopener">Aviso de privacidad</a> y nuestros <a href="sms-terms.html" target="_blank" rel="noopener">Términos de SMS</a>.</p>
+
+      <div class="hp" aria-hidden="true"><label for="rqWeb">Website</label><input id="rqWeb" name="website" tabindex="-1" autocomplete="off"></div>
+      <div id="tsBox"></div>
+      <p class="err" id="rqErr" role="alert"></p>
+      <button class="btn rq-send" id="rqSend" type="submit"><span id="rqSendTx">Enviar mi solicitud</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="fine">Aquí no se muestra ningún precio. Un agente te contacta en horario de oficina, de lunes a viernes.</p>
+    </div>
+    </form>
+
+    <div class="done" id="rqDone" hidden>
+      <div class="tick" aria-hidden="true">&#10003;</div>
+      <h2 tabindex="-1" id="rqDoneH">Solicitud recibida</h2>
+      <p>Un agente con licencia la va a revisar y te va a contactar. No has comprado nada y todavía no hay un precio.</p>
+      <p class="ref">Tu número de solicitud: <b id="rqDoneId"></b></p>
+      <p id="rqDoneMail" hidden>También te enviamos una confirmación por correo.</p>
+      <button class="btn ghost" id="rqAgain" type="button">Enviar otra solicitud</button>
+    </div>
+  </div>
+
+  <aside class="rq-side">
+    <h2>Qué pasa después</h2>
+    <ol><li>Tu solicitud llega a nuestra oficina en El Paso con un número de solicitud.</li><li>Un agente con licencia la revisa y te pide lo que haga falta.</li><li>Recibes las opciones por teléfono, mensaje o correo, y tú decides.</li></ol>
+    <div class="rq-call">
+      <h2>¿Prefieres platicarlo?</h2>
+      <p>Llámanos o mándanos un mensaje, en español o en inglés.</p>
+      <a class="btn" href="tel:+19155031207"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Llama al <span class="nw">915-503-1207</span></a>
+      <a class="btn ghost" href="sms:+19155943777">Mensaje al <span class="nw">915-594-3777</span></a>
+    </div>
+  </aside>
+</div></section>
+
+<style>
+  .rq-blk{padding-top:36px}
+  .rq-grid{display:grid;gap:22px}
+  @media(min-width:960px){ .rq-grid{grid-template-columns:minmax(0,1fr) 340px;align-items:start;gap:22px 34px} }
+  .rq-card{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:8px 18px 22px;
+      box-shadow:0 1px 2px rgba(10,33,72,.05),0 22px 48px -28px rgba(10,33,72,.35)}
+  @media(min-width:640px){ .rq-card{padding:14px 32px 28px} }
+  section.blk .rq-h{font-size:19px;letter-spacing:-.01em;margin-top:30px;padding-top:22px;border-top:1.5px solid var(--line)}
+  .rq-side h2{font-size:19px;letter-spacing:-.01em}
+  section.blk .rq-side ol{margin:12px 0 0;padding-left:20px}
+  section.blk .rq-side li{margin:9px 0;font-size:15px;font-weight:600;color:#25344b;padding-left:4px}
+  .rq-call{margin-top:24px;background:var(--ice);border:1.5px solid var(--ice2);border-radius:20px;padding:18px}
+  section.blk .rq-call p{font-size:14.5px;margin-top:6px;color:#33415A}
+  .rq-call .btn{margin-top:12px;width:100%;gap:9px;justify-content:center}
+  .rq-call .btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+  .g2{display:grid;gap:0 14px}
+  @media(min-width:640px){ .g2{grid-template-columns:1fr 1fr} }
+  .fl{margin-top:18px}
+  .fl label{display:block;font-size:14.5px;font-weight:800;color:var(--ink);margin-bottom:9px;line-height:1.4}
+  .fl .opt{font-weight:700;color:#7d8da6}
+  .fl .hint{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:7px}
+  .fl input,.fl textarea,.fl select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;
+      border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;outline:none;transition:.18s;min-height:50px}
+  .fl select{appearance:none;-webkit-appearance:none;padding-right:42px;
+      background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231666ED' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>") right 14px center/18px no-repeat}
+  .fl textarea{resize:vertical;min-height:96px}
+  .fl input:focus,.fl textarea:focus,.fl select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(22,102,237,.13)}
+  .q.bad input,.q.bad select{border-color:#C2410C}
+  .rq-card .fe{display:none;font-size:13px;color:#C2410C;font-weight:800;margin-top:7px}
+  .rq-card .q.bad .fe{display:block}
+  .q.bad .hint{display:none}
+  .consent{display:flex;gap:12px;align-items:flex-start;margin-top:22px;cursor:pointer}
+  .consent input{flex:0 0 22px;width:22px;height:22px;margin:2px 0 0;accent-color:var(--blue)}
+  .consent .tx{font-size:13.5px;line-height:1.55;color:#33415A;font-weight:600}
+  .rq-card .consent-note{font-size:12.5px;color:var(--muted);font-weight:600;margin:6px 0 0 34px}
+  .rq-card .reqnotice{font-size:12.5px;line-height:1.6;color:#5d6d87;font-weight:600;margin-top:20px;
+      background:var(--ice);border-radius:14px;padding:13px 15px}
+  .rq-card a{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .rq-card .err{display:none;font-size:14px;color:#C2410C;font-weight:800;margin-top:16px}
+  .rq-card .err.on{display:block}
+  .rq-send{width:100%;margin-top:20px;min-height:54px;gap:10px}
+  .rq-send svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .rq-send[disabled]{opacity:.75;cursor:progress}
+  @media(min-width:640px){ .rq-send{width:auto;min-width:240px} }
+  .rq-card .fine{font-size:12.5px;color:#6b7b95;font-weight:600;margin-top:16px;line-height:1.6}
+  .rq-card [hidden],.rq-card .rq-line[hidden]{display:none!important}
+  .done{text-align:center;padding:26px 4px 8px}
+  .done .tick{display:grid;place-items:center;width:60px;height:60px;border-radius:99px;background:var(--grad);color:#fff;font-size:28px;margin:0 auto 16px}
+  .done h2{font-size:23px;outline:none;color:var(--navy)}
+  .rq-card .done p{font-size:15.5px;color:var(--muted);font-weight:600;margin-top:10px;line-height:1.6}
+  .done .ref b{color:var(--navy);white-space:nowrap}
+  .done .btn{margin-top:18px}
+</style>
+<script type="application/json" id="i18n">{"again": "Enviar otra solicitud", "dates": "El día de regreso tiene que ser el mismo día o después.", "doneH": "Solicitud recibida", "doneMail": "También te enviamos una confirmación por correo.", "doneP": "Un agente con licencia la va a revisar y te va a contactar. No has comprado nada y todavía no hay un precio.", "doneRef": "Tu número de solicitud:", "email": "Escribe un correo electrónico válido.", "fail": "No pudimos enviar tu solicitud. Inténtalo de nuevo o llama al {call}.", "phone": "Escribe un teléfono de 10 dígitos.", "rate": "Demasiadas solicitudes desde esta conexión. Llama al {call} y la tomamos por teléfono.", "req": "Contesta esta pregunta, por favor.", "sending": "Enviando…", "zip": "Escribe un código postal de 5 dígitos."}</script>
+<script>
+var T=(function(){
+  var d={};try{d=JSON.parse(document.getElementById('i18n').textContent)||{};}catch(e){}
+  return function(k,v){
+    var s=d[k];
+    if(s==null){ if(window.console) console.error('i18n: missing '+k); return ''; }
+    return v ? String(s).replace(/\{(\w+)\}/g,function(m,n){ return n in v ? v[n] : ''; }) : s;
+  };
+})();
+(function(){
+  var API='/api/quote-request', LANG=/^es/i.test(document.documentElement.lang)?'es':'en', CALL='915-503-1207';
+  var NOTICE_V='2026-11-12', MKT_V='2026-11-12';
+  var LINES=["gl", "bop", "wc", "pl", "property", "trucking", "mexico", "mobilehome"];
+  function $(id){ return document.getElementById(id); }
+  var form=$('rqForm'), line=$('rqLine'), rest=$('rqRest'), send=$('rqSend'), busy=false, key=null;
+  // Declared before pick(): a page opened with ?line= starts Turnstile at once.
+  var TS={state:'idle',id:null,token:null,wait:[]};
+  function newKey(){ if(window.crypto&&crypto.randomUUID) return crypto.randomUUID();
+    var a=new Uint8Array(16); crypto.getRandomValues(a); return [].map.call(a,function(b){ return ('0'+b.toString(16)).slice(-2); }).join(''); }
+  function shown(id){ return $(id).textContent.replace(/\s+/g,' ').trim(); }
+  function groupOf(l){ return form.querySelector('.rq-line[data-line="'+l+'"]'); }
+  function pick(l){
+    [].forEach.call(form.querySelectorAll('.rq-line'),function(g){ g.hidden=g.getAttribute('data-line')!==l; });
+    rest.hidden=!l; if(l) tsInit();
+  }
+  line.addEventListener('change',function(){ pick(line.value); });
+  // A landing page opens the form with its line already chosen.
+  var want=new URLSearchParams(location.search).get('line');
+  if(want&&LINES.indexOf(want)>=0){ line.value=want; }
+  pick(line.value);
+  form.addEventListener('input',function(){ key=null; });
+  form.addEventListener('change',function(){ key=null; });
+
+  function mark(el,msg){ var q=el.closest('.q'); if(!q) return; q.classList.toggle('bad',!!msg);
+    var fe=q.querySelector('.fe'); if(fe) fe.textContent=msg||''; el.setAttribute('aria-invalid',msg?'true':'false'); }
+  function digits(s){ var d=String(s).replace(/\D/g,''); return d.length===11&&d[0]==='1'?d.slice(1):d; }
+  function fields(){
+    var g=groupOf(line.value), a=[line];
+    if(g) a=a.concat([].slice.call(g.querySelectorAll('input,select')));
+    return a.concat(['rq-zip','rq-state','rq-needBy','rq-firstName','rq-lastName','rq-phone','rq-email'].map($));
+  }
+  function check(){
+    var first=null;
+    fields().forEach(function(el){
+      var v=el.value.trim(), msg='';
+      if(el.required&&!v) msg=T('req');
+      else if(el.id==='rq-zip'&&!/^\d{5}$/.test(v)) msg=T('zip');
+      else if(el.id==='rq-phone'&&digits(v).length!==10) msg=T('phone');
+      else if(el.id==='rq-email'&&!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)) msg=T('email');
+      else if(el.name==='homeYear'&&v&&!/^(19|20)\d\d$/.test(v)) msg=T('req');
+      else if(el.name==='endDate'&&v){ var s=$('mexico-startDate').value; if(s&&v<s) msg=T('dates'); }
+      mark(el,msg); if(msg&&!first) first=el;
+    });
+    if(first) first.focus();
+    return !first;
+  }
+  // A mark goes away as the answer is typed or chosen — not when the field loses
+  // focus: that moved the page under a click on Send, and the click missed.
+  function unmark(e){ var q=e.target.closest&&e.target.closest('.q.bad'); if(q&&e.target.value.trim()) mark(e.target,''); }
+  form.addEventListener('input',unmark); form.addEventListener('change',unmark);
+
+  function tsFlush(){ var w=TS.wait; TS.wait=[]; w.forEach(function(f){ f(TS.token); }); }
+  function tsInit(){
+    if(TS.state!=='idle') return; TS.state='loading';
+    fetch(API,{headers:{Accept:'application/json'}}).then(function(r){ return r.json(); }).then(function(d){
+      if(!d||!d.turnstileSiteKey){ TS.state='off'; tsFlush(); return; }
+      window.__shTs=function(){ TS.id=turnstile.render('#tsBox',{sitekey:d.turnstileSiteKey,appearance:'interaction-only',language:LANG,
+        callback:function(t){ TS.token=t; TS.state='ready'; tsFlush(); },
+        'expired-callback':function(){ TS.token=null; },'error-callback':function(){ TS.state='failed'; tsFlush(); }}); };
+      var sc=document.createElement('script'); sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__shTs';
+      sc.async=true; sc.onerror=function(){ TS.state='failed'; tsFlush(); }; document.head.appendChild(sc);
+    }).catch(function(){ TS.state='off'; tsFlush(); });
+  }
+  function tsToken(){ return new Promise(function(ok){
+    if(TS.token||TS.state==='off'||TS.state==='failed') return ok(TS.token);
+    TS.wait.push(ok); if(TS.state==='idle') tsInit(); setTimeout(function(){ ok(TS.token); },15000); }); }
+  function tsSpent(){ TS.token=null; if(TS.id!=null&&window.turnstile){ try{ turnstile.reset(TS.id); }catch(e){} } }
+
+  function fail(code){
+    var e=$('rqErr'); e.textContent=T(code==='rate'?'rate':'fail',{call:CALL}); e.classList.add('on');
+    busy=false; send.disabled=false; send.removeAttribute('aria-busy'); $('rqSendTx').textContent=SUBMIT;
+  }
+  var SUBMIT=$('rqSendTx').textContent;
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault(); if(busy) return;
+    $('rqErr').classList.remove('on');
+    if(!check()) return;
+    busy=true; send.disabled=true; send.setAttribute('aria-busy','true'); $('rqSendTx').textContent=T('sending');
+    if(!key) key=newKey();
+    var req={}, g=groupOf(line.value);
+    [].forEach.call(g.querySelectorAll('input,select'),function(el){ var v=el.value.trim(); if(v) req[el.name]=v; });
+    req.zip=$('rq-zip').value.trim(); req.state=$('rq-state').value; if($('rq-needBy').value) req.needBy=$('rq-needBy').value;
+    var c={firstName:$('rq-firstName').value.trim(),lastName:$('rq-lastName').value.trim(),phone:$('rq-phone').value.trim(),email:$('rq-email').value.trim()};
+    var body={v:1,idemKey:key,line:line.value,lang:LANG,website:$('rqWeb').value,contact:c,
+      form:{firstName:c.firstName,lastName:c.lastName,phone:c.phone,email:c.email,zip:req.zip,state:req.state,request:req,
+        notes:$('rq-notes').value.trim(),preferredLanguage:LANG,source:'request-form',submittedAt:new Date().toISOString()},
+      consents:{notice:{text:shown('rqNotice'),version:NOTICE_V},
+        sms:{accepted:$('rqSms').checked,text:shown('rqSmsTx')},
+        marketing:{accepted:$('rqMkt').checked,text:shown('rqMktTx'),version:MKT_V}}};
+    tsToken().then(function(tok){
+      if(tok) body.turnstile=tok;
+      var ctrl=new AbortController(), t=setTimeout(function(){ ctrl.abort(); },25000);
+      return fetch(API,{method:'POST',signal:ctrl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)})
+        .then(function(r){ clearTimeout(t); return r.json().catch(function(){ return {}; }).then(function(d){
+          if(r.ok&&d&&d.ok&&d.id) return d; throw {code:(d&&d.error)||('http'+r.status)}; }); },
+          function(){ clearTimeout(t); throw {code:'network'}; });
+    }).then(function(d){
+      tsSpent(); busy=false;
+      $('rqDoneId').textContent=d.id; $('rqDoneMail').hidden=!d.confirmation;
+      form.hidden=true; $('rqDone').hidden=false; $('rqDoneH').focus();
+      $('rqCard').scrollIntoView({block:'start'});
+    }).catch(function(e){ tsSpent(); fail(e&&e.code); });
+  });
+  $('rqAgain').addEventListener('click',function(){
+    key=null; form.reset(); pick(''); form.hidden=false; $('rqDone').hidden=true;
+    send.disabled=false; send.removeAttribute('aria-busy'); $('rqSendTx').textContent=SUBMIT; line.focus();
+  });
+  addEventListener('beforeunload',function(e){ if(busy){ e.preventDefault(); e.returnValue=''; } });
+})();
+</script>
+
+</main>
+
+<footer>
+ <div class="fshell">
+
+  <!-- Band 1 — where to go. Two-column city lists so twelve names read as a
+       list and not as a wall. -->
+  <div class="fband">
+   <div class="fdeck">
+    <div><h5>Seguro de auto en Texas</h5><div class="c2"><a href="car-insurance/texas/houston/">Houston</a><a href="car-insurance/texas/san-antonio/">San Antonio</a><a href="car-insurance/texas/dallas/">Dallas</a><a href="car-insurance/texas/austin/">Austin</a><a href="car-insurance/texas/fort-worth/">Fort Worth</a><a href="car-insurance/texas/el-paso/">El Paso</a><a href="car-insurance/texas/arlington/">Arlington</a><a href="car-insurance/texas/laredo/">Laredo</a><a href="car-insurance/texas/corpus-christi/">Corpus Christi</a><a href="car-insurance/texas/mcallen/">McAllen</a><a href="car-insurance/texas/brownsville/">Brownsville</a><a href="car-insurance/texas/lubbock/">Lubbock</a></div>
+      <a class="more" href="car-insurance/texas/">Ver todas las ciudades de Texas &rarr;</a>
+      <a class="more" href="texas/">Todos los seguros en Texas &rarr;</a></div>
+
+    <div><h5>Seguro de auto en Nuevo México</h5><div class="c2"><a href="car-insurance/new-mexico/albuquerque/">Albuquerque</a><a href="car-insurance/new-mexico/las-cruces/">Las Cruces</a><a href="car-insurance/new-mexico/rio-rancho/">Rio Rancho</a><a href="car-insurance/new-mexico/santa-fe/">Santa Fe</a><a href="car-insurance/new-mexico/roswell/">Roswell</a><a href="car-insurance/new-mexico/farmington/">Farmington</a><a href="car-insurance/new-mexico/hobbs/">Hobbs</a><a href="car-insurance/new-mexico/carlsbad/">Carlsbad</a></div>
+      <a class="more" href="car-insurance/new-mexico/">Ver todas las ciudades de Nuevo México &rarr;</a>
+      <a class="more" href="new-mexico/">Todos los seguros en Nuevo M&eacute;xico &rarr;</a></div>
+
+    <div><h5>Lo que aseguramos</h5>
+      <a href="quote.html?type=car">Seguro de auto</a>
+      <a href="quote.html?type=home">Seguro de casa</a>
+      <a href="quote.html?type=home">Seguro para inquilinos</a>
+      <a href="quote.html?type=moto">Seguro de motocicleta</a>
+      <a href="quote.html?type=commercial">Vehículos comerciales</a>
+      <a href="quote.html?type=commercial">Camionetas de trabajo y flotillas</a>
+      <a href="business-insurance/">Seguros para negocios</a>
+      <a href="mobile-home-insurance/">Seguro para casas m&oacute;viles</a>
+      <a class="more" href="car-insurance/makes/">Seguro de auto por marca &rarr;</a></div>
+
+    <div><h5>Si ya eres cliente</h5>
+      <a href="pay/">Hacer un pago</a>
+      <a href="pay/guide/">Cómo funcionan los pagos</a>
+      <a href="id-card/">Pedir tu tarjeta de seguro</a>
+      <a href="claims/">Reportar un reclamo</a>
+      <a href="claims/guide/">Cómo funcionan los reclamos</a>
+      <a href="tel:+19155031207">Hacer un cambio a tu póliza</a>
+      <a href="lienholder/">Para bancos y financieras</a>
+      <a href="quote.html">Volver a comparar tu precio</a></div>
+   </div>
+  </div>
+
+  <!-- Band 2 — reach a person. Everything here appeared twice in the old
+       footer: once in a link column and again in a centred block underneath. -->
+  <div class="fband">
+   <div class="fmid">
+    <div>
+     <h5>Contáctanos</h5>
+     <div class="fways">
+<div class="fway"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><b>Llamadas</b><a class="big" href="tel:+19155031207">915-503-1207</a><small>Lun. a vie., 11&nbsp;a.&nbsp;m. a 5&nbsp;p.&nbsp;m. (hora de la montaña)</small></div><div class="fway"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-4-.9L3 20.5l1.4-4.6a8.9 8.9 0 0 1-.9-4 8.4 8.4 0 0 1 8.4-9 8.4 8.4 0 0 1 9 8.6z"/></svg></span><b>Mensajes de texto</b><a class="big" href="sms:+19155943777">915-594-3777</a><small>Es otra línea &mdash; esta sí recibe mensajes de texto</small></div><div class="fway"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 6l9 6.5L21 6"/></svg></span><b>Correo electrónico</b><a class="big" href="mailto:contact@safehouseins.com">contact@safehouseins.com</a><small>Documentos, preguntas, lo que necesites</small></div><div class="fway"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><b>Visítanos</b>
+       <address>Safe House Insurance LLC<br>6065 Montana Ave Ste C8<br>El Paso, TX 79925</address>
+       <p class="fhours">Lun. a vie., 11&nbsp;a.&nbsp;m. a 5&nbsp;p.&nbsp;m. (hora de la montaña)</p>
+       <a href="https://maps.google.com/?cid=9791616154088810738" target="_blank" rel="noopener">Abrir en Google Maps &rarr;</a></div>
+     </div>
+    </div>
+
+    <div>
+     <h5>La agencia</h5>
+     <div class="fcols">
+     <a href="about.html">Quiénes somos</a>
+     <a href="blog/">Blog</a>
+     <a href="careers.html">Empleos</a>
+     <a href="investors.html">Inversionistas</a>
+     <a href="index.html#faq">Preguntas frecuentes</a>
+     <a href="car-insurance/">Seguro de auto por ciudad</a>
+     <a href="car-insurance/makes/">Seguro de auto por marca</a>
+     <a href="index.html#reviews">Reseñas de clientes</a>
+     <a href="contact.html">Contacto</a>
+     </div>
+     <a class="more" href="quote.html" style="display:inline-block;margin-top:14px;background:var(--grad);color:#fff;padding:12px 22px;border-radius:99px;font-size:14.5px;font-weight:800">Cotiza gratis &rarr;</a>
+    </div>
+   </div>
+  </div>
+
+  <!-- Band 3 — the sign-off. -->
+  <div class="fend">
+   <img class="logo" src="../assets/safehouse-logo.png" alt="Safe House Insurance">
+   <p class="es">Agencia independiente con licencia en El Paso, Texas &middot; 🇲🇽 Te atendemos en español</p>
+   <p class="disc">Safe House Insurance LLC es una agencia de seguros independiente con licencia en Texas y Nuevo México. La cobertura está sujeta a la aprobación de la aseguradora, a sus criterios de suscripción y a los términos, condiciones y exclusiones de la póliza emitida. Las cotizaciones son estimados y no garantizan la cobertura ni el precio. Las aseguradoras disponibles y los requisitos para calificar varían según el estado y el solicitante. &copy; 2026 Safe House Insurance.</p>
+   <p class="legal"><a href="privacy.html">Aviso de privacidad</a> &middot; <a href="sms-terms.html">Términos de SMS</a> &middot; <a href="client-center/terms/">Términos de Client Center</a> &middot; <a href="quote.html">Cotiza gratis</a></p>
+  </div>
+
+ </div>
+</footer>
+
+</body>
+</html>

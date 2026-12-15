@@ -48,7 +48,7 @@ Run every generator, then the sitemap last. The sitemap walks what is on disk,
 so it has to see the finished pages:
 
 ```
-for g in genabout gencareers genupload genreview geninvestors genlegal genmakes genguides genblog genproduct gencities genlanding genlocale genpreview gencards genllms; do
+for g in genabout gencareers genupload genreview genrequest geninvestors genlegal genmakes genguides genblog genproduct gencities genlanding genlocale genpreview gencards genllms; do
   python3 tools/$g.py || break
 done
 python3 tools/gensitemap.py
@@ -76,6 +76,7 @@ insurance hub *and* all 21 guide pages, because guides carry the strip too.
 | `genlocale.py` | The words and shared blocks of the hand-kept pages, both languages. |
 | `guides_data.py` | Guide structure. The copy is in `locales/*/guides.json`; rendering is `genguides.py`. |
 | `landings_data.py` / `genlanding.py` | The state, city and product landing pages: `/texas/`, `/texas/el-paso/<need>/`, `/new-mexico/`, `/business-insurance/<line>/`, `/mobile-home-insurance/`. The copy is in `locales/*/landings.json`. |
+| `genrequest.py` / `server/lines.js` | `/request`: the quote request for the eight lines the quote form does not ask about. Words in `locales/*/request.json`. |
 | `genllms.py` | `/llms.txt`, the plain-text summary for AI assistants, from `nap.py`, the landings and the guides. |
 | `cities.py` / `places.py` | The city list and its per-city data; the copy is in `locales/*/cities.json`. |
 | `makes.py` / `lineup.py` | Vehicle makes and their data; the copy is in `locales/*/makes.json`. |
@@ -205,6 +206,18 @@ is in `docs/quote-requests.md`; `node --test server/test/*.test.mjs` tests it.
 free of invocations. The street field's suggestions come from Google Places through
 `/api/address` (`server/address.js`, key `GOOGLE_PLACES_KEY`), falling back to
 OpenStreetMap when no key is set.
+
+**The request form (`/request`, `/es/request`) is for the lines nobody can
+rate online.** General liability, BOP, workers' comp, professional liability,
+commercial property, trucking, Mexico tourist auto and mobile homes
+(`REQUEST_LINES` in `server/lines.js`). `tools/genrequest.py` writes the page,
+noindex; it posts to the same `/api/quote-request` with its answers in
+`form.request`, and a landing page opens it on its line
+(`request.html?line=gl`, set by `request` in `landings_data.py`). It must
+never show a price or say a quote is instant — an agent prices these, company
+by company. These lines are **not** copied to the AMS (`amsQuoteOn`), which
+has no shape for them yet: they are worked from the agent page and the panel.
+`tools/requestbrowser.js` checks it in a browser; see `docs/quote-requests.md`.
 
 **Agents' digital cards (`/team/{slug}`, `/es/team/{slug}`) and the owner's
 panel (`/admin`).** Server-rendered by Pages Functions — `server/cards.js`,

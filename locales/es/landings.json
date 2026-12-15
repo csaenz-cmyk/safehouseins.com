@@ -5,7 +5,8 @@
     "related": "Sigue leyendo",
     "officeH": "Nuestra oficina",
     "officeP": "{address}. Llama al {call} o manda un mensaje al {text}, de lunes a viernes, de 11 a. m. a 5 p. m., hora de la montaña. Inglés y español.",
-    "officeMap": "Verla en Google Maps"
+    "officeMap": "Verla en Google Maps",
+    "request": "Solicita tu cotizaci&oacute;n &rarr;"
   },
   "kick": {
     "state": "Dónde tenemos licencia",

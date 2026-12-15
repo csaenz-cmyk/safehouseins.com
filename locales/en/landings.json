@@ -5,7 +5,8 @@
     "related": "Keep reading",
     "officeH": "Our office",
     "officeP": "{address}. Call {call} or text {text}, Monday to Friday, 11am to 5pm Mountain Time. English and Spanish.",
-    "officeMap": "See it on Google Maps"
+    "officeMap": "See it on Google Maps",
+    "request": "Request a quote &rarr;"
   },
   "kick": {
     "state": "Where we are licensed",

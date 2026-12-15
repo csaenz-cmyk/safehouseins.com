@@ -1,0 +1,178 @@
+{
+  "meta": {
+    "title": "Solicita una cotización de seguro",
+    "desc": "Pide a Safe House Insurance una cotización de seguro para negocios, transportistas, auto para México o casas móviles. Un agente con licencia la prepara y te contacta."
+  },
+  "hero": {
+    "kick": "Solicitud de cotización",
+    "h1": "Cuéntanos qué necesitas asegurar",
+    "lede": "Unas cuantas preguntas, y un agente con licencia prepara tu cotización y te contacta. Este formulario no muestra un precio: estas pólizas las cotiza una persona, compañía por compañía."
+  },
+  "side": {
+    "h": "Qué pasa después",
+    "i1": "Tu solicitud llega a nuestra oficina en El Paso con un número de solicitud.",
+    "i2": "Un agente con licencia la revisa y te pide lo que haga falta.",
+    "i3": "Recibes las opciones por teléfono, mensaje o correo, y tú decides.",
+    "callH": "¿Prefieres platicarlo?",
+    "callP": "Llámanos o mándanos un mensaje, en español o en inglés.",
+    "callBtn": "Llama al {call}",
+    "textBtn": "Mensaje al {text}"
+  },
+  "form": {
+    "line": "¿Para qué necesitas la cotización?",
+    "pick": "Elige una opción",
+    "about": "Sobre tu solicitud",
+    "contact": "Cómo contactarte",
+    "opt": "(opcional)",
+    "submit": "Enviar mi solicitud",
+    "fine": "Aquí no se muestra ningún precio. Un agente te contacta en horario de oficina, de lunes a viernes.",
+    "smsNote": "Opcional. Un agente te contactará de cualquier forma.",
+    "mktNote": "Opcional. Puedes enviar tu solicitud sin aceptarlo."
+  },
+  "lines": {
+    "gl": "Responsabilidad civil general",
+    "bop": "Póliza para dueños de negocio (BOP)",
+    "wc": "Compensación para trabajadores",
+    "pl": "Responsabilidad civil profesional (E&amp;O)",
+    "property": "Propiedad comercial",
+    "trucking": "Transportistas",
+    "mexico": "Auto para México (turista)",
+    "mobilehome": "Casa móvil"
+  },
+  "f": {
+    "businessName": "Nombre del negocio",
+    "whatYouDo": "A qué se dedica el negocio",
+    "whatYouDoHint": "Por ejemplo: jardinería, un camión de tacos, un servicio de limpieza.",
+    "profession": "Tu profesión o servicio",
+    "years": "Tiempo con el negocio",
+    "employees": "Personas que trabajan en el negocio",
+    "certificate": "¿Necesitas un certificado de seguro?",
+    "space": "Dónde trabaja el negocio",
+    "statesWorked": "Dónde trabajan tus empleados",
+    "priorCoverage": "¿Tienes esta cobertura ahora?",
+    "insureWhat": "¿Qué quieres asegurar?",
+    "operation": "¿Cómo operas?",
+    "trucks": "Camiones",
+    "haul": "Qué transportas",
+    "radius": "Por dónde circulas",
+    "usdot": "Número USDOT",
+    "usdotHint": "Si ya tienes uno.",
+    "startDate": "Día en que entras a México",
+    "endDate": "Día en que regresas",
+    "vehicle": "Vehículo",
+    "vehicleHint": "Año, marca y modelo.",
+    "destination": "A dónde vas",
+    "mexCoverage": "Cobertura que quieres",
+    "homeYear": "Año en que se fabricó la casa",
+    "sits": "Dónde está la casa",
+    "homeUse": "Cómo se usa la casa",
+    "financed": "¿La casa está pagada?",
+    "zip": "Código postal",
+    "state": "Estado",
+    "needBy": "¿Para cuándo la necesitas?",
+    "notes": "Algo más que debamos saber",
+    "notesPh": "Una fecha límite, lo que pide un contrato, una póliza que ya tienes.",
+    "firstName": "Nombre",
+    "lastName": "Apellido",
+    "phone": "Teléfono celular",
+    "email": "Correo electrónico"
+  },
+  "o": {
+    "years": {
+      "0": "Negocio nuevo",
+      "1": "De 1 a 2 años",
+      "2": "De 3 a 5 años",
+      "3": "Más de 5 años"
+    },
+    "employees": {
+      "0": "Solo yo",
+      "1": "De 2 a 5",
+      "2": "De 6 a 20",
+      "3": "Más de 20"
+    },
+    "yesno": {
+      "0": "Sí",
+      "1": "No",
+      "2": "No estoy seguro"
+    },
+    "space": {
+      "0": "El edificio es mío",
+      "1": "Rento el local",
+      "2": "Trabajo desde casa",
+      "3": "Con los clientes o en obras"
+    },
+    "statesWorked": {
+      "0": "Texas",
+      "1": "Nuevo México",
+      "2": "En los dos"
+    },
+    "insureWhat": {
+      "0": "El edificio",
+      "1": "Equipo e inventario",
+      "2": "Las dos cosas"
+    },
+    "operation": {
+      "0": "Con mi propia autoridad",
+      "1": "Arrendado a un transportista",
+      "2": "Transporte privado, mi propia mercancía",
+      "3": "No estoy seguro"
+    },
+    "trucks": {
+      "0": "1",
+      "1": "De 2 a 5",
+      "2": "6 o más"
+    },
+    "radius": {
+      "0": "Local",
+      "1": "Solo en Texas",
+      "2": "Otros estados",
+      "3": "Cruza a México"
+    },
+    "destination": {
+      "0": "Juárez o la zona fronteriza",
+      "1": "Más adentro de México"
+    },
+    "mexCoverage": {
+      "0": "Solo responsabilidad civil",
+      "1": "Responsabilidad civil más daños y robo",
+      "2": "No estoy seguro"
+    },
+    "sits": {
+      "0": "En un parque",
+      "1": "En mi propio terreno"
+    },
+    "homeUse": {
+      "0": "Vivo en ella",
+      "1": "La rento",
+      "2": "De temporada o segunda casa"
+    },
+    "financed": {
+      "0": "Pagada",
+      "1": "Financiada"
+    },
+    "needBy": {
+      "0": "Lo antes posible",
+      "1": "Este mes",
+      "2": "Solo estoy comparando"
+    },
+    "state": {
+      "0": "Texas",
+      "1": "Nuevo México"
+    }
+  },
+  "js": {
+    "req": "Contesta esta pregunta, por favor.",
+    "zip": "Escribe un código postal de 5 dígitos.",
+    "phone": "Escribe un teléfono de 10 dígitos.",
+    "email": "Escribe un correo electrónico válido.",
+    "dates": "El día de regreso tiene que ser el mismo día o después.",
+    "sending": "Enviando…",
+    "fail": "No pudimos enviar tu solicitud. Inténtalo de nuevo o llama al {call}.",
+    "rate": "Demasiadas solicitudes desde esta conexión. Llama al {call} y la tomamos por teléfono.",
+    "doneH": "Solicitud recibida",
+    "doneP": "Un agente con licencia la va a revisar y te va a contactar. No has comprado nada y todavía no hay un precio.",
+    "doneRef": "Tu número de solicitud:",
+    "doneMail": "También te enviamos una confirmación por correo.",
+    "again": "Enviar otra solicitud"
+  }
+}

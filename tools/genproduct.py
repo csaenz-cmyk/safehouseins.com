@@ -1930,6 +1930,30 @@ SECTION_JS = """
 """
 
 
+# The landing pages each product page points on to: the state and El Paso
+# pages for that product, and the business lines from the commercial page.
+# Keys are tools/landings_data.py's; the words are the landings' own cards.
+LANDINGS = {
+    'auto-insurance': ('tx', 'nm', 'ep-cheap', 'ep-sr22'),
+    'home-insurance': ('ep-home', 'mobile-home'),
+    'renters-insurance': ('ep-renters', 'ep'),
+    'motorcycle-insurance': ('ep-moto', 'tx'),
+    'commercial-insurance': ('biz', 'biz-truck', 'ep-commercial', 'biz-gl'),
+    'rideshare-insurance': ('ep-commercial', 'tx'),
+}
+
+
+def landing_cards(p):
+    import landings_data
+    by = {x['key']: x for x in landings_data.PAGES}
+    out = ''
+    for k in LANDINGS.get(p['slug'], ()):
+        w = 'landings.items.' + k + '.'
+        out += ('      <a href="%s"><b>%s</b><span>%s</span></a>\n'
+                % (by[k]['path'], i18n.t(w + 'nav'), i18n.t(w + 'card')))
+    return out
+
+
 def strip_tags(t):
     return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', str(t))).strip()
 
@@ -2117,7 +2141,8 @@ def page(p):
                i18n.t('product.ui.also.sub'))
             for q in other) +
             '      <a href="claims/"><b>%s</b><span>%s</span></a>\n'
-            % (i18n.t('product.ui.also.claim'), i18n.t('product.ui.also.claimSub')),
+            % (i18n.t('product.ui.also.claim'), i18n.t('product.ui.also.claimSub'))
+            + landing_cards(p),
         footer=shell.footer().replace('</body>', menu.JS + SECTION_JS + '</body>'), js='')
 
 

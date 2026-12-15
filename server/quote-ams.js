@@ -1,3 +1,4 @@
+import { QUOTE_LINES } from './lines.js';
 // A quote request, on to the AMS — after it is saved and the agency is told.
 //
 // The AMS (functions/web-quote.js there) turns it into a Callback Queue entry,
@@ -39,7 +40,9 @@ export function amsQuoteUrl(env) {
   if (env.AMS_DOCS_URL && /\/web-docs\/?$/.test(env.AMS_DOCS_URL)) return env.AMS_DOCS_URL.replace(/\/web-docs\/?$/, '/web-quote');
   return '';
 }
-export const amsQuoteOn = (env, rec) => !!(amsQuoteUrl(env) && env.AMS_DOCS_SECRET && rec && !rec.is_test);
+// Only the five lines the AMS knows (server/lines.js says why).
+export const amsQuoteOn = (env, rec) => !!(amsQuoteUrl(env) && env.AMS_DOCS_SECRET && rec && !rec.is_test
+  && QUOTE_LINES.includes(rec.line));
 
 // What the AMS reads. The form is sent exactly as the visitor's browser built
 // it — it is already the AMS contract (docs/quote-api.md); nothing is renamed

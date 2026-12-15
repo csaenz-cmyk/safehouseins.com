@@ -473,7 +473,7 @@ async function requestsApi(db, who, method, rest, request, url, env, fetchImpl =
     const { results } = await db.prepare('SELECT * FROM attribution_audit WHERE request_id = ? ORDER BY at DESC').bind(id).all();
     delete rec.view_key;
     await ensureAmsColumns(db);
-    const q = await db.prepare('SELECT ams_status, ams_at, ams_error, is_test FROM quote_requests WHERE id = ?').bind(id).first();
+    const q = await db.prepare('SELECT ams_status, ams_at, ams_error, is_test, line FROM quote_requests WHERE id = ?').bind(id).first();
     const ams = { on: amsQuoteOn(env, q), status: q.ams_status, at: q.ams_at, error: q.ams_error, canSend: can(who, 'requests.ams') };
     return json(200, { request: rec, audit: results || [], agents: await names(db), ams });
   }

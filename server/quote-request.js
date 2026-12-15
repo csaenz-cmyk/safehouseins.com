@@ -34,8 +34,10 @@
 import { customerEmail } from './customer-email.js';
 import { attribute, describe } from './attribution.js';
 import { amsQuoteOn, syncQuoteAms } from './quote-ams.js';
+import { LINES, REQUEST_LINES, LINE_EN } from './lines.js';
 
-export const LINES = ['car', 'home', 'moto', 'commercial', 'renters'];
+export { LINES };
+
 const MAX_BODY = 64 * 1024;
 const PER_IP_HOUR = 5;
 const SITE_HOUR = 60;
@@ -133,6 +135,14 @@ export function check(body) {
   if (line === 'car' && (!list('vehicles').length || !list('drivers').length)) refuse(400, 'form');
   if (line === 'home' && (!form.property || typeof form.property !== 'object')) refuse(400, 'form');
   if (line === 'moto' && (!form.motorcycle || typeof form.motorcycle !== 'object')) refuse(400, 'form');
+  // The short request form (/request/): its answers travel in form.request,
+  // every one a plain value, so nothing nested reaches the agent's page.
+  if (REQUEST_LINES.includes(line)) {
+    const r = form.request;
+    if (!r || typeof r !== 'object' || Array.isArray(r)) refuse(400, 'form');
+    const vals = Object.values(r);
+    if (vals.length > 30 || vals.some((x) => x !== null && typeof x === 'object')) refuse(400, 'form');
+  }
 
   const k = body.consents || {};
   const notice = consent(k.notice, true);
@@ -166,7 +176,6 @@ export function newId(now = new Date()) {
 }
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const LINE_EN = { car: 'Auto', home: 'Home', moto: 'Motorcycle', commercial: 'Commercial vehicle', renters: 'Renters' };
 
 export function elPaso(iso) {
   return new Date(iso).toLocaleString('en-US', { timeZone: 'America/Denver', dateStyle: 'long', timeStyle: 'short' });

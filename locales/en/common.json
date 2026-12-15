@@ -28,7 +28,9 @@
       "renters": "Renters",
       "motorcycle": "Motorcycle",
       "rideshare": "Rideshare &amp; delivery",
-      "commercial": "Work trucks &amp; fleets"
+      "commercial": "Work trucks &amp; fleets",
+      "business": "Business",
+      "mobilehome": "Mobile home"
     },
     "companyHead": "Company",
     "company": {
@@ -52,16 +54,24 @@
     "lienholder": "Lienholder requests",
     "callus": "Call us",
     "textus": "Text us",
-    "des": "<span lang=\"es\">Se habla espa&ntilde;ol</span> &middot; Mon&ndash;Fri, 11am&ndash;5pm Mountain"
+    "des": "<span lang=\"es\">Se habla espa&ntilde;ol</span> &middot; Mon&ndash;Fri, 11am&ndash;5pm Mountain",
+    "whereHead": "Where we insure",
+    "where": {
+      "tx": "Texas",
+      "nm": "New Mexico",
+      "ep": "El Paso"
+    }
   },
   "footer": {
     "tx": {
       "head": "Car insurance in Texas",
-      "all": "See all Texas cities &rarr;"
+      "all": "See all Texas cities &rarr;",
+      "state": "All insurance in Texas &rarr;"
     },
     "nm": {
       "head": "Car insurance in New Mexico",
-      "all": "See all New Mexico cities &rarr;"
+      "all": "See all New Mexico cities &rarr;",
+      "state": "All insurance in New Mexico &rarr;"
     },
     "insure": {
       "head": "What we insure",
@@ -71,7 +81,9 @@
       "moto": "Motorcycle insurance",
       "commercial": "Commercial vehicles",
       "trucks": "Work trucks and fleets",
-      "makes": "Car insurance by make &rarr;"
+      "makes": "Car insurance by make &rarr;",
+      "business": "Business insurance",
+      "mobilehome": "Mobile home insurance"
     },
     "customer": {
       "head": "Already a customer",

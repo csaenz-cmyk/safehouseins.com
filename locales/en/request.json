@@ -1,0 +1,178 @@
+{
+  "meta": {
+    "title": "Request an insurance quote",
+    "desc": "Ask Safe House Insurance for a quote on business, trucking, Mexico tourist auto or mobile home insurance. A licensed agent prepares it and contacts you."
+  },
+  "hero": {
+    "kick": "Quote request",
+    "h1": "Tell us what you need insured",
+    "lede": "A few questions, then a licensed agent prepares your quote and contacts you. This form does not show a price: these policies are quoted by a person, company by company."
+  },
+  "side": {
+    "h": "What happens next",
+    "i1": "Your request reaches our office in El Paso with a request number.",
+    "i2": "A licensed agent reviews it and asks for anything still missing.",
+    "i3": "You get the options by phone, text or email, and you decide.",
+    "callH": "Rather talk it through?",
+    "callP": "Call or text us, in English or Spanish.",
+    "callBtn": "Call {call}",
+    "textBtn": "Text {text}"
+  },
+  "form": {
+    "line": "What do you need a quote for?",
+    "pick": "Choose one",
+    "about": "About your request",
+    "contact": "How to reach you",
+    "opt": "(optional)",
+    "submit": "Send my request",
+    "fine": "No price is shown here. An agent contacts you during office hours, Monday to Friday.",
+    "smsNote": "Optional. An agent will contact you either way.",
+    "mktNote": "Optional. You can send your request without it."
+  },
+  "lines": {
+    "gl": "General liability",
+    "bop": "Business owners policy (BOP)",
+    "wc": "Workers&rsquo; compensation",
+    "pl": "Professional liability (E&amp;O)",
+    "property": "Commercial property",
+    "trucking": "Trucking",
+    "mexico": "Mexico tourist auto",
+    "mobilehome": "Mobile home"
+  },
+  "f": {
+    "businessName": "Business name",
+    "whatYouDo": "What the business does",
+    "whatYouDoHint": "For example: landscaping, a taco truck, a cleaning service.",
+    "profession": "Your profession or service",
+    "years": "Time in business",
+    "employees": "People working in the business",
+    "certificate": "Do you need a certificate of insurance?",
+    "space": "Where the business works",
+    "statesWorked": "Where your employees work",
+    "priorCoverage": "Do you have this coverage now?",
+    "insureWhat": "What do you want to insure?",
+    "operation": "How do you operate?",
+    "trucks": "Trucks",
+    "haul": "What you haul",
+    "radius": "Where you run",
+    "usdot": "USDOT number",
+    "usdotHint": "If you already have one.",
+    "startDate": "Day you enter Mexico",
+    "endDate": "Day you come back",
+    "vehicle": "Vehicle",
+    "vehicleHint": "Year, make and model.",
+    "destination": "Where you are going",
+    "mexCoverage": "Coverage you want",
+    "homeYear": "Year the home was built",
+    "sits": "Where the home sits",
+    "homeUse": "How the home is used",
+    "financed": "Is the home paid off?",
+    "zip": "ZIP code",
+    "state": "State",
+    "needBy": "When do you need it?",
+    "notes": "Anything else we should know",
+    "notesPh": "A deadline, what a contract asks for, a policy you have now.",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "phone": "Mobile phone",
+    "email": "Email"
+  },
+  "o": {
+    "years": {
+      "0": "New business",
+      "1": "1 to 2 years",
+      "2": "3 to 5 years",
+      "3": "More than 5 years"
+    },
+    "employees": {
+      "0": "Just me",
+      "1": "2 to 5",
+      "2": "6 to 20",
+      "3": "More than 20"
+    },
+    "yesno": {
+      "0": "Yes",
+      "1": "No",
+      "2": "Not sure"
+    },
+    "space": {
+      "0": "I own the building",
+      "1": "I rent the space",
+      "2": "I work from home",
+      "3": "At customers&rsquo; places or job sites"
+    },
+    "statesWorked": {
+      "0": "Texas",
+      "1": "New Mexico",
+      "2": "Both"
+    },
+    "insureWhat": {
+      "0": "The building",
+      "1": "Equipment and inventory",
+      "2": "Both"
+    },
+    "operation": {
+      "0": "My own authority",
+      "1": "Leased to a carrier",
+      "2": "Private carrier, my own goods",
+      "3": "Not sure"
+    },
+    "trucks": {
+      "0": "1",
+      "1": "2 to 5",
+      "2": "6 or more"
+    },
+    "radius": {
+      "0": "Local",
+      "1": "Texas only",
+      "2": "Other states",
+      "3": "Crosses into Mexico"
+    },
+    "destination": {
+      "0": "Ju&aacute;rez or the border zone",
+      "1": "Farther into Mexico"
+    },
+    "mexCoverage": {
+      "0": "Liability only",
+      "1": "Liability plus damage and theft",
+      "2": "Not sure"
+    },
+    "sits": {
+      "0": "In a park",
+      "1": "On my own land"
+    },
+    "homeUse": {
+      "0": "I live in it",
+      "1": "I rent it out",
+      "2": "Seasonal or second home"
+    },
+    "financed": {
+      "0": "Paid off",
+      "1": "Financed"
+    },
+    "needBy": {
+      "0": "As soon as possible",
+      "1": "This month",
+      "2": "Just comparing"
+    },
+    "state": {
+      "0": "Texas",
+      "1": "New Mexico"
+    }
+  },
+  "js": {
+    "req": "Please answer this one.",
+    "zip": "Enter a 5-digit ZIP code.",
+    "phone": "Enter a 10-digit phone number.",
+    "email": "Enter a valid email address.",
+    "dates": "The return day has to be the same day or later.",
+    "sending": "Sending…",
+    "fail": "We could not send your request. Please try again, or call {call}.",
+    "rate": "Too many requests from this connection. Please call {call} and we will take it by phone.",
+    "doneH": "Request received",
+    "doneP": "A licensed agent will review it and contact you. Nothing has been purchased and no price has been set yet.",
+    "doneRef": "Your request number:",
+    "doneMail": "We also sent a confirmation to your email.",
+    "again": "Send another request"
+  }
+}

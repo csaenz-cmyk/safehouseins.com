@@ -443,10 +443,12 @@ def footer():
   <div class="fband">
    <div class="fdeck">
     <div><h5>""" + t('common.footer.tx.head') + """</h5><div class="c2">""" + cities('texas', FOOT_TX) + """</div>
-      <a class="more" href="car-insurance/texas/">""" + t('common.footer.tx.all') + """</a></div>
+      <a class="more" href="car-insurance/texas/">""" + t('common.footer.tx.all') + """</a>
+      <a class="more" href="texas/">""" + t('common.footer.tx.state') + """</a></div>
 
     <div><h5>""" + t('common.footer.nm.head') + """</h5><div class="c2">""" + cities('new-mexico', FOOT_NM) + """</div>
-      <a class="more" href="car-insurance/new-mexico/">""" + t('common.footer.nm.all') + """</a></div>
+      <a class="more" href="car-insurance/new-mexico/">""" + t('common.footer.nm.all') + """</a>
+      <a class="more" href="new-mexico/">""" + t('common.footer.nm.state') + """</a></div>
 
     <div><h5>""" + t('common.footer.insure.head') + """</h5>
       <a href="quote.html?type=car">""" + t('common.footer.insure.car') + """</a>
@@ -455,6 +457,8 @@ def footer():
       <a href="quote.html?type=moto">""" + t('common.footer.insure.moto') + """</a>
       <a href="quote.html?type=commercial">""" + t('common.footer.insure.commercial') + """</a>
       <a href="quote.html?type=commercial">""" + t('common.footer.insure.trucks') + """</a>
+      <a href="business-insurance/">""" + t('common.footer.insure.business') + """</a>
+      <a href="mobile-home-insurance/">""" + t('common.footer.insure.mobilehome') + """</a>
       <a class="more" href="car-insurance/makes/">""" + t('common.footer.insure.makes') + """</a></div>
 
     <div><h5>""" + t('common.footer.customer.head') + """</h5>

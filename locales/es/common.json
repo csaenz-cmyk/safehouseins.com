@@ -28,7 +28,9 @@
       "renters": "Inquilinos",
       "motorcycle": "Motocicleta",
       "rideshare": "Uber, Lyft y entregas",
-      "commercial": "Camionetas de trabajo y flotillas"
+      "commercial": "Camionetas de trabajo y flotillas",
+      "business": "Negocios",
+      "mobilehome": "Casas m&oacute;viles"
     },
     "companyHead": "La agencia",
     "company": {
@@ -52,16 +54,24 @@
     "lienholder": "Solicitudes de acreedores",
     "callus": "Llámanos",
     "textus": "Mándanos un mensaje",
-    "des": "Te atendemos en español &middot; lun. a vie., 11&nbsp;a.&nbsp;m. a 5&nbsp;p.&nbsp;m. (hora de la montaña)"
+    "des": "Te atendemos en español &middot; lun. a vie., 11&nbsp;a.&nbsp;m. a 5&nbsp;p.&nbsp;m. (hora de la montaña)",
+    "whereHead": "D&oacute;nde aseguramos",
+    "where": {
+      "tx": "Texas",
+      "nm": "Nuevo M&eacute;xico",
+      "ep": "El Paso"
+    }
   },
   "footer": {
     "tx": {
       "head": "Seguro de auto en Texas",
-      "all": "Ver todas las ciudades de Texas &rarr;"
+      "all": "Ver todas las ciudades de Texas &rarr;",
+      "state": "Todos los seguros en Texas &rarr;"
     },
     "nm": {
       "head": "Seguro de auto en Nuevo México",
-      "all": "Ver todas las ciudades de Nuevo México &rarr;"
+      "all": "Ver todas las ciudades de Nuevo México &rarr;",
+      "state": "Todos los seguros en Nuevo M&eacute;xico &rarr;"
     },
     "insure": {
       "head": "Lo que aseguramos",
@@ -71,7 +81,9 @@
       "moto": "Seguro de motocicleta",
       "commercial": "Vehículos comerciales",
       "trucks": "Camionetas de trabajo y flotillas",
-      "makes": "Seguro de auto por marca &rarr;"
+      "makes": "Seguro de auto por marca &rarr;",
+      "business": "Seguros para negocios",
+      "mobilehome": "Seguro para casas m&oacute;viles"
     },
     "customer": {
       "head": "Si ya eres cliente",

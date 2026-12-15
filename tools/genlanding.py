@@ -158,15 +158,21 @@ def crumbs(p, up):
 
 # ------------------------------------------------------------- the parts ---
 def actions(p, up, cls='hact'):
-    """Quote and call — or call and text where the online form has no option
-    for what the page is about (the Mexico page, the liability lines), because
-    a button that drops somebody on a picker without their product is a dead
-    end."""
+    """Quote and call. A page whose product the quote form does not ask about
+    (the Mexico page, the liability lines, trucking, mobile homes) opens the
+    short request form on its own line instead, because a button that drops
+    somebody on a picker without their product is a dead end. Call and text
+    is what is left for a page with neither."""
     call = ('<a class="%s" href="tel:' + nap.CALL_E164 + '">'
             + t('guides.ui.cta.call', call=nap.CALL) + '</a>')
     if p.get('quote'):
         return ('<a class="p" href="' + up + 'quote.html?type=' + p['quote'] + '">'
                 + t('guides.ui.cta.quote') + '</a>' + call % 's')
+    if p.get('request') is not None:
+        # The short request form (tools/genrequest.py), opened on this line.
+        return ('<a class="p" href="' + up + 'request.html'
+                + ('?line=' + p['request'] if p['request'] else '') + '">'
+                + t('landings.ui.request') + '</a>' + call % 's')
     return (call % 'p' + '<a class="s" href="sms:' + nap.TEXT_E164 + '">'
             + t('guides.ui.cta.text', text=nap.TEXT) + '</a>')
 

@@ -233,6 +233,14 @@ def _panel_html(toggle):
       <a href="motorcycle-insurance.html">{moto}</a>
       <a href="rideshare-insurance.html">{rideshare}</a>
       <a href="commercial-insurance.html">{trucks}</a>
+      <a href="business-insurance/">{business}</a>
+      <a href="mobile-home-insurance/">{mobilehome}</a>
+    </div>
+    <div class="dcol">
+      <h6>{where}</h6>
+      <a href="texas/">{wtx}</a>
+      <a href="new-mexico/">{wnm}</a>
+      <a href="texas/el-paso/">{wep}</a>
     </div>
     <div class="dcol">
       <h6>{company}</h6>
@@ -277,6 +285,9 @@ def _panel_html(toggle):
         homeowners=t('common.menu.types.homeowners'), renters=t('common.menu.types.renters'),
         moto=t('common.menu.types.motorcycle'), rideshare=t('common.menu.types.rideshare'),
         trucks=t('common.menu.types.commercial'),
+        business=t('common.menu.types.business'), mobilehome=t('common.menu.types.mobilehome'),
+        where=t('common.menu.whereHead'), wtx=t('common.menu.where.tx'),
+        wnm=t('common.menu.where.nm'), wep=t('common.menu.where.ep'),
         company=t('common.menu.companyHead'), about=t('common.menu.company.about'),
         reviews=t('common.menu.company.reviews'), faq=t('common.menu.company.faq'),
         blog=('<a href="blog/">' + t('common.menu.company.blog') + '</a>\n      ')
@@ -322,6 +333,6 @@ def panel(up='', home=False, link=None):
                   'quote.html', 'auto-insurance.html', 'home-insurance.html',
                   'commercial-insurance.html', 'renters-insurance.html',
                   'motorcycle-insurance.html', 'rideshare-insurance.html', 'pay/', 'claims/', 'id-card/', 'upload.html', 'review.html', 'blog/',
-                  'lienholder/'):
+                  'lienholder/', 'business-insurance/', 'mobile-home-insurance/', 'texas/', 'new-mexico/'):
             out = out.replace('href="' + f, 'href="' + up + f)
     return out

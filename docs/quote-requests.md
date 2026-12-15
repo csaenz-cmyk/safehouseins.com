@@ -93,6 +93,42 @@ prove who they are.
 - Prices on screen are still off; the old in-browser rating path stays in
   `quote.html`, switched off (`SAFEHOUSE_RATER`).
 
+## The request form for lines the quote form does not ask about (December 2026)
+
+`/request` and `/es/request` (`tools/genrequest.py`, words in
+`locales/*/request.json`) take a quote request for eight lines: general
+liability (`gl`), business owners policy (`bop`), workers' compensation (`wc`),
+professional liability (`pl`), commercial property (`property`), trucking
+(`trucking`), Mexico tourist auto (`mexico`) and mobile homes (`mobilehome`).
+The landing pages for those products open it with the line chosen
+(`request.html?line=gl`).
+
+It is a request, never a quote: these policies are priced by an agent, company
+by company, and the page says so above the form, under the button and on the
+confirmation. Nothing on it shows a price or says "instant".
+
+It posts to the same `/api/quote-request`, so everything above applies as
+written — origin check, honeypot, Turnstile, one request per idempotency key,
+rate limits, the consent wording saved as shown, a notice with no answers, the
+customer's confirmation. What differs:
+
+- `server/lines.js` holds both lists. `QUOTE_LINES` are the quote form's five;
+  `REQUEST_LINES` are these eight.
+- The answers travel in `form.request`, a flat object of at most 30 plain
+  values; the server refuses anything else for a request line. Option values
+  are English in both languages, as on the quote form.
+- **A request line is not copied to the AMS.** `/web-quote` there knows the
+  quote form's five lines and opens a rater for a car; it has no shape for a
+  trucking or liability request. `amsQuoteOn()` is false for these lines, so
+  the request lives in D1, the agent page (`/agent/requests/<id>`, "Request
+  details") and the panel. Sending them to the Callback Queue is a change in
+  the AMS repo first.
+
+`NODE_PATH=/opt/node22/lib/node_modules node tools/requestbrowser.js` checks
+the page in a browser: the eight lines in both languages at two widths, what
+is saved, what the notice leaves out, and that the landing pages land on the
+right line.
+
 ## Consent — what each piece is
 
 1. **Contact notice** (text above the button, not a checkbox). Submitting

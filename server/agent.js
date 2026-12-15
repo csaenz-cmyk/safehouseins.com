@@ -1,3 +1,4 @@
+import { LINE_EN } from './lines.js';
 import { ensureSchema } from './quote-request.js';
 import { describe } from './attribution.js';
 import { ensureCardsSchema } from './cards-db.js';
@@ -84,7 +85,7 @@ function sameKey(a, b) {
 
 // ------------------------------------------------------------------- page ---
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const LINE = { car: 'Auto', home: 'Home', moto: 'Motorcycle', commercial: 'Commercial vehicle', renters: 'Renters' };
+const LINE = LINE_EN;
 const when = (iso) => (iso ? new Date(iso).toLocaleString('en-US', { timeZone: 'America/Denver', dateStyle: 'medium', timeStyle: 'short' }) : '—');
 
 // Labels for the keys agents read most; anything else is shown under its own
@@ -178,6 +179,7 @@ function one(r, referral) {
   if (Array.isArray(f.drivers) && f.drivers.length) html += '<section><h2>Drivers</h2>' + tree({ drivers: f.drivers }).replace(/^<h3>[^<]*<\/h3>/, '') + '</section>';
   if (Object.keys(coverage).length) html += '<section><h2>Coverage</h2>' + tree(coverage) + '</section>';
   if (f.property) html += '<section><h2>Property</h2>' + tree(f.property) + '</section>';
+  if (f.request) html += '<section><h2>Request details</h2>' + tree(f.request) + '</section>';
   if (f.motorcycle) html += '<section><h2>Motorcycle</h2>' + tree(f.motorcycle, ['disclosure']) + '</section>';
   html += '<section><h2>Additional information</h2>' + (f.notes ? '<p class="q">' + esc(f.notes) + '</p>' : '') + (table(other) || '<p class="meta">Nothing else.</p>') + '</section>';
   const disc = f.disclosure || {};
