@@ -117,12 +117,18 @@ customer's confirmation. What differs:
 - The answers travel in `form.request`, a flat object of at most 30 plain
   values; the server refuses anything else for a request line. Option values
   are English in both languages, as on the quote form.
-- **A request line is not copied to the AMS.** `/web-quote` there knows the
-  quote form's five lines and opens a rater for a car; it has no shape for a
-  trucking or liability request. `amsQuoteOn()` is false for these lines, so
-  the request lives in D1, the agent page (`/agent/requests/<id>`, "Request
-  details") and the panel. Sending them to the Callback Queue is a change in
-  the AMS repo first.
+- **A request line is copied to the AMS only with `AMS_REQUEST_LINES=1`.**
+  `/web-quote` there has to learn the eight lines first — the change is
+  `docs/ams-request-lines.patch`, not applied yet. Until then the request
+  lives in D1, on the agent page (`/agent/requests/<id>`, "Request details")
+  and in the panel. The whole flow and the integration steps are in
+  `docs/ams-request-lines.md`.
+
+**Where a request came from.** Both forms send `origin` beside `form`: the
+page the button was on, the first page of the visit, the referrer's host, UTM
+tags and channel (`assets/sh-track.js`). The server keeps ten known keys and
+nothing else (`originOf`), stores them in `origin_json` and shows them on the
+agent page. Measurement is in `docs/analytics.md`.
 
 `NODE_PATH=/opt/node22/lib/node_modules node tools/requestbrowser.js` checks
 the page in a browser: the eight lines in both languages at two widths, what
@@ -204,6 +210,7 @@ Variables and Secrets, and Settings → Bindings, with the environment selector.
 | `AGENT_LINK_ONLY` | text | `1` until the Access login is set up, then remove | `1` |
 | `GOOGLE_PLACES_KEY` | **secret** | Google key, *Places API (New)* only | same key |
 | `ALLOW_TEST_HEADER` | text | (never) | `1` |
+| `AMS_REQUEST_LINES` | text | `1` only after the AMS accepts the eight lines | (blank) |
 | `ASSET_BASE` | text | (blank = https://safehouseins.com, for the email's logo) | (blank) |
 
 Cloudflare Email Service also works (`MAIL_PROVIDER=cloudflare`,

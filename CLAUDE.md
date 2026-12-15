@@ -215,9 +215,20 @@ noindex; it posts to the same `/api/quote-request` with its answers in
 `form.request`, and a landing page opens it on its line
 (`request.html?line=gl`, set by `request` in `landings_data.py`). It must
 never show a price or say a quote is instant — an agent prices these, company
-by company. These lines are **not** copied to the AMS (`amsQuoteOn`), which
-has no shape for them yet: they are worked from the agent page and the panel.
+by company. These lines are copied to the AMS only with `AMS_REQUEST_LINES=1`
+(`amsQuoteOn`), after the AMS learns them (`docs/ams-request-lines.md`); until
+then they are worked from the agent page and the panel.
 `tools/requestbrowser.js` checks it in a browser; see `docs/quote-requests.md`.
+
+**Where a request came from, and conversion events.** `assets/sh-track.js`
+is on every page (`i18n.tracking()` adds it as a page is written). It gives the
+forms `shOrigin()` — source page, first page, referrer host, UTM, channel —
+which the server stores in `origin_json`, and reports four events
+(`quote_start`, `quote_submit`, `click_to_call`, `click_to_text`) to Google
+Analytics only when `nap.GA4_ID` is set, only on the real host, never under
+Global Privacy Control. It accepts a fixed list of parameters: never add one
+that carries something a visitor typed. See `docs/analytics.md`;
+`tools/trackbrowser.js` checks it.
 
 **Agents' digital cards (`/team/{slug}`, `/es/team/{slug}`) and the owner's
 panel (`/admin`).** Server-rendered by Pages Functions — `server/cards.js`,
