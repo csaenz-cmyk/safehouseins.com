@@ -144,7 +144,7 @@ CSS = """
   .crumbs a{color:var(--pblue)}
   .crumbs i{font-style:normal;color:#C4D2E6;letter-spacing:0}
   .kick{display:inline-block;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;
-      font-weight:900;color:var(--pblue);background:#E8F1FE;border-radius:99px;padding:6px 13px}
+      font-weight:900;color:#1260E6;background:#E8F1FE;border-radius:99px;padding:6px 13px}
   h1{margin-top:16px;font-size:clamp(30px,5vw,50px);line-height:1.06;font-weight:900;
       letter-spacing:-.034em;color:var(--pnavy);text-wrap:balance}
   .glede{margin-top:18px;font-size:clamp(16.5px,1.7vw,19.5px);line-height:1.65;

@@ -313,7 +313,7 @@ CSS = """
   body>footer .fend{padding-top:26px;text-align:center}
   body>footer .logo{height:28px;filter:none;margin:0 auto}
   body>footer .fend .es{font-size:13.5px;color:var(--muted);font-weight:700;margin-top:10px}
-  body>footer .disc{font-size:12px;color:#8A99AE;line-height:1.7;margin-top:14px;
+  body>footer .disc{font-size:12px;color:#67768D;line-height:1.7;margin-top:14px;
       max-width:72ch;margin-left:auto;margin-right:auto}
   body>footer .legal{margin-top:12px;font-size:13.5px;font-weight:800}
   body>footer .legal a{color:var(--blue)}
@@ -442,15 +442,15 @@ def footer():
        list and not as a wall. -->
   <div class="fband">
    <div class="fdeck">
-    <div><h5>""" + t('common.footer.tx.head') + """</h5><div class="c2">""" + cities('texas', FOOT_TX) + """</div>
+    <div><h5 aria-level="2">""" + t('common.footer.tx.head') + """</h5><div class="c2">""" + cities('texas', FOOT_TX) + """</div>
       <a class="more" href="car-insurance/texas/">""" + t('common.footer.tx.all') + """</a>
       <a class="more" href="texas/">""" + t('common.footer.tx.state') + """</a></div>
 
-    <div><h5>""" + t('common.footer.nm.head') + """</h5><div class="c2">""" + cities('new-mexico', FOOT_NM) + """</div>
+    <div><h5 aria-level="2">""" + t('common.footer.nm.head') + """</h5><div class="c2">""" + cities('new-mexico', FOOT_NM) + """</div>
       <a class="more" href="car-insurance/new-mexico/">""" + t('common.footer.nm.all') + """</a>
       <a class="more" href="new-mexico/">""" + t('common.footer.nm.state') + """</a></div>
 
-    <div><h5>""" + t('common.footer.insure.head') + """</h5>
+    <div><h5 aria-level="2">""" + t('common.footer.insure.head') + """</h5>
       <a href="quote.html?type=car">""" + t('common.footer.insure.car') + """</a>
       <a href="quote.html?type=home">""" + t('common.footer.insure.home') + """</a>
       <a href="quote.html?type=home">""" + t('common.footer.insure.renters') + """</a>
@@ -461,7 +461,7 @@ def footer():
       <a href="mobile-home-insurance/">""" + t('common.footer.insure.mobilehome') + """</a>
       <a class="more" href="car-insurance/makes/">""" + t('common.footer.insure.makes') + """</a></div>
 
-    <div><h5>""" + t('common.footer.customer.head') + """</h5>
+    <div><h5 aria-level="2">""" + t('common.footer.customer.head') + """</h5>
       <a href="pay/">""" + t('common.footer.customer.pay') + """</a>
       <a href="pay/guide/">""" + t('common.footer.customer.payGuide') + """</a>
       <a href="id-card/">""" + t('common.footer.customer.idcard') + """</a>
@@ -478,7 +478,7 @@ def footer():
   <div class="fband">
    <div class="fmid">
     <div>
-     <h5>""" + t('common.footer.reach.head') + """</h5>
+     <h5 aria-level="2">""" + t('common.footer.reach.head') + """</h5>
      <div class="fways">
 <div class="fway"><span class="ic">""" + _ICON_CALL + """</span><b>""" + t('common.footer.reach.call') + """</b><a class="big" href="tel:+19155031207">915-503-1207</a><small>""" + t('common.hours') + """</small></div><div class="fway"><span class="ic">""" + _ICON_TEXT + """</span><b>""" + t('common.footer.reach.text') + """</b><a class="big" href="sms:+19155943777">915-594-3777</a><small>""" + t('common.footer.reach.textNote') + """</small></div><div class="fway"><span class="ic">""" + _ICON_MAIL + """</span><b>""" + t('common.footer.reach.email') + """</b><a class="big" href="mailto:contact@safehouseins.com">contact@safehouseins.com</a><small>""" + t('common.footer.reach.emailNote') + """</small></div><div class="fway"><span class="ic">""" + _ICON_PIN + """</span><b>""" + t('common.footer.reach.visit') + """</b>
        <address>Safe House Insurance LLC<br>6065 Montana Ave Ste C8<br>El Paso, TX 79925</address>
@@ -488,7 +488,7 @@ def footer():
     </div>
 
     <div>
-     <h5>""" + t('common.footer.company.head') + """</h5>
+     <h5 aria-level="2">""" + t('common.footer.company.head') + """</h5>
      <div class="fcols">
      <a href="about.html">""" + t('common.footer.company.about') + """</a>
 """ + (('     <a href="blog/">' + t('common.footer.company.blog') + '</a>\n') if blog_data.has_any() else '') + """     <a href="careers.html">""" + t('common.footer.company.careers') + """</a>

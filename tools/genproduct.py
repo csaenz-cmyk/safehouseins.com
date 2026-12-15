@@ -418,7 +418,7 @@ CSS = """
       padding:64px 20px}
   .miss .in{max-width:1000px;margin:0 auto}
   .kick{display:inline-block;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;
-      font-weight:900;color:var(--pblue);background:#E8F1FE;border-radius:99px;padding:6px 13px}
+      font-weight:900;color:#1260E6;background:#E8F1FE;border-radius:99px;padding:6px 13px}
   .miss h2,.sec h2{margin-top:14px;font-size:clamp(26px,3.6vw,38px);line-height:1.12;
       font-weight:800;color:var(--pnavy);letter-spacing:-.03em;max-width:22ch}
   .miss .sub{margin-top:14px;max-width:60ch;font-size:16px;line-height:1.66;color:#3B4A63;
@@ -853,7 +853,7 @@ CSS = """
       color:var(--pnavy);line-height:1.3;transition:color .18s}
   @media(min-width:760px){ .ycard b{font-size:15.5px} }
   .ycard small{display:block;margin-top:4px;font-size:12px;line-height:1.45;
-      color:#8B9AB2;font-weight:600}
+      color:#66758F;font-weight:600}
   @media(min-width:760px){ .ycard small{font-size:12.5px} }
   a.ycard:hover{text-decoration:none}
   a.ycard:hover b{color:var(--pblue)}
@@ -1008,7 +1008,7 @@ CSS = """
       background:#fff;transition:border-color .16s,transform .16s}
   .agrid a:hover{border-color:#BBD6FB;transform:translateY(-2px)}
   .agrid b{display:block;font-size:14.5px;font-weight:800;color:var(--pnavy);margin-bottom:3px}
-  .agrid span{display:block;font-size:12.5px;line-height:1.5;color:#7C8BA4;font-weight:600}
+  .agrid span{display:block;font-size:12.5px;line-height:1.5;color:#66758F;font-weight:600}
 
   /* ---- the mix-and-match band ----
      A full-bleed photograph with two carrier chips floating over the top of it
@@ -1177,7 +1177,7 @@ CSS = """
   body>footer .fend{padding-top:26px;text-align:center}
   body>footer .logo{height:28px;filter:none;margin:0 auto}
   body>footer .fend .es{font-size:13.5px;color:var(--muted);font-weight:700;margin-top:10px}
-  body>footer .disc{font-size:12px;color:#8A99AE;line-height:1.7;margin-top:14px;
+  body>footer .disc{font-size:12px;color:#67768D;line-height:1.7;margin-top:14px;
       max-width:72ch;margin-left:auto;margin-right:auto}
   body>footer .legal{margin-top:12px;font-size:13.5px;font-weight:800}
   body>footer .legal a{color:var(--blue)}
