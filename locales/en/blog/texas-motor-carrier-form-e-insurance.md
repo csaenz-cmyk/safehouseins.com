@@ -41,7 +41,7 @@ This does **not** establish that every company using a work truck needs a TxDMV 
 
 The TxDMV table lists different liability minimums for different regulated intrastate carrier types. For example, its **“All Others”** category for covered private or for-hire motor carriers over 26,000 pounds lists **$500,000**, while specified hazardous-materials operations may require **$1 million or $5 million**. Other categories, including movers and passenger carriers, have different figures.
 
-Federal operating-authority requirements are separate. FMCSA's current table identifies, for example, **$750,000** for a category of interstate for-hire nonhazardous property carriers at or above 10,001 pounds GVWR. That example does not replace a carrier-specific determination under federal and state law. Do not use any one figure as the minimum for every truck.
+Federal operating-authority requirements are separate. FMCSA sets its own minimums for interstate carriers in 49 CFR part 387, by the size of the vehicle and by what is hauled. Confirm the amount that applies to your operation with FMCSA or your insurance company. Do not use any one figure as the minimum for every truck.
 
 ## Why Form E matters after buying insurance
 

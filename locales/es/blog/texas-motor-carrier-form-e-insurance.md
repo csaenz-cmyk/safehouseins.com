@@ -34,7 +34,7 @@ Esto **no** significa que todas las compañías con una troca de trabajo necesit
 
 La tabla oficial de TxDMV establece diferentes mínimos de responsabilidad para categorías de transportistas intrastatales. Por ejemplo, el apartado **“All Others”** para transportistas privados o por remuneración regulados que superan 26,000 libras señala **$500,000**, mientras ciertos transportes de materiales peligrosos pueden requerir **$1 millón o $5 millones**. Hay importes distintos para mudanzas, autobuses y otras categorías.
 
-Las obligaciones federales son aparte. La tabla vigente de FMCSA contempla, por ejemplo, **$750,000** para una categoría de transportistas interestatales de carga no peligrosa por remuneración con GVWR desde 10,001 libras. Este ejemplo no sustituye una evaluación específica. No utilice una sola cifra como mínimo para cualquier camión.
+Las obligaciones federales son aparte. FMCSA fija sus propios mínimos para los transportistas interestatales en 49 CFR parte 387, según el tamaño del vehículo y lo que se transporta. Confirme con FMCSA o con su aseguradora el importe que corresponde a su operación. No utilice una sola cifra como mínimo para cualquier camión.
 
 ## Por qué importa Form E aun después de comprar la póliza
 
