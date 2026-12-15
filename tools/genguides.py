@@ -179,7 +179,7 @@ CSS = """
   /* ---- who is behind the page ---- */
   .who{margin-top:32px;border:1.5px solid var(--pline);border-radius:16px;padding:20px 22px;background:#F8FAFE}
   .who b.t{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
-      font-weight:900;color:#5C7AA8;margin-bottom:8px}
+      font-weight:900;color:#52709E;margin-bottom:8px}
   .who p{margin:0;font-size:14.5px;line-height:1.65;color:#4A5A74;font-weight:500}
   .who p + p{margin-top:8px}
   .who a{color:var(--pblue);font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
@@ -396,15 +396,16 @@ def chrome(up, link, title, desc, path, kick, h1, lede, crumbs):
 # the six the guide always had, so nothing that was there moves. A path is a
 # guide's slug, or a landing page's key (tools/landings_data.py) after 'L:'.
 ALSO = {
-    'sr-22-texas-new-mexico': ['L:ep-sr22', 'high-risk-car-insurance'],
+    'sr-22-texas-new-mexico': ['L:ep-sr22', 'high-risk-car-insurance', 'L:ep-nonowner-sr22'],
     'mexico-auto-insurance': ['L:ep-mexico'],
     'car-insurance-without-a-license': ['car-insurance-for-international-drivers',
-                                        'first-time-car-insurance'],
+                                        'first-time-car-insurance', 'L:ep-mexdocs'],
     'car-insurance-after-a-lapse': ['low-down-payment-car-insurance',
                                     'first-time-car-insurance'],
     'car-insurance-after-a-dwi': ['high-risk-car-insurance', 'L:ep-sr22'],
     'new-driver-car-insurance': ['adding-a-teen-driver', 'first-time-car-insurance'],
-    'non-owner-car-insurance': ['L:ep-sr22'],
+    'non-owner-car-insurance': ['L:ep-sr22', 'L:ep-nonowner-sr22'],
+    'car-insurance-for-international-drivers': ['L:ep-mexdocs'],
     'how-to-save-on-car-insurance': ['L:ep-cheap', 'low-down-payment-car-insurance'],
     'low-down-payment-car-insurance': ['how-to-save-on-car-insurance', 'same-day-car-insurance'],
     'compare-car-insurance-quotes': ['low-down-payment-car-insurance', 'L:ep-cheap'],

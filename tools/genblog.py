@@ -882,14 +882,19 @@ PILLAR_BY_SLUG = {'el-paso-renters-insurance-move-in-checklist': 'ep-renters',
                   'texas-motor-carrier-form-e-insurance': 'biz-truck',
                   'general-liability-vs-business-owners-policy-texas': 'biz-bop',
                   'general-vs-professional-liability-texas': 'biz-pl',
-                  'drive-texas-mexican-drivers-license': 'ep-mexico',
-                  'what-is-sr22-texas': 'ep-sr22'}
+                  'drive-texas-mexican-drivers-license': ('ep-mexdocs', 'ep-mexico'),
+                  'car-insurance-without-drivers-license-texas': 'ep-mexdocs',
+                  'general-liability-insurance-texas-contractors': 'biz-contractors',
+                  'certificates-of-insurance-general-liability-texas': 'biz-coi',
+                  'commercial-auto-certificate-of-insurance-texas': 'biz-coi',
+                  'what-is-sr22-texas': ('ep-sr22', 'ep-nonowner-sr22')}
 
 
 def pillar_items(p, up):
     import genlanding
     keys = []
-    for k in (PILLAR_BY_SLUG.get(p['slug']), PILLAR_BY_CATEGORY.get(p['category'])):
+    mine = PILLAR_BY_SLUG.get(p['slug'])
+    for k in ((mine if isinstance(mine, tuple) else (mine,)) + (PILLAR_BY_CATEGORY.get(p['category']),)):
         if k and k not in keys:
             keys.append(k)
     out = ''

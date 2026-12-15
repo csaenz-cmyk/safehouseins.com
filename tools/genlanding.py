@@ -66,7 +66,7 @@ EXTRA_CSS = """
   /* ---- official sources ---- */
   .srcs{margin-top:40px;border-top:1px solid var(--pline);padding-top:24px}
   .srcs b.t{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
-      font-weight:900;color:#5C7AA8;margin-bottom:12px}
+      font-weight:900;color:#52709E;margin-bottom:12px}
   .srcs ul{list-style:none;display:grid;gap:8px}
   .srcs li{font-size:14.5px;line-height:1.55;color:#4A5A74;font-weight:500}
   .srcs p{margin-top:14px;font-size:13.5px;line-height:1.6;color:#5A6B85;font-weight:500}

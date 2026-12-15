@@ -57,7 +57,24 @@
     "nm-mvd-minimum": "New Mexico Motor Vehicle Division: Required automobile insurance",
     "nm-wca": "New Mexico Workers’ Compensation Administration: Frequently asked questions",
     "fmcsa-387": "Code of Federal Regulations, title 49, part 387: minimum financial responsibility for motor carriers",
-    "state-mexico": "U.S. Department of State: Mexico travel information"
+    "state-mexico": "U.S. Department of State: Mexico travel information",
+    "dps-reciprocity": "Texas Department of Public Safety: Driving privilege reciprocity for foreign licenses",
+    "dps-lawful": "Texas Department of Public Safety: U.S. citizenship or lawful presence requirement",
+    "dps-identity": "Texas Department of Public Safety: Identification requirements for a driver license",
+    "dps-odl": "Texas Department of Public Safety: Occupational driver license",
+    "tx-code-601": "Texas Transportation Code, chapter 601: motor vehicle financial responsibility and SR-22 certificates",
+    "tx-code-643": "Texas Transportation Code, chapter 643: motor carrier registration and insurance",
+    "tx-ins-1952": "Texas Insurance Code, chapter 1952: operator’s policies and named driver exclusions",
+    "tx-ins-1811": "Texas Insurance Code, chapter 1811: certificates of property and casualty insurance",
+    "tx-labor-406": "Texas Labor Code, chapter 406: workers’ compensation coverage, including public projects and subcontractors",
+    "tx-occ-1301": "Texas Occupations Code, chapter 1301: plumbers, including the responsible master plumber’s certificate of insurance",
+    "tx-occ-1302": "Texas Occupations Code, chapter 1302: air conditioning and refrigeration contractors",
+    "tx-occ-1305": "Texas Occupations Code, chapter 1305: electricians and electrical contractors",
+    "tdi-coi-faq": "Texas Department of Insurance: Certificates of insurance, frequently asked questions",
+    "txdmv-how": "Texas Department of Motor Vehicles: Becoming a Texas motor carrier (intrastate)",
+    "txdmv-id-2026": "Texas Department of Motor Vehicles: Identification requirements for vehicle registration (bulletin 001-26)",
+    "nm-mvd-license": "New Mexico Motor Vehicle Division: Apply for a new driver’s license",
+    "nm-mvd-standard-docs": "New Mexico Motor Vehicle Division: Documents accepted for a standard driver’s license"
   },
   "links": {
     "auto": {
@@ -1873,6 +1890,579 @@
         [
           "Do you write them in New Mexico?",
           "Yes. We are licensed in Texas and New Mexico."
+        ]
+      ]
+    },
+    "ep-mexdocs": {
+      "nav": "Mexican License or Matr&iacute;cula",
+      "card": "A Mexican license lets you drive. A matr&iacute;cula consular says who you are. What each one means for a car insurance policy in El Paso.",
+      "title": "Mexican License or Matr&iacute;cula: Car Insurance",
+      "desc": "Car insurance in El Paso with a Mexican driver license or a matr&iacute;cula consular: what each document does, what Texas allows, and what to bring to get a policy.",
+      "h1": "Car insurance in El Paso with a Mexican license or a matr&iacute;cula consular",
+      "lede": "They are two different documents and they answer two different questions. A Mexican driver license says you are allowed to drive. A matr&iacute;cula consular says who you are. An insurance company asks both questions, and so does Texas. This page explains what each document does and how we write the policy with the one you have.",
+      "note": "An insurance policy does not give anyone permission to drive. A license does that. We tell you plainly which part your documents cover and which part they do not.",
+      "cta": [
+        "Not sure which of your documents count?",
+        "Call or text us and tell us what you have: license, matr&iacute;cula, passport, and who drives the car. We ask the companies that accept those documents and show you what each one offers, in Spanish or English."
+      ],
+      "body": [
+        [
+          "Two documents, two jobs",
+          [
+            {
+              "ul": [
+                "<b>A Mexican driver license</b> is a license to drive. Texas recognizes a valid, unexpired one for visitors, within the limits explained below.",
+                "<b>A matr&iacute;cula consular</b> is an identification card issued by a Mexican consulate. It identifies you. It is not a license to drive, in Texas or anywhere else.",
+                "<b>If you have both,</b> bring both. The license answers who may drive. The matr&iacute;cula helps answer who is buying the policy.",
+                "<b>If you have only the matr&iacute;cula,</b> a policy may still be possible, but somebody with a license has to be the driver. More on that below."
+              ]
+            },
+            "If you have no license of any kind, or you are waiting for one, start with our guide to <a href=\"/learn/car-insurance-without-a-license/\">car insurance without a US license</a>."
+          ]
+        ],
+        [
+          "Driving in Texas on a Mexican license",
+          [
+            "The Texas Department of Public Safety (DPS) says a person can drive in Texas on a valid, unexpired foreign license for up to one year, or until becoming a Texas resident, whichever comes first. DPS limits that privilege to drivers aged 18 to 75 and to private vehicles.",
+            "Once you become a Texas resident, the rule changes. Texas law gives a new resident no more than 90 days to keep driving on the license from the previous country or state, and you have to carry it with you. After that you need a Texas license.",
+            "A Texas license requires proof of US citizenship or lawful presence, which DPS verifies with the federal government. The matr&iacute;cula consular is not on the list of identity documents DPS accepts. Whether you count as a visitor or a resident is a question for DPS, not for an insurance agency. Our article <a href=\"/blog/drive-texas-mexican-drivers-license/\">driving in Texas with a Mexican license</a> goes through the cases."
+          ]
+        ],
+        [
+          "What an insurance company asks for",
+          [
+            "Some of the companies we work with write a policy for a driver with a Mexican license. Some accept a matr&iacute;cula consular to identify the person who buys the policy. Not all of them do either one, so tell us which documents you have before we quote. It decides which companies we ask.",
+            {
+              "ul": [
+                "The license of every person who will drive the car, from whatever country issued it",
+                "Your matr&iacute;cula, passport or other identification",
+                "The address in El Paso where the car is kept at night",
+                "The vehicle: year, make, model and VIN",
+                "Proof of earlier insurance, from here or from Mexico, if you have it"
+              ]
+            },
+            "A matr&iacute;cula cannot stand in for the license of the person who drives. If someone in your household has no license at all, say so. In Texas a company can leave a driver out of a policy only by name and with your written agreement, and that person then has no coverage in that car."
+          ]
+        ],
+        [
+          "The car: Texas insurance, plates and the bridge",
+          [
+            "Texas law does not let anyone drive a vehicle in the state without liability insurance or another accepted form of financial responsibility. That applies whatever license you hold. The Texas minimum is $30,000 for one person&rsquo;s injuries, $60,000 for everyone injured in one crash and $25,000 for property damage.",
+            "Registering the car is a separate step with its own rules. Texas changed the identification it accepts for a first registration in March 2026. The matr&iacute;cula is not on the new list, and a foreign passport is accepted only together with certain immigration documents. Ask the county tax office what it will accept before you buy the car.",
+            "If your car has Mexican plates, call us and tell us how you use it here. And if you cross to Ju&aacute;rez, remember that Mexico does not recognize a US policy: you need <a href=\"/texas/el-paso/mexico-auto-insurance/\">Mexican insurance for the days you are there</a>."
+          ]
+        ],
+        [
+          "If you live or drive in New Mexico",
+          [
+            "New Mexico works differently, and the state line runs along the edge of the West Side. Its Motor Vehicle Division issues a Standard Driver&rsquo;s License, which is the one a person applies for when they cannot show proof of lawful status. Among the documents New Mexico accepts as proof of identity and age for that license is an identification card issued by the Mexican consulate in El Paso or in Albuquerque.",
+            "A person who becomes a New Mexico resident has to apply for a New Mexico license and turn in a license from another state, and somebody with a license from another country takes the written test. We are licensed in New Mexico, so if you live in Sunland Park, Anthony or Las Cruces we write the policy under New Mexico rules."
+          ]
+        ],
+        [
+          "How we write it",
+          [
+            {
+              "ul": [
+                "<b>You tell us the real situation.</b> Which documents you have, who drives, where the car sleeps.",
+                "<b>We go to the companies that accept those documents.</b> We are an independent agency, so we are not limited to one company&rsquo;s rules.",
+                "<b>You see the options side by side</b> and choose. We explain each one in Spanish or English.",
+                "<b>When your documents change,</b> for example you get a Texas or New Mexico license, tell us. It is a reason to compare again."
+              ]
+            },
+            "We do not publish a price because there is not one that is true for everybody. What a company charges depends on the driver, the car, the address and the documents, and companies do not agree with each other."
+          ]
+        ]
+      ],
+      "key": [
+        "A Mexican license is a license to drive. A matr&iacute;cula consular is identification, not a license.",
+        "Texas lets a visitor drive on a valid Mexican license for up to one year, or until becoming a resident.",
+        "Some of the companies we work with accept these documents. Not all do, so say what you have first.",
+        "New Mexico accepts a Mexican consular ID toward its standard license. Texas DPS does not list it."
+      ],
+      "faq": [
+        [
+          "Can I get car insurance in El Paso with only a matr&iacute;cula consular?",
+          "With some of the companies we work with, the matr&iacute;cula can identify the person who buys the policy. It does not make anyone a licensed driver, so we also need to know who drives the car and which license that person holds."
+        ],
+        [
+          "Can I drive in Texas with a matr&iacute;cula consular?",
+          "No. It is an identification card, not a license. To drive in Texas you need a valid license: a Texas one, one from another state, or a foreign one within the limits DPS sets for visitors and new residents."
+        ],
+        [
+          "How long can I drive in Texas on my Mexican license?",
+          "According to DPS, up to one year as a visitor, or until you become a Texas resident, whichever comes first. A new resident has no more than 90 days. The license has to be valid and unexpired the whole time."
+        ],
+        [
+          "Can I get a Texas license with my matr&iacute;cula?",
+          "DPS does not list the matr&iacute;cula among the identity documents it accepts, and a Texas license also requires proof of US citizenship or lawful presence. New Mexico&rsquo;s standard license has different rules. Ask the licensing office of the state where you live."
+        ],
+        [
+          "Does my El Paso policy cover me when I cross to Ju&aacute;rez?",
+          "Not for liability. The Texas Department of Insurance says Mexico does not recognize US auto policies and that you should buy a Mexican liability policy before you drive there. We write those too."
+        ]
+      ]
+    },
+    "ep-nonowner-sr22": {
+      "nav": "Non-Owner SR-22 in El Paso",
+      "card": "Need an SR-22 and have no car? How a non-owner policy carries the filing, what it leaves out, and when it is the wrong policy.",
+      "title": "Non-Owner SR-22 Insurance in El Paso, TX",
+      "desc": "Non-owner SR-22 insurance in El Paso: who it is for, what it covers and leaves out, how the filing reaches Texas DPS and when you need an owner policy.",
+      "h1": "Non-owner SR-22 insurance in El Paso",
+      "lede": "Texas can require an SR-22 from someone who does not own a car. The answer is a non-owner policy: liability insurance in your name, with no vehicle on it, that the insurance company certifies to the Department of Public Safety. It fits one situation well and a few others badly. This page is about telling them apart before you buy.",
+      "note": "Texas DPS itself tells drivers without a vehicle to ask about a Texas non-owner SR-22 policy. It does not accept an insurance card or a policy in place of the SR-22.",
+      "cta": [
+        "Need the SR-22 and have no car?",
+        "Call or text us with your DPS notice. Tell us whether there is a car at home and how often you drive, and we set up the policy that fits, with the filing."
+      ],
+      "body": [
+        [
+          "Who this is for",
+          [
+            {
+              "ul": [
+                "<b>DPS suspended your license</b> after a crash, after a second or later conviction for driving without insurance, or after a civil judgment, and your notice asks for an SR-22.",
+                "<b>A court granted you an occupational license.</b> DPS lists an SR-22 among the items it must receive before it issues one.",
+                "<b>The requirement is still running and the car is gone.</b> You sold it, it was totaled, or you never had one.",
+                "<b>You drive only now and then,</b> in a car that belongs to someone outside your home."
+              ]
+            },
+            "If you own a vehicle, this is not your page. Start with <a href=\"/texas/el-paso/sr-22-insurance/\">SR-22 insurance in El Paso</a>."
+          ]
+        ],
+        [
+          "What the policy covers, and what it does not",
+          [
+            "Texas insurance law calls this an operator&rsquo;s policy: coverage for the named insured while driving an automobile that person does not own. In practice:",
+            {
+              "ul": [
+                "<b>It covers your liability,</b> the injuries and property damage you cause to others, for at least the Texas minimum of $30,000, $60,000 and $25,000.",
+                "<b>It does not cover the car you are driving.</b> There is no collision or comprehensive, because no vehicle is on the policy.",
+                "<b>It does not cover a vehicle you own</b> or one registered in your name.",
+                "<b>It covers you, not your household.</b> Nobody else is insured by it."
+              ]
+            },
+            "Our guide to <a href=\"/learn/non-owner-car-insurance/\">non-owner car insurance</a> explains the product itself, including its use between cars."
+          ]
+        ],
+        [
+          "How the filing reaches DPS",
+          [
+            {
+              "ul": [
+                "<b>We place the policy</b> with one of the companies we work with that writes non-owner policies and files SR-22s. Not every company does both.",
+                "<b>The company sends the certificate to DPS.</b> By law it states the date the policy took effect, so the policy and the filing start together.",
+                "<b>DPS processes it on its side.</b> You can follow your status on the License Eligibility page of the DPS website.",
+                "<b>You finish what else DPS asks for.</b> The SR-22 is one item on your list, and rarely the only one. DPS charges its own reinstatement fee."
+              ]
+            },
+            "Bring or text us the notice. It tells us the reason, the dates and the kind of filing, and those three things decide which companies we can ask."
+          ]
+        ],
+        [
+          "How long, and what a lapse does",
+          [
+            "DPS requires the coverage for two years, counted from the date of the conviction that requires the SR-22 or, after a crash judgment, from the date of the judgment. Your notice has your dates.",
+            "The insurance company tells DPS when an SR-22 is cancelled, terminated or lapses. DPS can then suspend your license and your registration again, unless a new SR-22 was filed before the first policy ended. Texas law also says that a newly certified policy replaces the earlier one on the day it takes effect, so changing companies is safe only in that order: new policy and filing first, old policy second.",
+            "A non-owner policy is easy to forget, because there is no car in the driveway to remind you of it. Put the payment on automatic, and call us before a due date you are going to miss, not after."
+          ]
+        ],
+        [
+          "When a non-owner policy is the wrong answer",
+          [
+            {
+              "ul": [
+                "<b>You own a vehicle, or one is registered to you.</b> Texas law requires the certificate to cover each vehicle owned by the person who has to file, and a vehicle cannot be registered in that person&rsquo;s name without it.",
+                "<b>There is a car in your household that you can use.</b> Your spouse&rsquo;s or your parents&rsquo; car is not a borrowed car. You belong on that policy, and the filing goes with it.",
+                "<b>You drive the same car most days,</b> even if it is a friend&rsquo;s or an employer&rsquo;s. Regular use is what a non-owner policy is not written for.",
+                "<b>You are about to buy a car.</b> Tell us before you do. The policy and the filing have to change to an owner policy when the car becomes yours."
+              ]
+            },
+            "Describe the real situation. If the application says there is no car and there is one, the company can refuse a claim or cancel the policy, and a cancelled policy is reported to DPS."
+          ]
+        ],
+        [
+          "A notice from New Mexico or another state",
+          [
+            "Everything on this page is the Texas rule, as Texas DPS publishes it. We are also licensed in New Mexico. If your notice came from New Mexico or from another state, or you hold a license from there, tell us first. What that state asks for is not the same, and we check it before we quote."
+          ]
+        ]
+      ],
+      "key": [
+        "A non-owner policy is liability insurance in your name with no vehicle on it. It can carry the SR-22.",
+        "It never covers a car you own, or damage to the car you borrowed.",
+        "Texas asks for two years. The company tells DPS if the policy ends.",
+        "A car of your own, or one at home you use? You need an owner policy with the filing."
+      ],
+      "faq": [
+        [
+          "Can I file an SR-22 in Texas if I do not own a car?",
+          "Yes. DPS tells people who do not own a vehicle to ask an insurance provider about a Texas non-owner SR-22 policy. The policy is in your name and the company certifies it to DPS."
+        ],
+        [
+          "A court gave me an occupational license. Do I need the SR-22 for it?",
+          "DPS lists an SR-22 among the items you must send with the court order before it issues the occupational license. Bring us the order and we set up the policy and the filing."
+        ],
+        [
+          "What happens when I buy a car?",
+          "Tell us before you register it. A vehicle cannot be registered in the name of a person who has to file unless a certificate covers it, so we move you to an owner policy with a new filing, without a gap between the two."
+        ],
+        [
+          "Does it cover me in my spouse&rsquo;s car?",
+          "A non-owner policy is not written for a car in your own household. If there is a car at home that you can use, you should be on that car&rsquo;s policy, and the SR-22 is filed from there."
+        ],
+        [
+          "How long does the filing take?",
+          "The company sends it once the policy is in force, and then DPS processes it on its own schedule. We do not promise a date for the part DPS does. Check your status on the DPS License Eligibility page."
+        ]
+      ]
+    },
+    "biz-contractors": {
+      "nav": "General Liability for Contractors",
+      "card": "For trades and builders in Texas and New Mexico: what the job contract asks for, completed work, subcontractors and certificates.",
+      "title": "Contractors Insurance in Texas and New Mexico",
+      "desc": "General liability for contractors in Texas and New Mexico: contract requirements, completed operations, subcontractors, additional insureds and workers&rsquo; comp.",
+      "h1": "Insurance for contractors: general liability and what your contract asks for",
+      "lede": "Most contractors buy general liability because somebody asked for proof of it: a general contractor&rsquo;s subcontract, a property manager&rsquo;s vendor form, a licensing board. We start from that piece of paper, because it decides the limits and the endorsements, and we take it to the companies we work with that write your trade.",
+      "cta": [
+        "Have a contract or a bid with insurance requirements?",
+        "Start the request online or call us. Send the insurance page of the contract and tell us your trade, your states and whether you use subcontractors. An agent takes it to the companies that write your kind of work."
+      ],
+      "body": [
+        [
+          "Start with what the job asks for",
+          [
+            "Insurance requirements in a construction contract tend to ask for the same handful of things. Find them before we quote:",
+            {
+              "ul": [
+                "<b>Limits.</b> One figure for each occurrence and one total for the policy year.",
+                "<b>Additional insured.</b> The owner or the general contractor wants to be covered under your policy for your work, sometimes for finished work as well.",
+                "<b>Waiver of subrogation</b> and <b>primary and non-contributory</b> wording. Each one is an endorsement, not a sentence on a form.",
+                "<b>Completed operations.</b> How long after the job you must keep the coverage in force.",
+                "<b>Other policies.</b> Proof of workers&rsquo; compensation and of commercial auto."
+              ]
+            },
+            "A policy that lacks an endorsement cannot be fixed on the certificate. That is why the contract comes first; see <a href=\"/business-insurance/certificate-of-insurance/\">how certificates of insurance work</a>."
+          ]
+        ],
+        [
+          "While you work, and after you leave",
+          [
+            "The Texas Department of Insurance describes two parts of a general liability policy. Premises and operations coverage answers for injury or damage that happens because of the work you are doing. Products and completed operations coverage answers for injury or damage that happens away from your premises and is caused by work you already finished.",
+            "For a contractor the second part is the one that matters years later. A fitting that fails three months after the remodel and soaks the floor below is a completed operations claim. Policies generally leave out the cost of repairing your own work, with an exception when a subcontractor working for you did the damaged work.",
+            "Whether a policy is written on an occurrence or a claims-made basis decides which policy answers when the damage shows up late, so tell us if you are changing companies. Our article <a href=\"/blog/general-liability-insurance-texas-contractors/\">general liability for Texas contractors</a> walks through examples."
+          ]
+        ],
+        [
+          "Subcontractors and their certificates",
+          [
+            {
+              "ul": [
+                "<b>Collect a certificate from every subcontractor</b> before the work starts, and check that the business name matches and the dates cover the job.",
+                "<b>Put the insurance terms in your own subcontract.</b> If you want to be an additional insured on their policy, the agreement has to say so.",
+                "<b>Keep the certificates.</b> The companies we work with ask for them at audit, and work done by an uninsured subcontractor can be charged to your policy.",
+                "<b>Tell us how much of the work you sub out.</b> It changes which companies want the account and how they rate it."
+              ]
+            },
+            "In Texas, workers&rsquo; compensation law lets a general contractor and a subcontractor agree in writing on who carries coverage for the subcontractor&rsquo;s crew. Get that agreement signed before the job, not after an injury."
+          ]
+        ],
+        [
+          "What general liability does not cover on a job",
+          [
+            {
+              "ul": [
+                "<b>Your tools and equipment.</b> They need a tools or equipment policy, often called inland marine.",
+                "<b>Your trucks and trailers.</b> That is <a href=\"/texas/el-paso/commercial-auto-insurance/\">commercial auto</a>, including what happens on the road to the job.",
+                "<b>Your own employees&rsquo; injuries.</b> That is <a href=\"/business-insurance/workers-compensation/\">workers&rsquo; compensation</a>.",
+                "<b>The building while it is going up.</b> That is builder&rsquo;s risk, usually arranged per project.",
+                "<b>Design and professional advice.</b> That is <a href=\"/business-insurance/professional-liability/\">professional liability</a>.",
+                "<b>Redoing your own faulty work.</b> A liability policy is not a warranty."
+              ]
+            }
+          ]
+        ],
+        [
+          "Workers&rsquo; compensation: Texas and New Mexico differ",
+          [
+            "<b>Texas.</b> Private employers can choose whether to carry workers&rsquo; compensation, and in most cases it is not required. The exception that reaches contractors is public work: a contractor on a building or construction contract with a governmental entity must cover each employee on that project, and each subcontractor gives the general contractor its own certificate.",
+            "<b>New Mexico.</b> The Workers&rsquo; Compensation Administration says a business with three or more workers must carry it, and that businesses required to hold a license from the state&rsquo;s Construction Industries Division must carry it whatever their number of workers. Check your own case with that agency.",
+            "If your Texas crew takes a job across the state line, tell us before it starts so the coverage is set up for New Mexico. More on <a href=\"/business-insurance/workers-compensation/\">workers&rsquo; compensation in both states</a>."
+          ]
+        ],
+        [
+          "Licenses and permits that ask for insurance",
+          [
+            "Some Texas trade licenses carry their own insurance rule:",
+            {
+              "ul": [
+                "<b>Plumbers.</b> Before working as a responsible master plumber, a master plumber must give the Texas State Board of Plumbing Examiners a certificate of commercial general liability insurance of at least $300,000 for all claims in a one-year period. A city that requires plumbing permits checks it with the board.",
+                "<b>Electrical contractors.</b> An applicant for the license must show proof of financial responsibility in the way the Texas Department of Licensing and Regulation prescribes, and either carry workers&rsquo; compensation or formally elect not to.",
+                "<b>Air conditioning and refrigeration contractors.</b> State law has the Texas Commission of Licensing and Regulation set their insurance requirements by rule."
+              ]
+            },
+            "Amounts set by rule change, so confirm the current figure with the agency that issues your license. New Mexico licenses construction contractors through its Construction Industries Division; ask it what your classification requires. Send us the board&rsquo;s form and we work from it."
+          ]
+        ]
+      ],
+      "key": [
+        "The contract decides the limits and the endorsements. Send it before we quote.",
+        "Completed operations is the part that answers after you leave the job.",
+        "Tools, trucks and your own crew need their own policies.",
+        "Texas leaves workers&rsquo; comp optional for most private employers. New Mexico does not."
+      ],
+      "faq": [
+        [
+          "Do you write my trade?",
+          "Tell us exactly what you do and we take it to the companies we work with that write it. Some trades have fewer companies willing to insure them. If we cannot place yours, we say so at the start."
+        ],
+        [
+          "My client wants to be an additional insured. Is naming them on the certificate enough?",
+          "No. The policy needs an endorsement that makes them an additional insured. The certificate can only report what the policy already has."
+        ],
+        [
+          "How long do I keep completed operations coverage after a job?",
+          "For as long as the contract says, and in practice for as long as someone could hold you responsible for the work. Keeping the policy in force without gaps is what keeps that protection in place."
+        ],
+        [
+          "I am taking a job in New Mexico. Does anything change?",
+          "Tell us before it starts. New Mexico has its own contractor licensing and its own workers&rsquo; compensation rules, and we check that your policies fit the job. We are licensed in both states."
+        ],
+        [
+          "How long does a quote take?",
+          "It depends on the trade. An agent reviews your request and takes it to the companies. Some answer quickly and others wait for an underwriter, and we tell you which to expect."
+        ]
+      ]
+    },
+    "biz-coi": {
+      "nav": "Certificate of Insurance (COI)",
+      "card": "What a certificate proves, what it cannot change, and how to ask us for one, whether or not you have a policy today.",
+      "title": "Certificate of Insurance (COI) for Contractors",
+      "desc": "Certificates of insurance (COI) for contractors and small businesses: what one proves, holder versus additional insured, Texas rules and how to request one.",
+      "h1": "Certificate of insurance (COI) for contractors and small businesses",
+      "lede": "A certificate of insurance is a short document that tells somebody else what insurance your business has: the companies, the policy numbers, the dates and the limits. A client, a landlord or a general contractor asks for it before you start. It reports the policy and cannot add anything to it. That is written into Texas law, and it is the reason a certificate request sometimes turns into a policy change.",
+      "cta": [
+        "Need a certificate for a job or a lease?",
+        "If your policy is with us, call, text or email the request with the contract wording. If you do not have a policy yet, start the request online and an agent follows up."
+      ],
+      "body": [
+        [
+          "What a certificate is, and what it is not",
+          [
+            "Chapter 1811 of the Texas Insurance Code sets the rules for certificates on property and casualty insurance:",
+            {
+              "ul": [
+                "<b>It is not a policy.</b> It does not amend, extend or alter the coverage of the policy it refers to.",
+                "<b>It gives the holder no new rights</b> beyond what the policy and its endorsements provide.",
+                "<b>It does confirm something.</b> A properly issued certificate on an approved form confirms that the policy has been issued or that coverage has been bound.",
+                "<b>One issued against those rules is void.</b> A person who wilfully breaks the chapter can also be fined."
+              ]
+            },
+            "So a certificate is only as good as the policy behind it. If the contract asks for something the policy does not have, the policy has to change first."
+          ]
+        ],
+        [
+          "Certificate holder or additional insured",
+          [
+            "These two get confused more than anything else on the form.",
+            {
+              "ul": [
+                "<b>A certificate holder</b> is the person or business the certificate is issued to. It receives information. It is not insured by your policy.",
+                "<b>An additional insured</b> is covered by your policy for certain claims, and only because an endorsement says so."
+              ]
+            },
+            "The Texas Department of Insurance tells agents to mark the additional insured box only when the policy has an endorsement that names the holder. When the policy has a blanket endorsement instead, the certificate can say that the endorsement exists, and nothing more. The same goes for a waiver of subrogation.",
+            "Notice of cancellation follows the same logic. A holder has a right to be notified only if it is named in the policy or an endorsement and the policy or the law requires the notice. A line on the certificate cannot create it."
+          ]
+        ],
+        [
+          "What clients ask for, and what Texas allows on the form",
+          [
+            {
+              "ul": [
+                "<b>Limits and policies.</b> General liability, and often commercial auto and workers&rsquo; compensation, with at least the amounts in the contract.",
+                "<b>Additional insured and waiver of subrogation.</b> Both come from endorsements on the policy.",
+                "<b>A job or contract number.</b> Allowed for identification only. The certificate may not refer to the insurance requirements of the construction or service contract.",
+                "<b>Their own form or questionnaire.</b> In Texas an agent may issue only a certificate form filed with and approved by the Department of Insurance. Standard ACORD and ISO forms count as approved once filed.",
+                "<b>Copies of endorsements.</b> Nothing in the chapter stops us from sending a copy of the policy or of an endorsement, and that is often what settles the question."
+              ]
+            },
+            "When a client insists on wording the policy does not contain, the honest answer is to ask the insurance company for the endorsement, not to type the sentence onto the certificate."
+          ]
+        ],
+        [
+          "What to send us so it can be issued",
+          [
+            {
+              "ul": [
+                "The exact legal name and address of whoever is to receive the certificate",
+                "The insurance section of the contract, lease or vendor agreement",
+                "The job or the location, and the job number if they want it shown",
+                "Which policies have to appear: general liability, auto, workers&rsquo; compensation",
+                "Whether they ask to be an additional insured, for a waiver of subrogation or for notice of cancellation",
+                "Where to send it, and the date you need it by"
+              ]
+            }
+          ]
+        ],
+        [
+          "If your policy is with us",
+          [
+            "Call <b>915-503-1207</b>, text <b>915-594-3777</b> or write to <a href=\"mailto:contact@safehouseins.com\">contact@safehouseins.com</a>. The office answers Monday to Friday, 11am to 5pm Mountain Time, in English and Spanish.",
+            "A certificate that only reports what your policy already has is paperwork, and we prepare it once we have the details above. One that needs an endorsement or a higher limit has to wait for the insurance company, which may charge for the change or decline it. How long it takes depends on the company and on the wording requested, so send the request as soon as you have the contract.",
+            "We can issue certificates only for policies written through our agency. Texas requires the agent to hold an appointment with the company that issued the policy."
+          ]
+        ],
+        [
+          "If you do not have a policy yet",
+          [
+            "There is nothing to certify until coverage exists. Start with the <a href=\"/request.html?line=gl\">request form</a> and send the contract&rsquo;s insurance page, so that the policy we quote already has what the certificate will need to show. Contractors can read <a href=\"/business-insurance/contractors/\">general liability for contractors</a> first.",
+            "These rules are for work and locations in Texas. For a job in New Mexico, tell us where it is and who is asking, and we check what applies there before the certificate is issued."
+          ]
+        ]
+      ],
+      "key": [
+        "A certificate reports a policy. It cannot add coverage, limits or rights.",
+        "Certificate holder and additional insured are different. The second needs an endorsement.",
+        "In Texas only approved certificate forms may be used, and they cannot refer to your contract&rsquo;s requirements.",
+        "Send the contract&rsquo;s insurance wording with the request."
+      ],
+      "faq": [
+        [
+          "How long does it take to get a certificate?",
+          "It depends on the insurance company and on what the certificate has to say. If the policy already has everything requested, there is little to wait for. If it needs an endorsement, the company has to approve it first."
+        ],
+        [
+          "My client sent their own certificate form. Can you fill it in?",
+          "In Texas an agent may use only certificate forms filed with and approved by the Department of Insurance, and may not complete a separate questionnaire in their place. We issue the standard form and can send copies of the endorsements."
+        ],
+        [
+          "Can I get a certificate before I buy the policy?",
+          "No. A certificate confirms that a policy has been issued or that coverage has been bound. We can quote the policy with the contract in hand, so the certificate is ready to issue when coverage starts."
+        ],
+        [
+          "Can you issue a certificate for a policy I bought somewhere else?",
+          "No. The agent has to be appointed with the company that issued the policy. Ask the agency that wrote it, or ask us to quote the coverage."
+        ],
+        [
+          "Will the certificate holder be told if my policy is cancelled?",
+          "Only if the holder is named in the policy or an endorsement and the policy or the law requires the notice. Being listed on a certificate does not give that right."
+        ]
+      ]
+    },
+    "biz-truck-permian": {
+      "nav": "Trucking Insurance in Midland and Odessa",
+      "card": "Hauling in the Permian Basin: Texas or interstate authority, minimums by what you haul, and filings. Served from El Paso by phone and online.",
+      "title": "Trucking Insurance in Midland and Odessa, TX",
+      "desc": "Trucking insurance for Midland, Odessa and the Permian Basin: Texas or interstate authority, minimums by what you haul and the filings. By phone and online.",
+      "h1": "Trucking insurance for Midland, Odessa and the Permian Basin",
+      "lede": "We do not have an office in Midland or Odessa. We are an independent agency in El Paso, licensed in Texas and New Mexico, and we work with trucking businesses in the Permian Basin by phone, text and email, in English or Spanish. This page covers what is particular to hauling there: loads that change the legal minimum, a state line close by, and oilfield work that not every insurance company wants.",
+      "cta": [
+        "Hauling in the Permian Basin?",
+        "Start the request online or call us. Tell us what you haul, whether you cross into New Mexico and what your contract requires. If it is something we cannot place, we tell you at the start."
+      ],
+      "body": [
+        [
+          "What you haul sets the minimum",
+          [
+            "For carriers that stay inside Texas, the Texas Department of Motor Vehicles publishes the minimum liability insurance by type of load:",
+            {
+              "ul": [
+                "<b>$500,000</b> for most private or for-hire carriers running vehicles over 26,000 pounds. Sand, pipe and equipment are normally in this group.",
+                "<b>$1,000,000</b> for oil, for the other hazardous materials, wastes and substances on the federal list, and for petroleum products that are lubricants or fuels.",
+                "<b>$5,000,000</b> for the highest-hazard group, which includes hazardous substances carried in cargo tanks, portable tanks or hopper-type vehicles of more than 3,500 water gallons."
+              ]
+            },
+            "For interstate for-hire carriers the federal schedule starts at $750,000 for non-hazardous freight in vehicles of 10,001 pounds or more, and uses the same $1,000,000 and $5,000,000 steps for oil and hazardous loads.",
+            "Produced water and mixed loads are where people guess wrong. The minimum follows how the load is classified on the shipping papers, so tell us exactly what is in the tank. The company you haul for usually asks for more than the legal minimum in its own agreement. Send us that page as well."
+          ]
+        ],
+        [
+          "Texas authority, federal authority, or both",
+          [
+            {
+              "ul": [
+                "<b>You stay inside Texas.</b> You get a USDOT number registered as intrastate and a certificate from the Texas DMV. A carrier that hauls hazardous materials in a quantity that needs placards has to register whatever the weight of the truck.",
+                "<b>You cross a state line.</b> You need interstate operating authority from the Federal Motor Carrier Safety Administration (FMCSA).",
+                "<b>You do both.</b> The Texas DMV says it plainly: you need both kinds of authority, and one does not cover the other."
+              ]
+            },
+            "This matters more in the Permian than in most places, because the basin continues into southeastern New Mexico. A load from Odessa to a location near Hobbs or Carlsbad crosses a state line, and so does the trip back. Tell us if that happens even once in a while.",
+            "We are licensed in New Mexico too. Hauling that begins and ends inside New Mexico falls under that state&rsquo;s own rules; tell us and we check them before we quote. The general picture is on our <a href=\"/business-insurance/trucking-insurance/\">trucking insurance</a> page."
+          ]
+        ],
+        [
+          "The filings, and keeping them on file",
+          [
+            {
+              "ul": [
+                "<b>Form E.</b> The Texas DMV has to receive it electronically from your insurance company before it grants your application. Buying the policy is not enough.",
+                "<b>Changing companies.</b> The new Form E has to be filed before the old one expires.",
+                "<b>Cancellation.</b> Texas law requires the insurer to give the DMV at least 30 days&rsquo; notice before it ends a registered carrier&rsquo;s coverage.",
+                "<b>It is your responsibility.</b> The DMV holds the carrier, not the insurer, responsible for keeping the filing active at all times.",
+                "<b>Interstate carriers</b> have their own federal filing and the MCS-90 endorsement on the policy."
+              ]
+            },
+            "Not every company makes every filing. We ask which ones you need before we quote, so the policy you choose can actually be filed. For the Texas side, see <a href=\"/blog/texas-motor-carrier-form-e-insurance/\">the Texas motor carrier insurance filing</a>."
+          ]
+        ],
+        [
+          "Oilfield work and the companies that write it",
+          [
+            "Some oilfield operations are written by specialty insurance companies and by nobody else: crude and other hazardous loads, work on lease roads, heavy equipment moves. We do not claim to have a company for every one of them. Describe the operation, and if it is something the companies we work with do not take, we tell you at the start so you do not lose days waiting.",
+            "Service agreements in the oilfield often ask for more than the truck policy: general liability, pollution liability, workers&rsquo; compensation, an umbrella, and certificates naming the company you haul for. Send us the insurance page of the agreement and we tell you which parts we can quote and which we cannot."
+          ]
+        ],
+        [
+          "What we need to quote",
+          [
+            {
+              "ul": [
+                "Your USDOT number and the authority you hold or are applying for",
+                "What you haul, and for whom",
+                "Where you run, and whether any trip crosses into New Mexico",
+                "Each truck and trailer: year, make, VIN and value",
+                "Each driver: license history and years with a commercial license",
+                "Your loss history from the current and earlier insurance companies",
+                "The insurance requirements in your service agreement or broker contract"
+              ]
+            }
+          ]
+        ],
+        [
+          "Working with us from El Paso",
+          [
+            "Everything is done by phone, text and email: the questions, the quotes, the paperwork and the certificates. Nobody has to drive to El Paso. Our hours are Monday to Friday, 11am to 5pm Mountain Time, which is noon to 6pm in Midland and Odessa.",
+            "A trucking quote is not immediate. An underwriter at each company reviews the account, and we come back to you with what each one offered and what each one declined."
+          ]
+        ]
+      ],
+      "key": [
+        "No office in Midland or Odessa. We serve the Permian Basin from El Paso by phone, text and email.",
+        "Texas sets $500,000 for most intrastate trucks over 26,000 pounds and $1,000,000 for oil and fuels.",
+        "Crossing into New Mexico takes interstate authority from FMCSA.",
+        "Some oilfield operations need specialty companies. We say at the start if we cannot place yours."
+      ],
+      "faq": [
+        [
+          "Do you have an office in Midland or Odessa?",
+          "No. Our only office is in El Paso. We are licensed in Texas and work with Midland and Odessa businesses by phone, text and email."
+        ],
+        [
+          "I only haul inside Texas. Do I need federal authority?",
+          "According to the Texas DMV you need a USDOT number, registered as intrastate, and a Texas DMV certificate. Interstate operating authority from FMCSA is for carriers that cross state lines."
+        ],
+        [
+          "What is the minimum insurance to haul crude oil?",
+          "The Texas DMV lists $1,000,000 for oil for carriers inside Texas, and the federal schedule uses the same figure for interstate carriers. Certain bulk hazardous loads require $5,000,000. Your contract may ask for more."
+        ],
+        [
+          "Can you insure any oilfield trucking operation?",
+          "No. Some need specialty companies that we may not represent. Tell us what you haul and where, and we tell you at the start whether we can place it."
+        ],
+        [
+          "My truck is parked between jobs. Can I drop the insurance?",
+          "Not while the Texas DMV certificate is active. The DMV says the authority belongs to the carrier, not the truck, and a carrier can be fined for holding authority without insurance on file. Call us before you cancel anything."
         ]
       ]
     }

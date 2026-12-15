@@ -57,7 +57,24 @@
     "nm-mvd-minimum": "División de Vehículos Motorizados de Nuevo México (MVD): seguro de auto obligatorio (en inglés)",
     "nm-wca": "Administración de Compensación para Trabajadores de Nuevo México: preguntas frecuentes (en inglés)",
     "fmcsa-387": "Código de Regulaciones Federales, título 49, parte 387: responsabilidad financiera mínima para transportistas (en inglés)",
-    "state-mexico": "Departamento de Estado de EE. UU.: información para viajar a México (en inglés)"
+    "state-mexico": "Departamento de Estado de EE. UU.: información para viajar a México (en inglés)",
+    "dps-reciprocity": "Departamento de Seguridad Pública de Texas (DPS): reciprocidad para manejar con licencia extranjera (en inglés)",
+    "dps-lawful": "Departamento de Seguridad Pública de Texas (DPS): requisito de ciudadanía estadounidense o presencia legal (en inglés)",
+    "dps-identity": "Departamento de Seguridad Pública de Texas (DPS): documentos de identidad para una licencia de manejo (en inglés)",
+    "dps-odl": "Departamento de Seguridad Pública de Texas (DPS): licencia de manejo ocupacional (en inglés)",
+    "tx-code-601": "Código de Transporte de Texas, capítulo 601: responsabilidad financiera de vehículos y certificados SR-22 (en inglés)",
+    "tx-code-643": "Código de Transporte de Texas, capítulo 643: registro y seguro de transportistas (en inglés)",
+    "tx-ins-1952": "Código de Seguros de Texas, capítulo 1952: pólizas de operador y exclusión de conductores por nombre (en inglés)",
+    "tx-ins-1811": "Código de Seguros de Texas, capítulo 1811: certificados de seguros de propiedad y responsabilidad civil (en inglés)",
+    "tx-labor-406": "Código Laboral de Texas, capítulo 406: cobertura de compensación para trabajadores, incluidas obras públicas y subcontratistas (en inglés)",
+    "tx-occ-1301": "Código de Ocupaciones de Texas, capítulo 1301: plomeros, incluido el certificado de seguro del plomero maestro responsable (en inglés)",
+    "tx-occ-1302": "Código de Ocupaciones de Texas, capítulo 1302: contratistas de aire acondicionado y refrigeración (en inglés)",
+    "tx-occ-1305": "Código de Ocupaciones de Texas, capítulo 1305: electricistas y contratistas eléctricos (en inglés)",
+    "tdi-coi-faq": "Departamento de Seguros de Texas (TDI): certificados de seguro, preguntas frecuentes (en inglés)",
+    "txdmv-how": "DMV de Texas: cómo ser transportista en Texas (intraestatal) (en inglés)",
+    "txdmv-id-2026": "DMV de Texas: identificaciones para registrar un vehículo (boletín 001-26) (en inglés)",
+    "nm-mvd-license": "División de Vehículos Motorizados de Nuevo México (MVD): solicitar una licencia de manejo nueva (en inglés)",
+    "nm-mvd-standard-docs": "División de Vehículos Motorizados de Nuevo México (MVD): documentos aceptados para la licencia estándar (en inglés)"
   },
   "links": {
     "auto": {
@@ -1873,6 +1890,579 @@
         [
           "¿Las aseguran en Nuevo México?",
           "Sí. Tenemos licencia en Texas y en Nuevo México."
+        ]
+      ]
+    },
+    "ep-mexdocs": {
+      "nav": "Licencia mexicana o matrícula consular",
+      "card": "La licencia mexicana te permite manejar. La matrícula consular dice quién eres. Qué significa cada una para asegurar tu carro en El Paso.",
+      "title": "Seguro de auto: licencia mexicana o matrícula",
+      "desc": "Seguro de auto en El Paso con licencia mexicana o matrícula consular: para qué sirve cada documento, qué permite Texas y qué traer para sacar tu póliza.",
+      "h1": "Seguro de auto en El Paso con licencia mexicana o matrícula consular",
+      "lede": "Son dos documentos distintos y responden a dos preguntas distintas. La licencia de manejo mexicana dice que tienes permiso para manejar. La matrícula consular dice quién eres. La aseguradora hace las dos preguntas, y Texas también. Aquí te explicamos para qué sirve cada documento y cómo hacemos la póliza con el que tienes.",
+      "note": "Una póliza de seguro no le da permiso de manejar a nadie. Eso lo da la licencia. Te decimos con claridad qué parte cubren tus documentos y qué parte no.",
+      "cta": [
+        "¿Tienes dudas sobre cuáles de tus documentos sirven?",
+        "Llámanos o mándanos un mensaje y dinos qué tienes: licencia, matrícula, pasaporte, y quién maneja el carro. Preguntamos con las compañías que aceptan esos documentos y te enseñamos lo que ofrece cada una, en español o en inglés."
+      ],
+      "body": [
+        [
+          "Dos documentos, dos funciones",
+          [
+            {
+              "ul": [
+                "<b>La licencia de manejo mexicana</b> es una licencia para manejar. Texas reconoce una licencia válida y vigente a quienes están de visita, dentro de los límites que explicamos abajo.",
+                "<b>La matrícula consular</b> es una identificación que expide un consulado de México. Te identifica. No es una licencia para manejar, ni en Texas ni en ningún otro lugar.",
+                "<b>Si tienes las dos,</b> trae las dos. La licencia responde quién puede manejar. La matrícula ayuda a responder quién compra la póliza.",
+                "<b>Si solo tienes la matrícula,</b> puede que sí se pueda hacer una póliza, pero quien maneje tiene que ser alguien con licencia. Abajo lo explicamos."
+              ]
+            },
+            "Si no tienes ninguna licencia, o estás esperando la tuya, empieza por nuestra guía de <a href=\"/learn/car-insurance-without-a-license/\">seguro de auto sin licencia de Estados Unidos</a>."
+          ]
+        ],
+        [
+          "Manejar en Texas con licencia mexicana",
+          [
+            "El Departamento de Seguridad Pública de Texas (DPS) dice que una persona puede manejar en Texas con una licencia extranjera válida y vigente hasta por un año, o hasta que se vuelva residente de Texas, lo que pase primero. El DPS limita ese privilegio a conductores de 18 a 75 años y a vehículos particulares.",
+            "Cuando te vuelves residente de Texas, la regla cambia. La ley de Texas le da a un nuevo residente no más de 90 días para seguir manejando con la licencia de su país o estado anterior, y hay que traerla consigo. Después necesitas una licencia de Texas.",
+            "Para una licencia de Texas hay que comprobar ciudadanía estadounidense o presencia legal, y el DPS lo verifica con el gobierno federal. La matrícula consular no está en la lista de documentos de identidad que acepta el DPS. Si cuentas como visitante o como residente es una pregunta para el DPS, no para una agencia de seguros. Nuestro artículo <a href=\"/blog/drive-texas-mexican-drivers-license/\">manejar en Texas con licencia mexicana</a> repasa los casos."
+          ]
+        ],
+        [
+          "Qué pide una aseguradora",
+          [
+            "Algunas de las compañías con las que trabajamos hacen la póliza a un conductor con licencia mexicana. Algunas aceptan la matrícula consular para identificar a quien compra la póliza. No todas hacen las dos cosas, así que dinos qué documentos tienes antes de cotizar. De eso depende a cuáles compañías les preguntamos.",
+            {
+              "ul": [
+                "La licencia de cada persona que va a manejar el carro, del país que la haya expedido",
+                "Tu matrícula, pasaporte u otra identificación",
+                "La dirección en El Paso donde se queda el carro en la noche",
+                "El vehículo: año, marca, modelo y VIN",
+                "Comprobante de un seguro anterior, de aquí o de México, si lo tienes"
+              ]
+            },
+            "La matrícula no sustituye la licencia de quien maneja. Si alguien de tu casa no tiene ninguna licencia, dilo. En Texas una compañía solo puede dejar a un conductor fuera de la póliza por nombre y con tu aceptación por escrito, y esa persona se queda sin cobertura en ese carro."
+          ]
+        ],
+        [
+          "El carro: seguro de Texas, placas y el puente",
+          [
+            "La ley de Texas no permite que nadie maneje un vehículo en el estado sin seguro de responsabilidad civil u otra forma aceptada de responsabilidad financiera. Eso aplica sin importar qué licencia tengas. El mínimo de Texas es de $30,000 por las lesiones de una persona, $60,000 por todas las personas lesionadas en un choque y $25,000 por daños a la propiedad.",
+            "Registrar el carro es un paso aparte, con sus propias reglas. Texas cambió en marzo de 2026 las identificaciones que acepta para registrar un vehículo por primera vez. La matrícula no está en la nueva lista, y un pasaporte extranjero se acepta solo junto con ciertos documentos migratorios. Pregunta en la oficina de impuestos del condado qué te aceptan antes de comprar el carro.",
+            "Si tu carro tiene placas mexicanas, llámanos y cuéntanos cómo lo usas aquí. Y si cruzas a Juárez, recuerda que México no reconoce una póliza de Estados Unidos: necesitas <a href=\"/texas/el-paso/mexico-auto-insurance/\">seguro mexicano para los días que estés allá</a>."
+          ]
+        ],
+        [
+          "Si vives o manejas en Nuevo México",
+          [
+            "Nuevo México funciona distinto, y la línea estatal pasa por la orilla del lado oeste. Su División de Vehículos Motorizados (MVD) expide una licencia estándar (Standard Driver&rsquo;s License), que es la que solicita una persona que no puede comprobar su estatus legal. Entre los documentos que Nuevo México acepta como comprobante de identidad y edad para esa licencia está la identificación que expide el consulado de México en El Paso o en Albuquerque.",
+            "Quien se vuelve residente de Nuevo México tiene que solicitar una licencia de Nuevo México y entregar la licencia de otro estado, y quien tiene licencia de otro país presenta el examen escrito. Tenemos licencia en Nuevo México, así que si vives en Sunland Park, Anthony o Las Cruces hacemos la póliza con las reglas de Nuevo México."
+          ]
+        ],
+        [
+          "Cómo lo hacemos",
+          [
+            {
+              "ul": [
+                "<b>Nos cuentas la situación real.</b> Qué documentos tienes, quién maneja, dónde duerme el carro.",
+                "<b>Vamos con las compañías que aceptan esos documentos.</b> Somos una agencia independiente, así que no dependemos de las reglas de una sola compañía.",
+                "<b>Ves las opciones lado a lado</b> y eliges. Te explicamos cada una en español o en inglés.",
+                "<b>Cuando cambien tus documentos,</b> por ejemplo si sacas licencia de Texas o de Nuevo México, avísanos. Es una razón para volver a comparar."
+              ]
+            },
+            "No publicamos un precio porque no hay uno que sea cierto para todo el mundo. Lo que cobra una compañía depende del conductor, del carro, de la dirección y de los documentos, y las compañías no coinciden entre sí."
+          ]
+        ]
+      ],
+      "key": [
+        "La licencia mexicana es una licencia para manejar. La matrícula consular es una identificación, no una licencia.",
+        "Texas deja que un visitante maneje con una licencia mexicana válida hasta por un año, o hasta que se vuelva residente.",
+        "Algunas de las compañías con las que trabajamos aceptan estos documentos. No todas, así que primero di qué tienes.",
+        "Nuevo México acepta la identificación consular mexicana para su licencia estándar. El DPS de Texas no la incluye en su lista."
+      ],
+      "faq": [
+        [
+          "¿Puedo sacar seguro de auto en El Paso solo con la matrícula consular?",
+          "Con algunas de las compañías con las que trabajamos, la matrícula sirve para identificar a quien compra la póliza. No convierte a nadie en conductor con licencia, así que también necesitamos saber quién maneja el carro y qué licencia tiene esa persona."
+        ],
+        [
+          "¿Puedo manejar en Texas con la matrícula consular?",
+          "No. Es una identificación, no una licencia. Para manejar en Texas necesitas una licencia válida: de Texas, de otro estado, o una extranjera dentro de los límites que fija el DPS para visitantes y nuevos residentes."
+        ],
+        [
+          "¿Cuánto tiempo puedo manejar en Texas con mi licencia mexicana?",
+          "Según el DPS, hasta un año como visitante, o hasta que te vuelvas residente de Texas, lo que pase primero. Un nuevo residente tiene no más de 90 días. La licencia tiene que estar válida y vigente todo ese tiempo."
+        ],
+        [
+          "¿Puedo sacar licencia de Texas con mi matrícula?",
+          "El DPS no incluye la matrícula entre los documentos de identidad que acepta, y para una licencia de Texas también hay que comprobar ciudadanía estadounidense o presencia legal. La licencia estándar de Nuevo México tiene otras reglas. Pregunta en la oficina de licencias del estado donde vives."
+        ],
+        [
+          "¿Mi póliza de El Paso me cubre cuando cruzo a Juárez?",
+          "La responsabilidad civil, no. El Departamento de Seguros de Texas dice que México no reconoce las pólizas de auto de Estados Unidos y que debes comprar una póliza mexicana de responsabilidad civil antes de manejar allá. También las hacemos."
+        ]
+      ]
+    },
+    "ep-nonowner-sr22": {
+      "nav": "SR-22 sin carro propio en El Paso",
+      "card": "¿Necesitas un SR-22 y no tienes carro? Cómo una póliza para no propietarios lleva el SR-22, qué deja fuera y cuándo no es la póliza correcta.",
+      "title": "SR-22 sin carro (non-owner) en El Paso, TX",
+      "desc": "Seguro con SR-22 para no propietarios en El Paso: para quién es, qué cubre y qué no, cómo llega el SR-22 al DPS de Texas y cuándo te toca otra póliza.",
+      "h1": "Seguro con SR-22 para quien no tiene carro, en El Paso",
+      "lede": "Texas le puede exigir un SR-22 a alguien que no es dueño de un carro. La respuesta es una póliza para no propietarios (non-owner): un seguro de responsabilidad civil a tu nombre, sin ningún vehículo en la póliza, que la aseguradora certifica ante el Departamento de Seguridad Pública (DPS). Le queda bien a una situación y mal a varias otras. Esta página es para distinguirlas antes de comprar.",
+      "note": "El propio DPS de Texas les dice a los conductores sin vehículo que pregunten por una póliza de Texas con SR-22 para no propietarios. No acepta una tarjeta de seguro ni una póliza en lugar del SR-22.",
+      "cta": [
+        "¿Necesitas el SR-22 y no tienes carro?",
+        "Llámanos o mándanos un mensaje con tu aviso del DPS. Dinos si hay un carro en tu casa y qué tan seguido manejas, y armamos la póliza que te corresponde, con el SR-22."
+      ],
+      "body": [
+        [
+          "Para quién es",
+          [
+            {
+              "ul": [
+                "<b>El DPS suspendió tu licencia</b> después de un choque, de una segunda condena o más por manejar sin seguro, o de una sentencia civil, y tu aviso pide un SR-22.",
+                "<b>Un tribunal te concedió una licencia ocupacional.</b> El DPS pone el SR-22 entre lo que tiene que recibir antes de expedirla.",
+                "<b>El requisito sigue corriendo y el carro ya no está.</b> Lo vendiste, fue pérdida total o nunca tuviste uno.",
+                "<b>Manejas solo de vez en cuando,</b> en un carro de alguien que no vive en tu casa."
+              ]
+            },
+            "Si eres dueño de un vehículo, esta no es tu página. Empieza por <a href=\"/texas/el-paso/sr-22-insurance/\">seguro con SR-22 en El Paso</a>."
+          ]
+        ],
+        [
+          "Qué cubre la póliza y qué no",
+          [
+            "La ley de seguros de Texas la llama póliza de operador (operator&rsquo;s policy): cobertura para la persona asegurada mientras maneja un automóvil que no es suyo. En la práctica:",
+            {
+              "ul": [
+                "<b>Cubre tu responsabilidad civil,</b> las lesiones y los daños a la propiedad que les causes a otros, al menos por el mínimo de Texas de $30,000, $60,000 y $25,000.",
+                "<b>No cubre el carro que vas manejando.</b> No lleva colisión ni cobertura integral, porque no hay ningún vehículo en la póliza.",
+                "<b>No cubre un vehículo que sea tuyo</b> ni uno registrado a tu nombre.",
+                "<b>Te cubre a ti, no a tu familia.</b> Nadie más queda asegurado con ella."
+              ]
+            },
+            "Nuestra guía de <a href=\"/learn/non-owner-car-insurance/\">seguro de auto para no propietarios</a> explica el producto en sí, incluido su uso entre un carro y el siguiente."
+          ]
+        ],
+        [
+          "Cómo llega el SR-22 al DPS",
+          [
+            {
+              "ul": [
+                "<b>Colocamos la póliza</b> con una de las compañías con las que trabajamos que hace pólizas para no propietarios y registra SR-22. No todas hacen las dos cosas.",
+                "<b>La compañía le envía el certificado al DPS.</b> Por ley indica la fecha en que la póliza entró en vigor, así que la póliza y el SR-22 empiezan juntos.",
+                "<b>El DPS lo procesa por su lado.</b> Puedes revisar tu estatus en la página License Eligibility del sitio del DPS.",
+                "<b>Tú completas lo demás que pida el DPS.</b> El SR-22 es un punto de tu lista, y casi nunca el único. El DPS cobra su propio cargo de restablecimiento."
+              ]
+            },
+            "Tráenos el aviso o mándanos una foto. Ahí vienen el motivo, las fechas y el tipo de registro, y de esas tres cosas depende a cuáles compañías les podemos preguntar."
+          ]
+        ],
+        [
+          "Cuánto dura y qué pasa si se interrumpe",
+          [
+            "El DPS exige la cobertura por dos años, contados desde la fecha de la condena que requiere el SR-22 o, si hubo una sentencia por un choque, desde la fecha de la sentencia. Tus fechas vienen en tu aviso.",
+            "La aseguradora le avisa al DPS cuando un SR-22 se cancela, se termina o se interrumpe. Entonces el DPS puede volver a suspender tu licencia y tu registro, a menos que se haya registrado un nuevo SR-22 antes de que terminara la primera póliza. La ley de Texas también dice que una póliza recién certificada sustituye a la anterior el día en que entra en vigor, así que cambiar de compañía solo es prudente en ese orden: primero la póliza y el SR-22 nuevos, después la póliza vieja.",
+            "Una póliza para no propietarios es fácil de olvidar, porque no hay un carro en la cochera que te la recuerde. Deja el pago en automático, y llámanos antes de una fecha de pago que no vas a alcanzar, no después."
+          ]
+        ],
+        [
+          "Cuándo una póliza para no propietarios no es la respuesta",
+          [
+            {
+              "ul": [
+                "<b>Eres dueño de un vehículo, o hay uno registrado a tu nombre.</b> La ley de Texas exige que el certificado cubra cada vehículo de la persona que tiene que presentarlo, y sin él no se puede registrar un vehículo a nombre de esa persona.",
+                "<b>En tu casa hay un carro que puedes usar.</b> El carro de tu pareja o de tus papás no es un carro prestado. Te toca estar en esa póliza, y el SR-22 va con ella.",
+                "<b>Manejas el mismo carro casi todos los días,</b> aunque sea de una amistad o de tu trabajo. El uso regular es justo para lo que no está hecha una póliza para no propietarios.",
+                "<b>Estás por comprar un carro.</b> Avísanos antes. La póliza y el SR-22 tienen que cambiar a una póliza de propietario cuando el carro pase a ser tuyo."
+              ]
+            },
+            "Describe la situación real. Si la solicitud dice que no hay carro y sí lo hay, la compañía puede rechazar un reclamo o cancelar la póliza, y una póliza cancelada se le reporta al DPS."
+          ]
+        ],
+        [
+          "Si el aviso viene de Nuevo México o de otro estado",
+          [
+            "Todo lo de esta página es la regla de Texas, tal como la publica el DPS de Texas. También tenemos licencia en Nuevo México. Si tu aviso viene de Nuevo México o de otro estado, o tu licencia es de allá, dínoslo primero. Lo que pide ese estado no es lo mismo, y lo revisamos antes de cotizar."
+          ]
+        ]
+      ],
+      "key": [
+        "Una póliza para no propietarios es un seguro de responsabilidad civil a tu nombre, sin vehículo. Puede llevar el SR-22.",
+        "Nunca cubre un carro que sea tuyo, ni los daños al carro que te prestaron.",
+        "Texas pide dos años. La compañía le avisa al DPS si la póliza termina.",
+        "¿Tienes carro propio, o uno en casa que usas? Necesitas una póliza de propietario con el SR-22."
+      ],
+      "faq": [
+        [
+          "¿Puedo presentar un SR-22 en Texas si no tengo carro?",
+          "Sí. El DPS les dice a quienes no tienen vehículo que pregunten con una aseguradora por una póliza de Texas con SR-22 para no propietarios. La póliza queda a tu nombre y la compañía la certifica ante el DPS."
+        ],
+        [
+          "Un tribunal me dio una licencia ocupacional. ¿Necesito el SR-22 para eso?",
+          "El DPS pone el SR-22 entre lo que debes enviar junto con la orden del tribunal antes de expedir la licencia ocupacional. Tráenos la orden y armamos la póliza y el registro."
+        ],
+        [
+          "¿Qué pasa cuando compre un carro?",
+          "Avísanos antes de registrarlo. No se puede registrar un vehículo a nombre de una persona que tiene que presentar el SR-22 si un certificado no lo cubre, así que te pasamos a una póliza de propietario con un registro nuevo, sin dejar un hueco entre las dos."
+        ],
+        [
+          "¿Me cubre en el carro de mi pareja?",
+          "Una póliza para no propietarios no está hecha para un carro de tu propia casa. Si en casa hay un carro que puedes usar, te toca estar en la póliza de ese carro, y el SR-22 se registra desde ahí."
+        ],
+        [
+          "¿Cuánto tarda el registro?",
+          "La compañía lo envía cuando la póliza ya está vigente, y luego el DPS lo procesa a su propio ritmo. No prometemos una fecha para la parte que le toca al DPS. Revisa tu estatus en la página License Eligibility del DPS."
+        ]
+      ]
+    },
+    "biz-contractors": {
+      "nav": "Responsabilidad civil para contratistas",
+      "card": "Para oficios y constructores en Texas y Nuevo México: qué pide el contrato de la obra, trabajos terminados, subcontratistas y certificados.",
+      "title": "Seguro para contratistas en Texas y Nuevo México",
+      "desc": "Responsabilidad civil general para contratistas en Texas y Nuevo México: lo que piden los contratos, trabajos terminados, subcontratistas y certificados.",
+      "h1": "Seguro para contratistas: responsabilidad civil general y lo que pide tu contrato",
+      "lede": "La mayoría de los contratistas compra responsabilidad civil general porque alguien le pidió comprobarla: el subcontrato de un contratista general, el formulario de proveedores de una administradora de propiedades, una junta de licencias. Empezamos por ese papel, porque de él dependen los límites y los endosos, y lo llevamos a las compañías con las que trabajamos que aseguran tu oficio.",
+      "cta": [
+        "¿Tienes un contrato o una licitación con requisitos de seguro?",
+        "Empieza la solicitud en línea o llámanos. Mándanos la página de seguros del contrato y dinos tu oficio, en qué estados trabajas y si usas subcontratistas. Un agente lo lleva a las compañías que aseguran tu tipo de trabajo."
+      ],
+      "body": [
+        [
+          "Empieza por lo que pide la obra",
+          [
+            "Los requisitos de seguro de un contrato de construcción suelen pedir las mismas pocas cosas. Ubícalas antes de que coticemos:",
+            {
+              "ul": [
+                "<b>Límites.</b> Una cifra por cada evento y un total por el año de la póliza.",
+                "<b>Asegurado adicional (additional insured).</b> El dueño o el contratista general quiere quedar cubierto por tu póliza por tu trabajo, a veces también por el trabajo ya terminado.",
+                "<b>Renuncia de subrogación (waiver of subrogation)</b> y redacción de póliza <b>primaria y no contributiva (primary and non-contributory)</b>. Cada una es un endoso, no una frase en un formulario.",
+                "<b>Operaciones terminadas (completed operations).</b> Cuánto tiempo después de la obra tienes que mantener la cobertura.",
+                "<b>Otras pólizas.</b> Comprobante de compensación para trabajadores y de seguro de auto comercial."
+              ]
+            },
+            "A una póliza que no tiene un endoso no se le puede arreglar en el certificado. Por eso el contrato va primero; consulta <a href=\"/business-insurance/certificate-of-insurance/\">cómo funcionan los certificados de seguro</a>."
+          ]
+        ],
+        [
+          "Mientras trabajas y después de que te vas",
+          [
+            "El Departamento de Seguros de Texas describe dos partes de una póliza de responsabilidad civil general. La cobertura de instalaciones y operaciones (premises and operations) responde por las lesiones o los daños que ocurren por el trabajo que estás haciendo. La de productos y operaciones terminadas (products and completed operations) responde por las lesiones o los daños que ocurren fuera de tu local y que causa un trabajo que ya terminaste.",
+            "Para un contratista, la segunda parte es la que importa años después. Una conexión que falla tres meses después de la remodelación y empapa el piso de abajo es un reclamo de operaciones terminadas. Las pólizas por lo general dejan fuera el costo de reparar tu propio trabajo, con una excepción cuando el trabajo dañado lo hizo un subcontratista que trabajaba para ti.",
+            "Que una póliza esté hecha por evento (occurrence) o por reclamo presentado (claims-made) decide cuál póliza responde cuando el daño aparece tarde, así que avísanos si vas a cambiar de compañía. Nuestro artículo <a href=\"/blog/general-liability-insurance-texas-contractors/\">responsabilidad civil general para contratistas de Texas</a> lo repasa con ejemplos."
+          ]
+        ],
+        [
+          "Los subcontratistas y sus certificados",
+          [
+            {
+              "ul": [
+                "<b>Pídele un certificado a cada subcontratista</b> antes de que empiece el trabajo, y revisa que el nombre del negocio coincida y que las fechas cubran la obra.",
+                "<b>Pon los requisitos de seguro en tu propio subcontrato.</b> Si quieres ser asegurado adicional en la póliza de ellos, el acuerdo lo tiene que decir.",
+                "<b>Guarda los certificados.</b> Las compañías con las que trabajamos los piden en la auditoría, y el trabajo de un subcontratista sin seguro te lo pueden cobrar en tu póliza.",
+                "<b>Dinos qué parte del trabajo subcontratas.</b> Cambia cuáles compañías quieren la cuenta y cómo la califican."
+              ]
+            },
+            "En Texas, la ley de compensación para trabajadores permite que un contratista general y un subcontratista acuerden por escrito quién lleva la cobertura de la cuadrilla del subcontratista. Deja ese acuerdo firmado antes de la obra, no después de una lesión."
+          ]
+        ],
+        [
+          "Lo que la responsabilidad civil general no cubre en una obra",
+          [
+            {
+              "ul": [
+                "<b>Tus herramientas y tu equipo.</b> Necesitan una póliza de herramientas o de equipo, que muchas veces se llama inland marine.",
+                "<b>Tus camionetas y remolques.</b> Eso es <a href=\"/texas/el-paso/commercial-auto-insurance/\">seguro de auto comercial</a>, incluido lo que pase en el camino a la obra.",
+                "<b>Las lesiones de tus propios empleados.</b> Eso es <a href=\"/business-insurance/workers-compensation/\">compensación para trabajadores</a>.",
+                "<b>El edificio mientras se construye.</b> Eso es un seguro de obra en construcción (builder&rsquo;s risk), que normalmente se arregla por proyecto.",
+                "<b>El diseño y la asesoría profesional.</b> Eso es <a href=\"/business-insurance/professional-liability/\">responsabilidad civil profesional</a>.",
+                "<b>Rehacer tu propio trabajo mal hecho.</b> Una póliza de responsabilidad civil no es una garantía."
+              ]
+            }
+          ]
+        ],
+        [
+          "Compensación para trabajadores: Texas y Nuevo México son distintos",
+          [
+            "<b>Texas.</b> Los empleadores privados pueden elegir si tienen compensación para trabajadores, y en la mayoría de los casos no es obligatoria. La excepción que alcanza a los contratistas es la obra pública: un contratista con un contrato de edificación o construcción con una entidad de gobierno debe cubrir a cada empleado de ese proyecto, y cada subcontratista le entrega su propio certificado al contratista general.",
+            "<b>Nuevo México.</b> La Administración de Compensación para Trabajadores dice que un negocio con tres trabajadores o más debe tenerla, y que los negocios que necesitan licencia de la División de Industrias de la Construcción del estado deben tenerla sin importar cuántos trabajadores tengan. Revisa tu caso con esa agencia.",
+            "Si tu cuadrilla de Texas va a tomar una obra del otro lado de la línea estatal, avísanos antes de que empiece para dejar la cobertura lista para Nuevo México. Más sobre <a href=\"/business-insurance/workers-compensation/\">compensación para trabajadores en los dos estados</a>."
+          ]
+        ],
+        [
+          "Licencias y permisos que piden seguro",
+          [
+            "Algunas licencias de oficio de Texas traen su propia regla de seguro:",
+            {
+              "ul": [
+                "<b>Plomeros.</b> Antes de trabajar como plomero maestro responsable (responsible master plumber), un plomero maestro debe entregarle a la Junta Estatal de Examinadores de Plomería de Texas un certificado de seguro de responsabilidad civil general comercial de al menos $300,000 por todos los reclamos de un periodo de un año. Una ciudad que exige permisos de plomería lo verifica con la junta.",
+                "<b>Contratistas eléctricos.</b> Quien solicita la licencia debe comprobar responsabilidad financiera en la forma que indique el Departamento de Licencias y Regulación de Texas, y tener compensación para trabajadores o elegir formalmente no tenerla.",
+                "<b>Contratistas de aire acondicionado y refrigeración.</b> La ley estatal deja que la Comisión de Licencias y Regulación de Texas fije sus requisitos de seguro por reglamento."
+              ]
+            },
+            "Las cantidades que se fijan por reglamento cambian, así que confirma la cifra vigente con la agencia que expide tu licencia. Nuevo México da las licencias de contratistas de construcción por medio de su División de Industrias de la Construcción; pregúntale qué exige tu clasificación. Mándanos el formulario de la junta y trabajamos a partir de él."
+          ]
+        ]
+      ],
+      "key": [
+        "El contrato decide los límites y los endosos. Mándalo antes de que coticemos.",
+        "Las operaciones terminadas son la parte que responde después de que dejas la obra.",
+        "Las herramientas, las camionetas y tu propia cuadrilla necesitan sus propias pólizas.",
+        "Texas deja opcional la compensación para trabajadores para la mayoría de los empleadores privados. Nuevo México no."
+      ],
+      "faq": [
+        [
+          "¿Aseguran mi oficio?",
+          "Dinos exactamente qué haces y lo llevamos a las compañías con las que trabajamos que lo aseguran. Para algunos oficios hay menos compañías dispuestas. Si no podemos colocar el tuyo, te lo decimos desde el principio."
+        ],
+        [
+          "Mi cliente quiere ser asegurado adicional. ¿Basta con ponerlo en el certificado?",
+          "No. La póliza necesita un endoso que lo haga asegurado adicional. El certificado solo puede reportar lo que la póliza ya tiene."
+        ],
+        [
+          "¿Cuánto tiempo mantengo la cobertura de operaciones terminadas después de una obra?",
+          "El tiempo que diga el contrato, y en la práctica mientras alguien pueda hacerte responsable por el trabajo. Mantener la póliza vigente y sin huecos es lo que conserva esa protección."
+        ],
+        [
+          "Voy a tomar una obra en Nuevo México. ¿Cambia algo?",
+          "Avísanos antes de que empiece. Nuevo México tiene sus propias licencias de contratista y sus propias reglas de compensación para trabajadores, y revisamos que tus pólizas le queden a la obra. Tenemos licencia en los dos estados."
+        ],
+        [
+          "¿Cuánto tarda una cotización?",
+          "Depende del oficio. Un agente revisa tu solicitud y la lleva a las compañías. Unas contestan rápido y otras esperan a un suscriptor, y te decimos qué esperar."
+        ]
+      ]
+    },
+    "biz-coi": {
+      "nav": "Certificado de seguro (COI)",
+      "card": "Qué comprueba un certificado, qué no puede cambiar y cómo pedírnoslo, tengas o no una póliza hoy.",
+      "title": "Certificado de seguro (COI) para contratistas",
+      "desc": "Certificados de seguro (COI) para contratistas y negocios pequeños: qué comprueban, titular y asegurado adicional, las reglas de Texas y cómo pedir uno.",
+      "h1": "Certificado de seguro (COI) para contratistas y negocios pequeños",
+      "lede": "Un certificado de seguro es un documento corto que le dice a otra persona qué seguros tiene tu negocio: las compañías, los números de póliza, las fechas y los límites. Un cliente, un arrendador o un contratista general te lo pide antes de que empieces. Reporta la póliza y no le puede agregar nada. Eso está escrito en la ley de Texas, y es la razón por la que pedir un certificado a veces termina en un cambio a la póliza.",
+      "cta": [
+        "¿Necesitas un certificado para una obra o un contrato de renta?",
+        "Si tu póliza está con nosotros, llámanos, mándanos un mensaje o un correo con la solicitud y el texto del contrato. Si todavía no tienes póliza, empieza la solicitud en línea y un agente le da seguimiento."
+      ],
+      "body": [
+        [
+          "Qué es un certificado y qué no es",
+          [
+            "El capítulo 1811 del Código de Seguros de Texas fija las reglas de los certificados de seguros de propiedad y responsabilidad civil:",
+            {
+              "ul": [
+                "<b>No es una póliza.</b> No modifica, amplía ni altera la cobertura de la póliza a la que se refiere.",
+                "<b>No le da al titular ningún derecho nuevo</b> aparte de los que dan la póliza y sus endosos.",
+                "<b>Sí confirma algo.</b> Un certificado bien expedido en un formulario aprobado confirma que la póliza ya se emitió o que la cobertura ya quedó amarrada (bound).",
+                "<b>El que se expide contra esas reglas es nulo.</b> A quien viola el capítulo a propósito también lo pueden multar."
+              ]
+            },
+            "Así que un certificado vale lo que vale la póliza que tiene detrás. Si el contrato pide algo que la póliza no tiene, primero tiene que cambiar la póliza."
+          ]
+        ],
+        [
+          "Titular del certificado o asegurado adicional",
+          [
+            "Estos dos se confunden más que cualquier otra cosa del formulario.",
+            {
+              "ul": [
+                "<b>El titular del certificado (certificate holder)</b> es la persona o el negocio a quien se le expide el certificado. Recibe información. Tu póliza no lo asegura.",
+                "<b>Un asegurado adicional (additional insured)</b> queda cubierto por tu póliza en ciertos reclamos, y solo porque un endoso lo dice."
+              ]
+            },
+            "El Departamento de Seguros de Texas les indica a los agentes que marquen la casilla de asegurado adicional solo cuando la póliza tiene un endoso que nombra al titular. Cuando lo que tiene la póliza es un endoso general (blanket), el certificado puede decir que ese endoso existe, y nada más. Lo mismo pasa con la renuncia de subrogación.",
+            "El aviso de cancelación sigue la misma lógica. Un titular tiene derecho a que le avisen solo si aparece nombrado en la póliza o en un endoso y la póliza o la ley exigen el aviso. Un renglón en el certificado no crea ese derecho."
+          ]
+        ],
+        [
+          "Qué piden los clientes y qué permite Texas en el formulario",
+          [
+            {
+              "ul": [
+                "<b>Límites y pólizas.</b> Responsabilidad civil general, y muchas veces auto comercial y compensación para trabajadores, con al menos las cantidades del contrato.",
+                "<b>Asegurado adicional y renuncia de subrogación.</b> Las dos cosas salen de endosos en la póliza.",
+                "<b>Un número de obra o de contrato.</b> Se permite solo para identificar. El certificado no puede hacer referencia a los requisitos de seguro del contrato de construcción o de servicios.",
+                "<b>Su propio formulario o cuestionario.</b> En Texas un agente solo puede expedir un formulario de certificado presentado ante el Departamento de Seguros y aprobado por él. Los formularios estándar de ACORD y de ISO cuentan como aprobados una vez presentados.",
+                "<b>Copias de los endosos.</b> Nada en el capítulo nos impide mandar copia de la póliza o de un endoso, y muchas veces eso es lo que resuelve la duda."
+              ]
+            },
+            "Cuando un cliente insiste en una redacción que la póliza no tiene, la respuesta honesta es pedirle el endoso a la aseguradora, no escribir la frase en el certificado."
+          ]
+        ],
+        [
+          "Qué mandarnos para poder expedirlo",
+          [
+            {
+              "ul": [
+                "El nombre legal exacto y la dirección de quien va a recibir el certificado",
+                "La sección de seguros del contrato, del contrato de renta o del acuerdo de proveedores",
+                "La obra o el lugar, y el número de obra si quieren que aparezca",
+                "Qué pólizas tienen que aparecer: responsabilidad civil general, auto, compensación para trabajadores",
+                "Si piden ser asegurado adicional, una renuncia de subrogación o aviso de cancelación",
+                "A dónde mandarlo y para qué fecha lo necesitas"
+              ]
+            }
+          ]
+        ],
+        [
+          "Si tu póliza está con nosotros",
+          [
+            "Llama al <b>915-503-1207</b>, manda un mensaje al <b>915-594-3777</b> o escribe a <a href=\"mailto:contact@safehouseins.com\">contact@safehouseins.com</a>. La oficina atiende de lunes a viernes, de 11 a. m. a 5 p. m., hora de la montaña, en español y en inglés.",
+            "Un certificado que solo reporta lo que tu póliza ya tiene es papeleo, y lo preparamos en cuanto tenemos los datos de arriba. Uno que necesita un endoso o un límite más alto tiene que esperar a la aseguradora, que puede cobrar por el cambio o no aceptarlo. Cuánto tarda depende de la compañía y de la redacción que se pida, así que manda la solicitud en cuanto tengas el contrato.",
+            "Solo podemos expedir certificados de pólizas hechas por medio de nuestra agencia. Texas exige que el agente tenga nombramiento con la compañía que emitió la póliza."
+          ]
+        ],
+        [
+          "Si todavía no tienes póliza",
+          [
+            "No hay nada que certificar hasta que exista la cobertura. Empieza con el <a href=\"/request.html?line=gl\">formulario de solicitud</a> y manda la página de seguros del contrato, para que la póliza que coticemos ya tenga lo que el certificado va a tener que mostrar. Si eres contratista, puedes leer antes <a href=\"/business-insurance/contractors/\">responsabilidad civil general para contratistas</a>.",
+            "Estas reglas son para trabajos y ubicaciones en Texas. Para una obra en Nuevo México, dinos dónde es y quién lo pide, y revisamos qué aplica allá antes de expedir el certificado."
+          ]
+        ]
+      ],
+      "key": [
+        "Un certificado reporta una póliza. No puede agregar cobertura, límites ni derechos.",
+        "Titular del certificado y asegurado adicional son cosas distintas. Lo segundo necesita un endoso.",
+        "En Texas solo se pueden usar formularios de certificado aprobados, y no pueden hacer referencia a los requisitos de tu contrato.",
+        "Manda el texto de seguros del contrato junto con la solicitud."
+      ],
+      "faq": [
+        [
+          "¿Cuánto tarda en salir un certificado?",
+          "Depende de la aseguradora y de lo que tenga que decir el certificado. Si la póliza ya tiene todo lo que piden, hay poco que esperar. Si necesita un endoso, primero lo tiene que aprobar la compañía."
+        ],
+        [
+          "Mi cliente mandó su propio formulario de certificado. ¿Lo pueden llenar?",
+          "En Texas un agente solo puede usar formularios de certificado presentados ante el Departamento de Seguros y aprobados por él, y no puede llenar un cuestionario aparte en su lugar. Expedimos el formulario estándar y podemos mandar copias de los endosos."
+        ],
+        [
+          "¿Puedo tener un certificado antes de comprar la póliza?",
+          "No. Un certificado confirma que una póliza ya se emitió o que la cobertura ya quedó amarrada. Podemos cotizar la póliza con el contrato en la mano, para que el certificado esté listo para expedirse cuando empiece la cobertura."
+        ],
+        [
+          "¿Pueden expedir un certificado de una póliza que compré en otro lado?",
+          "No. El agente tiene que tener nombramiento con la compañía que emitió la póliza. Pídeselo a la agencia que la hizo, o pídenos cotizar la cobertura."
+        ],
+        [
+          "¿Le avisan al titular del certificado si se cancela mi póliza?",
+          "Solo si el titular aparece nombrado en la póliza o en un endoso y la póliza o la ley exigen el aviso. Aparecer en un certificado no da ese derecho."
+        ]
+      ]
+    },
+    "biz-truck-permian": {
+      "nav": "Seguro para transportistas en Midland y Odessa",
+      "card": "Transporte en la Cuenca Pérmica: autoridad de Texas o interestatal, mínimos según lo que llevas y registros. Atendemos desde El Paso, por teléfono y en línea.",
+      "title": "Seguro para transportistas en Midland y Odessa",
+      "desc": "Seguro para transportistas en Midland, Odessa y la Cuenca Pérmica: autoridad de Texas o interestatal, mínimos según la carga y registros. Por teléfono.",
+      "h1": "Seguro para transportistas en Midland, Odessa y la Cuenca Pérmica",
+      "lede": "No tenemos oficina en Midland ni en Odessa. Somos una agencia independiente en El Paso, con licencia en Texas y Nuevo México, y atendemos a negocios de transporte de la Cuenca Pérmica (Permian Basin) por teléfono, mensaje y correo, en español o en inglés. Esta página trata de lo que es particular de transportar ahí: cargas que cambian el mínimo legal, una línea estatal muy cerca y trabajo petrolero que no todas las aseguradoras quieren.",
+      "cta": [
+        "¿Transportas en la Cuenca Pérmica?",
+        "Empieza la solicitud en línea o llámanos. Dinos qué transportas, si cruzas a Nuevo México y qué exige tu contrato. Si es algo que no podemos colocar, te lo decimos desde el principio."
+      ],
+      "body": [
+        [
+          "Lo que llevas fija el mínimo",
+          [
+            "Para los transportistas que no salen de Texas, el Departamento de Vehículos Motorizados de Texas (el DMV de Texas) publica el mínimo de seguro de responsabilidad civil según el tipo de carga:",
+            {
+              "ul": [
+                "<b>$500,000</b> para la mayoría de los transportistas privados o por pago con vehículos de más de 26,000 libras. La arena, la tubería y el equipo normalmente entran en este grupo.",
+                "<b>$1,000,000</b> para petróleo, para los demás materiales, residuos y sustancias peligrosas de la lista federal, y para productos del petróleo que son lubricantes o combustibles.",
+                "<b>$5,000,000</b> para el grupo de mayor peligro, que incluye sustancias peligrosas transportadas en tanques de carga, tanques portátiles o vehículos tipo tolva de más de 3,500 galones de agua."
+              ]
+            },
+            "Para los transportistas interestatales por pago, la tabla federal empieza en $750,000 para carga no peligrosa en vehículos de 10,001 libras o más, y usa los mismos escalones de $1,000,000 y $5,000,000 para petróleo y cargas peligrosas.",
+            "Con el agua producida y las cargas mixtas es donde la gente adivina mal. El mínimo depende de cómo se clasifica la carga en los documentos de embarque, así que dinos exactamente qué va en el tanque. La empresa para la que transportas por lo general pide más que el mínimo legal en su propio acuerdo. Mándanos también esa página."
+          ]
+        ],
+        [
+          "Autoridad de Texas, autoridad federal, o las dos",
+          [
+            {
+              "ul": [
+                "<b>No sales de Texas.</b> Sacas un número USDOT registrado como intraestatal y un certificado del DMV de Texas. Un transportista que lleva materiales peligrosos en una cantidad que requiere rótulos tiene que registrarse sin importar el peso del camión.",
+                "<b>Cruzas una línea estatal.</b> Necesitas autoridad interestatal para operar de la Administración Federal de Seguridad de Autotransportes (FMCSA).",
+                "<b>Haces las dos cosas.</b> El DMV de Texas lo dice claro: necesitas los dos tipos de autoridad, y una no cubre a la otra."
+              ]
+            },
+            "Esto pesa más en la Cuenca Pérmica que en casi cualquier otro lado, porque la cuenca sigue hacia el sureste de Nuevo México. Una carga de Odessa a un sitio cerca de Hobbs o Carlsbad cruza una línea estatal, y el viaje de regreso también. Dinos si eso pasa aunque sea de vez en cuando.",
+            "También tenemos licencia en Nuevo México. El transporte que empieza y termina dentro de Nuevo México se rige por las reglas de ese estado; dinos y las revisamos antes de cotizar. El panorama general está en nuestra página de <a href=\"/business-insurance/trucking-insurance/\">seguro para transportistas</a>."
+          ]
+        ],
+        [
+          "Los registros, y mantenerlos vigentes",
+          [
+            {
+              "ul": [
+                "<b>Form E.</b> El DMV de Texas lo tiene que recibir por vía electrónica de tu aseguradora antes de aprobar tu solicitud. Con comprar la póliza no basta.",
+                "<b>Cambio de compañía.</b> El nuevo Form E tiene que quedar registrado antes de que venza el anterior.",
+                "<b>Cancelación.</b> La ley de Texas exige que la aseguradora le avise al DMV con al menos 30 días de anticipación antes de terminar la cobertura de un transportista registrado.",
+                "<b>Es tu responsabilidad.</b> El DMV considera responsable al transportista, no a la aseguradora, de mantener el registro activo en todo momento.",
+                "<b>Los transportistas interestatales</b> tienen su propio registro federal y el endoso MCS-90 en la póliza."
+              ]
+            },
+            "No todas las aseguradoras hacen todos los registros. Preguntamos cuáles necesitas antes de cotizar, para que la póliza que elijas de verdad se pueda registrar. Para la parte de Texas, consulta <a href=\"/blog/texas-motor-carrier-form-e-insurance/\">el registro de seguro para transportistas de Texas</a>."
+          ]
+        ],
+        [
+          "El trabajo petrolero y las compañías que lo aseguran",
+          [
+            "Algunas operaciones petroleras las aseguran compañías especializadas y nadie más: crudo y otras cargas peligrosas, trabajo en caminos de arrendamiento petrolero (lease roads), movimiento de equipo pesado. No decimos que tengamos una compañía para cada una. Descríbenos la operación, y si es algo que las compañías con las que trabajamos no aceptan, te lo decimos desde el principio para que no pierdas días esperando.",
+            "Los acuerdos de servicio en el campo petrolero muchas veces piden más que la póliza del camión: responsabilidad civil general, responsabilidad por contaminación (pollution liability), compensación para trabajadores, una póliza umbrella y certificados que nombren a la empresa para la que transportas. Mándanos la página de seguros del acuerdo y te decimos cuáles partes podemos cotizar y cuáles no."
+          ]
+        ],
+        [
+          "Qué necesitamos para cotizar",
+          [
+            {
+              "ul": [
+                "Tu número USDOT y la autoridad que tienes o que estás solicitando",
+                "Qué transportas y para quién",
+                "Por dónde corres, y si algún viaje cruza a Nuevo México",
+                "Cada camión y cada remolque: año, marca, VIN y valor",
+                "Cada conductor: historial de la licencia y años con licencia comercial",
+                "Tu historial de pérdidas con la aseguradora actual y con las anteriores",
+                "Los requisitos de seguro de tu acuerdo de servicio o de tu contrato con el broker"
+              ]
+            }
+          ]
+        ],
+        [
+          "Cómo trabajamos contigo desde El Paso",
+          [
+            "Todo se hace por teléfono, mensaje y correo: las preguntas, las cotizaciones, el papeleo y los certificados. Nadie tiene que manejar hasta El Paso. Nuestro horario es de lunes a viernes, de 11 a. m. a 5 p. m., hora de la montaña, que es de mediodía a 6 p. m. en Midland y Odessa.",
+            "Una cotización para transportistas no sale de inmediato. Un suscriptor de cada compañía revisa la cuenta, y regresamos contigo con lo que ofreció cada una y lo que no aceptó cada una."
+          ]
+        ]
+      ],
+      "key": [
+        "No tenemos oficina en Midland ni en Odessa. Atendemos la Cuenca Pérmica desde El Paso por teléfono, mensaje y correo.",
+        "Texas fija $500,000 para la mayoría de los camiones intraestatales de más de 26,000 libras y $1,000,000 para petróleo y combustibles.",
+        "Cruzar a Nuevo México requiere autoridad interestatal de la FMCSA.",
+        "Algunas operaciones petroleras necesitan compañías especializadas. Te decimos desde el principio si no podemos colocar la tuya."
+      ],
+      "faq": [
+        [
+          "¿Tienen oficina en Midland o en Odessa?",
+          "No. Nuestra única oficina está en El Paso. Tenemos licencia en Texas y atendemos a negocios de Midland y Odessa por teléfono, mensaje y correo."
+        ],
+        [
+          "Solo transporto dentro de Texas. ¿Necesito autoridad federal?",
+          "Según el DMV de Texas, necesitas un número USDOT registrado como intraestatal y un certificado del DMV de Texas. La autoridad interestatal para operar de la FMCSA es para los transportistas que cruzan líneas estatales."
+        ],
+        [
+          "¿Cuál es el seguro mínimo para transportar petróleo crudo?",
+          "El DMV de Texas indica $1,000,000 para petróleo para los transportistas dentro de Texas, y la tabla federal usa la misma cifra para los interestatales. Ciertas cargas peligrosas a granel requieren $5,000,000. Tu contrato puede pedir más."
+        ],
+        [
+          "¿Pueden asegurar cualquier operación de transporte petrolero?",
+          "No. Algunas necesitan compañías especializadas que quizá no representamos. Dinos qué transportas y por dónde, y te decimos desde el principio si podemos colocarla."
+        ],
+        [
+          "Mi camión está parado entre un trabajo y otro. ¿Puedo quitar el seguro?",
+          "No mientras el certificado del DMV de Texas siga activo. El DMV dice que la autoridad es del transportista, no del camión, y a un transportista lo pueden multar por tener autoridad sin seguro registrado. Llámanos antes de cancelar cualquier cosa."
         ]
       ]
     }
