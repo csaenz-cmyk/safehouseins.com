@@ -58,20 +58,71 @@ Search Console answers a different question — which searches show and click
 which pages — and has no conversion data; joined with GA4 (Admin → Product
 links → Search Console) the two appear side by side.
 
-## Switching it on — what is needed from the owner
+## Switching it on — step by step
 
-1. **A GA4 property** for `www.safehouseins.com` in the agency's Google
-   account, and its **measurement ID** (`G-XXXXXXXXXX`). Free.
-2. Put it in `tools/nap.py` → `GA4_ID = 'G-…'`, rebuild, publish.
-3. In GA4 → Admin → Custom definitions, register these event-scoped
-   dimensions (same names): `form`, `product`, `link_area`, `page_lang`,
-   `page_state`, `page_city`, `origin_page`, `origin_state`, `origin_city`,
-   `visit_channel`. Without this GA4 collects them but does not show them.
-4. Mark `quote_submit`, `click_to_call`, `click_to_text` as key events.
-5. **Search Console:** add the property `safehouseins.com` as a *Domain*
-   property, verified with a DNS TXT record at the registrar — that covers www,
-   non-www and both languages and needs nothing in the repo. Submit
-   `https://www.safehouseins.com/sitemap.xml`.
+Checked on December 15, 2026: neither the repo nor www.safehouseins.com carries
+a Google tag or a Search Console verification. Whether the agency already has
+a GA4 property or a Search Console property in its Google account cannot be
+seen from here — start each part by looking.
+
+### Google Analytics 4
+
+1. Go to analytics.google.com signed in with the agency's Google account (the
+   one that owns the Google Business Profile, so everything lives together).
+2. **Is there already a property?** Admin (gear, bottom left) → the *Property*
+   column. If "Safe House Insurance" or safehouseins.com is listed, open it and
+   skip to step 5.
+3. Otherwise Admin → Create → Property. Name: `Safe House Insurance — sitio`.
+   Time zone: **United States,
+   Mountain Time** (El Paso). Currency: USD. Industry: Finance or Insurance. Size: small.
+   Objectives: *Generate leads*.
+4. Platform: **Web**. URL `www.safehouseins.com`, stream name `Sitio web`.
+   Leave *Enhanced measurement* on, but inside it (gear) turn **off** "Form
+   interactions" — the site reports its own form events, and Google's guess
+   would count them twice. When Google offers installation instructions, close
+   them: nothing is pasted into the site by hand.
+5. Admin → Data streams → the web stream → copy the **Measurement ID**
+   (`G-XXXXXXXXXX`). Send that ID. It is not a secret.
+6. Admin → Data collection → *Google signals*: leave off. Admin → Data
+   retention: set to **14 months**.
+7. After the site is published with the ID — Admin → Custom definitions →
+   Create custom dimension, scope **Event**, one for each name, with the event
+   parameter spelled exactly the same: `form`, `product`, `link_area`,
+   `page_lang`, `page_state`, `page_city`, `origin_page`, `origin_state`,
+   `origin_city`, `visit_channel`.
+8. Admin → Events → once `quote_submit`, `click_to_call`, `click_to_text` have
+   appeared (after the first real ones, up to a day), mark each as **key
+   event**. `quote_start` stays a plain event.
+9. Admin → Product links → Search Console links → Link, choose the property
+   from the next section.
+
+On the site side the ID goes in `tools/nap.py` (`GA4_ID = 'G-…'`), then the
+rebuild loop, then a Staging push. Analytics still will not load on Staging —
+only on the real host — so the proof is on Live, in GA4 → Reports → Realtime:
+open the site in a private window **without** an ad blocker, press a call
+button, and `click_to_call` appears within a minute.
+
+### Google Search Console
+
+1. Go to search.google.com/search-console with the same account.
+2. **Is the site already there?** Open the property list, top left. If
+   `safehouseins.com` appears as a *Domain* property and opens without asking
+   for verification, skip to step 6.
+3. Add property → **Domain** (left box) → `safehouseins.com` (no https, no
+   www). A Domain property covers www, the bare domain and both languages.
+4. Google shows a TXT record: `google-site-verification=…`. Copy it.
+5. The domain's DNS is in Cloudflare: dash.cloudflare.com → safehouseins.com →
+   DNS → Records → Add record. Type **TXT**, Name `@`, Content the value
+   copied, TTL Auto → Save. Back in Search Console press Verify (it can take a
+   few minutes). Leave the record in place for good.
+6. Sitemaps → enter `https://www.safehouseins.com/sitemap.xml` → Submit.
+   **Do this after the expansion is on Live**: before that the Live sitemap
+   lists 690 addresses, after it 760.
+7. Settings → Users and permissions: add anyone else who should see it.
+
+Nothing in the repo changes for Search Console. The first data appears two or
+three days after verification; it is the baseline to compare the expansion
+against, so verifying *before* publishing is worth it.
 
 None of this was done on the owner's behalf: creating accounts and properties
 is the owner's to do.

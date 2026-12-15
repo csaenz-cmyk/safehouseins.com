@@ -91,21 +91,90 @@ Once applied, each of the eight appears in the Callback Queue with: client and
 contact, product, the answers, language, date, source page, traffic source and
 UTM, and the queue's own status for follow-up — the eight items asked for.
 
-### Order of operations (none done yet)
+### Implementing it — step by step (none done yet)
 
-1. **AMS:** apply the patch on a branch (`git am docs/ams-request-lines.patch`
-   from the AMS repo), run `node tests/test_web_quote.mjs`, follow the AMS's
-   own release steps, deploy.
-2. **Check from the AMS side** with one fictitious request posted to its
-   `/web-quote` (the test file shows the body), then delete that row.
-3. **Site:** set `AMS_REQUEST_LINES=1` in the Pages project (Production; and
-   Preview only if previews should also write to the AMS — today they should
-   not). Until that variable is `1` the site does not send these lines, so the
-   site can go Live before or after the AMS change in either order.
-4. **Roll back:** remove `AMS_REQUEST_LINES`. Requests keep arriving by email
-   and on the agent page exactly as now. Nothing is lost either way: the AMS
-   copy runs *after* the request is saved and the notice sent, and a failed
-   copy never changes what the customer sees.
+Nothing below touches the production AMS until step 5, and step 5 needs the
+owner's yes.
+
+**1. Apply the patch on a branch of the AMS repo, not on `main`.**
+
+```
+cd safehouse-ams
+git fetch origin && git checkout -b web-request-lines origin/main
+git am /path/to/safehouseins.com/docs/ams-request-lines.patch
+```
+
+It changes two files: `functions/web-quote.js` and `tests/test_web_quote.mjs`.
+If `git am` refuses because `main` moved, stop and re-make the patch rather
+than forcing it.
+
+**2. The AMS's own tests** — no network, no database:
+
+```
+node tests/test_web_quote.mjs          # expect: 72 ok, 0 fallas
+```
+
+**3. The two sides together, isolated** — the site's real submit calling the
+AMS's real handler in one process, with a table in memory standing in for
+Supabase and no mail:
+
+```
+cd safehouseins.com
+node tools/amsbridge.mjs /path/to/safehouse-ams      # expect: all passed (30 checks)
+```
+
+What it proves, with fictitious people only:
+
+- switch off (today): the quote form's five lines reach the queue, the eight
+  are not sent, all thirteen are still saved and announced on the site;
+- switch on: thirteen rows, one per request; a second press of Send and a
+  retry of the same request number add no row and do not overwrite the first;
+- each of the eight rows carries client, contact, product, answers, language,
+  date, source page, UTM and `status: 'pending'`, and no rater seed;
+- the car row is identical with the switch on and off — the original quote
+  form is not affected;
+- without the shared secret the AMS refuses.
+
+Run against the AMS **without** the patch, the same script fails on the eight
+lines (the AMS answers 400 `line`) and passes the quote-form part — which is
+why the switch must not be turned on first.
+
+**4. See it in the AMS screen, still isolated.** The Callback Queue is drawn
+from the `callbacks` table, so the only way to *look* at a row without
+production data is an AMS that points at a database that is not production:
+a Cloudflare Pages **preview** deployment of the `web-request-lines` branch
+whose Preview variables hold a test Supabase project (`SUPABASE_URL`,
+`SUPABASE_SERVICE_KEY`) and its own `WEB_DOCS_SECRET`. If the AMS project's
+Preview environment shares the production Supabase — check before pushing the
+branch — skip this step rather than write test rows into the real queue; step 3
+already covers the behaviour, and step 6 covers the look with one controlled row.
+
+**5. Release the AMS** (owner's authorization): merge the branch and follow
+the AMS's own deploy command in its `CLAUDE.md` (`npm run stamp` before the
+commit, then deploy and push). The change is inert until the site sends the
+new lines: the five existing lines behave as before.
+
+**6. One controlled request in production, then the switch.**
+
+1. In the site's Pages project, **Production**: set `AMS_REQUEST_LINES` = `1`
+   and redeploy (a variable applies to the next deployment).
+2. Send one request from `/request` with an obviously fictitious name
+   ("PRUEBA — borrar").
+3. In the AMS: one row `CB-WEB-SH-…` in the Callback Queue, reason
+   "quote · general liability" (or the line chosen), with Language, Source
+   page and the answers in its details. Press nothing that creates a client.
+4. Send the same form again from a fresh page: a new request number, a second
+   row — expected. Reload the first confirmation: no new row.
+5. Send one car quote from `/quote`: its row still shows **⚡ Start Quote**.
+6. Close the test rows in the queue.
+
+On the site, `quote_requests.ams_status` says `sent` or `failed` per request,
+with the HTTP status in `ams_error` — a failed copy is visible, and never
+changes what the customer saw.
+
+**7. Roll back:** remove `AMS_REQUEST_LINES` and redeploy the site. Requests
+keep arriving by email and on the agent page exactly as now. The AMS change
+can stay; without the switch nothing uses it.
 
 ### What the proposal does not do
 
@@ -123,6 +192,7 @@ UTM, and the queue's own status for follow-up — the eight items asked for.
 node --test server/test/*.test.mjs                                   # 89: validation, storage, notice, origin, AMS switch
 NODE_PATH=/opt/node22/lib/node_modules node tools/requestbrowser.js  # the eight lines in a browser, both languages
 NODE_PATH=/opt/node22/lib/node_modules node tools/trackbrowser.js    # origin saved with the request; events
+node tools/amsbridge.mjs /path/to/safehouse-ams                      # site + AMS together, in memory
 ```
 
 All run against `tools/devserver.mjs` — a local server with an in-memory

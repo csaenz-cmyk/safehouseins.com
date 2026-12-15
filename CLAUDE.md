@@ -219,6 +219,9 @@ by company. These lines are copied to the AMS only with `AMS_REQUEST_LINES=1`
 (`amsQuoteOn`), after the AMS learns them (`docs/ams-request-lines.md`); until
 then they are worked from the agent page and the panel.
 `tools/requestbrowser.js` checks it in a browser; see `docs/quote-requests.md`.
+`node tools/amsbridge.mjs <ams checkout>` runs the site and the AMS together in
+memory. What Staging must not share with production is in
+`docs/staging-isolation.md`.
 
 **Where a request came from, and conversion events.** `assets/sh-track.js`
 is on every page (`i18n.tracking()` adds it as a page is written). It gives the

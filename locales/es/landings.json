@@ -1505,7 +1505,7 @@
         [
           "Mínimos y registros",
           [
-            "Para los transportistas interestatales que llevan carga por pago, las reglas federales fijan el mínimo de responsabilidad civil según lo que se transporta: <b>$750,000</b> para carga general en vehículos de 10,001 libras o más, y cantidades más altas para ciertos materiales peligrosos. Para los transportistas intraestatales de Texas, el DMV de Texas fija <b>$500,000</b> para la mayoría de los vehículos de más de 26,000 libras. Muchos brokers y embarcadores exigen $1,000,000 de todos modos.",
+            "Para los transportistas interestatales que llevan carga por pago, las reglas federales (49 CFR parte 387) fijan el mínimo de responsabilidad civil según el tamaño del vehículo y lo que se transporta, con cantidades más altas para ciertos materiales peligrosos. Para los transportistas intraestatales de Texas, el DMV de Texas fija <b>$500,000</b> para la mayoría de los vehículos de más de 26,000 libras. Los brokers y embarcadores muchas veces piden más que el mínimo legal.",
             "La aseguradora hace los registros que comprueban la cobertura, ante la FMCSA para la autoridad interestatal y ante el DMV de Texas para los transportistas intraestatales de Texas. Tu autoridad no queda activa hasta que los aceptan, y se suspende si la póliza se cancela. No todas las aseguradoras hacen todos los registros, así que dínoslo desde el principio. Para Texas, consulta <a href=\"/blog/texas-motor-carrier-form-e-insurance/\">el registro de seguro para transportistas de Texas</a>."
           ]
         ],
@@ -1530,7 +1530,7 @@
       ],
       "key": [
         "Los transportistas interestatales que llevan carga por pago responden ante la FMCSA. Los que solo operan en Texas se registran ante el DMV de Texas.",
-        "El mínimo federal de responsabilidad civil para carga general es de $750,000. Los brokers muchas veces exigen $1,000,000.",
+        "El mínimo legal depende de lo que transportas y por dónde. Los brokers muchas veces piden más.",
         "Tu autoridad depende de que los registros del seguro sigan activos.",
         "Los operadores arrendados a otro transportista de todos modos necesitan daños físicos y non-trucking liability."
       ],
@@ -2373,7 +2373,7 @@
                 "<b>$5,000,000</b> para el grupo de mayor peligro, que incluye sustancias peligrosas transportadas en tanques de carga, tanques portátiles o vehículos tipo tolva de más de 3,500 galones de agua."
               ]
             },
-            "Para los transportistas interestatales por pago, la tabla federal empieza en $750,000 para carga no peligrosa en vehículos de 10,001 libras o más, y usa los mismos escalones de $1,000,000 y $5,000,000 para petróleo y cargas peligrosas.",
+            "Los transportistas interestatales por pago siguen la tabla federal de 49 CFR 387.9, que también depende de lo que se transporta. Confirmamos con la aseguradora la cantidad que le toca a tu autoridad y a tus cargas antes de hacer el registro.",
             "Con el agua producida y las cargas mixtas es donde la gente adivina mal. El mínimo depende de cómo se clasifica la carga en los documentos de embarque, así que dinos exactamente qué va en el tanque. La empresa para la que transportas por lo general pide más que el mínimo legal en su propio acuerdo. Mándanos también esa página."
           ]
         ],
@@ -2454,7 +2454,7 @@
         ],
         [
           "¿Cuál es el seguro mínimo para transportar petróleo crudo?",
-          "El DMV de Texas indica $1,000,000 para petróleo para los transportistas dentro de Texas, y la tabla federal usa la misma cifra para los interestatales. Ciertas cargas peligrosas a granel requieren $5,000,000. Tu contrato puede pedir más."
+          "El DMV de Texas indica $1,000,000 para petróleo para los transportistas dentro de Texas. Ciertas cargas peligrosas a granel requieren $5,000,000. Los interestatales siguen la tabla federal, y tu contrato puede pedir más que cualquiera de las dos."
         ],
         [
           "¿Pueden asegurar cualquier operación de transporte petrolero?",

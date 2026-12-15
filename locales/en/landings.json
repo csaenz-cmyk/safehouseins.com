@@ -1505,7 +1505,7 @@
         [
           "Minimums and filings",
           [
-            "For for-hire interstate carriers, federal rules set the minimum liability by what is hauled: <b>$750,000</b> for general freight in vehicles of 10,001 pounds or more, and higher amounts for certain hazardous materials. For Texas intrastate carriers, the Texas DMV sets <b>$500,000</b> for most vehicles over 26,000 pounds. Many brokers and shippers require $1,000,000 regardless.",
+            "For for-hire interstate carriers, federal rules (49 CFR part 387) set the minimum liability by the size of the vehicle and by what is hauled, with higher amounts for certain hazardous materials. For Texas intrastate carriers, the Texas DMV sets <b>$500,000</b> for most vehicles over 26,000 pounds. Brokers and shippers often ask for more than the legal minimum.",
             "The insurance company makes the filings that prove the coverage, to FMCSA for interstate authority and to the Texas DMV for Texas intrastate carriers. Your authority is not active until they are accepted, and it is suspended if the policy cancels. Not every company makes every filing, so tell us at the start. For Texas, see <a href=\"/blog/texas-motor-carrier-form-e-insurance/\">the Texas motor carrier insurance filing</a>."
           ]
         ],
@@ -1530,7 +1530,7 @@
       ],
       "key": [
         "Interstate for-hire carriers answer to FMCSA. Texas-only carriers file with the Texas DMV.",
-        "Federal minimum liability for general freight is $750,000. Brokers often require $1,000,000.",
+        "The legal minimum depends on what you haul and where. Brokers often ask for more.",
         "Your authority depends on the insurance filings staying active.",
         "Leased owner-operators still need physical damage and non-trucking liability."
       ],
@@ -2373,7 +2373,7 @@
                 "<b>$5,000,000</b> for the highest-hazard group, which includes hazardous substances carried in cargo tanks, portable tanks or hopper-type vehicles of more than 3,500 water gallons."
               ]
             },
-            "For interstate for-hire carriers the federal schedule starts at $750,000 for non-hazardous freight in vehicles of 10,001 pounds or more, and uses the same $1,000,000 and $5,000,000 steps for oil and hazardous loads.",
+            "Interstate for-hire carriers follow the federal schedule in 49 CFR 387.9 instead, which also goes by what is hauled. We confirm the amount that applies to your authority and your loads with the insurance company before the filing is made.",
             "Produced water and mixed loads are where people guess wrong. The minimum follows how the load is classified on the shipping papers, so tell us exactly what is in the tank. The company you haul for usually asks for more than the legal minimum in its own agreement. Send us that page as well."
           ]
         ],
@@ -2454,7 +2454,7 @@
         ],
         [
           "What is the minimum insurance to haul crude oil?",
-          "The Texas DMV lists $1,000,000 for oil for carriers inside Texas, and the federal schedule uses the same figure for interstate carriers. Certain bulk hazardous loads require $5,000,000. Your contract may ask for more."
+          "The Texas DMV lists $1,000,000 for oil for carriers inside Texas. Certain bulk hazardous loads require $5,000,000. Interstate carriers follow the federal schedule, and your contract may ask for more than either."
         ],
         [
           "Can you insure any oilfield trucking operation?",
