@@ -119,3 +119,59 @@ business from El Paso.
 **Still open.** Request-line requests are not copied to the AMS. The Staging
 preview has no Turnstile key (Live has one). A named, licensed reviewer and
 licence numbers on the page are the owner's decision (`nap.py`).
+
+## Stage 3 — preparing for Live (December 15, 2026)
+
+Staging only. Nothing here is on Live.
+
+**Five more pages, each in English and Spanish** (`tools/landings_data.py`,
+copy in `locales/*/landings.json`):
+
+| Key | Address | Button |
+|---|---|---|
+| `ep-mexdocs` | `/texas/el-paso/car-insurance-mexican-license-matricula/` | quote form (car) |
+| `ep-nonowner-sr22` | `/texas/el-paso/non-owner-sr-22-insurance/` | call and text — the quote form asks for a vehicle |
+| `biz-contractors` | `/business-insurance/contractors/` | request form (`gl`) |
+| `biz-coi` | `/business-insurance/certificate-of-insurance/` | request form (`gl`) |
+| `biz-truck-permian` | `/business-insurance/trucking-insurance/midland-odessa/` | request form (`trucking`) |
+
+Decisions, and why:
+
+- **Matrícula consular and Mexican licence are one page, not two.** The same
+  person asks both questions, and the answer is the difference between them:
+  one is a licence, the other is identification. Two pages would have been
+  the same page with a word swapped.
+- **Each page links to the guide or article on its subject instead of
+  repeating it**: the non-owner guide explains the product, the El Paso page is
+  about the SR-22 filing with no car; the contractors article explains general
+  liability, the page starts from the contract. The contractors page is titled
+  "Contractors Insurance…" so it does not compete with the article
+  "General Liability Insurance for Texas Contractors".
+- **The Midland and Odessa page says, in its first sentence and first
+  question, that there is no office there.** Service is from El Paso.
+- **No page for oilfield contractors.** The request was conditional on
+  verifying access to those markets; nothing in `carriers.py` or
+  `genabout.EXTRA` confirms a specialty oilfield market. The trucking page
+  says plainly that some oilfield work needs companies the agency may not
+  represent. Build the page when the owner names the market.
+- Facts come from Texas DPS, the Texas statutes, TDI, TxDMV and New Mexico MVD
+  pages read on the day; the list of what was left out for lack of an official
+  source is in the stage 3 report. **To confirm before Live:** that companies
+  still accept a Mexican licence and a matrícula as the page says ("some of the
+  companies we work with"), and the federal trucking minimums (49 CFR 387.9),
+  which could not be re-read from this machine.
+
+**Also in stage 3:** where a request came from and conversion events
+(`docs/analytics.md`), the eight request lines end to end and the AMS proposal
+(`docs/ams-request-lines.md`, `docs/ams-request-lines.patch`), and a contrast
+fix on the two blocks the expansion itself added (`.who`, `.srcs` titles:
+`#5C7AA8` → `#52709E`).
+
+**Accessibility notices left as they are, on purpose** — they belong to the
+existing design, on every page, and changing them changes pages already on
+Live: the footer disclaimer (`#8A99AE`, 2.8:1; would need about `#67768D`), the
+blue section labels (`#1666ED` on `#E8F1FE`, 4.44:1; `#1260E6` passes and is
+barely distinguishable), small grey captions on cards (`#7C8BA4`, `#8B9AB2`),
+and the footer's column titles being `<h5>` (a tag change with the same look
+would clear the heading-order notice). All four can be fixed without changing
+the identity; they need the owner's yes because they touch existing pages.
