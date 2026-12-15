@@ -181,6 +181,9 @@ function one(r, referral) {
   if (f.property) html += '<section><h2>Property</h2>' + tree(f.property) + '</section>';
   if (f.request) html += '<section><h2>Request details</h2>' + tree(f.request) + '</section>';
   if (f.motorcycle) html += '<section><h2>Motorcycle</h2>' + tree(f.motorcycle, ['disclosure']) + '</section>';
+  let origin = null;
+  try { origin = r.origin_json ? JSON.parse(r.origin_json) : null; } catch (e) { origin = null; }
+  if (origin) html += '<section><h2>Where it came from</h2>' + table(origin) + '</section>';
   html += '<section><h2>Additional information</h2>' + (f.notes ? '<p class="q">' + esc(f.notes) + '</p>' : '') + (table(other) || '<p class="meta">Nothing else.</p>') + '</section>';
   const disc = f.disclosure || {};
   html += '<section><h2>Consents</h2>'

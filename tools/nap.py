@@ -42,6 +42,12 @@ EMAIL = 'contact@safehouseins.com'
 # ---- unverified: keep None until the agency confirms --------------------
 # See docs/OWNER_VERIFICATION_NEEDED.md. Anything None here is omitted from
 # the page and from schema; nothing invents a value to fill the gap.
+# Google Analytics 4 measurement ID ("G-XXXXXXXXXX"). None = no analytics is
+# loaded anywhere: assets/sh-track.js still remembers where a visit came from
+# for the forms, and sends nothing to anyone. Set it only with the ID of the
+# agency's own property (docs/analytics.md), then rebuild.
+GA4_ID       = None
+
 # Confirmed by the agency: neither Texas nor New Mexico requires an agency to
 # publish its license number on a website. Texas allows the licensed name, a
 # registered DBA, *or* the number — the name alone satisfies it. So the site

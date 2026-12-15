@@ -282,8 +282,25 @@ def write(rel, doc):
     path = out_path(rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w', encoding='utf-8') as fh:
-        fh.write(localize_paths(nobreak(doc)))
+        fh.write(localize_paths(tracking(nobreak(doc))))
     return path
+
+
+# Every page carries assets/sh-track.js (read its head): where the visit came
+# from, for the forms, and the conversion events when nap.GA4_ID is set. One
+# tag before </body>, written here so no generator has to remember it; running
+# it twice changes nothing. An absolute address, because pages sit at four
+# depths and the Spanish tree one deeper.
+_TRACK = re.compile(r'<script src="/assets/sh-track\.js"[^>]*></script>\n?')
+def tracking(doc):
+    import nap
+    doc = _TRACK.sub('', doc)
+    if '</body>' not in doc:
+        return doc
+    tag = ('<script src="/assets/sh-track.js" defer data-sh-track'
+           + (' data-ga="%s"' % nap.GA4_ID if nap.GA4_ID else '') + '></script>\n')
+    i = doc.rindex('</body>')
+    return doc[:i] + tag + doc[i:]
 
 
 # A phone number is one word to the person reading it, but not to a browser,

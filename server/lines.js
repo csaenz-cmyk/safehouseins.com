@@ -5,11 +5,10 @@
 //
 // REQUEST_LINES are the ones with no online questionnaire. /request/ asks a
 // few questions and an agent takes it from there. They are saved, announced
-// and read exactly like the others, but they are NOT copied to the AMS: its
-// /web-quote endpoint knows the five quote lines and nothing else, and sending
-// it a general liability request would file a car quote with no car in it.
-// Add a line to the AMS first, then move it here out of REQUEST_LINES' guard
-// in server/quote-ams.js.
+// and read exactly like the others. They are copied to the AMS only where
+// AMS_REQUEST_LINES=1 (server/quote-ams.js): its /web-quote endpoint has to
+// learn these line names first, and until then it answers 400 to each one.
+// docs/ams-request-lines.md has the change the AMS needs.
 export const QUOTE_LINES = ['car', 'home', 'moto', 'commercial', 'renters'];
 export const REQUEST_LINES = ['gl', 'bop', 'wc', 'pl', 'property', 'trucking', 'mexico', 'mobilehome'];
 export const LINES = [...QUOTE_LINES, ...REQUEST_LINES];

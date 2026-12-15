@@ -85,8 +85,18 @@ const SCHEMA = [
 // Once per database per running instance; the statements are no-ops after the
 // first time, so a fresh deployment needs no setup step.
 const ready = new WeakMap();
+// Columns added after the table first shipped. D1 has no ADD COLUMN IF NOT
+// EXISTS, so each is tried and "duplicate column" is the answer that means done.
+const LATER = ['ALTER TABLE quote_requests ADD COLUMN origin_json TEXT'];
 export function ensureSchema(db) {
-  if (!ready.has(db)) ready.set(db, db.batch(SCHEMA.map((s) => db.prepare(s))).catch((e) => { ready.delete(db); throw e; }));
+  if (!ready.has(db)) {
+    ready.set(db, (async () => {
+      await db.batch(SCHEMA.map((s) => db.prepare(s)));
+      for (const s of LATER) {
+        try { await db.prepare(s).run(); } catch (e) { if (!/duplicate column/i.test(String(e && e.message))) throw e; }
+      }
+    })().catch((e) => { ready.delete(db); throw e; }));
+  }
   return ready.get(db);
 }
 
@@ -150,7 +160,30 @@ export function check(body) {
   const marketing = consent(k.marketing, true);
   if (sms.accepted && !sms.text) refuse(400, 'consent');
 
-  return { idemKey, line, lang, firstName, lastName, email, phone, form, formJson, notice, sms, marketing };
+  return { idemKey, line, lang, firstName, lastName, email, phone, form, formJson, notice, sms, marketing,
+    origin: originOf(body.origin) };
+}
+
+// Where the request came from, as the browser remembers it (assets/sh-track.js):
+// the page the form was opened from, the first page of the visit, the site that
+// sent the visitor and the campaign tags on that first address. It is optional
+// and never trusted for anything but reading: a fixed set of short, plain
+// fields, paths without their query string, a host instead of a full address.
+// Nothing here identifies a person.
+const ORIGIN_KEYS = ['page', 'landing', 'referrer', 'channel', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'click_id'];
+const PLAIN = /[\u0000-\u001f\u007f<>`\\]/g;
+export function originOf(o) {
+  if (!o || typeof o !== 'object' || Array.isArray(o)) return null;
+  const out = {};
+  for (const k of ORIGIN_KEYS) {
+    let v = typeof o[k] === 'string' ? o[k].replace(PLAIN, '').trim() : '';
+    if (!v) continue;
+    if (k === 'page' || k === 'landing') { v = v.split(/[?#]/)[0]; if (v[0] !== '/') continue; }
+    if (k === 'referrer') { v = v.replace(/^[a-z]+:\/\//i, '').split(/[/?#]/)[0].toLowerCase(); if (!/^[a-z0-9.-]{3,}$/.test(v)) continue; }
+    if (k === 'click_id' && !/^(gclid|fbclid|msclkid)$/.test(v)) continue;
+    out[k] = v.slice(0, 120);
+  }
+  return Object.keys(out).length ? out : null;
 }
 
 // ------------------------------------------------------------- utilities ---
@@ -369,6 +402,7 @@ export async function submit(request, env, fetchImpl = fetch, waitUntil = null) 
         marketing_consent: v.marketing.accepted ? 1 : 0, marketing_text: v.marketing.text,
         marketing_version: v.marketing.version, marketing_at: v.marketing.accepted ? now : null,
         ip_hash: ipHash, delivery: 'pending', attempts: 0, is_test: test ? 1 : 0, view_key: newKey(),
+        origin_json: v.origin ? JSON.stringify(v.origin) : null,
       };
       const cols = Object.keys(rec);
       await db.prepare('INSERT INTO quote_requests (' + cols.join(',') + ') VALUES (' + cols.map(() => '?').join(',') + ')')

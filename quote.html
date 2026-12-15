@@ -5648,12 +5648,15 @@
         marketing:{accepted:!!(mkt&&mkt.checked),text:shownText('mktTx'),version:TT('marketingVersion')}
       }};
     body.referral=refBody();
+    // Where the visit came from (assets/sh-track.js): the page, never the person.
+    if(window.shOrigin){ try{ body.origin=window.shOrigin(); }catch(e){} }
     tsToken()
       .then(function(tok){ if(tok) body.turnstile=tok; return postRequest(body); })
       .then(function(d){
         tsSpent(); busy=false;
         document.getElementById('reqId').textContent=d.id;
         document.getElementById('reqNum').hidden=false;
+        if(window.shTrack){ try{ window.shTrack('quote_submit',{form:'quote',product:body.line},d.id); }catch(e){} }
         var dm=document.getElementById('doneMail');
         dm.textContent=d.confirmation?TT('req.mailed',{email:p.email}):''; dm.hidden=!d.confirmation;
         btn.classList.remove('sending'); btn.removeAttribute('aria-busy'); btn.innerHTML=label;
@@ -6249,5 +6252,6 @@
   });
 })();
 </script><!--/block:switchjs-->
+<script src="/assets/sh-track.js" defer data-sh-track></script>
 </body>
 </html>

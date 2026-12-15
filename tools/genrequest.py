@@ -320,6 +320,8 @@ def body():
       consents:{notice:{text:shown('rqNotice'),version:NOTICE_V},
         sms:{accepted:$('rqSms').checked,text:shown('rqSmsTx')},
         marketing:{accepted:$('rqMkt').checked,text:shown('rqMktTx'),version:MKT_V}}};
+    // Where the visit came from (assets/sh-track.js): the page, never the person.
+    if(window.shOrigin){ try{ body.origin=window.shOrigin(); }catch(e){} }
     tsToken().then(function(tok){
       if(tok) body.turnstile=tok;
       var ctrl=new AbortController(), t=setTimeout(function(){ ctrl.abort(); },25000);
@@ -330,6 +332,7 @@ def body():
     }).then(function(d){
       tsSpent(); busy=false;
       $('rqDoneId').textContent=d.id; $('rqDoneMail').hidden=!d.confirmation;
+      if(window.shTrack){ try{ window.shTrack('quote_submit',{form:'request',product:body.line},d.id); }catch(e){} }
       form.hidden=true; $('rqDone').hidden=false; $('rqDoneH').focus();
       $('rqCard').scrollIntoView({block:'start'});
     }).catch(function(e){ tsSpent(); fail(e&&e.code); });

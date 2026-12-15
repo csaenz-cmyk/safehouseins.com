@@ -1,0 +1,111 @@
+From 9bec062314e1078138a8a15f3a693bdc150f4d8a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 15 Dec 2026 20:10:55 +0000
+Subject: [PATCH] web-quote: las ocho lineas del formulario corto del sitio,
+ con idioma y origen
+
+Propuesta, sin publicar: /web-quote acepta gl, bop, wc, pl, property,
+trucking, mexico y mobilehome (safehouseins.com/request) y las pone en el
+Callback Queue como las demas lineas sin cotizador. Cada callback dice el
+idioma del visitante y, cuando el sitio lo manda, la pagina de origen, el
+canal y las etiquetas UTM.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01NBpJJUakscwTRHym4LfMK4
+---
+ functions/web-quote.js   | 27 ++++++++++++++++++++++++---
+ tests/test_web_quote.mjs | 20 ++++++++++++++++++++
+ 2 files changed, 44 insertions(+), 3 deletions(-)
+
+diff --git a/functions/web-quote.js b/functions/web-quote.js
+index e1dcbdb..269b86f 100644
+--- a/functions/web-quote.js
++++ b/functions/web-quote.js
+@@ -5,7 +5,8 @@
+ // POST /web-quote   JSON: { id: "SH-…", line, lang, createdAt,
+ //                           contact: {firstName,lastName,email,phone},
+ //                           form: <el contrato de /public-quote>,
+-//                           consents: { notice, sms, marketing } }
++//                           consents: { notice, sms, marketing },
++//                           origin: { page, landing, referrer, channel, utm_* } (opcional) }
+ //                   → UN renglon en el Callback Queue, CB-WEB-<SH-…>
+ //
+ // Lo que el agente ve: el callback con todo lo que escribio el visitante, y
+@@ -35,7 +36,24 @@ import { seedFromWeb, callbackDetailsFor } from './public-quote.js';
+ import { languageFromWebsite } from './_language.js';
+ 
+ const ID = /^SH-\d{6}-[A-Z0-9]{6}$/;
+-const LINES = { car: 'auto', home: 'home', renters: 'renters', moto: 'motorcycle', commercial: 'commercial' };
++const LINES = { car: 'auto', home: 'home', renters: 'renters', moto: 'motorcycle', commercial: 'commercial',
++  // El formulario corto del sitio (safehouseins.com/request): lineas sin
++  // cotizador en linea. Llegan con sus respuestas en form.request y se enseñan
++  // campo por campo, igual que casa o renters. No hay Start Quote para ellas.
++  gl: 'general liability', bop: 'business owners policy', wc: 'workers compensation', pl: 'professional liability',
++  property: 'commercial property', trucking: 'trucking', mexico: 'mexico tourist auto', mobilehome: 'mobile home' };
++
++// De donde vino la visita (el sitio lo manda en d.origin): la pagina del
++// formulario, la primera pagina, el sitio que la mando y las etiquetas de
++// campaña. Solo estos campos, cortos y sin marcado; nada de esto dice quien es.
++const ORIGIN = { page: 'Source page', landing: 'First page of the visit', referrer: 'Came from', channel: 'Channel',
++  utm_source: 'UTM source', utm_medium: 'UTM medium', utm_campaign: 'UTM campaign', utm_term: 'UTM term', utm_content: 'UTM content', click_id: 'Ad click' };
++export function originDetails(o) {
++  const out = {};
++  if (!o || typeof o !== 'object' || Array.isArray(o)) return out;
++  for (const [k, label] of Object.entries(ORIGIN)) { const v = typeof o[k] === 'string' ? clean(o[k], 120) : ''; if (v) out[label] = v; }
++  return out;
++}
+ const MAX_BODY = 96 * 1024;
+ 
+ const json = (status, data) => new Response(JSON.stringify(data), {
+@@ -98,6 +116,9 @@ export function callbackFor(d, now = new Date()) {
+     summary = `Website quote request (${LINES[line]})`;
+   }
+   if (notes) details['Visitor notes'] = notes;
++  details['Language'] = lang === 'es' ? 'Spanish' : 'English';
++  const origin = originDetails(d.origin);
++  Object.assign(details, origin);
+   const k = d.consents || {};
+   const sms = k.sms || {};
+   const smsOk = sms.accepted === true;
+@@ -121,7 +142,7 @@ export function callbackFor(d, now = new Date()) {
+     // cliente NUEVO que crea (nunca en uno que ya existia — auditoria S-02).
+     webSmsConsent: { granted: smsOk, at: clean(sms.at || form.smsConsentAt, 40) || iso,
+       text: smsOk ? clean(sms.text || form.smsConsentText, 1000) : '', source: 'safehouseins.com/quote' },
+-    webRequest: { id: d.id, line, lang, at: clean(d.createdAt, 40) || iso },
++    webRequest: { id: d.id, line, lang, at: clean(d.createdAt, 40) || iso, ...(Object.keys(origin).length ? { origin } : {}) },
+     time: iso, date: iso.slice(0, 10),
+   };
+ }
+diff --git a/tests/test_web_quote.mjs b/tests/test_web_quote.mjs
+index 503fbb7..6b4ca6d 100644
+--- a/tests/test_web_quote.mjs
++++ b/tests/test_web_quote.mjs
+@@ -207,5 +207,25 @@ console.log('\n4. ⚡ Start Quote en el AMS usa el seed del sitio');
+      && !saved[0].smsConsent && !saved[0].webQuote && opened[0].seed.vehicles[0].make === 'Nissan');
+ }
+ 
++// ── Las ocho lineas del formulario corto (safehouseins.com/request) ──────────
++{
++  const req = { businessName: 'Ruiz Hauling', operation: 'Own authority', trucks: '2 to 5', zip: '79925', state: 'TX', needBy: 'This month' };
++  for (const [line, label] of [['gl', 'general liability'], ['bop', 'business owners policy'], ['wc', 'workers compensation'], ['pl', 'professional liability'],
++    ['property', 'commercial property'], ['trucking', 'trucking'], ['mexico', 'mexico tourist auto'], ['mobilehome', 'mobile home']]) {
++    const row = callbackFor({ id: 'SH-261215-ABC234', line, lang: 'es', createdAt: '2026-12-15T18:00:00Z',
++      contact: { firstName: 'Ana', lastName: 'Ruiz', phone: '(915) 555-0142', email: 'ana@example.com' },
++      form: { firstName: 'Ana', lastName: 'Ruiz', request: req, notes: 'Call after 5', source: 'request-form', preferredLanguage: 'es' },
++      consents: { sms: { accepted: false }, marketing: { accepted: false } },
++      origin: { page: '/es/business-insurance/trucking-insurance/', landing: '/es/texas/', referrer: 'www.google.com', channel: 'organic', utm_source: 'gbp', junk: '<b>x</b>', click_id: 'gclid' } });
++    ok(line + ': entra como "quote · ' + label + '"', row.reason === 'quote · ' + label && row.details['Line'] === label);
++    ok(line + ': sus respuestas se leen, sin Start Quote', /Ruiz Hauling/.test(row.details.request) && /2 to 5/.test(row.details.request) && !row.webSeed);
++    ok(line + ': idioma, pagina de origen y UTM', row.details['Language'] === 'Spanish' && row.details['Source page'] === '/es/business-insurance/trucking-insurance/'
++      && row.details['Channel'] === 'organic' && row.details['UTM source'] === 'gbp' && row.details['Came from'] === 'www.google.com' && !('junk' in row.details));
++    ok(line + ': sin cliente ligado, pendiente', row.clientId === '' && row.status === 'pending' && row.webRequest.origin['Source page']);
++  }
++  const car = callbackFor({ id: 'SH-261215-ABC234', line: 'car', lang: 'en', contact: {}, form: FORM, consents: {} });
++  ok('carro sin origin: igual que antes, sin campos de origen', !('Source page' in car.details) && !car.webRequest.origin && !!car.webSeed);
++}
++
+ console.log(`\n${pass} ok, ${fail} fallas`);
+ process.exit(fail ? 1 : 0);
+-- 
+2.43.0
+

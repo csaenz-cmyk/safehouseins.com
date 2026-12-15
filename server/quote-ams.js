@@ -1,4 +1,4 @@
-import { QUOTE_LINES } from './lines.js';
+import { QUOTE_LINES, REQUEST_LINES } from './lines.js';
 // A quote request, on to the AMS — after it is saved and the agency is told.
 //
 // The AMS (functions/web-quote.js there) turns it into a Callback Queue entry,
@@ -40,9 +40,11 @@ export function amsQuoteUrl(env) {
   if (env.AMS_DOCS_URL && /\/web-docs\/?$/.test(env.AMS_DOCS_URL)) return env.AMS_DOCS_URL.replace(/\/web-docs\/?$/, '/web-quote');
   return '';
 }
-// Only the five lines the AMS knows (server/lines.js says why).
+// The five lines the AMS has always known — and the request form's eight once
+// AMS_REQUEST_LINES=1 says the AMS has been taught them (docs/ams-request-lines.md).
+// Without the switch the AMS would answer 400 "line" to each one.
 export const amsQuoteOn = (env, rec) => !!(amsQuoteUrl(env) && env.AMS_DOCS_SECRET && rec && !rec.is_test
-  && QUOTE_LINES.includes(rec.line));
+  && (QUOTE_LINES.includes(rec.line) || (env.AMS_REQUEST_LINES === '1' && REQUEST_LINES.includes(rec.line))));
 
 // What the AMS reads. The form is sent exactly as the visitor's browser built
 // it — it is already the AMS contract (docs/quote-api.md); nothing is renamed
@@ -50,8 +52,13 @@ export const amsQuoteOn = (env, rec) => !!(amsQuoteUrl(env) && env.AMS_DOCS_SECR
 export function amsQuoteBody(rec) {
   let form = {};
   try { form = JSON.parse(rec.form_json || '{}'); } catch (e) { form = {}; }
+  let origin = null;
+  try { origin = rec.origin_json ? JSON.parse(rec.origin_json) : null; } catch (e) { origin = null; }
   return {
     id: rec.id, line: rec.line, lang: rec.lang, createdAt: rec.created_at,
+    // Where it came from (page, first page, referrer host, campaign tags). The
+    // AMS ignores a field it does not know, so this is safe before it reads it.
+    ...(origin ? { origin } : {}),
     contact: { firstName: rec.first_name, lastName: rec.last_name, email: rec.email, phone: rec.phone },
     form,
     consents: {
