@@ -89,8 +89,9 @@ is the owner's to do.
 - The privacy policy's section 10 already says the site uses cookies and
   similar technologies to understand how visitors use it. If advertising
   features are ever turned on, that section needs a lawyer's look first.
-- `_headers` gives `sh-track.js` an hour's cache instead of the year the rest
-  of `/assets/` gets, because the file keeps its name when it changes.
+- The script's address carries a short hash of its contents (`?v=…`), added
+  by `i18n.tracking()`, so a change reaches visitors at once even though
+  `/assets/` is cached for a year.
 
 ## The request's origin is separate from Analytics
 

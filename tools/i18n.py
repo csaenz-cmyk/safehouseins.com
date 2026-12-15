@@ -291,13 +291,16 @@ def write(rel, doc):
 # tag before </body>, written here so no generator has to remember it; running
 # it twice changes nothing. An absolute address, because pages sit at four
 # depths and the Spanish tree one deeper.
-_TRACK = re.compile(r'<script src="/assets/sh-track\.js"[^>]*></script>\n?')
+_TRACK = re.compile(r'<script src="/assets/sh-track\.js[^"]*"[^>]*></script>\n?')
 def tracking(doc):
     import nap
     doc = _TRACK.sub('', doc)
     if '</body>' not in doc:
         return doc
-    tag = ('<script src="/assets/sh-track.js" defer data-sh-track'
+    # /assets/ is cached for a year, so the address changes when the file does.
+    import hashlib
+    v = hashlib.sha1(open(os.path.join(ROOT, 'assets', 'sh-track.js'), 'rb').read()).hexdigest()[:8]
+    tag = ('<script src="/assets/sh-track.js?v=' + v + '" defer data-sh-track'
            + (' data-ga="%s"' % nap.GA4_ID if nap.GA4_ID else '') + '></script>\n')
     i = doc.rindex('</body>')
     return doc[:i] + tag + doc[i:]
