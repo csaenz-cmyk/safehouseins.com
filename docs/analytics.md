@@ -1,9 +1,18 @@
 # Measuring conversions
 
-December 2026. **The site had no analytics of any kind before this**: no
-Google Analytics tag, no Tag Manager, no Search Console verification file or
-meta tag in the repo. What is built now is ready and switched off; it starts
-measuring when one line is filled in.
+**Connected December 15, 2026, on Staging:** GA4 property "Safe House
+Insurance", web stream `https://www.safehouseins.com`, measurement ID
+`G-LGRGZBW2NC` (`tools/nap.py` → `GA4_ID`). Every page carries it; Analytics
+starts receiving data the day the version is published on Live, because the
+script reports **only** from `www.safehouseins.com`.
+
+**No Google tag existed before this** — checked in the whole repo and on 16
+Live pages (home, quote form, pay, claims, ID card, lienholder, blog, guides,
+cities, 404): no gtag, no Tag Manager, no Universal Analytics, no Zaraz, no
+Search Console verification. So there is nothing to remove and nothing that
+could double-count. If anyone later adds Google's own snippet by hand, or a
+Tag Manager container, or turns on Zaraz in Cloudflare, every page view and
+event would be counted twice: this script is the only tag, on purpose.
 
 ## What is measured
 
@@ -58,51 +67,52 @@ Search Console answers a different question — which searches show and click
 which pages — and has no conversion data; joined with GA4 (Admin → Product
 links → Search Console) the two appear side by side.
 
-## Switching it on — step by step
+## In the GA4 property — settings to finish
 
-Checked on December 15, 2026: neither the repo nor www.safehouseins.com carries
-a Google tag or a Search Console verification. Whether the agency already has
-a GA4 property or a Search Console property in its Google account cannot be
-seen from here — start each part by looking.
+Done by the owner: property and web stream created, measurement ID handed over.
+Still to do in GA4 (Admin = the gear, bottom left):
 
-### Google Analytics 4
+1. **Enhanced measurement** — Data streams → the web stream → the gear beside
+   *Enhanced measurement*. Leave *Page views*, *Scrolls*, *Outbound clicks*,
+   *File downloads* on. Turn **off**:
+   - *Form interactions*: the site reports its own `quote_start` and
+     `quote_submit`; Google's `form_start` / `form_submit` would be a second,
+     less accurate count of the same thing, and `form_submit` fires on a press
+     that the server may still refuse.
+   - *Site search*: the site has no search box; left on, it treats some
+     address parameters as searches.
+   - Under *Page views* → advanced: *Page changes based on browser history
+     events* can stay on (the site does not change pages that way).
+2. **Data retention** — Data collection and modification → Data retention →
+   **14 months** (the default is 2).
+3. **Google signals** — Data collection → leave **off**. The script also asks
+   for it off, and for no ad personalisation.
+4. **Internal traffic** (optional, recommended) — Data streams → the stream →
+   Configure tag settings → Show more → *Define internal traffic* → the
+   office's public IP. Then Data settings → Data filters → *Internal Traffic*
+   → **Active**. Without this, the agents' own visits count as customers.
+5. **Redact data** — the stream already has *Email* redaction active. The
+   script sends an address with every parameter removed except campaign tags,
+   so query-parameter redaction is not needed; turning it on does no harm.
+6. **After publishing** — Admin → Custom definitions → *Create custom
+   dimension*, scope **Event**, one per name, spelled exactly: `form`,
+   `product`, `link_area`, `page_lang`, `page_state`, `page_city`,
+   `origin_page`, `origin_state`, `origin_city`, `visit_channel`. GA4 collects
+   them either way but only shows registered ones, and only from the day they
+   are registered — do this the same day.
+7. **Key events** — Admin → Events, once each has arrived at least once:
+   mark `quote_submit`, `click_to_call`, `click_to_text` as key events.
+   `quote_start` stays a plain event (it is the top of the funnel).
+8. **Search Console link** — Admin → Product links → Search Console links.
 
-1. Go to analytics.google.com signed in with the agency's Google account (the
-   one that owns the Google Business Profile, so everything lives together).
-2. **Is there already a property?** Admin (gear, bottom left) → the *Property*
-   column. If "Safe House Insurance" or safehouseins.com is listed, open it and
-   skip to step 5.
-3. Otherwise Admin → Create → Property. Name: `Safe House Insurance — sitio`.
-   Time zone: **United States,
-   Mountain Time** (El Paso). Currency: USD. Industry: Finance or Insurance. Size: small.
-   Objectives: *Generate leads*.
-4. Platform: **Web**. URL `www.safehouseins.com`, stream name `Sitio web`.
-   Leave *Enhanced measurement* on, but inside it (gear) turn **off** "Form
-   interactions" — the site reports its own form events, and Google's guess
-   would count them twice. When Google offers installation instructions, close
-   them: nothing is pasted into the site by hand.
-5. Admin → Data streams → the web stream → copy the **Measurement ID**
-   (`G-XXXXXXXXXX`). Send that ID. It is not a secret.
-6. Admin → Data collection → *Google signals*: leave off. Admin → Data
-   retention: set to **14 months**.
-7. After the site is published with the ID — Admin → Custom definitions →
-   Create custom dimension, scope **Event**, one for each name, with the event
-   parameter spelled exactly the same: `form`, `product`, `link_area`,
-   `page_lang`, `page_state`, `page_city`, `origin_page`, `origin_state`,
-   `origin_city`, `visit_channel`.
-8. Admin → Events → once `quote_submit`, `click_to_call`, `click_to_text` have
-   appeared (after the first real ones, up to a day), mark each as **key
-   event**. `quote_start` stays a plain event.
-9. Admin → Product links → Search Console links → Link, choose the property
-   from the next section.
+**Checking it on the day of publishing.** GA4 → Reports → Realtime. Open
+www.safehouseins.com in a private window with no ad blocker, open a product
+page with `?utm_source=prueba&utm_medium=test`, press a call button: within a
+minute Realtime shows the page view, the source "prueba" and `click_to_call`.
+The yellow "Data collection isn't active" banner on the stream clears within
+48 hours of the first visit.
 
-On the site side the ID goes in `tools/nap.py` (`GA4_ID = 'G-…'`), then the
-rebuild loop, then a Staging push. Analytics still will not load on Staging —
-only on the real host — so the proof is on Live, in GA4 → Reports → Realtime:
-open the site in a private window **without** an ad blocker, press a call
-button, and `click_to_call` appears within a minute.
-
-### Google Search Console
+## Google Search Console
 
 1. Go to search.google.com/search-console with the same account.
 2. **Is the site already there?** Open the property list, top left. If
@@ -135,8 +145,14 @@ is the owner's to do.
 - **Global Privacy Control and Do Not Track are honoured**: Analytics is not
   loaded at all for those visitors. The request's origin still works — it
   never leaves the site.
-- `allow_google_signals` and ad personalisation are off; IPs are anonymised by
-  GA4 itself.
+- `allow_google_signals` and ad personalisation are off; GA4 does not store IP
+  addresses.
+- **The address Google receives is rebuilt from a list** (`clean()` in the
+  script): it keeps `utm_*`, the ad click ids (`gclid`, `gbraid`, `wbraid`,
+  `msclkid`) and the two product parameters (`type`, `line`), and drops every
+  other parameter. No page puts personal data in its address today; this
+  makes sure a future link cannot. An outside referrer is sent as its origin
+  only, so a search typed into Google never reaches Analytics.
 - The privacy policy's section 10 already says the site uses cookies and
   similar technologies to understand how visitors use it. If advertising
   features are ever turned on, that section needs a lawyer's look first.
@@ -158,6 +174,8 @@ Analytics off, and it is what will appear in the AMS Callback Queue — see
 NODE_PATH=/opt/node22/lib/node_modules node tools/trackbrowser.js
 ```
 
-21 checks in a real browser: the events, once each; nothing personal in them;
-nothing requested from Google on a non-production host; Analytics loading on
-the real host with an ID; nothing loading under Global Privacy Control.
+31 checks in a real browser, with the real ID, every request to Google answered
+by the test itself so nothing reaches the property: the events, once each;
+nothing personal in them or in the address sent; nothing requested from Google
+on a non-production host; one tag and one page view per page on the real host;
+nothing loading under Global Privacy Control.

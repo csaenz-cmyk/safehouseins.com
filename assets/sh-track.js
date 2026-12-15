@@ -83,11 +83,31 @@
   var active = !!(GA && LIVE && !OPTOUT);
   w.shEvents = [];
   function gtag() { w.dataLayer.push(arguments); }
+  // The address Google receives is rebuilt from a list: campaign tags and ad
+  // click ids (which Analytics needs for attribution) and the two parameters
+  // that name a product. Anything else a link might ever carry — a name, a
+  // policy number, an email typed into a URL by someone — is dropped here, not
+  // trusted to never appear. The referrer is cut the same way, and an outside
+  // referrer to its origin only.
+  var KEEP = /^(utm_(source|medium|campaign|term|content|id)|gclid|gbraid|wbraid|msclkid|type|line)$/;
+  function clean(u, outside) {
+    try {
+      var x = new URL(u, location.href);
+      if (outside) return x.origin + '/';
+      var q = new URLSearchParams(), any = false;
+      x.searchParams.forEach(function (v, k) { if (KEEP.test(k)) { q.append(k, short(v)); any = true; } });
+      return x.origin + x.pathname + (any ? '?' + q.toString() : '');
+    } catch (e) { return location.origin + location.pathname; }
+  }
+  w.shPageLocation = function () { return clean(location.href); };
   if (active) {
+    var ref = '';
+    try { if (d.referrer) { var rr = new URL(d.referrer); ref = clean(d.referrer, rr.hostname !== location.hostname); } } catch (e) {}
     w.dataLayer = w.dataLayer || [];
     gtag('js', new Date());
     gtag('config', GA, {
       allow_google_signals: false, allow_ad_personalization_signals: false,
+      page_location: clean(location.href), page_referrer: ref,
       page_lang: lang, page_state: here.state, page_city: here.city, visit_channel: first.channel
     });
     var s = d.createElement('script'); s.async = true;

@@ -46,7 +46,10 @@ EMAIL = 'contact@safehouseins.com'
 # loaded anywhere: assets/sh-track.js still remembers where a visit came from
 # for the forms, and sends nothing to anyone. Set it only with the ID of the
 # agency's own property (docs/analytics.md), then rebuild.
-GA4_ID       = None
+# Property "Safe House Insurance", web stream https://www.safehouseins.com
+# (set December 15, 2026). The script reports only on www.safehouseins.com, so
+# Staging previews and tests never reach this property.
+GA4_ID       = 'G-LGRGZBW2NC'
 
 # Confirmed by the agency: neither Texas nor New Mexico requires an agency to
 # publish its license number on a website. Texas allows the licensed name, a
