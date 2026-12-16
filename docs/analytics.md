@@ -127,6 +127,13 @@ The yellow "Data collection isn't active" banner on the stream clears within
 
 ## Google Search Console
 
+**Status, December 16, 2026:** the Domain property `safehouseins.com` already
+existed and is verified (by DNS, which is why nothing in the repo shows it).
+The sitemap `https://www.safehouseins.com/sitemap.xml` was submitted on
+December 9, 2026, last read December 13, status Success, 690 pages. On the day
+of publishing, submit it again so Google reads the 760 addresses sooner. The
+steps below are for a new property, kept for reference.
+
 1. Go to search.google.com/search-console with the same account.
 2. **Is the site already there?** Open the property list, top left. If
    `safehouseins.com` appears as a *Domain* property and opens without asking
