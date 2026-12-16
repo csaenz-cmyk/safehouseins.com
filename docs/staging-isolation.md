@@ -90,3 +90,25 @@ marked `[TEST]` if the prefix is, and that is the thing to fix.
 
 This was deliberately not run from the build machine: without knowing the
 variables, it could have sent mail.
+
+## Checked on December 16, 2026
+
+The owner's screenshots of both environments:
+
+- Preview: `DB` = `safehouse-quotes-staging`, no `DOCS`, `ALLOW_TEST_HEADER=1`,
+  `MAIL_SUBJECT_PREFIX=[TEST]` (possibly without the trailing space, which only
+  joins it to the subject), `PANEL_MODE=staging` with `PANEL_PASSWORD`, no `AMS_*`,
+  no `DEV_NO_AUTH`. `CUSTOMER_CONFIRMATION=1`, so use `@example.com` by hand.
+- Production: `DB` = `safehouse-quotes`, `DOCS` = `safehouse-docs`, Access
+  (`ACCESS_TEAM_DOMAIN`, `ADMIN_ACCESS_AUD`), both Turnstile keys, `AMS_DOCS_URL`
+  and `AMS_DOCS_SECRET`; no `ALLOW_TEST_HEADER`, `QUOTE_TEST_MODE`,
+  `PANEL_PASSWORD` or `DEV_NO_AUTH`.
+- **To fix:** `AMS_DOCS_SECRET` in Production was stored as *Text*, readable in
+  the dashboard; change its type to *Secret*. Its value was shown in a
+  screenshot, so rotate it — in Cloudflare Production **and** in the AMS at the
+  same moment, with the owner's authorization, or uploads and quote copies stop
+  reaching the AMS.
+- The proof above was run: `SH-261216-HP983N` (`idemKey`
+  `isolation-check-20261216a`) answered `{"ok":true}`. Owner to confirm: no email,
+  present in `safehouse-quotes-staging` with `is_test = 1`, absent from
+  `safehouse-quotes`.
