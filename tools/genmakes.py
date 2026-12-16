@@ -37,6 +37,13 @@ SUFFIX = ' · Safe House'
 
 SALT = ['']
 
+# A page already on Live keeps the draw it was published with. The redraw loop
+# measures each page against the ones before it, so a change to what every
+# page shares (the menu, the footer) can tip a page into another draw and
+# rewrite its description and body. Pinning holds the published one. Lotus
+# drew attempt 8 on Live and would have drawn 24 after the December 2026 menu.
+PINNED = {'lotus': 8}
+
 t = i18n.t
 
 def pick(key, options):
@@ -536,14 +543,15 @@ def build_make(row, seen):
     same drafts rather than redrawing on its own similarity.
     """
     slug = row[0]
+    tries = [PINNED[slug]] if slug in PINNED else range(MAX_REDRAW)
     with i18n.language('en'):
-        for attempt in range(MAX_REDRAW):
+        for attempt in tries:
             SALT[0] = '' if attempt == 0 else str(attempt) + ':'
             page = make_page(*row)
             sh = _shingles(page)
             worst = max(((len(sh & o) / len(sh | o) if (sh | o) else 0.0, k)
                          for k, o in seen.items()), default=(0.0, None))
-            if worst[0] < LIMIT:
+            if worst[0] < LIMIT or slug in PINNED:
                 seen[slug] = sh
                 return page, attempt
     seen[slug] = sh

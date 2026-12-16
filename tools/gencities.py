@@ -79,6 +79,12 @@ def rewrite(chunk, depth):
 
 SALT = ['']   # set by city_page; see pick()
 
+# A city page already on Live keeps the draw it was published with: a change to
+# what every page shares (the menu) can tip the redraw loop into another draw
+# and rewrite a published description and body. These are the Live attempts
+# of the two that moved with the December 2026 menu.
+PINNED = {'texas/cedar-park': 0, 'texas/bedford': 2}
+
 def pick(slug, options):
     """Stable choice per city.
 
@@ -1091,13 +1097,15 @@ def build_city(slug, name, county, tags, nb, st, seen):
     the two carry the same drafts. Spanish is never redrawn on its own
     similarity; tools/dupcheck.py measures it.
     """
-    for attempt in range(MAX_REDRAW):
+    key = st + '/' + slug
+    tries = [PINNED[key]] if key in PINNED else range(MAX_REDRAW)
+    for attempt in tries:
         SALT[0] = salt_for(st, attempt)
         page = render_city(slug, name, county, tags, nb, st)
         sh = _shingles(page)
         worst = max((( _overlap(sh, o), k) for k, o in seen.items()), default=(0.0, None))
-        if worst[0] < LIMIT:
-            seen[st + '/' + slug] = sh
+        if worst[0] < LIMIT or key in PINNED:
+            seen[key] = sh
             return page, attempt, worst, SALT[0]
     # Nothing cleared the line. Ship the last draw rather than no page, but say so
     # loudly — it means the variant pool is too thin for the number of cities.
