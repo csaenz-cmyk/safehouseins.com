@@ -36,6 +36,7 @@
     "company": {
       "about": "About us",
       "blog": "Blog",
+      "cares": "Safe House Cares",
       "reviews": "Reviews",
       "faq": "FAQ",
       "careers": "Careers",
@@ -110,6 +111,7 @@
       "head": "Company",
       "about": "About us",
       "blog": "Blog",
+      "cares": "Safe House Cares",
       "careers": "Careers",
       "investors": "Investors",
       "faq": "FAQ",

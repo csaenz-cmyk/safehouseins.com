@@ -245,7 +245,8 @@ def _panel_html(toggle):
     <div class="dcol">
       <h6>{company}</h6>
       <a href="about.html">{about}</a>
-      {blog}<a href="#reviews">{reviews}</a>
+      {blog}<a href="community/">{cares}</a>
+      <a href="#reviews">{reviews}</a>
       <a href="#faq">{faq}</a>
       <a href="careers.html">{careers}</a>
       <a href="investors.html">{investors}</a>
@@ -292,6 +293,7 @@ def _panel_html(toggle):
         reviews=t('common.menu.company.reviews'), faq=t('common.menu.company.faq'),
         blog=('<a href="blog/">' + t('common.menu.company.blog') + '</a>\n      ')
         if blog_data.has_any() else '',
+        cares=t('common.menu.company.cares'),
         careers=t('common.menu.company.careers'), investors=t('common.menu.company.investors'),
         contact=t('common.menu.company.contact'),
         customer=t('common.menu.customerHead'), pay=t('common.menu.customer.pay'),
@@ -332,7 +334,7 @@ def panel(up='', home=False, link=None):
         for f in ('index.html', 'about.html', 'careers.html', 'investors.html', 'contact.html',
                   'quote.html', 'auto-insurance.html', 'home-insurance.html',
                   'commercial-insurance.html', 'renters-insurance.html',
-                  'motorcycle-insurance.html', 'rideshare-insurance.html', 'pay/', 'claims/', 'id-card/', 'upload.html', 'review.html', 'blog/',
+                  'motorcycle-insurance.html', 'rideshare-insurance.html', 'pay/', 'claims/', 'id-card/', 'upload.html', 'review.html', 'blog/', 'community/',
                   'lienholder/', 'business-insurance/', 'mobile-home-insurance/', 'texas/', 'new-mexico/'):
             out = out.replace('href="' + f, 'href="' + up + f)
     return out

@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "title": "Colecta navideña en El Paso, 23 de diciembre · Safe House Cares",
+    "desc": "Safe House Insurance recibe ropa, alimentos, juguetes y artículos básicos para familias de El Paso. Cualquiera puede donar o ayudar. Entrégalos en nuestra oficina de Montana Ave."
+  },
+  "hero": {
+    "kick": "Safe House Cares · Navidad 2026",
+    "h1": "Compartamos la Navidad con las familias que más lo necesitan.",
+    "lede": "El miércoles 23 de diciembre vamos a repartir ropa, alimentos, juguetes y otros artículos a personas y familias aquí en El Paso. Nos encantaría que fueras parte: no necesitas ser cliente para donar ni para ayudar.",
+    "date": "Miércoles 23 de diciembre de 2026",
+    "where": "El Paso, Texas",
+    "cta": "Mira qué puedes donar",
+    "cta2": "Ayúdanos como voluntario"
+  },
+  "why": {
+    "h": "Más que seguros",
+    "p1": "Fundamos Safe House Insurance en El Paso en 2020. Cada día, muchas familias nos confían lo que más les importa. Esta temporada queremos devolver un poco de la forma más sencilla: de vecino a vecino.",
+    "p2": "Esto no es una promoción. No te vamos a preguntar por seguros, y donar no tiene nada que ver con ninguna póliza ni producto. Todo lo que traigas es para quienes lo necesitan."
+  },
+  "give": {
+    "h": "Qué puedes donar",
+    "lede": "Todo ayuda, mucho o poco. Te pedimos artículos limpios y en buen estado, para que lleguen directo a una familia.",
+    "clothes": {
+      "h": "Ropa",
+      "p": "Abrigos, chamarras, suéteres, gorros, guantes y calcetines nuevos, para niños y adultos de todas las tallas."
+    },
+    "food": {
+      "h": "Alimentos",
+      "p": "Alimentos no perecederos en empaque cerrado: enlatados, arroz, frijol, pasta, cereal, harina, aceite."
+    },
+    "toys": {
+      "h": "Juguetes",
+      "p": "Juguetes nuevos y sin envolver, para niños de todas las edades, así podemos elegir el adecuado para cada uno."
+    },
+    "more": {
+      "h": "Otros artículos",
+      "p": "Cobijas, jabón, pasta de dientes, cepillos de dientes, champú, pañales y toallitas para bebé."
+    },
+    "not": "Por favor no traigas alimentos abiertos, caseros o caducados, ni ropa rota o manchada."
+  },
+  "how": {
+    "h": "Cómo participar",
+    "s1h": "Junta lo que puedas",
+    "s1p": "Una bolsa o una cajuela llena: todo cuenta.",
+    "s2h": "Tráelo a nuestra oficina",
+    "s2p": "Antes del 23 de diciembre, de lunes a viernes, de 11 a. m. a 5 p. m. (hora de la montaña).",
+    "s3h": "¿Traes mucho? Avísanos antes",
+    "s3p": "Llámanos, mándanos un mensaje o un correo si es una donación grande, de un grupo, o si necesitas otro día u hora."
+  },
+  "drop": {
+    "h": "Dónde entregar",
+    "name": "Oficina de Safe House Insurance",
+    "hours": "Lunes a viernes, de 11 a. m. a 5 p. m. (hora de la montaña), hasta el 22 de diciembre",
+    "maps": "Abrir en Google Maps"
+  },
+  "help": {
+    "h": "¿Quieres ayudar el 23 de diciembre?",
+    "p": "Buscamos voluntarios para ordenar las donaciones y repartirlas. Mándanos tu nombre y cómo te gustaría ayudar, y te compartimos la hora y el lugar.",
+    "call": "Llama",
+    "text": "Mensaje de texto",
+    "email": "Correo",
+    "mailSubject": "Colecta navideña"
+  },
+  "share": {
+    "h": "Ayúdanos a correr la voz",
+    "p": "Comparte esta página con tu familia, tus amigos, tu iglesia, tu escuela o tu trabajo. Las organizaciones y los medios locales pueden compartirla y escribirnos a contact@safehouseins.com.",
+    "btn": "Compartir esta página",
+    "copied": "Enlace copiado",
+    "shareText": "Safe House Insurance está juntando ropa, alimentos y juguetes para familias de El Paso. Cualquiera puede ayudar: entrégalos antes del 23 de diciembre."
+  },
+  "after": {
+    "h": "Safe House Cares",
+    "p": "Esta es nuestra primera iniciativa comunitaria. Después del 23 de diciembre compartiremos aquí fotos reales de lo que hicimos juntos, y cada nueva iniciativa se sumará a esta página."
+  }
+}

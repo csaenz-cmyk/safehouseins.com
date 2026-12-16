@@ -12,7 +12,7 @@ builders, look at what moved, decide whether it should have.
 ## Run them all, in this order
 
 ```bash
-for g in genabout gencareers genupload genreview genrequest geninvestors genlegal genmakes genguides genblog genproduct gencities genlanding genlocale genpreview gencards genllms; do
+for g in genabout gencareers genupload genreview genrequest geninvestors genlegal genmakes genguides genblog gencommunity genproduct gencities genlanding genlocale genpreview gencards genllms; do
   echo "--- $g"; python3 tools/$g.py || break
 done
 python3 tools/gensitemap.py

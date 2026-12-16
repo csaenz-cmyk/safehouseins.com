@@ -48,7 +48,7 @@ Run every generator, then the sitemap last. The sitemap walks what is on disk,
 so it has to see the finished pages:
 
 ```
-for g in genabout gencareers genupload genreview genrequest geninvestors genlegal genmakes genguides genblog genproduct gencities genlanding genlocale genpreview gencards genllms; do
+for g in genabout gencareers genupload genreview genrequest geninvestors genlegal genmakes genguides genblog gencommunity genproduct gencities genlanding genlocale genpreview gencards genllms; do
   python3 tools/$g.py || break
 done
 python3 tools/gensitemap.py
@@ -264,6 +264,17 @@ an article not yet on Live is `published: pending` — **run
 date), rebuild, then publish. How to add one:
 `docs/blog.md`; `python3 tools/blog_data.py` tests the rules and
 `tools/blogbrowser.js` the pages.
+
+**Safe House Cares (`/community/`, `/es/community/`).** The agency's community
+page, written by `tools/gencommunity.py` from `locales/*/community.json`, linked
+from the menu and footer (Company), not the main navigation. One page, one block
+per initiative, newest first: an upcoming one invites, a past one documents —
+real photos only, with written consent (minors especially), never stock. It is
+not a sales page: no quote button, no price, nothing tied to buying a policy
+(an inducement problem in TX and NM). Its call, text and email links carry
+`data-sh-skip`, which `assets/sh-track.js` honours, so a donor's call is not a
+`click_to_call` conversion. No Event schema until the place of an event is
+confirmed.
 
 **Customer feedback (`/review`, `/es/review`).** The link the agency sends
 customers: good → a dialog with five stars; bad → what happened, stars, and an

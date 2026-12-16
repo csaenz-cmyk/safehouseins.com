@@ -491,7 +491,8 @@ def footer():
      <h5 aria-level="2">""" + t('common.footer.company.head') + """</h5>
      <div class="fcols">
      <a href="about.html">""" + t('common.footer.company.about') + """</a>
-""" + (('     <a href="blog/">' + t('common.footer.company.blog') + '</a>\n') if blog_data.has_any() else '') + """     <a href="careers.html">""" + t('common.footer.company.careers') + """</a>
+""" + (('     <a href="blog/">' + t('common.footer.company.blog') + '</a>\n') if blog_data.has_any() else '') + """     <a href="community/">""" + t('common.footer.company.cares') + """</a>
+     <a href="careers.html">""" + t('common.footer.company.careers') + """</a>
      <a href="investors.html">""" + t('common.footer.company.investors') + """</a>
      <a href="index.html#faq">""" + t('common.footer.company.faq') + """</a>
      <a href="car-insurance/">""" + t('common.footer.company.cities') + """</a>

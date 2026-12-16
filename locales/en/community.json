@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "title": "Holiday Giving Drive in El Paso, December 23 · Safe House Cares",
+    "desc": "Safe House Insurance is collecting clothing, food, toys and essentials for families in El Paso. Anyone can donate or volunteer. Drop-off at our Montana Ave office."
+  },
+  "hero": {
+    "kick": "Safe House Cares · Holiday 2026",
+    "h1": "Let’s share the holidays with the families who need it most.",
+    "lede": "On Wednesday, December 23, we’ll hand out clothing, food, toys and other essentials to people and families here in El Paso. We’d love for you to be part of it — you don’t need to be a client to give or to help.",
+    "date": "Wednesday, December 23, 2026",
+    "where": "El Paso, Texas",
+    "cta": "See what to bring",
+    "cta2": "Volunteer with us"
+  },
+  "why": {
+    "h": "More than insurance",
+    "p1": "We started Safe House Insurance in El Paso in 2020. Every day, families trust us with what matters to them. This season we want to give something back in the simplest way there is: neighbor to neighbor.",
+    "p2": "This isn’t a promotion. You won’t be asked about insurance, and giving has nothing to do with any policy or product. Whatever you bring goes to the people who need it."
+  },
+  "give": {
+    "h": "What you can donate",
+    "lede": "Everything helps, big or small. Please bring items that are clean and in good condition, so they can go straight to a family.",
+    "clothes": {
+      "h": "Clothing",
+      "p": "Coats, jackets, sweaters, hats, gloves and new socks, for children and adults of every size."
+    },
+    "food": {
+      "h": "Food",
+      "p": "Non-perishable food in sealed packages: canned goods, rice, beans, pasta, cereal, flour, oil."
+    },
+    "toys": {
+      "h": "Toys",
+      "p": "New, unwrapped toys for children of all ages, so each one can be chosen for the right child."
+    },
+    "more": {
+      "h": "Other essentials",
+      "p": "Blankets, soap, toothpaste, toothbrushes, shampoo, diapers and baby wipes."
+    },
+    "not": "Please don’t bring opened, homemade or expired food, or clothing that is torn or stained."
+  },
+  "how": {
+    "h": "How to take part",
+    "s1h": "Gather what you can",
+    "s1p": "One bag or a carload — it all counts.",
+    "s2h": "Bring it to our office",
+    "s2p": "Before December 23, Monday to Friday, 11 a.m. to 5 p.m. Mountain.",
+    "s3h": "Bringing a lot? Tell us first",
+    "s3p": "Call, text or email for a large donation, a group drop-off, or another day and time."
+  },
+  "drop": {
+    "h": "Where to drop off",
+    "name": "Safe House Insurance office",
+    "hours": "Monday to Friday, 11 a.m. to 5 p.m. Mountain, until December 22",
+    "maps": "Open in Google Maps"
+  },
+  "help": {
+    "h": "Want to help on December 23?",
+    "p": "We’re looking for volunteers to sort donations and hand them out. Send us your name and how you’d like to help, and we’ll share the time and place with you.",
+    "call": "Call",
+    "text": "Text",
+    "email": "Email",
+    "mailSubject": "Holiday Giving Drive"
+  },
+  "share": {
+    "h": "Help us spread the word",
+    "p": "Share this page with family, friends, your church, your school or your workplace. Organizations and local media are welcome to share it and reach us at contact@safehouseins.com.",
+    "btn": "Share this page",
+    "copied": "Link copied",
+    "shareText": "Safe House Insurance is collecting clothing, food and toys for families in El Paso. Anyone can help — drop off before December 23."
+  },
+  "after": {
+    "h": "Safe House Cares",
+    "p": "This is our first community initiative. After December 23 we’ll share real photos and what we did together here — and every new initiative will be added to this page."
+  }
+}

@@ -72,6 +72,7 @@ def build():
         '- [Car insurance by city, Texas](%s)' % i18n.url('car-insurance/texas/', 'en'),
         '- [Car insurance by city, New Mexico](%s)' % i18n.url('car-insurance/new-mexico/', 'en'),
         '- [Blog](%s)' % i18n.url('blog/', 'en'),
+        '- [Safe House Cares: community initiatives, including the December 23, 2026 holiday giving drive](%s)' % i18n.url('community/', 'en'),
         '- [About the agency and the companies it represents](%s)' % i18n.url('about', 'en'),
         '- [Contact](%s)' % i18n.url('contact', 'en'),
         '',

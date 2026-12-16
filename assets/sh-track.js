@@ -132,11 +132,13 @@
     return true;
   };
 
-  // Calls and texts: every tel: and sms: link on the site, wherever it is.
+  // Calls and texts: every tel: and sms: link on the site, wherever it is —
+  // except one marked data-sh-skip (Safe House Cares: a donor calling about a
+  // drop-off is not someone asking for insurance, and must not count as one).
   var lastClick = '', lastAt = 0;
   d.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"],a[href^="sms:"]') : null;
-    if (!a) return;
+    if (!a || a.hasAttribute('data-sh-skip')) return;
     var kind = a.getAttribute('href').slice(0, 4) === 'tel:' ? 'click_to_call' : 'click_to_text';
     var now = Date.now();
     if (kind === lastClick && now - lastAt < 1500) return;   // a double tap is one click

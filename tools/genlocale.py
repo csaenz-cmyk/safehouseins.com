@@ -66,7 +66,7 @@ PAGES = [
 # of — the same list every generator carries (see CLAUDE.md).
 ROOT_LINKS = ('index.html', 'about.html', 'careers.html', 'investors.html', 'quote.html',
               'privacy.html', 'sms-terms.html', 'assets/', 'car-insurance/', 'contact.html',
-              'pay/', 'claims/', 'id-card/', 'upload.html', 'review.html', 'lienholder/', 'learn/', 'client-center/', 'blog/', 'business-insurance/', 'mobile-home-insurance/', 'texas/', 'new-mexico/', 'request.html',
+              'pay/', 'claims/', 'id-card/', 'upload.html', 'review.html', 'lienholder/', 'learn/', 'client-center/', 'blog/', 'community/', 'business-insurance/', 'mobile-home-insurance/', 'texas/', 'new-mexico/', 'request.html',
               'auto-insurance.html',
               'home-insurance.html', 'commercial-insurance.html', 'renters-insurance.html',
               'motorcycle-insurance.html', 'rideshare-insurance.html')
