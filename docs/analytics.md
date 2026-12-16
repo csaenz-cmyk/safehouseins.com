@@ -69,8 +69,21 @@ links → Search Console) the two appear side by side.
 
 ## In the GA4 property — settings to finish
 
-Done by the owner: property and web stream created, measurement ID handed over.
-Still to do in GA4 (Admin = the gear, bottom left):
+**Status, December 16, 2026 — done by the owner in GA4:** enhanced
+measurement's *Form interactions* off; event data retention 14 months;
+internal traffic rule "Oficina" (the office's IPv4 and its IPv6 /64) with the
+*Internal Traffic* filter **Active**; the ten custom dimensions below
+registered (scope Event); `quote_submit`, `click_to_call`, `click_to_text`
+created as key events ("Create with code", no default value, once per event).
+Left for the day of publishing: the Realtime check, and the Search Console
+link. Google also added `qualify_lead` and `close_convert_lead` as key events
+for the "generate leads" objective; the site never sends them.
+
+If the office's internet provider changes its address, the rule stops
+matching and agents' visits count again: re-check the IP and update the rule.
+Agents on mobile data are never filtered.
+
+The steps, for reference (Admin = the gear, bottom left):
 
 1. **Enhanced measurement** — Data streams → the web stream → the gear beside
    *Enhanced measurement*. Leave *Page views*, *Scrolls*, *Outbound clicks*,
