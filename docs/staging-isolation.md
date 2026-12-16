@@ -103,12 +103,14 @@ The owner's screenshots of both environments:
   (`ACCESS_TEAM_DOMAIN`, `ADMIN_ACCESS_AUD`), both Turnstile keys, `AMS_DOCS_URL`
   and `AMS_DOCS_SECRET`; no `ALLOW_TEST_HEADER`, `QUOTE_TEST_MODE`,
   `PANEL_PASSWORD` or `DEV_NO_AUTH`.
-- **To fix:** `AMS_DOCS_SECRET` in Production was stored as *Text*, readable in
-  the dashboard; change its type to *Secret*. Its value was shown in a
+- `AMS_DOCS_SECRET` in Production was stored as *Text*, readable in the
+  dashboard; the owner changed it to *Secret* the same day. It takes effect
+  with the next Production deployment. **Still to do:** its value was shown in a
   screenshot, so rotate it — in Cloudflare Production **and** in the AMS at the
   same moment, with the owner's authorization, or uploads and quote copies stop
   reaching the AMS.
 - The proof above was run: `SH-261216-HP983N` (`idemKey`
-  `isolation-check-20261216a`) answered `{"ok":true}`. Owner to confirm: no email,
-  present in `safehouse-quotes-staging` with `is_test = 1`, absent from
-  `safehouse-quotes`.
+  `isolation-check-20261216a`) answered `{"ok":true}`. Confirmed by the owner:
+  no email; in `safehouse-quotes-staging` with `is_test = 1`, `delivery = test`;
+  absent from `safehouse-quotes`; nothing in the AMS Callback Queue.
+  **Staging is isolated from production.**
