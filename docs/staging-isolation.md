@@ -105,7 +105,12 @@ The owner's screenshots of both environments:
   `PANEL_PASSWORD` or `DEV_NO_AUTH`.
 - `AMS_DOCS_SECRET` in Production was stored as *Text*, readable in the
   dashboard; the owner changed it to *Secret* the same day. It takes effect
-  with the next Production deployment. **Still to do:** its value was shown in a
+  with the next Production deployment. The owner then **rotated it** on
+  December 16, in Cloudflare Production and in the AMS. Pages reads variables
+  at deployment, so Live keeps sending the old value — AMS copies fail
+  (`ams_status = failed`, nothing lost) until Production is redeployed
+  (Deployments → latest Production → Retry deployment) and the failed rows are
+  sent again from the panel (Reenviar al AMS). Original note: its value was shown in a
   screenshot, so rotate it — in Cloudflare Production **and** in the AMS at the
   same moment, with the owner's authorization, or uploads and quote copies stop
   reaching the AMS.
