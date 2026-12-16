@@ -114,3 +114,8 @@ The owner's screenshots of both environments:
   no email; in `safehouse-quotes-staging` with `is_test = 1`, `delivery = test`;
   absent from `safehouse-quotes`; nothing in the AMS Callback Queue.
   **Staging is isolated from production.**
+- Preview access: **public** (Cloudflare's default), in both environments' view.
+  Kept that way on purpose for now — the previews are noindex, the panel asks
+  for its password, and the data goes to the staging database; restricting
+  them would also stop `tools/previewshots.js` and the other browser checks
+  unless they are given a service token.

@@ -156,10 +156,11 @@ Decisions, and why:
   represent. Build the page when the owner names the market.
 - Facts come from Texas DPS, the Texas statutes, TDI, TxDMV and New Mexico MVD
   pages read on the day; the list of what was left out for lack of an official
-  source is in the stage 3 report. **To confirm before Live:** that companies
-  still accept a Mexican licence and a matrícula as the page says ("some of the
-  companies we work with"), and the federal trucking minimums (49 CFR 387.9),
-  which could not be re-read from this machine.
+  source is in the stage 3 report. That companies still accept a Mexican licence
+  and a matrícula as the page says ("some of the companies we work with") was
+  **confirmed by the owner on December 16, 2026**. The federal trucking minimums
+  (49 CFR 387.9) could not be re-read from this machine, so the pages name the
+  rule without figures.
 
 **Also in stage 3:** where a request came from and conversion events
 (`docs/analytics.md`), the eight request lines end to end and the AMS proposal
