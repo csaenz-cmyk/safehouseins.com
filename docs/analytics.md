@@ -75,8 +75,9 @@ internal traffic rule "Oficina" (the office's IPv4 and its IPv6 /64) with the
 *Internal Traffic* filter **Active**; the ten custom dimensions below
 registered (scope Event); `quote_submit`, `click_to_call`, `click_to_text`
 created as key events ("Create with code", no default value, once per event).
-Left for the day of publishing: the Realtime check, and the Search Console
-link. Google also added `qualify_lead` and `close_convert_lead` as key events
+The Search Console link is made too (Dec 15: Domain property safehouseins.com
+↔ web stream Safe House Insurance, 16558892304). Left for the day of
+publishing: the Realtime check. Google also added `qualify_lead` and `close_convert_lead` as key events
 for the "generate leads" objective; the site never sends them.
 
 If the office's internet provider changes its address, the rule stops
@@ -117,6 +118,7 @@ The steps, for reference (Admin = the gear, bottom left):
    mark `quote_submit`, `click_to_call`, `click_to_text` as key events.
    `quote_start` stays a plain event (it is the top of the funnel).
 8. **Search Console link** — Admin → Product links → Search Console links.
+   Done Dec 15, 2026.
 
 **Checking it on the day of publishing.** GA4 → Reports → Realtime. Open
 www.safehouseins.com in a private window with no ad blocker, open a product
