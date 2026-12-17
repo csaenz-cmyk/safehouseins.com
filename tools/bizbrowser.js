@@ -19,6 +19,11 @@ const path = require('path');
 
 const BASE = (process.argv[2] || 'http://localhost:8765').replace(/\/$/, '');
 const SHOTS = process.argv[3] || '';
+// On a Staging preview each request is real (saved, and announced as [TEST]
+// unless the version sets ALLOW_TEST_HEADER), and the hourly limit per
+// address applies, so only the cases marked `send` are sent; the others stop
+// at the contact step. Locally every case is sent.
+const REMOTE = !/^http:\/\/localhost/.test(BASE);
 let fails = 0;
 const ok = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + m); if (!c) fails++; };
 
@@ -119,8 +124,10 @@ async function open(browser, url, opts = {}) {
   // Every request this test sends is a test: no notice, no AMS copy.
   // A different address per case keeps the per-address hourly limit out of
   // the way (the dev server takes CF-Connecting-IP from the request).
+  // Cloudflare refuses a request that sets CF-Connecting-IP itself, so only locally.
   const ip = '198.51.100.' + (1 + Math.floor(Math.random() * 250));
-  await ctx.route('**/api/quote-request', r => r.continue({ headers: Object.assign({}, r.request().headers(), { 'x-quote-test': '1', 'cf-connecting-ip': ip }) }));
+  await ctx.route('**/api/quote-request', r => r.continue({ headers: Object.assign({}, r.request().headers(),
+    REMOTE ? { 'x-quote-test': '1' } : { 'x-quote-test': '1', 'cf-connecting-ip': ip }) }));
   const page = await ctx.newPage();
   page.errors = [];
   page.on('pageerror', e => page.errors.push(String(e)));
@@ -159,6 +166,13 @@ async function run(browser, c) {
   await next(page);
   ok(await page.$eval('[data-step="contact"]', s => s.classList.contains('on')), c.name + ': review → contact');
   if (c.after) await c.after(page);
+  if (REMOTE && !c.send) {
+    const body = await page.evaluate(() => ({ line: window.SHBiz.line(), lang: document.documentElement.lang.slice(0, 2),
+      form: Object.assign({ preferredLanguage: document.documentElement.lang.slice(0, 2) }, window.SHBiz.payload()) }));
+    ok(!page.errors.length, c.name + ': no script errors ' + page.errors.join(' '));
+    await ctx.close();
+    return { seen, body, id: null };
+  }
   await page.fill('#cfn', 'Ana'); await page.fill('#cln', 'Prueba');
   await page.fill('#cph', '9155550100'); await page.fill('#cem', 'test@example.com');
   const sent = page.waitForResponse(r => r.url().endsWith('/api/quote-request'));
@@ -212,7 +226,7 @@ if (require.main === module) (async () => {
     }
     // BOP asks the liability questions once, not twice.
     // ---- combinations ----------------------------------------------------
-    let r = await run(browser, { name: 'gl+wc+property (NM)', cov: ['gl', 'wc', 'property'], state: 'NM', industry: 'Construction or contracting', shot: 'combo-en',
+    let r = await run(browser, { name: 'gl+wc+property (NM)', cov: ['gl', 'wc', 'property'], state: 'NM', industry: 'Construction or contracting', shot: 'combo-en', send: true,
       before: { location: async page => {
         ok(!await page.isVisible('[data-w="mailStreet"]'), 'mailing address hidden until asked');
         await page.click('[data-w="mailingSame"] input[value="No"]', { force: true });
@@ -292,7 +306,7 @@ if (require.main === module) (async () => {
 
     // ---- Spanish and a phone ----------------------------------------------
     r = await run(browser, { name: 'Spanish, phone, gl+wc', url: '/es/quote.html?type=business', cov: ['gl', 'wc'], state: 'TX',
-      ctx: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, shot: 'es-phone',
+      ctx: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, shot: 'es-phone', send: true,
       after: async page => { ok(await page.evaluate(() => document.documentElement.scrollWidth <= 391), 'phone: no sideways scroll'); } });
     ok(r.body.lang === 'es' && r.body.form.preferredLanguage === 'es', 'Spanish: preferredLanguage es');
     ok(r.body.form.wc && /^(Yes|No|Not sure)$/.test(r.body.form.wc.wcSeasonal || 'No'), 'Spanish: answers sent in English');
