@@ -53,6 +53,73 @@ publishes; the difference is that Safe House asks for coverages right after
 the business type, as Hiscox and The Hartford are reported to, and shows no
 price at the end because an agent prices it.
 
+## 0c. Owner's browser walkthrough of Hiscox and The Hartford, 2026-12-17
+
+The owner walked both public quote flows in their own browser (Claude in
+Chrome on their computer), with made-up data, stopping before anything was
+submitted, bought, or sent as contact details where avoidable. The record is
+kept as written in
+[`research/hiscox-hartford-walkthrough-2026-12-17.md`](research/hiscox-hartford-walkthrough-2026-12-17.md).
+It replaces sections 1 and 2 wherever they disagree, because it was observed
+rather than taken from search extracts. Scope: Hiscox in Texas only, with three
+professions (consultant, insurance agent, architect); The Hartford in full for
+a consultant and an insurance agency, plus the first extra question of a dozen
+other trades. Its own "still to test" list stands: nothing below is claimed
+for professions, states or answers it did not see.
+
+**Order, observed.**
+
+- Hiscox: ZIP → profession → structure → start date → coverages → name,
+  phone and email (this creates the quote and sends an email) → start month,
+  DBA, current policy, losses (WC only), FEIN (WC only, optional) → address →
+  one block of screens per coverage → price.
+- The Hartford: Basics (status, structure, premises type, address, other
+  locations, nonprofit, what the business does, extra services, officers,
+  employees, owner, then email and phone with a marketing consent for the
+  carrier and a lead partner) → Coverages (all combinable, one shared set of
+  screens) → Details (business, building or home, professional, WC) → Price.
+- Both branch first on the profession: it decides which coverages are offered
+  online and which questions appear. Both send some answers to "call us"
+  instead of a price (Hiscox WC; The Hartford commercial auto, health-care
+  activities, and an unexplained new-carpentry case).
+
+**Compared with Safe House's questionnaire (`tools/bizquote_data.py`).**
+
+| Topic | Observed | Safe House today | Verdict |
+| --- | --- | --- | --- |
+| First branch | Profession | `industry` + `state`, then coverages; `industry` drives trade, food and hazard questions | Same shape |
+| Coverages | Hiscox: GL and BOP exclusive, Cyber offered by a pop-up. Hartford: all combinable | Several at once; BOP shown when GL or property is chosen; `advice` for "not sure" | Keep. An agent decides GL vs BOP |
+| Contact | Asked early: Hiscox before the questions, Hartford at the end of Basics with marketing consent | Asked last, on the form's own contact step; no marketing consent | Keep. Asking early creates leads from half-finished forms |
+| Business name | Hidden for a sole proprietor (Hiscox); required for LLC, corporation, partnership (Hartford) | `legalName` always required | **Proposal A** |
+| DBA | Optional, shown by structure or a tick | `dba` always optional | Same |
+| Premises | Home vs building changes the property questions (both) | `premises`: own, lease, home, no fixed location; building questions only for own/lease | Same |
+| Construction | Hartford asks plain yes/no questions (wood walls? → wood roof framing? → solid masonry? → fire-resistive?); Hiscox lists six classes | `construction`: a list of classes plus "Not sure" | **Proposal B** |
+| Building age | Hartford asks about roof, wiring, HVAC and plumbing updates for an old building and not for a new one | `updates` shown when `yearBuilt` < 2000 | Same |
+| Roof | Type; replaced → year | `roofType`, `roofYear` | Same |
+| Products | Hiscox: only others' products and under 25% of sales? → if not, a product block | `products` → `productsDesc`, `imported` | **Proposal C** |
+| Risky activities | Hartford lists 18; Hiscox a list of 12 services; "none" cannot be combined | `hazards`, 13 items plus an exclusive "None of these" | **Proposal D** |
+| Professional | Largest client %, licences current, current policy → retro date, contracts, subcontracting, known claims | `largestClient`, `licenses`, `plCurrent` → `retroDate`, `contracts`, `circumstances`, `subs` | Same. The per-profession lists (25 insurance-agent boxes, 23 architect project types) are carrier underwriting and stay with the agent |
+| Cyber | Employees, revenue, privacy training, current cyber policy → retro dates | `records`, `sensitive`, `cards`, `mfa`, `backups`, `training`, `wireCheck`, `incident` | Ours asks more; keep |
+| WC | Owner included?, owner role and payroll, payroll per job, FEIN optional, payroll provider | `wcOwners`, `wcClasses`, TX/NM questions; no FEIN | Keep. FEIN is never asked (CLAUDE.md) |
+| History | Losses in 3 years → count by line | `claims` → `claimList` | Same |
+| Start | Start date | `effective` | Same |
+| Can't quote online | Ends in "call us" | Every request ends with an agent | Same; no dead end |
+
+**Not adopted, on purpose:**
+
+- contact details before the questions;
+- marketing consent for a third party;
+- FEIN;
+- a payroll-provider list;
+- the carriers' own profession-specific underwriting lists (they are theirs, and an agent asks them for the market chosen).
+
+**Proposals, waiting for the owner's decision.** Nothing has been changed yet.
+
+- **A.** For a sole proprietor, label `legalName` "Business name, or your own name if you have none", or prefill it from the first owner.
+- **B.** Replace the class list in `construction` with plain yes/no questions ("Are the outside walls wood?", "Is the roof framed in wood?", "Are the walls solid brick, block or concrete?"), and derive the class for the agent. Owners rarely know the class names; "Not sure" is what they pick today.
+- **C.** After `products` = Yes, ask "Do you only resell products other companies make?" and "Is your name or logo on any of them?"
+- **D.** Add to `hazards` the activities both carriers single out and our list lacks: health-care services, temporary staffing, transporting people, delivery or ride-share apps, private investigation, pest control, environmental remediation.
+
 ## 1. Hiscox (US small business)
 
 | # | Topic | Finding | Source |
