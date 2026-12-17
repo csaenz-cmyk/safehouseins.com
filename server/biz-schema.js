@@ -2,7 +2,7 @@
 // The business questionnaire on /quote, with English labels: what the
 // server accepts and how the agent page lays it out.
 export const BIZ = {
- "version": "2026-12-17",
+ "version": "2026-12-17.2",
  "pages": [
   {
    "id": "start",
@@ -27,6 +27,11 @@ export const BIZ = {
    "h": "The business",
    "qs": [
     {
+     "id": "entity",
+     "kind": "select",
+     "label": "Type of business entity"
+    },
+    {
      "id": "legalName",
      "kind": "text",
      "label": "Legal name of the business"
@@ -35,11 +40,6 @@ export const BIZ = {
      "id": "dba",
      "kind": "text",
      "label": "Doing business as (DBA)"
-    },
-    {
-     "id": "entity",
-     "kind": "select",
-     "label": "Type of business entity"
     },
     {
      "id": "yearStarted",
@@ -329,6 +329,16 @@ export const BIZ = {
      "label": "Do you make, sell, install or distribute physical products?"
     },
     {
+     "id": "resellOnly",
+     "kind": "yn",
+     "label": "Do you only sell products that other companies make?"
+    },
+    {
+     "id": "ownBrand",
+     "kind": "ynu",
+     "label": "Does your business name or logo appear on any product?"
+    },
+    {
      "id": "productsDesc",
      "kind": "textarea",
      "label": "What products?"
@@ -351,9 +361,29 @@ export const BIZ = {
      "label": "Do you need to insure the building itself?"
     },
     {
+     "id": "wallsWood",
+     "kind": "ynu",
+     "label": "Are the outside walls made of wood or wood framing?"
+    },
+    {
+     "id": "roofWood",
+     "kind": "ynu",
+     "label": "Is the roof held up by wood beams or joists?"
+    },
+    {
+     "id": "masonryWalls",
+     "kind": "ynu",
+     "label": "Are the outside walls solid brick, block or concrete?"
+    },
+    {
+     "id": "concrete",
+     "kind": "ynu",
+     "label": "Are the floors and the roof poured or reinforced concrete?"
+    },
+    {
      "id": "construction",
      "kind": "select",
-     "label": "How is the building built?"
+     "label": "Construction class (worked out from your answers)"
     },
     {
      "id": "yearBuilt",

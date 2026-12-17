@@ -236,8 +236,22 @@
   "commercialVehicles": {
    "label": "Vehículos"
   },
+  "wallsWood": {
+   "label": "¿Las paredes exteriores son de madera o de estructura de madera?",
+   "hint": "El siding o el estuco sobre postes de madera cuentan como madera."
+  },
+  "roofWood": {
+   "label": "¿El techo está sostenido por vigas de madera?"
+  },
+  "masonryWalls": {
+   "label": "¿Las paredes exteriores son de ladrillo, block o concreto sólido?",
+   "hint": "Si son de lámina o paneles de metal, contesta No."
+  },
+  "concrete": {
+   "label": "¿Los pisos y el techo son de concreto colado o reforzado?"
+  },
   "construction": {
-   "label": "¿Cómo está construido el edificio?"
+   "label": "Tipo de construcción (según tus respuestas)"
   },
   "contract": {
    "label": "¿Algún contrato, cliente o arrendador te pide un seguro específico?"
@@ -418,7 +432,8 @@
    "label": "¿Abren después de la medianoche?"
   },
   "legalName": {
-   "label": "Nombre legal del negocio"
+   "label": "Nombre legal del negocio",
+   "labelSole": "Nombre del negocio, o tu propio nombre si el negocio no tiene uno"
   },
   "licNumber": {
    "label": "Número de licencia",
@@ -539,6 +554,12 @@
   },
   "products": {
    "label": "¿Fabricas, vendes, instalas o distribuyes productos?"
+  },
+  "resellOnly": {
+   "label": "¿Solo vendes productos que fabrican otras empresas?"
+  },
+  "ownBrand": {
+   "label": "¿El nombre o el logo de tu negocio aparece en algún producto?"
   },
   "productsDesc": {
    "label": "¿Qué productos?"
@@ -809,6 +830,13 @@
    "physical-training-or-instruction": "Entrenamiento o instrucción física",
    "security-guards": "Guardias de seguridad",
    "valet-or-parking": "Valet o estacionamiento",
+   "health-care-services": "Servicios de salud",
+   "temporary-or-staffing-workers-placed-with-clients": "Personal temporal o trabajadores asignados a clientes",
+   "transporting-people": "Transporte de personas",
+   "deliveries-or-rides-through-an-app": "Entregas o viajes por medio de una app",
+   "private-investigation": "Investigación privada",
+   "pest-control": "Control de plagas",
+   "environmental-cleanup-or-remediation": "Limpieza o remediación ambiental",
    "none-of-these": "Nada de esto"
   },
   "trade": {

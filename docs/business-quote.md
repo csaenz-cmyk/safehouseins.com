@@ -156,9 +156,9 @@ condition is skipped unless it holds.
 
 | Question | Kind | R/C/O | Condition |
 |---|---|---|---|
-| Legal name of the business (`legalName`) | text | R |  |
-| Doing business as (DBA) (`dba`) | text | O |  |
 | Type of business entity (`entity`) | select | R |  |
+| Legal name of the business (`legalName`) | text | R | label changes when entity = Sole proprietor |
+| Doing business as (DBA) (`dba`) | text | O |  |
 | Year the business started (`yearStarted`) | year | R |  |
 | Years of experience the owners have in this industry (`experience`) | int | C | required when yearStarted within 3 years |
 | Website or social media page (`website`) | text | O |  |
@@ -236,6 +236,8 @@ Screen shown when: coverage: gl or bop or umbrella
 | About how many visitors? (`visitorsCount`) | select | C | shown when visitors = Yes |
 | Do you work at customers' homes, businesses or job sites? (`offsite`) | yn | R |  |
 | Do you make, sell, install or distribute physical products? (`products`) | yn | R |  |
+| Do you only sell products that other companies make? (`resellOnly`) | yn | C | shown when products = Yes |
+| Does your business name or logo appear on any product? (`ownBrand`) | ynu | C | shown when products = Yes |
 | What products? (`productsDesc`) | textarea | C | shown when products = Yes |
 | Are any of them made or bought outside the U.S.? (`imported`) | ynu | C | shown when products = Yes |
 
@@ -246,7 +248,11 @@ Screen shown when: (coverage: bop or property) and (premises in (We own the buil
 | Question | Kind | R/C/O | Condition |
 |---|---|---|---|
 | Do you need to insure the building itself? (`needBuilding`) | yn | R |  |
-| How is the building built? (`construction`) | select | R |  |
+| Are the outside walls made of wood or wood framing? (`wallsWood`) | ynu | R |  |
+| Is the roof held up by wood beams or joists? (`roofWood`) | ynu | C | shown when wallsWood = No |
+| Are the outside walls solid brick, block or concrete? (`masonryWalls`) | ynu | C | shown when (wallsWood = No) and (roofWood = No) |
+| Are the floors and the roof poured or reinforced concrete? (`concrete`) | ynu | C | shown when (wallsWood = No) and (roofWood = No) and (masonryWalls = Yes) |
+| Construction class (worked out from your answers) (`construction`) | select | O | never asked: worked out from the answers above |
 | Year the building was built (`yearBuilt`) | year | R |  |
 | Total square feet of the building (`sqftTotal`) | int | R |  |
 | Square feet you occupy (`sqftUsed`) | int | O | shown when premises = We lease or rent the space |

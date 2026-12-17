@@ -113,7 +113,7 @@ for professions, states or answers it did not see.
 - a payroll-provider list;
 - the carriers' own profession-specific underwriting lists (they are theirs, and an agent asks them for the market chosen).
 
-**Proposals, waiting for the owner's decision.** Nothing has been changed yet.
+**Proposals A–D, approved by the owner on 2026-12-17 and applied** (questionnaire version `2026-12-17.2`, on Staging only):
 
 - **A.** For a sole proprietor, label `legalName` "Business name, or your own name if you have none", or prefill it from the first owner.
 - **B.** Replace the class list in `construction` with plain yes/no questions ("Are the outside walls wood?", "Is the roof framed in wood?", "Are the walls solid brick, block or concrete?"), and derive the class for the agent. Owners rarely know the class names; "Not sure" is what they pick today.

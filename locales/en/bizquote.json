@@ -236,8 +236,22 @@
   "commercialVehicles": {
    "label": "Vehicles"
   },
+  "wallsWood": {
+   "label": "Are the outside walls made of wood or wood framing?",
+   "hint": "Siding or stucco over wood studs counts as wood."
+  },
+  "roofWood": {
+   "label": "Is the roof held up by wood beams or joists?"
+  },
+  "masonryWalls": {
+   "label": "Are the outside walls solid brick, block or concrete?",
+   "hint": "If they are metal panels, answer No."
+  },
+  "concrete": {
+   "label": "Are the floors and the roof poured or reinforced concrete?"
+  },
   "construction": {
-   "label": "How is the building built?"
+   "label": "Construction class (worked out from your answers)"
   },
   "contract": {
    "label": "Does a contract, client or landlord require specific insurance?"
@@ -418,7 +432,8 @@
    "label": "Open after midnight?"
   },
   "legalName": {
-   "label": "Legal name of the business"
+   "label": "Legal name of the business",
+   "labelSole": "Business name, or your own name if the business has none"
   },
   "licNumber": {
    "label": "License number",
@@ -539,6 +554,12 @@
   },
   "products": {
    "label": "Do you make, sell, install or distribute physical products?"
+  },
+  "resellOnly": {
+   "label": "Do you only sell products that other companies make?"
+  },
+  "ownBrand": {
+   "label": "Does your business name or logo appear on any product?"
   },
   "productsDesc": {
    "label": "What products?"
@@ -809,6 +830,13 @@
    "physical-training-or-instruction": "Physical training or instruction",
    "security-guards": "Security guards",
    "valet-or-parking": "Valet or parking",
+   "health-care-services": "Health care services",
+   "temporary-or-staffing-workers-placed-with-clients": "Temporary or staffing workers placed with clients",
+   "transporting-people": "Transporting people",
+   "deliveries-or-rides-through-an-app": "Deliveries or rides through an app",
+   "private-investigation": "Private investigation",
+   "pest-control": "Pest control",
+   "environmental-cleanup-or-remediation": "Environmental cleanup or remediation",
    "none-of-these": "None of these"
   },
   "trade": {

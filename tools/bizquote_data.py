@@ -42,7 +42,7 @@ of birth, bank or card details. Those are collected when a policy is bound,
 not in a request.
 """
 
-VERSION = '2026-12-17'
+VERSION = '2026-12-17.2'
 
 # --------------------------------------------------------------- coverages ---
 # code → shown on the coverage screen in this order. 'auto' is commercial
@@ -103,7 +103,10 @@ OPTIONS = {
     'hazards': ['Alcohol sold or served', 'Work more than two stories up', 'Roofing', 'Demolition',
                 'Excavation or trenching', 'Welding or open flame', 'Hazardous materials',
                 'Work at oil and gas sites', 'Firearms', 'Care or supervision of children',
-                'Physical training or instruction', 'Security guards', 'Valet or parking', 'None of these'],
+                'Physical training or instruction', 'Security guards', 'Valet or parking',
+                'Health care services', 'Temporary or staffing workers placed with clients',
+                'Transporting people', 'Deliveries or rides through an app', 'Private investigation',
+                'Pest control', 'Environmental cleanup or remediation', 'None of these'],
     'trade': ['General contractor', 'Remodeling or handyman', 'Electrical', 'Plumbing', 'HVAC', 'Roofing',
               'Painting', 'Drywall', 'Flooring or tile', 'Concrete or masonry', 'Carpentry or framing',
               'Fencing', 'Landscaping', 'Excavation or grading', 'Welding or metal work', 'Other'],
@@ -196,6 +199,40 @@ PROP = cov('bop', 'property')
 FOR_HIRE = {'any': [eq('autoUse', 'Hauling goods for others for pay (for-hire)'),
                     {'has': ['autoKinds', 'Tractor (semi)']}]}
 
+# Answers worked out from other answers, never asked. The engine
+# (tools/bizquote/engine.js, DERIVE) holds the same rules; keep them together.
+#   construction: outside walls wood → Frame; else roof framed in wood →
+#   Joisted masonry; else solid masonry walls → concrete floors and roof →
+#   Fire resistive, otherwise Masonry non-combustible; no masonry →
+#   Non-combustible (metal). "Not sure" on the way → Not sure.
+DERIVE = {'construction': ('wallsWood', 'roofWood', 'masonryWalls', 'concrete')}
+
+
+def derive_construction(a):
+    w, r, m, c = (a.get(k) for k in DERIVE['construction'])
+    if w is None:
+        return None
+    if w == 'Yes':
+        return 'Frame (wood)'
+    if w != 'No':
+        return 'Not sure'
+    if r is None:
+        return None
+    if r == 'Yes':
+        return 'Joisted masonry (brick or block walls, wood roof)'
+    if r != 'No':
+        return 'Not sure'
+    if m is None:
+        return None
+    if m == 'No':
+        return 'Non-combustible (metal)'
+    if m != 'Yes':
+        return 'Not sure'
+    if c is None:
+        return None
+    return {'Yes': 'Fire resistive (concrete)', 'No': 'Masonry non-combustible'}.get(c, 'Not sure')
+
+
 # ------------------------------------------------------------------- pages ---
 # section: where the answers go in what is sent (form.<section>; a list goes
 # to form.<list id>). Pages appear in this order; 'show' skips a whole page.
@@ -206,9 +243,10 @@ PAGES = [
     ]},
     {'id': 'coverages', 'section': None, 'qs': []},   # drawn by the engine
     {'id': 'business', 'section': 'business', 'qs': [
-        Q('legalName', 'text', max=120),
-        Q('dba', 'text', req=False, max=120),
         Q('entity', 'select', opts='entity'),
+        # A sole proprietor often has no business name: the label says so.
+        Q('legalName', 'text', max=120, alt=[eq('entity', 'Sole proprietor'), 'labelSole']),
+        Q('dba', 'text', req=False, max=120),
         Q('yearStarted', 'year', min=1850),
         Q('experience', 'int', req={'recent': ['yearStarted', 3]}, min=0, max=80),
         Q('website', 'text', req=False, max=200),
@@ -271,12 +309,20 @@ PAGES = [
         Q('visitorsCount', 'select', show=eq('visitors', 'Yes'), opts='visitors'),
         Q('offsite', 'yn'),
         Q('products', 'yn'),
+        Q('resellOnly', 'yn', show=eq('products', 'Yes')),
+        Q('ownBrand', 'ynu', show=eq('products', 'Yes')),
         Q('productsDesc', 'textarea', show=eq('products', 'Yes'), max=800),
         Q('imported', 'ynu', show=eq('products', 'Yes')),
     ]},
     {'id': 'space', 'section': 'property', 'show': {'all': [PROP, BUILDING]}, 'qs': [
         Q('needBuilding', 'yn'),
-        Q('construction', 'select', opts='construction'),
+        # Plain questions instead of the class names, which few owners know.
+        # The class is worked out from them (derive) for the agent.
+        Q('wallsWood', 'ynu'),
+        Q('roofWood', 'ynu', show=eq('wallsWood', 'No')),
+        Q('masonryWalls', 'ynu', show={'all': [eq('wallsWood', 'No'), eq('roofWood', 'No')]}),
+        Q('concrete', 'ynu', show={'all': [eq('wallsWood', 'No'), eq('roofWood', 'No'), eq('masonryWalls', 'Yes')]}),
+        Q('construction', 'select', req=False, opts='construction', derive='construction'),
         Q('yearBuilt', 'year', min=1800),
         Q('sqftTotal', 'int', min=50, max=10000000),
         Q('sqftUsed', 'int', req=False, show=eq('premises', 'We lease or rent the space'), min=50, max=10000000),
@@ -492,6 +538,10 @@ def check():
     for p, q in all_questions():
         walk(p.get('show'))
         walk(q.get('show'))
+        if q.get('alt'):
+            walk(q['alt'][0])
+        if q.get('derive'):
+            assert q['derive'] in DERIVE, q['id']
         if isinstance(q['req'], dict):
             walk(q['req'])
         for i in q.get('items') or []:
@@ -502,6 +552,21 @@ def check():
     return len(seen)
 
 
+def _selftest():
+    d = derive_construction
+    assert d({}) is None
+    assert d({'wallsWood': 'Yes'}) == 'Frame (wood)'
+    assert d({'wallsWood': 'Not sure'}) == 'Not sure'
+    assert d({'wallsWood': 'No', 'roofWood': 'Yes'}).startswith('Joisted')
+    assert d({'wallsWood': 'No', 'roofWood': 'No', 'masonryWalls': 'No'}) == 'Non-combustible (metal)'
+    assert d({'wallsWood': 'No', 'roofWood': 'No', 'masonryWalls': 'Yes', 'concrete': 'Yes'}) == 'Fire resistive (concrete)'
+    assert d({'wallsWood': 'No', 'roofWood': 'No', 'masonryWalls': 'Yes', 'concrete': 'No'}) == 'Masonry non-combustible'
+    assert d({'wallsWood': 'No', 'roofWood': 'No', 'masonryWalls': 'Yes', 'concrete': 'Not sure'}) == 'Not sure'
+    for v in ('Frame (wood)', 'Not sure'):
+        assert v in OPTIONS['construction']
+
+
 if __name__ == '__main__':
+    _selftest()
     n = check()
     print('bizquote schema ok:', n, 'questions on', len(PAGES), 'pages')

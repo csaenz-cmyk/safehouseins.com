@@ -43,6 +43,10 @@
   function slug(v) { return String(v).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'x'; }
   function optLabel(group, v) { return t('o.' + group + '.' + slug(v)); }
   function label(id) { return t('q.' + id + '.label'); }
+  // A question may carry another label under a condition (alt: [condition, key]).
+  function labelOf(q, item) {
+    return q.alt && cond(q.alt[0], item) && D['q.' + q.id + '.' + q.alt[1]] ? t('q.' + q.id + '.' + q.alt[1]) : label(q.id);
+  }
 
   // ------------------------------------------------------------- state ---
   var st = { v: 1, mode: 'business', cov: [], a: {}, page: 'start', contact: {}, at: '' };
@@ -89,6 +93,37 @@
     return false;
   }
   function shown(q, item) { return cond(q.show, item); }
+
+  // Answers worked out from other answers, never asked (bizquote_data.py,
+  // DERIVE — the same rules). Recomputed whenever an answer changes.
+  var DERIVE = {
+    construction: function (a) {
+      var w = a.wallsWood, r = a.roofWood, m = a.masonryWalls, c = a.concrete;
+      if (w == null) return null;
+      if (w === 'Yes') return 'Frame (wood)';
+      if (w !== 'No') return 'Not sure';
+      if (r == null) return null;
+      if (r === 'Yes') return 'Joisted masonry (brick or block walls, wood roof)';
+      if (r !== 'No') return 'Not sure';
+      if (m == null) return null;
+      if (m === 'No') return 'Non-combustible (metal)';
+      if (m !== 'Yes') return 'Not sure';
+      if (c == null) return null;
+      return c === 'Yes' ? 'Fire resistive (concrete)' : c === 'No' ? 'Masonry non-combustible' : 'Not sure';
+    }
+  };
+  function derive() {
+    S.pages.forEach(function (p) {
+      p.qs.forEach(function (q) {
+        if (!q.derive) return;
+        // Only from answers still on screen: a hidden answer does not count.
+        var a = {};
+        p.qs.forEach(function (x) { if (!x.derive && shown(x) && !empty(st.a[x.id])) a[x.id] = st.a[x.id]; });
+        var v = DERIVE[q.derive](a);
+        if (v) st.a[q.id] = v; else delete st.a[q.id];
+      });
+    });
+  }
   function required(q, item) { return q.req === true || (q.req && typeof q.req === 'object' && cond(q.req, item)); }
   function pages() {
     return S.pages.filter(function (p) { return !p.show || cond(p.show); });
@@ -141,12 +176,13 @@
   }
 
   function field(q, v, list, ix) {
+    if (q.derive) return '';
     var fid = 'bq-' + (list ? list + '-' + ix + '-' : '') + q.id;
     var hint = D['q.' + q.id + '.hint'] ? '<span class="hint">' + t('q.' + q.id + '.hint') + '</span>' : '';
     var opt = q.req === true || (q.req && typeof q.req === 'object') ? '' : ' <span class="opt2">' + t('ui.optional') + '</span>';
     var group = { pills: 1, yn: 1, ynu: 1, checks: 1 }[q.kind];
     return '<div class="fl bqf" data-w="' + q.id + '"' + (list ? ' data-wl="' + list + '" data-wi="' + ix + '"' : '') + '>'
-      + (group ? '<span class="lab" id="' + fid + '-l">' : '<label for="' + fid + '">') + label(q.id)
+      + (group ? '<span class="lab" id="' + fid + '-l">' : '<label for="' + fid + '">') + '<span data-lab>' + labelOf(q, list ? (st.a[list] || [])[ix] : null) + '</span>'
       + '<span class="bqopt" data-opt="' + q.id + '">' + opt + '</span>' + (group ? '</span>' : '</label>')
       + control(q, fid, v, list, ix) + hint + '<p class="fe" role="alert"></p></div>';
   }
@@ -200,6 +236,7 @@
   }
 
   function reviewPage() {
+    derive();
     var html = '<div class="bqrev"><div class="bqsec"><div class="bqsh"><b>' + t('ui.reviewCov') + '</b>'
       + '<button type="button" class="bqedit" data-go="coverages">' + t('ui.edit') + '</button></div><p>'
       + st.cov.map(function (c) { return t('cov.' + c + '.name'); }).join(' · ') + '</p></div>';
@@ -217,7 +254,7 @@
           return;
         }
         var v = fmt(q, st.a[q.id]);
-        if (v !== '') rows += '<tr><th>' + label(q.id) + '</th><td>' + esc(v) + '</td></tr>';
+        if (v !== '') rows += '<tr><th>' + labelOf(q) + '</th><td>' + esc(v) + '</td></tr>';
       });
       html += '<div class="bqsec"><div class="bqsh"><b>' + t('page.' + p.id + '.h') + '</b>'
         + '<button type="button" class="bqedit" data-go="' + p.id + '">' + t('ui.edit') + '</button></div>'
@@ -257,11 +294,13 @@
   // Shows and hides the questions whose condition depends on an answer, and
   // the optional mark of a question that is only sometimes required.
   function refresh() {
+    derive();
     [].forEach.call(root.querySelectorAll('[data-w]'), function (w) {
       var id = w.getAttribute('data-w'), l = w.getAttribute('data-wl');
       var q = l ? ITEM[l][id] : Q[id], item = l ? (st.a[l] || [])[+w.getAttribute('data-wi')] : null;
       if (!q) return;
       w.hidden = !shown(q, item);
+      if (q.alt) { var lb = w.querySelector('[data-lab]'); if (lb) lb.innerHTML = labelOf(q, item); }
       var o = w.querySelector('[data-opt="' + id + '"]');
       if (o && typeof q.req === 'object' && q.req) o.innerHTML = required(q, item) ? '' : ' <span class="opt2">' + t('ui.optional') + '</span>';
     });
@@ -299,7 +338,7 @@
   // --------------------------------------------------------- validation ---
   var EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i;
   function problem(q, v, item) {
-    if (!shown(q, item)) return '';
+    if (q.derive || !shown(q, item)) return '';
     if (empty(v)) return required(q, item) ? (q.kind === 'checks' ? t('err.pickOne') : t('err.req')) : '';
     var n = parseFloat(v);
     switch (q.kind) {
@@ -454,6 +493,7 @@
 
   // ---------------------------------------------------------- payload ---
   function payload() {
+    derive();
     var out = { bizVersion: S.version, coverageCodes: st.cov.slice(),
       coveragesRequested: st.cov.map(function (c) { return S.covEn[c]; }) };
     pages().forEach(function (p) {

@@ -244,6 +244,49 @@ if (require.main === module) (async () => {
     ok(r.body.form.coverageCodes.length === 10 && r.body.line === 'business', 'all ten: one request, line business');
     ok(r.seen.filter(s => s === 'gl').length === 1, 'all ten: liability screen once');
 
+    // ---- owner walkthrough proposals A–D (docs/business-quote-research.md 0c)
+    const lab = (page, id) => page.$eval(`[data-w="${id}"] [data-lab]`, e => e.textContent);
+    r = await run(browser, { name: 'gl+property: name, products, construction', cov: ['gl', 'property'], state: 'TX', before: {
+      business: async page => {
+        await page.selectOption('#bq-entity', 'Sole proprietor');
+        ok(/own name/.test(await lab(page, 'legalName')), 'A: sole proprietor sees "or your own name"');
+        await page.selectOption('#bq-entity', 'Corporation');
+        ok(/^Legal name/.test(await lab(page, 'legalName')), 'A: corporation sees "Legal name of the business"');
+      },
+      gl: async page => {
+        ok(!await page.isVisible('[data-w="resellOnly"]'), 'C: resale questions hidden until products = Yes');
+        await page.click('[data-w="products"] input[value="Yes"]', { force: true });
+        ok(await page.isVisible('[data-w="resellOnly"]') && await page.isVisible('[data-w="ownBrand"]'), 'C: products = Yes asks resale and own brand');
+      },
+      space: async page => {
+        ok(!await page.isVisible('[data-w="construction"]') && !await page.isVisible('[data-w="roofWood"]'), 'B: class not asked; roof question waits for the walls');
+        await page.click('[data-w="wallsWood"] input[value="Yes"]', { force: true });
+        ok(!await page.isVisible('[data-w="roofWood"]'), 'B: wood walls end the chain');
+        await page.click('[data-w="wallsWood"] input[value="No"]', { force: true });
+        ok(await page.isVisible('[data-w="roofWood"]'), 'B: not wood → asks about the roof');
+        await page.click('[data-w="roofWood"] input[value="No"]', { force: true });
+        await page.click('[data-w="masonryWalls"] input[value="Yes"]', { force: true });
+        ok(await page.isVisible('[data-w="concrete"]'), 'B: masonry → asks about concrete');
+        await page.click('[data-w="roofWood"] input[value="Yes"]', { force: true });
+        ok(!await page.isVisible('[data-w="masonryWalls"]') && !await page.isVisible('[data-w="concrete"]'), 'B: wood roof hides the rest of the chain');
+      },
+    } });
+    ok(r.body.form.gl && r.body.form.gl.resellOnly === 'No' && r.body.form.gl.ownBrand === 'No', 'C: resale answers sent');
+    const pr = r.body.form.property || {};
+    ok(pr.construction === 'Joisted masonry (brick or block walls, wood roof)', 'B: class worked out for the agent: ' + pr.construction);
+    ok(!('masonryWalls' in pr) && !('concrete' in pr), 'B: hidden answers in the chain are not sent');
+    ok(r.body.form.business.entity === 'Corporation', 'A: entity sent');
+    {
+      const { ctx, page } = await open(browser, '/es/quote.html');
+      await page.click('input[name=type][value="business"]', { force: true });
+      await page.click('[data-step="type"] [data-next]');
+      await page.waitForSelector('#bizRoot .bq');
+      const opts = await page.evaluate(() => window.SHBIZ_SCHEMA.options.hazards.length);
+      const sp = await page.$$eval('#bizRoot [data-w="industry"] option', o => o.length);
+      ok(opts === 21 && sp > 1, 'D: 21 activity choices in the Spanish form (' + opts + ')');
+      await ctx.close();
+    }
+
     // ---- commercial vehicle and trucking --------------------------------
     r = await run(browser, { name: 'commercial vehicle', type: 'commercial', state: 'TX', shot: 'commercial-en' });
     ok(r.body.line === 'commercial' && has(r.seen, 'vehicles') && has(r.seen, 'drivers'), 'commercial: line commercial, vehicles and drivers asked');
