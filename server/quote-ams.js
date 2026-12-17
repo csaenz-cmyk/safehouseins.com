@@ -1,3 +1,4 @@
+import { bizLayout } from './biz-layout.js';
 import { QUOTE_LINES, AMS_GATED_LINES } from './lines.js';
 // A quote request, on to the AMS — after it is saved and the agency is told.
 //
@@ -54,11 +55,15 @@ export function amsQuoteBody(rec) {
   try { form = JSON.parse(rec.form_json || '{}'); } catch (e) { form = {}; }
   let origin = null;
   try { origin = rec.origin_json ? JSON.parse(rec.origin_json) : null; } catch (e) { origin = null; }
+  const layout = bizLayout(form);
   return {
     id: rec.id, line: rec.line, lang: rec.lang, createdAt: rec.created_at,
     // Where it came from (page, first page, referrer host, campaign tags). The
     // AMS ignores a field it does not know, so this is safe before it reads it.
     ...(origin ? { origin } : {}),
+    // A business or commercial-vehicle request, already in order with its
+    // questions' words (server/biz-layout.js): the AMS shows it as it comes.
+    ...(layout ? { layout } : {}),
     contact: { firstName: rec.first_name, lastName: rec.last_name, email: rec.email, phone: rec.phone },
     form,
     consents: {

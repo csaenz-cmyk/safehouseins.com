@@ -63,6 +63,13 @@ promise of one anywhere: an agent prices these, company by company.
             currentPolicies:[…], claimList:[…] }
 ```
 
+The AMS copy (`server/quote-ams.js`) also carries `layout`
+(`server/biz-layout.js`). It holds the same answers in the questionnaire's
+order: one section per screen, each answer under its English question, money
+formatted, lists as numbered items, and anything the schema no longer knows under
+`other`. The AMS shows it as it comes, so labels and order live only in
+`tools/bizquote_data.py`.
+
 Only questions that were shown are sent. Option values are in English in both
 languages; only the labels are translated. The lists are not called `drivers`,
 `vehicles` or `coverages`, which the AMS reads as a car quote.
@@ -119,9 +126,9 @@ still accepts the six old line names from a page cached before the change.
 
 ## 6. Open questions for the owner
 
-- **Markets.** Cyber, umbrella, EPLI and tools & equipment are offered as
-  coverages to request. Confirm the agency has markets for them; any that it
-  does not can be removed from `COVERAGES` in one line.
+- **Markets — confirmed.** The owner confirmed on 2026-12-17 that the agency
+  has markets for every coverage offered, including cyber, umbrella, EPLI and
+  tools & equipment.
 - Liquor liability, crime/fidelity and surety bonds are not in the
   questionnaire (the research lists their questions in section 4.8 of
   `docs/business-quote-research.md`).

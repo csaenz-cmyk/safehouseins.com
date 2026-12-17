@@ -114,3 +114,27 @@ test('the customer confirmation names the line in both languages', () => {
     assert.ok(!/Ruiz HVAC/.test(m.html));
   }
 });
+
+test('the AMS copy carries the answers in order, under their questions', async () => {
+  const { amsQuoteBody } = await import('../quote-ams.js');
+  const f = form({ property: { wallsWood: 'No', roofWood: 'Yes', construction: 'Joisted masonry (brick or block walls, wood roof)' } });
+  const b = amsQuoteBody({ id: 'SH-1', line: 'business', lang: 'en', created_at: 't', form_json: JSON.stringify(f) });
+  const L = b.layout;
+  assert.equal(L.v, 1);
+  assert.deepEqual(L.coverages, ['General liability', "Workers' compensation"]);
+  const titles = L.sections.map((s) => s.title);
+  assert.ok(titles.indexOf('Tell us about your business') < titles.indexOf('The business'), titles.join(' | '));
+  const biz = L.sections.find((s) => s.title === 'The business');
+  assert.deepEqual(biz.rows.find((r) => r[0] === 'Type of business entity'), ['Type of business entity', 'LLC']);
+  const size = L.sections.find((s) => s.rows.some((r) => r[1] === '$850,000'));
+  assert.ok(size, 'money shown with $ and commas');
+  const owners = L.sections.flatMap((s) => s.lists).find((l) => l.title === 'Owners, partners and officers');
+  assert.deepEqual(owners.items[0][0], ['Full name', 'Ana Ruiz']);
+  const space = L.sections.find((s) => s.rows.some((r) => r[0].startsWith('Construction class')));
+  assert.ok(space && space.rows.some((r) => r[1] === 'Joisted masonry (brick or block walls, wood roof)'));
+  // An answer the schema does not know is kept, by name, under "other".
+  const old = amsQuoteBody({ id: 'SH-2', line: 'business', form_json: JSON.stringify(form({ size: { oldField: 'x' } })) });
+  assert.deepEqual(old.layout.other, [['size · oldField', 'x']]);
+  // Not a business request: no layout.
+  assert.ok(!('layout' in amsQuoteBody({ id: 'SH-3', line: 'car', form_json: '{}' })));
+});
