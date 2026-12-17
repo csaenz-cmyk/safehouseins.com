@@ -35,6 +35,7 @@ import { customerEmail } from './customer-email.js';
 import { attribute, describe } from './attribution.js';
 import { amsQuoteOn, syncQuoteAms } from './quote-ams.js';
 import { LINES, REQUEST_LINES, LINE_EN } from './lines.js';
+import { BIZ } from './biz-schema.js';
 
 export { LINES };
 
@@ -154,6 +155,25 @@ export function check(body) {
     if (vals.length > 30 || vals.some((x) => x !== null && typeof x === 'object')) refuse(400, 'form');
   }
 
+  // The business questionnaire (business, and commercial vehicles from /quote):
+  // the coverages asked for are known codes, and every answer is a plain
+  // value, a section of plain values, or a list of items of plain values —
+  // the shape the agent page and the AMS lay out, and nothing deeper.
+  if (line === 'business' || form.bizVersion) {
+    const codes = form.coverageCodes;
+    if (!Array.isArray(codes) || !codes.length || codes.length > BIZ.coverages.length + 1
+      || codes.some((c) => typeof c !== 'string' || !BIZ.coverages.concat(BIZ.extra || []).includes(c))) refuse(400, 'form');
+    const flat = (o) => o && typeof o === 'object' && !Array.isArray(o)
+      && Object.values(o).every((x) => x === null || typeof x !== 'object');
+    for (const [key, v] of Object.entries(form)) {
+      if (key === 'coverageCodes' || key === 'coveragesRequested') {
+        if (!Array.isArray(v) || v.some((x) => typeof x !== 'string')) refuse(400, 'form');
+      } else if (Array.isArray(v)) {
+        if (v.length > 30 || !v.every(flat)) refuse(400, 'form');
+      } else if (v !== null && typeof v === 'object' && !flat(v)) refuse(400, 'form');
+    }
+  }
+
   const k = body.consents || {};
   const notice = consent(k.notice, true);
   const sms = consent(k.sms, false);
@@ -233,6 +253,16 @@ export async function turnstile(env, token, ip, fetchImpl) {
 }
 
 // ---------------------------------------------------------------- delivery ---
+// A business request names the coverages asked for — their names only, never
+// an answer about the business.
+function coverageRow(rec) {
+  let f = null;
+  try { f = JSON.parse(rec.form_json || 'null'); } catch { return []; }
+  const c = f && Array.isArray(f.coverageCodes) ? f.coverageCodes : null;
+  if (!c || !c.length) return [];
+  return [['Coverages', c.map((x) => BIZ.covEn[x] || x).join(', ')]];
+}
+
 // The notice the agency reads. Deliberately thin: who, which line, which
 // language, and where to read the rest. Phone, email, birth dates, licences,
 // VINs and addresses stay in the store, behind a login.
@@ -247,6 +277,7 @@ export function notice(rec, link, prefix, linkOnly = false, referral = null) {
     ['Received', elPaso(rec.created_at) + ' (El Paso time)'],
     ['Client', name],
     ['Insurance', LINE_EN[rec.line]],
+    ...coverageRow(rec),
     ['Client’s language', rec.lang === 'es' ? 'Spanish' : 'English'],
     ['Quote-related text messages', rec.sms_consent ? 'Agreed' : 'Declined'],
     ['Promotions (email and text)', rec.marketing_consent ? 'Agreed' : 'Declined'],

@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Request an insurance quote · Safe House Insurance</title>
-<meta name="description" content="Ask Safe House Insurance for a quote on business, trucking, Mexico tourist auto or mobile home insurance. A licensed agent prepares it and contacts you.">
+<meta name="description" content="Ask Safe House Insurance for a quote on Mexico tourist auto or mobile home insurance. A licensed agent prepares it and contacts you.">
 <link rel="icon" href="assets/safehouse-heart.png">
 <link rel="canonical" href="https://www.safehouseins.com/request">
 <link rel="alternate" hreflang="en" href="https://www.safehouseins.com/request">
@@ -529,48 +529,11 @@
   <div class="rq-card" id="rqCard">
     <form id="rqForm" novalidate>
       <div class="fl q"><label for="rqLine">What do you need a quote for?</label>
-        <select id="rqLine" name="line" required><option value="">Choose one</option><option value="gl">General liability</option><option value="bop">Business owners policy (BOP)</option><option value="wc">Workers&rsquo; compensation</option><option value="pl">Professional liability (E&amp;O)</option><option value="property">Commercial property</option><option value="trucking">Trucking</option><option value="mexico">Mexico tourist auto</option><option value="mobilehome">Mobile home</option></select><p class="fe"></p></div>
+        <select id="rqLine" name="line" required><option value="">Choose one</option><option value="mexico">Mexico tourist auto</option><option value="mobilehome">Mobile home</option></select><p class="fe"></p>
+        <span class="hint">Business insurance or a commercial vehicle? Those are on <a href="quote.html?type=business">the quote form</a>, with every coverage in one request.</span></div>
 
     <div id="rqRest" hidden>
       <h2 class="rq-h">About your request</h2>
-    <div class="rq-line" data-line="gl" hidden>
-      <div class="fl q"><label for="gl-businessName">Business name</label><input id="gl-businessName" name="businessName" maxlength="120" autocomplete="organization" required><p class="fe"></p></div>
-      <div class="fl q"><label for="gl-whatYouDo">What the business does</label><input id="gl-whatYouDo" name="whatYouDo" maxlength="120" autocomplete="off" required><span class="hint">For example: landscaping, a taco truck, a cleaning service.</span><p class="fe"></p></div>
-      <div class="fl q"><label for="gl-years">Time in business <span class="opt">(optional)</span></label><select id="gl-years" name="years"><option value="">Choose one</option><option value="New business">New business</option><option value="1 to 2 years">1 to 2 years</option><option value="3 to 5 years">3 to 5 years</option><option value="More than 5 years">More than 5 years</option></select><p class="fe"></p></div>
-      <div class="fl q"><label for="gl-employees">People working in the business <span class="opt">(optional)</span></label><select id="gl-employees" name="employees"><option value="">Choose one</option><option value="Just me">Just me</option><option value="2 to 5">2 to 5</option><option value="6 to 20">6 to 20</option><option value="More than 20">More than 20</option></select><p class="fe"></p></div>
-      <div class="fl q"><label for="gl-certificate">Do you need a certificate of insurance? <span class="opt">(optional)</span></label><select id="gl-certificate" name="certificate"><option value="">Choose one</option><option value="Yes">Yes</option><option value="No">No</option><option value="Not sure">Not sure</option></select><p class="fe"></p></div>
-    </div>
-    <div class="rq-line" data-line="bop" hidden>
-      <div class="fl q"><label for="bop-businessName">Business name</label><input id="bop-businessName" name="businessName" maxlength="120" autocomplete="organization" required><p class="fe"></p></div>
-      <div class="fl q"><label for="bop-whatYouDo">What the business does</label><input id="bop-whatYouDo" name="whatYouDo" maxlength="120" autocomplete="off" required><span class="hint">For example: landscaping, a taco truck, a cleaning service.</span><p class="fe"></p></div>
-      <div class="fl q"><label for="bop-space">Where the business works <span class="opt">(optional)</span></label><select id="bop-space" name="space"><option value="">Choose one</option><option value="Owns the building">I own the building</option><option value="Rents the space">I rent the space</option><option value="Works from home">I work from home</option><option value="At customers or job sites">At customers&rsquo; places or job sites</option></select><p class="fe"></p></div>
-      <div class="fl q"><label for="bop-employees">People working in the business <span class="opt">(optional)</span></label><select id="bop-employees" name="employees"><option value="">Choose one</option><option value="Just me">Just me</option><option value="2 to 5">2 to 5</option><option value="6 to 20">6 to 20</option><option value="More than 20">More than 20</option></select><p class="fe"></p></div>
-    </div>
-    <div class="rq-line" data-line="wc" hidden>
-      <div class="fl q"><label for="wc-businessName">Business name</label><input id="wc-businessName" name="businessName" maxlength="120" autocomplete="organization" required><p class="fe"></p></div>
-      <div class="fl q"><label for="wc-whatYouDo">What the business does</label><input id="wc-whatYouDo" name="whatYouDo" maxlength="120" autocomplete="off" required><span class="hint">For example: landscaping, a taco truck, a cleaning service.</span><p class="fe"></p></div>
-      <div class="fl q"><label for="wc-employees">People working in the business</label><select id="wc-employees" name="employees" required><option value="">Choose one</option><option value="Just me">Just me</option><option value="2 to 5">2 to 5</option><option value="6 to 20">6 to 20</option><option value="More than 20">More than 20</option></select><p class="fe"></p></div>
-      <div class="fl q"><label for="wc-statesWorked">Where your employees work <span class="opt">(optional)</span></label><select id="wc-statesWorked" name="statesWorked"><option value="">Choose one</option><option value="Texas">Texas</option><option value="New Mexico">New Mexico</option><option value="Both">Both</option></select><p class="fe"></p></div>
-    </div>
-    <div class="rq-line" data-line="pl" hidden>
-      <div class="fl q"><label for="pl-businessName">Business name</label><input id="pl-businessName" name="businessName" maxlength="120" autocomplete="organization" required><p class="fe"></p></div>
-      <div class="fl q"><label for="pl-profession">Your profession or service</label><input id="pl-profession" name="profession" maxlength="120" autocomplete="off" required><p class="fe"></p></div>
-      <div class="fl q"><label for="pl-years">Time in business <span class="opt">(optional)</span></label><select id="pl-years" name="years"><option value="">Choose one</option><option value="New business">New business</option><option value="1 to 2 years">1 to 2 years</option><option value="3 to 5 years">3 to 5 years</option><option value="More than 5 years">More than 5 years</option></select><p class="fe"></p></div>
-      <div class="fl q"><label for="pl-priorCoverage">Do you have this coverage now? <span class="opt">(optional)</span></label><select id="pl-priorCoverage" name="priorCoverage"><option value="">Choose one</option><option value="Yes">Yes</option><option value="No">No</option><option value="Not sure">Not sure</option></select><p class="fe"></p></div>
-    </div>
-    <div class="rq-line" data-line="property" hidden>
-      <div class="fl q"><label for="property-businessName">Business name</label><input id="property-businessName" name="businessName" maxlength="120" autocomplete="organization" required><p class="fe"></p></div>
-      <div class="fl q"><label for="property-insureWhat">What do you want to insure?</label><select id="property-insureWhat" name="insureWhat" required><option value="">Choose one</option><option value="The building">The building</option><option value="Equipment and inventory">Equipment and inventory</option><option value="Both">Both</option></select><p class="fe"></p></div>
-      <div class="fl q"><label for="property-space">Where the business works <span class="opt">(optional)</span></label><select id="property-space" name="space"><option value="">Choose one</option><option value="Owns the building">I own the building</option><option value="Rents the space">I rent the space</option><option value="Works from home">I work from home</option><option value="At customers or job sites">At customers&rsquo; places or job sites</option></select><p class="fe"></p></div>
-    </div>
-    <div class="rq-line" data-line="trucking" hidden>
-      <div class="fl q"><label for="trucking-businessName">Business name</label><input id="trucking-businessName" name="businessName" maxlength="120" autocomplete="organization" required><p class="fe"></p></div>
-      <div class="fl q"><label for="trucking-operation">How do you operate?</label><select id="trucking-operation" name="operation" required><option value="">Choose one</option><option value="Own authority">My own authority</option><option value="Leased to a carrier">Leased to a carrier</option><option value="Private carrier">Private carrier, my own goods</option><option value="Not sure">Not sure</option></select><p class="fe"></p></div>
-      <div class="fl q"><label for="trucking-trucks">Trucks</label><select id="trucking-trucks" name="trucks" required><option value="">Choose one</option><option value="1">1</option><option value="2 to 5">2 to 5</option><option value="6 or more">6 or more</option></select><p class="fe"></p></div>
-      <div class="fl q"><label for="trucking-haul">What you haul <span class="opt">(optional)</span></label><input id="trucking-haul" name="haul" maxlength="120" autocomplete="off"><p class="fe"></p></div>
-      <div class="fl q"><label for="trucking-radius">Where you run <span class="opt">(optional)</span></label><select id="trucking-radius" name="radius"><option value="">Choose one</option><option value="Local">Local</option><option value="Texas only">Texas only</option><option value="Other states">Other states</option><option value="Crosses into Mexico">Crosses into Mexico</option></select><p class="fe"></p></div>
-      <div class="fl q"><label for="trucking-usdot">USDOT number <span class="opt">(optional)</span></label><input id="trucking-usdot" name="usdot" maxlength="120" autocomplete="off"><span class="hint">If you already have one.</span><p class="fe"></p></div>
-    </div>
     <div class="rq-line" data-line="mexico" hidden>
       <div class="fl q"><label for="mexico-startDate">Day you enter Mexico</label><input id="mexico-startDate" name="startDate" type="date" required><p class="fe"></p></div>
       <div class="fl q"><label for="mexico-endDate">Day you come back</label><input id="mexico-endDate" name="endDate" type="date" required><p class="fe"></p></div>
@@ -706,9 +669,13 @@ var T=(function(){
   };
 })();
 (function(){
+  // Business coverages and trucking are asked on /quote now.
+  var MOVED={"gl": "business&cov=gl", "bop": "business&cov=bop", "wc": "business&cov=wc", "pl": "business&cov=pl", "property": "business&cov=property", "trucking": "commercial&cov=trucking"};
+  var was=new URLSearchParams(location.search).get('line');
+  if(was&&MOVED[was]){ location.replace('quote.html?type='+MOVED[was]); return; }
   var API='/api/quote-request', LANG=/^es/i.test(document.documentElement.lang)?'es':'en', CALL='915-503-1207';
   var NOTICE_V='2026-11-12', MKT_V='2026-11-12';
-  var LINES=["gl", "bop", "wc", "pl", "property", "trucking", "mexico", "mobilehome"];
+  var LINES=["mexico", "mobilehome"];
   function $(id){ return document.getElementById(id); }
   var form=$('rqForm'), line=$('rqLine'), rest=$('rqRest'), send=$('rqSend'), busy=false, key=null;
   // Declared before pick(): a page opened with ?line= starts Turnstile at once.

@@ -6,7 +6,8 @@
 - Sells car, home, renters, motorcycle, mobile home, commercial auto, trucking, general liability, business owners (BOP), commercial property, professional liability, workers' compensation and Mexico tourist auto insurance.
 - Does not sell flood, life or health insurance.
 - Free quotes: https://www.safehouseins.com/quote (Spanish: https://www.safehouseins.com/es/quote)
-- Quote requests for business, trucking, Mexico tourist auto and mobile home insurance (an agent prepares the quote; no price is shown online): https://www.safehouseins.com/request (Spanish: https://www.safehouseins.com/es/request)
+- Business insurance and commercial vehicles, trucking included, are requested on the same quote page, every coverage in one request (an agent prepares the quote; no price is shown online): https://www.safehouseins.com/quote?type=business
+- Quote requests for Mexico tourist auto and mobile home insurance (an agent prepares the quote; no price is shown online): https://www.safehouseins.com/request (Spanish: https://www.safehouseins.com/es/request)
 
 ## Main pages
 

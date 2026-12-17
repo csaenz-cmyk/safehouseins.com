@@ -1,8 +1,15 @@
 #!/usr/bin/env python3
 """Builds request.html (/request, /es/request): the short quote request for the
-lines the quote form does not ask about — general liability, business owners
-policies, workers' compensation, professional liability, commercial property,
-trucking, Mexico tourist auto and mobile homes.
+two lines the quote form does not ask about — Mexico tourist auto and mobile
+homes.
+
+Business insurance (general liability, BOP, workers' comp, professional,
+property and the rest) and trucking used to be asked here too. Since December
+2026 they are coverages of the business questionnaire on /quote
+(tools/bizquote_data.py), trucking under Commercial vehicle. An old link to one
+of them — request.html?line=gl, a bookmark, a page cached before the change —
+is sent there with that coverage ticked (MOVED, below); the server still
+accepts those line names from a page cached before the change.
 
 It is a request, not a quote. Nothing on the page shows or promises a price,
 because nothing behind it rates anything: these policies are quoted by an
@@ -16,7 +23,7 @@ wording recorded as shown. The consent texts are the quote form's own keys —
 one wording, in one place. The line names are server/lines.js REQUEST_LINES;
 those requests are not copied to the AMS (that file says why).
 
-A landing page opens it with its line chosen: request.html?line=gl.
+A landing page opens it with its line chosen: request.html?line=mexico.
 
 The answers travel in form.request, each a plain value, in English in both
 languages — only the labels are translated, as on the quote form — so an agent
@@ -27,21 +34,17 @@ it is a tool, not a page to land on from a search.
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import json
 import shell, i18n, nap
 
-LINES = ('gl', 'bop', 'wc', 'pl', 'property', 'trucking', 'mexico', 'mobilehome')
+LINES = ('mexico', 'mobilehome')
+# Lines that moved to /quote, and where each one opens there.
+MOVED = {'gl': 'business&cov=gl', 'bop': 'business&cov=bop', 'wc': 'business&cov=wc',
+         'pl': 'business&cov=pl', 'property': 'business&cov=property',
+         'trucking': 'commercial&cov=trucking'}
 
 # Option values, as they are sent. The labels are request.o.<group>.<n>.
 OPTIONS = {
-    'years': ('New business', '1 to 2 years', '3 to 5 years', 'More than 5 years'),
-    'employees': ('Just me', '2 to 5', '6 to 20', 'More than 20'),
-    'yesno': ('Yes', 'No', 'Not sure'),
-    'space': ('Owns the building', 'Rents the space', 'Works from home', 'At customers or job sites'),
-    'statesWorked': ('Texas', 'New Mexico', 'Both'),
-    'insureWhat': ('The building', 'Equipment and inventory', 'Both'),
-    'operation': ('Own authority', 'Leased to a carrier', 'Private carrier', 'Not sure'),
-    'trucks': ('1', '2 to 5', '6 or more'),
-    'radius': ('Local', 'Texas only', 'Other states', 'Crosses into Mexico'),
     'destination': ('Juarez or the border zone', 'Farther into Mexico'),
     'mexCoverage': ('Liability only', 'Liability plus damage and theft', 'Not sure'),
     'sits': ('In a park', 'On own land'),
@@ -52,22 +55,13 @@ OPTIONS = {
 }
 
 # (field, kind, required). A kind that is a key of OPTIONS is a select of it.
-BUSINESS = [('businessName', 'text', True), ('whatYouDo', 'text', True)]
 FIELDS = {
-    'gl': BUSINESS + [('years', 'years', False), ('employees', 'employees', False), ('certificate', 'yesno', False)],
-    'bop': BUSINESS + [('space', 'space', False), ('employees', 'employees', False)],
-    'wc': BUSINESS + [('employees', 'employees', True), ('statesWorked', 'statesWorked', False)],
-    'pl': [('businessName', 'text', True), ('profession', 'text', True), ('years', 'years', False),
-           ('priorCoverage', 'yesno', False)],
-    'property': [('businessName', 'text', True), ('insureWhat', 'insureWhat', True), ('space', 'space', False)],
-    'trucking': [('businessName', 'text', True), ('operation', 'operation', True), ('trucks', 'trucks', True),
-                 ('haul', 'text', False), ('radius', 'radius', False), ('usdot', 'text', False)],
     'mexico': [('startDate', 'date', True), ('endDate', 'date', True), ('vehicle', 'text', True),
                ('destination', 'destination', True), ('mexCoverage', 'mexCoverage', False)],
     'mobilehome': [('homeYear', 'year', True), ('sits', 'sits', True), ('homeUse', 'homeUse', False),
                    ('financed', 'financed', False)],
 }
-HINTS = ('whatYouDo', 'usdot', 'vehicle')
+HINTS = ('vehicle',)
 
 ICON_SEND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 ICON_CALL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>'
@@ -114,7 +108,8 @@ def body():
   <div class="rq-card" id="rqCard">
     <form id="rqForm" novalidate>
       <div class="fl q"><label for="rqLine">[[request.form.line]]</label>
-        <select id="rqLine" name="line" required><option value="">[[request.form.pick]]</option>""" + lines + """</select><p class="fe"></p></div>
+        <select id="rqLine" name="line" required><option value="">[[request.form.pick]]</option>""" + lines + """</select><p class="fe"></p>
+        <span class="hint">[[request.form.bizNote]]</span></div>
 
     <div id="rqRest" hidden>
       <h2 class="rq-h">[[request.form.about]]</h2>
@@ -231,6 +226,10 @@ def body():
 <script>
 [[I18N_T]]
 (function(){
+  // Business coverages and trucking are asked on /quote now.
+  var MOVED=""" + json.dumps(MOVED) + """;
+  var was=new URLSearchParams(location.search).get('line');
+  if(was&&MOVED[was]){ location.replace('quote.html?type='+MOVED[was]); return; }
   var API='/api/quote-request', LANG=/^es/i.test(document.documentElement.lang)?'es':'en', CALL='""" + nap.CALL + """';
   var NOTICE_V='[[quote.js.noticeVersion]]', MKT_V='[[quote.js.marketingVersion]]';
   var LINES=""" + repr(list(LINES)).replace("'", '"') + """;

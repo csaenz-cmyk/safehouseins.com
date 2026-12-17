@@ -95,6 +95,9 @@ prove who they are.
 
 ## The request form for lines the quote form does not ask about (December 2026)
 
+Business insurance and commercial vehicles are asked on `/quote` itself, in
+one questionnaire for every coverage: `docs/business-quote.md`.
+
 `/request` and `/es/request` (`tools/genrequest.py`, words in
 `locales/*/request.json`) take a quote request for eight lines: general
 liability (`gl`), business owners policy (`bop`), workers' compensation (`wc`),
@@ -210,7 +213,7 @@ Variables and Secrets, and Settings → Bindings, with the environment selector.
 | `AGENT_LINK_ONLY` | text | `1` until the Access login is set up, then remove | `1` |
 | `GOOGLE_PLACES_KEY` | **secret** | Google key, *Places API (New)* only | same key |
 | `ALLOW_TEST_HEADER` | text | (never) | `1` |
-| `AMS_REQUEST_LINES` | text | `1` only after the AMS accepts the eight lines | (blank) |
+| `AMS_REQUEST_LINES` | text | `1` only after the AMS accepts the request lines and `business` (`docs/business-quote.md`) | (blank) |
 | `ASSET_BASE` | text | (blank = https://safehouseins.com, for the email's logo) | (blank) |
 
 Cloudflare Email Service also works (`MAIL_PROVIDER=cloudflare`,

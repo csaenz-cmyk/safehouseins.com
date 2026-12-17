@@ -1,0 +1,39 @@
+/* The business questionnaire, inside quote.html's card. It reuses the card's
+   own classes (.fl, .pills, .opt, .blk, .btn, .err, .warn, .note) so it looks
+   like the rest of the form; only what is new is styled here. */
+.bq .lab{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.bq .bqf[hidden]{display:none}
+.bq .fe{display:none;color:#C2410C;font-size:12.5px;font-weight:700;margin-top:6px}
+.bq .bad .fe,.bq .fe[style*=block]{display:block}
+.bq .bad>input,.bq .bad>select,.bq .bad>textarea{border-color:#E8A38A;background:#FFF8F5}
+.bq .bad .pills .pill span{border-color:#F0B9A5}
+.bq .pills.multi .pill span{border-radius:12px}
+.bq .pills.multi .pill input:checked~span{background:#EAF2FF;color:var(--navy);border-color:var(--blue)}
+.bq .bql{margin-top:4px}
+.bq .bqcov .opt{align-items:flex-start;padding-top:14px;padding-bottom:14px}
+.bq .opt.ck .rd{border-radius:7px;margin-top:2px}
+.bq .opt.ck.on .rd::after{content:'\2713';inset:auto;position:static;display:grid;place-items:center;background:none;color:#fff;font-size:13px;font-weight:900;line-height:18px;text-align:center;width:100%}
+.bq .bqsug{display:inline-block;margin-top:6px;font-style:normal;font-size:11px;font-weight:800;color:#13804B;background:#E7F6EE;border-radius:99px;padding:3px 9px}
+.bq .bqnote{display:none;margin-top:12px}
+.bq .bqerr{margin-top:16px}
+.bq .btn{margin-top:22px}
+.bq .bqsaved{justify-content:center}
+.bq .bqres{border:2px solid #CFE0FA;background:#F5F9FF;border-radius:18px;padding:16px;margin:0 0 18px}
+.bq .bqres b{font-size:15.5px;color:var(--navy)}
+.bq .bqres p{font-size:13.5px;color:var(--muted);font-weight:600;margin-top:4px}
+.bq .bqresb{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.bq .bqresb .btn{margin-top:12px;width:auto;padding-left:20px;padding-right:20px}
+.bq .bqresb .skip{margin-top:12px;background:none;border:0;font-family:inherit;cursor:pointer}
+.bq .bqrev{margin-top:20px;display:grid;gap:10px}
+.bq .bqsec{border:2px solid var(--line);border-radius:16px;padding:12px 14px;background:#FCFDFF}
+.bq .bqsh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bq .bqsh b{font-size:14px;color:var(--navy)}
+.bq .bqedit{background:none;border:0;color:var(--blue);font:inherit;font-size:13px;font-weight:800;cursor:pointer;padding:6px 2px}
+.bq .bqsec p{font-size:13.5px;color:var(--ink);margin-top:4px}
+.bq .bqsec .meta{color:var(--muted)}
+.bq .bqsec table{width:100%;border-collapse:collapse;margin-top:6px;font-size:13px}
+.bq .bqsec th,.bq .bqsec td{text-align:left;vertical-align:top;padding:6px 0;border-top:1px solid #EEF2F8;overflow-wrap:anywhere}
+.bq .bqsec th{color:var(--muted);font-weight:700;width:46%;padding-right:10px}
+.bq .bqsec td{color:var(--ink);font-weight:600}
+.bq h1:focus{outline:none}
+@media(max-width:420px){.bq .bqsec th{width:42%}}

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Request an insurance quote",
-    "desc": "Ask Safe House Insurance for a quote on business, trucking, Mexico tourist auto or mobile home insurance. A licensed agent prepares it and contacts you."
+    "desc": "Ask Safe House Insurance for a quote on Mexico tourist auto or mobile home insurance. A licensed agent prepares it and contacts you."
   },
   "hero": {
     "kick": "Quote request",
@@ -21,6 +21,7 @@
   "form": {
     "line": "What do you need a quote for?",
     "pick": "Choose one",
+    "bizNote": "Business insurance or a commercial vehicle? Those are on <a href=\"quote.html?type=business\">the quote form</a>, with every coverage in one request.",
     "about": "About your request",
     "contact": "How to reach you",
     "opt": "(optional)",
@@ -30,33 +31,10 @@
     "mktNote": "Optional. You can send your request without it."
   },
   "lines": {
-    "gl": "General liability",
-    "bop": "Business owners policy (BOP)",
-    "wc": "Workers&rsquo; compensation",
-    "pl": "Professional liability (E&amp;O)",
-    "property": "Commercial property",
-    "trucking": "Trucking",
     "mexico": "Mexico tourist auto",
     "mobilehome": "Mobile home"
   },
   "f": {
-    "businessName": "Business name",
-    "whatYouDo": "What the business does",
-    "whatYouDoHint": "For example: landscaping, a taco truck, a cleaning service.",
-    "profession": "Your profession or service",
-    "years": "Time in business",
-    "employees": "People working in the business",
-    "certificate": "Do you need a certificate of insurance?",
-    "space": "Where the business works",
-    "statesWorked": "Where your employees work",
-    "priorCoverage": "Do you have this coverage now?",
-    "insureWhat": "What do you want to insure?",
-    "operation": "How do you operate?",
-    "trucks": "Trucks",
-    "haul": "What you haul",
-    "radius": "Where you run",
-    "usdot": "USDOT number",
-    "usdotHint": "If you already have one.",
     "startDate": "Day you enter Mexico",
     "endDate": "Day you come back",
     "vehicle": "Vehicle",
@@ -78,56 +56,6 @@
     "email": "Email"
   },
   "o": {
-    "years": {
-      "0": "New business",
-      "1": "1 to 2 years",
-      "2": "3 to 5 years",
-      "3": "More than 5 years"
-    },
-    "employees": {
-      "0": "Just me",
-      "1": "2 to 5",
-      "2": "6 to 20",
-      "3": "More than 20"
-    },
-    "yesno": {
-      "0": "Yes",
-      "1": "No",
-      "2": "Not sure"
-    },
-    "space": {
-      "0": "I own the building",
-      "1": "I rent the space",
-      "2": "I work from home",
-      "3": "At customers&rsquo; places or job sites"
-    },
-    "statesWorked": {
-      "0": "Texas",
-      "1": "New Mexico",
-      "2": "Both"
-    },
-    "insureWhat": {
-      "0": "The building",
-      "1": "Equipment and inventory",
-      "2": "Both"
-    },
-    "operation": {
-      "0": "My own authority",
-      "1": "Leased to a carrier",
-      "2": "Private carrier, my own goods",
-      "3": "Not sure"
-    },
-    "trucks": {
-      "0": "1",
-      "1": "2 to 5",
-      "2": "6 or more"
-    },
-    "radius": {
-      "0": "Local",
-      "1": "Texas only",
-      "2": "Other states",
-      "3": "Crosses into Mexico"
-    },
     "destination": {
       "0": "Ju&aacute;rez or the border zone",
       "1": "Farther into Mexico"

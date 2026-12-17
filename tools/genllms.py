@@ -56,7 +56,10 @@ def build():
         '- Does not sell flood, life or health insurance.',
         '- Free quotes: ' + i18n.url('quote.html', 'en').replace('.html', '') + ' (Spanish: '
         + i18n.url('quote.html', 'es').replace('.html', '') + ')',
-        '- Quote requests for business, trucking, Mexico tourist auto and mobile home insurance '
+        '- Business insurance and commercial vehicles, trucking included, are requested on the same '
+        'quote page, every coverage in one request (an agent prepares the quote; no price is shown '
+        'online): ' + i18n.url('quote.html', 'en').replace('.html', '') + '?type=business',
+        '- Quote requests for Mexico tourist auto and mobile home insurance '
         '(an agent prepares the quote; no price is shown online): '
         + i18n.url('request.html', 'en').replace('.html', '') + ' (Spanish: '
         + i18n.url('request.html', 'es').replace('.html', '') + ')',

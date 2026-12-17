@@ -1,0 +1,116 @@
+// node --test server/test/
+// The business questionnaire on /quote (tools/bizquote_data.py): line
+// 'business' for any business coverage, 'commercial' for commercial vehicles
+// alone. Saved and announced like any request; the notice names the coverages
+// and nothing about the business; the agent page lays the answers out by
+// screen; the AMS copy waits for AMS_REQUEST_LINES=1 for 'business'.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { fakeD1 } from './fakes.mjs';
+import { submit, check } from '../quote-request.js';
+import { amsQuoteOn } from '../quote-ams.js';
+import { agent } from '../agent.js';
+import { customerEmail } from '../customer-email.js';
+
+const ORIGIN = 'https://staging-x.safehouse-site.pages.dev';
+let n = 0;
+function form(over = {}) {
+  return {
+    firstName: 'Ana', lastName: 'Ruiz', phone: '(915) 555-0142', email: 'ana@example.com',
+    businessName: 'Ruiz HVAC LLC', street: '100 Main St', city: 'El Paso', state: 'TX', zip: '79925',
+    source: 'safehouseins.com/quote', preferredLanguage: 'en', notes: '', submittedAt: '2026-12-17T18:00:00Z',
+    smsConsent: false, smsConsentAt: null, smsConsentSource: 'safehouseins.com/quote', smsConsentText: null,
+    bizVersion: '2026-12-17', coverageCodes: ['gl', 'wc'], coveragesRequested: ['General liability', "Workers' compensation"],
+    business: { industry: 'Contractor or trades', state: 'TX', legalName: 'Ruiz HVAC LLC', entity: 'LLC', yearStarted: '2015' },
+    operations: { description: 'Residential heating and air conditioning installation and repair.' },
+    size: { revenueLast: '850000', employeesFull: '6', payroll: '310000' },
+    wc: { wcTx: 'We have workers’ comp now', wcOwners: 'Exclude the owners' },
+    owners: [{ name: 'Ana Ruiz', title: 'Owner', ownership: '100' }],
+    wcClasses: [{ job: 'HVAC technician', count: '5', payroll: '260000', where: 'TX' }],
+    ...over,
+  };
+}
+function body(line, f = form(), over = {}) {
+  n++;
+  return {
+    idemKey: 'b-' + String(n).padStart(4, '0') + '-abcdefghijklmnop', line, lang: 'en', website: '',
+    contact: { firstName: 'Ana', lastName: 'Ruiz', phone: '(915) 555-0142', email: 'ana@example.com' },
+    form: f,
+    consents: { notice: { text: 'By selecting…', version: '2026-11-12' }, sms: { accepted: false, text: '' },
+      marketing: { accepted: false, text: 'I agree…', version: '2026-11-12' } },
+    ...over,
+  };
+}
+const env = (over = {}) => ({ DB: fakeD1(), MAIL_FROM: 'Safe House <solicitudes@avisos.safehouseins.com>', CF_EMAIL_TOKEN: 't', CF_ACCOUNT_ID: 'acc', ...over });
+function mailer() {
+  const sent = [];
+  const f = async (url, init) => { sent.push({ url, body: init && init.body }); return new Response('{"success":true}'); };
+  f.sent = sent;
+  return f;
+}
+const post = (e, b, f) => submit(new Request(ORIGIN + '/api/quote-request', {
+  method: 'POST', headers: { Origin: ORIGIN, 'Content-Type': 'application/json', 'CF-Connecting-IP': '203.0.113.30' },
+  body: JSON.stringify(b),
+}), e, f).then(async (r) => ({ status: r.status, body: await r.json() }));
+
+test('a business request is saved and announced; the notice names coverages, never the business', async () => {
+  const e = env(), f = mailer();
+  const r = await post(e, body('business'), f);
+  assert.equal(r.status, 200);
+  const mail = JSON.parse(f.sent[0].body);
+  assert.match(mail.subject, /Business insurance/);
+  assert.match(mail.text, /Coverages: General liability, Workers' compensation/);
+  for (const secret of ['Ruiz HVAC', '850000', '310000', '100 Main', '79925', 'HVAC technician', '555-0142', 'ana@example.com'])
+    assert.ok(!mail.text.includes(secret) && !mail.html.includes(secret), 'notice leaks ' + secret);
+});
+
+test('the coverage codes must be known, and answers no deeper than a section or a list', () => {
+  const ok = (f, line = 'business') => check(body(line, f));
+  const bad = (f, line = 'business') => assert.throws(() => check(body(line, f)));
+  ok(form());
+  bad(form({ coverageCodes: [] }));
+  bad(form({ coverageCodes: ['gl', 'life'] }));
+  bad(form({ coverageCodes: 'gl' }));
+  bad(form({ coveragesRequested: 'gl' }));
+  bad(form({ business: { legalName: { deep: 'x' } } }));
+  bad(form({ owners: [{ name: ['x'] }] }));
+  bad(form({ owners: Array.from({ length: 31 }, () => ({ name: 'x' })) }));
+  // A business line without the questionnaire's coverage list.
+  const f = form(); delete f.coverageCodes; delete f.bizVersion; bad(f);
+  // Commercial vehicles from the questionnaire are held to the same shape…
+  ok(form({ coverageCodes: ['auto'], commercialVehicles: [{ year: '2020', make: 'Ford' }] }), 'commercial');
+  bad(form({ coverageCodes: ['auto'], commercialVehicles: [{ year: { y: 1 } }] }), 'commercial');
+  // …and the old commercial request (contact only) still goes through.
+  check(body('commercial', { firstName: 'Ana', lastName: 'Ruiz', source: 'safehouseins.com/quote' }));
+});
+
+test('business waits for AMS_REQUEST_LINES=1; commercial goes to the AMS as before', () => {
+  const on = { AMS_DOCS_URL: 'https://ams.example/web-docs', AMS_DOCS_SECRET: 's' };
+  assert.equal(amsQuoteOn(on, { line: 'business', is_test: 0 }), false);
+  assert.equal(amsQuoteOn({ ...on, AMS_REQUEST_LINES: '1' }, { line: 'business', is_test: 0 }), true);
+  assert.equal(amsQuoteOn(on, { line: 'commercial', is_test: 0 }), true);
+  assert.equal(amsQuoteOn(on, { line: 'business', is_test: 1 }), false);
+});
+
+test('the agent page lays the answers out by screen, with the questions’ words', async () => {
+  const e = env({ AGENT_LINK_ONLY: '1' }), f = mailer();
+  const r = await post(e, body('business'), f);
+  const row = e.DB.raw.prepare('SELECT * FROM quote_requests').get();
+  const page = await agent(new Request(ORIGIN + '/agent/requests/' + r.body.id + '?k=' + row.view_key), e);
+  const html = await page.text();
+  assert.equal(page.status, 200);
+  assert.match(html, /Coverages requested/);
+  assert.match(html, /Workers’ compensation<\/h2>/);
+  assert.match(html, /Legal name of the business/i);
+  assert.match(html, /\$310,000/);
+  assert.match(html, /HVAC technician/);
+  assert.ok(html.indexOf('The business') < html.indexOf('Size of the business'), 'in questionnaire order');
+});
+
+test('the customer confirmation names the line in both languages', () => {
+  for (const lang of ['en', 'es']) {
+    const m = customerEmail({ id: 'SH-261217-ABCDEF', line: 'business', lang, first_name: 'Ana', created_at: '2026-12-17T18:00:00Z' });
+    assert.match(m.html, lang === 'es' ? /Seguro para negocios/ : /Business insurance/);
+    assert.ok(!/Ruiz HVAC/.test(m.html));
+  }
+});

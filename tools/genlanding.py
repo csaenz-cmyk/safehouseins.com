@@ -157,10 +157,19 @@ def crumbs(p, up):
 
 
 # ------------------------------------------------------------- the parts ---
+# A page's `request` line that is now a coverage of the questionnaire on
+# /quote (tools/bizquote_data.py), and where it opens. An empty `request` (the
+# business hub, El Paso business) opens the questionnaire with nothing ticked.
+BIZ_QUOTE = {'gl': 'business&cov=gl', 'bop': 'business&cov=bop', 'wc': 'business&cov=wc',
+             'pl': 'business&cov=pl', 'property': 'business&cov=property',
+             'trucking': 'commercial&cov=trucking'}
+
+
 def actions(p, up, cls='hact'):
-    """Quote and call. A page whose product the quote form does not ask about
-    (the Mexico page, the liability lines, trucking, mobile homes) opens the
-    short request form on its own line instead, because a button that drops
+    """Quote and call. A business page opens the business questionnaire on
+    /quote with its coverage ticked; a page whose product the quote form does
+    not ask about (Mexico, mobile homes) opens the short request form on its
+    own line instead, because a button that drops
     somebody on a picker without their product is a dead end. Call and text
     is what is left for a page with neither."""
     call = ('<a class="%s" href="tel:' + nap.CALL_E164 + '">'
@@ -168,6 +177,13 @@ def actions(p, up, cls='hact'):
     if p.get('quote'):
         return ('<a class="p" href="' + up + 'quote.html?type=' + p['quote'] + '">'
                 + t('guides.ui.cta.quote') + '</a>' + call % 's')
+    if p.get('request') is not None and (p['request'] in BIZ_QUOTE or not p['request']):
+        # Business coverages and trucking: the business questionnaire on
+        # /quote, opened with this page's coverage ticked. Still labelled as a
+        # request — an agent prices these, company by company.
+        q = BIZ_QUOTE.get(p['request'], 'business')
+        return ('<a class="p" href="' + up + 'quote.html?type=' + q.replace('&', '&amp;') + '">'
+                + t('landings.ui.request') + '</a>' + call % 's')
     if p.get('request') is not None:
         # The short request form (tools/genrequest.py), opened on this line.
         return ('<a class="p" href="' + up + 'request.html'

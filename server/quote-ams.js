@@ -1,4 +1,4 @@
-import { QUOTE_LINES, REQUEST_LINES } from './lines.js';
+import { QUOTE_LINES, AMS_GATED_LINES } from './lines.js';
 // A quote request, on to the AMS — after it is saved and the agency is told.
 //
 // The AMS (functions/web-quote.js there) turns it into a Callback Queue entry,
@@ -44,7 +44,7 @@ export function amsQuoteUrl(env) {
 // AMS_REQUEST_LINES=1 says the AMS has been taught them (docs/ams-request-lines.md).
 // Without the switch the AMS would answer 400 "line" to each one.
 export const amsQuoteOn = (env, rec) => !!(amsQuoteUrl(env) && env.AMS_DOCS_SECRET && rec && !rec.is_test
-  && (QUOTE_LINES.includes(rec.line) || (env.AMS_REQUEST_LINES === '1' && REQUEST_LINES.includes(rec.line))));
+  && (QUOTE_LINES.includes(rec.line) || (env.AMS_REQUEST_LINES === '1' && AMS_GATED_LINES.includes(rec.line))));
 
 // What the AMS reads. The form is sent exactly as the visitor's browser built
 // it — it is already the AMS contract (docs/quote-api.md); nothing is renamed

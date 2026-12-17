@@ -16,6 +16,8 @@
     "carSub": "Cobertura completa o responsabilidad civil",
     "home": "Casa",
     "homeSub": "Casas y casas móviles",
+    "business": "Negocio",
+    "businessSub": "Responsabilidad civil, BOP, compensación laboral y más",
     "commercial": "Vehículo comercial",
     "commercialSub": "Camionetas de trabajo y flotillas",
     "moto": "Motocicleta",
@@ -290,6 +292,7 @@
     "type": {
       "car": "Auto",
       "home": "Casa",
+      "business": "Negocio",
       "commercial": "Vehículo comercial",
       "moto": "Motocicleta",
       "renters": "Inquilinos"
@@ -1627,6 +1630,9 @@
       "pick": "Elige un agente",
       "none": "Nadie me recomendó",
       "thanks": "Gracias — tu agente verá esta solicitud."
+    },
+    "biz": {
+      "loadErr": "Las preguntas para negocios no cargaron. Revisa tu conexión e inténtalo de nuevo, o llámanos al 915-503-1207."
     }
   },
   "bikes": {
@@ -1758,5 +1764,9 @@
     "call": "Llama al",
     "text": "Mensajes al"
   },
-  "backHome": "Volver a safehouseins.com"
+  "backHome": "Volver a safehouseins.com",
+  "biz": {
+    "resume": "Tienes una solicitud de negocio sin terminar en este dispositivo.",
+    "resumeBtn": "Continuarla"
+  }
 }

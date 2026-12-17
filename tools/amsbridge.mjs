@@ -143,5 +143,35 @@ const post = (w, b) => submit(new Request(HOST + '/api/quote-request', {
     'car: the row is identical with the switch on and off');
 }
 
+// ---- 4. the business questionnaire on /quote (tools/bizquote_data.py)
+// 'commercial' alone goes to the AMS as the quote form's commercial line always
+// has; 'business' waits for the same switch as the request lines.
+function bizBody(line, cov) {
+  const b = body('commercial');
+  b.line = line;
+  b.form = { firstName: b.contact.firstName, lastName: b.contact.lastName, businessName: 'Negocio Ficticio LLC', state: 'TX', zip: '79925',
+    source: 'safehouseins.com/quote', preferredLanguage: 'en', bizVersion: '2026-12-17', coverageCodes: cov,
+    coveragesRequested: cov.map((c) => ({ gl: 'General liability', wc: "Workers' compensation", auto: 'Commercial vehicles' }[c])),
+    business: { legalName: 'Negocio Ficticio LLC', entity: 'LLC', yearStarted: '2015' }, size: { payroll: '310000' },
+    ...(cov.includes('auto') ? { commercialVehicles: [{ year: '2020', make: 'Ford', model: 'F-150' }], commercialDrivers: [{ firstName: 'Prueba', lastName: 'Ficticia' }] } : {}),
+    ...(cov.includes('wc') ? { wcClasses: [{ job: 'Technician', count: '5', payroll: '260000', where: 'TX' }] } : {}) };
+  return b;
+}
+for (const on of [false, true]) {
+  const w = world(on ? { AMS_REQUEST_LINES: '1' } : {});
+  const rc = await post(w, bizBody('commercial', ['auto']));
+  const rb = await post(w, bizBody('business', ['gl', 'wc']));
+  const tag = on ? 'switch on' : 'switch off';
+  check(rc.status === 200 && rb.status === 200, tag + ': both questionnaire requests are saved on the site');
+  const c = w.callbacks.get('CB-WEB-' + rc.body.id);
+  check(!!c && c.reason === 'quote · commercial' && !c.webSeed && /Ford/.test(JSON.stringify(c.details)) && /payroll: 310000/.test(c.details.size || ''),
+    tag + ': commercial vehicles alone reach the AMS, its vehicles and answers readable' + (c ? '' : ' (row missing)'));
+  const bz = w.callbacks.get('CB-WEB-' + rb.body.id);
+  if (!on) check(!bz, 'switch off: business is not sent to the AMS');
+  else check(!!bz && bz.reason === 'quote · business insurance' && /Technician/.test(JSON.stringify(bz.details)),
+    'switch on: business reaches the AMS as "business insurance", with its sections and lists' + (bz ? '' : ' (row missing: the AMS does not know the line yet)'));
+  if (on && bz) check(!!bz.details['Coverages requested'], 'switch on: the row names the coverages asked for');
+}
+
 console.log(failed ? '\n' + failed + ' FAILED' : '\nall passed');
 process.exit(failed ? 1 : 0);

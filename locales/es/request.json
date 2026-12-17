@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Solicita una cotización de seguro",
-    "desc": "Pide a Safe House Insurance una cotización de seguro para negocios, transportistas, auto para México o casas móviles. Un agente con licencia la prepara y te contacta."
+    "desc": "Pide a Safe House Insurance una cotización de seguro de auto para México o para casas móviles. Un agente con licencia la prepara y te contacta."
   },
   "hero": {
     "kick": "Solicitud de cotización",
@@ -21,6 +21,7 @@
   "form": {
     "line": "¿Para qué necesitas la cotización?",
     "pick": "Elige una opción",
+    "bizNote": "¿Seguro para tu negocio o un vehículo comercial? Están en <a href=\"quote.html?type=business\">el formulario de cotización</a>, con todas las coberturas en una sola solicitud.",
     "about": "Sobre tu solicitud",
     "contact": "Cómo contactarte",
     "opt": "(opcional)",
@@ -30,33 +31,10 @@
     "mktNote": "Opcional. Puedes enviar tu solicitud sin aceptarlo."
   },
   "lines": {
-    "gl": "Responsabilidad civil general",
-    "bop": "Póliza para dueños de negocio (BOP)",
-    "wc": "Compensación para trabajadores",
-    "pl": "Responsabilidad civil profesional (E&amp;O)",
-    "property": "Propiedad comercial",
-    "trucking": "Transportistas",
     "mexico": "Auto para México (turista)",
     "mobilehome": "Casa móvil"
   },
   "f": {
-    "businessName": "Nombre del negocio",
-    "whatYouDo": "A qué se dedica el negocio",
-    "whatYouDoHint": "Por ejemplo: jardinería, un camión de tacos, un servicio de limpieza.",
-    "profession": "Tu profesión o servicio",
-    "years": "Tiempo con el negocio",
-    "employees": "Personas que trabajan en el negocio",
-    "certificate": "¿Necesitas un certificado de seguro?",
-    "space": "Dónde trabaja el negocio",
-    "statesWorked": "Dónde trabajan tus empleados",
-    "priorCoverage": "¿Tienes esta cobertura ahora?",
-    "insureWhat": "¿Qué quieres asegurar?",
-    "operation": "¿Cómo operas?",
-    "trucks": "Camiones",
-    "haul": "Qué transportas",
-    "radius": "Por dónde circulas",
-    "usdot": "Número USDOT",
-    "usdotHint": "Si ya tienes uno.",
     "startDate": "Día en que entras a México",
     "endDate": "Día en que regresas",
     "vehicle": "Vehículo",
@@ -78,56 +56,6 @@
     "email": "Correo electrónico"
   },
   "o": {
-    "years": {
-      "0": "Negocio nuevo",
-      "1": "De 1 a 2 años",
-      "2": "De 3 a 5 años",
-      "3": "Más de 5 años"
-    },
-    "employees": {
-      "0": "Solo yo",
-      "1": "De 2 a 5",
-      "2": "De 6 a 20",
-      "3": "Más de 20"
-    },
-    "yesno": {
-      "0": "Sí",
-      "1": "No",
-      "2": "No estoy seguro"
-    },
-    "space": {
-      "0": "El edificio es mío",
-      "1": "Rento el local",
-      "2": "Trabajo desde casa",
-      "3": "Con los clientes o en obras"
-    },
-    "statesWorked": {
-      "0": "Texas",
-      "1": "Nuevo México",
-      "2": "En los dos"
-    },
-    "insureWhat": {
-      "0": "El edificio",
-      "1": "Equipo e inventario",
-      "2": "Las dos cosas"
-    },
-    "operation": {
-      "0": "Con mi propia autoridad",
-      "1": "Arrendado a un transportista",
-      "2": "Transporte privado, mi propia mercancía",
-      "3": "No estoy seguro"
-    },
-    "trucks": {
-      "0": "1",
-      "1": "De 2 a 5",
-      "2": "6 o más"
-    },
-    "radius": {
-      "0": "Local",
-      "1": "Solo en Texas",
-      "2": "Otros estados",
-      "3": "Cruza a México"
-    },
     "destination": {
       "0": "Juárez o la zona fronteriza",
       "1": "Más adentro de México"

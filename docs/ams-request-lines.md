@@ -9,6 +9,16 @@ workers' compensation (`wc`), professional liability (`pl`), commercial
 property (`property`), trucking (`trucking`), Mexico tourist auto (`mexico`),
 mobile homes (`mobilehome`). The list is `REQUEST_LINES` in `server/lines.js`.
 
+> **Update, 17 December 2026.** Six of the eight — `gl`, `bop`, `wc`, `pl`,
+> `property` and `trucking` — are no longer asked on `/request`: they are
+> coverages of the business questionnaire on `/quote`, which sends line
+> `business` (or `commercial` for vehicles alone). `/request` keeps `mexico` and
+> `mobilehome`; the server still accepts the old six from a cached page. The
+> same switch, `AMS_REQUEST_LINES=1`, now also holds back `business`, and the
+> AMS branch carries a second commit (`1d6f7be`) that teaches it that line.
+> `node tools/amsbridge.mjs <ams checkout>` checks both. See
+> `docs/business-quote.md`.
+
 ## 1. How a request travels today
 
 ```

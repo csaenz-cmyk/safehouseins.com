@@ -2316,7 +2316,7 @@
         [
           "Si todavía no tienes póliza",
           [
-            "No hay nada que certificar hasta que exista la cobertura. Empieza con el <a href=\"/request.html?line=gl\">formulario de solicitud</a> y manda la página de seguros del contrato, para que la póliza que coticemos ya tenga lo que el certificado va a tener que mostrar. Si eres contratista, puedes leer antes <a href=\"/business-insurance/contractors/\">responsabilidad civil general para contratistas</a>.",
+            "No hay nada que certificar hasta que exista la cobertura. Empieza con el <a href=\"/quote.html?type=business&amp;cov=gl\">formulario de cotización</a> y manda la página de seguros del contrato, para que la póliza que coticemos ya tenga lo que el certificado va a tener que mostrar. Si eres contratista, puedes leer antes <a href=\"/business-insurance/contractors/\">responsabilidad civil general para contratistas</a>.",
             "Estas reglas son para trabajos y ubicaciones en Texas. Para una obra en Nuevo México, dinos dónde es y quién lo pide, y revisamos qué aplica allá antes de expedir el certificado."
           ]
         ]

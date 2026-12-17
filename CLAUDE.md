@@ -48,7 +48,7 @@ Run every generator, then the sitemap last. The sitemap walks what is on disk,
 so it has to see the finished pages:
 
 ```
-for g in genabout gencareers genupload genreview genrequest geninvestors genlegal genmakes genguides genblog gencommunity genproduct gencities genlanding genlocale genpreview gencards genllms; do
+for g in genabout gencareers genupload genreview genrequest geninvestors genlegal genmakes genguides genblog gencommunity genproduct gencities genlanding genbizquote genlocale genpreview gencards genllms; do
   python3 tools/$g.py || break
 done
 python3 tools/gensitemap.py
@@ -207,13 +207,30 @@ free of invocations. The street field's suggestions come from Google Places thro
 `/api/address` (`server/address.js`, key `GOOGLE_PLACES_KEY`), falling back to
 OpenStreetMap when no key is set.
 
+**Business insurance is one questionnaire on `/quote` (December 2026).** The
+Business card and the Commercial vehicle card open it: coverages chosen
+several at once (GL, BOP, workers' comp, E&O, property, commercial vehicles,
+cyber, umbrella, equipment, EPLI), shared questions asked once, then one
+screen per coverage, a review, and the form's own contact step. The questions
+are `tools/bizquote_data.py`, the words `locales/*/bizquote.json`, the screens
+`tools/bizquote/engine.js`; `tools/genbizquote.py` (in the loop, before
+`genlocale`) builds `assets/quote-biz.<lang>.js` and `server/biz-schema.js`.
+It sends line `commercial` for vehicles alone and `business` otherwise; the
+`business` copy to the AMS waits for `AMS_REQUEST_LINES=1`. Trucking is
+commercial vehicles for hire, not a line. Answers autosave on the device only,
+never consents. Never ask SSN, FEIN or owners' dates of birth there. Read
+`docs/business-quote.md`; `tools/bizbrowser.js` checks it in a browser.
+
 **The request form (`/request`, `/es/request`) is for the lines nobody can
-rate online.** General liability, BOP, workers' comp, professional liability,
-commercial property, trucking, Mexico tourist auto and mobile homes
-(`REQUEST_LINES` in `server/lines.js`). `tools/genrequest.py` writes the page,
+rate online** that are not business: Mexico tourist auto and mobile homes.
+`REQUEST_LINES` in `server/lines.js` still lists the six business lines that
+used to be asked there, so a cached page can send one; an old
+`request.html?line=gl` link redirects to `/quote` with that coverage ticked.
+`tools/genrequest.py` writes the page,
 noindex; it posts to the same `/api/quote-request` with its answers in
 `form.request`, and a landing page opens it on its line
-(`request.html?line=gl`, set by `request` in `landings_data.py`). It must
+(`request.html?line=mexico`, set by `request` in `landings_data.py`; a business
+`request` value now opens `/quote` instead — `BIZ_QUOTE` in `genlanding.py`). It must
 never show a price or say a quote is instant — an agent prices these, company
 by company. These lines are copied to the AMS only with `AMS_REQUEST_LINES=1`
 (`amsQuoteOn`), after the AMS learns them (`docs/ams-request-lines.md`); until
@@ -324,8 +341,10 @@ product page already answers the same search (the car-insurance city pages stay
 at `/car-insurance/<state>/<city>/` and the new El Paso pages link to them, not
 over them). Every legal fact names its official source in `SOURCES`, no page
 states a price or promises a discount, and a page whose product the quote form
-does not offer (Mexico, liability, BOP, workers' comp) leaves `quote` out and
-gets call and text buttons instead of a dead-end form. The agency does not sell
+does not offer (Mexico, mobile homes) leaves `quote` out and opens `/request`
+on its line, with call and text buttons, instead of a dead-end form; a
+business page opens the business questionnaire on `/quote` with its coverage
+ticked. The agency does not sell
 flood, life or health insurance; no page may say otherwise. The build refuses a
 link to a page that does not exist.
 

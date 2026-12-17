@@ -1,4 +1,5 @@
 import { LINE_EN } from './lines.js';
+import { BIZ } from './biz-schema.js';
 import { ensureSchema } from './quote-request.js';
 import { describe } from './attribution.js';
 import { ensureCardsSchema } from './cards-db.js';
@@ -158,6 +159,48 @@ function page(title, body, list = true) {
 
 const badge = (yes) => '<span class="b ' + (yes ? 'ok' : 'no') + '">' + (yes ? 'Agreed' : 'Declined') + '</span>';
 
+// A request from the business questionnaire, laid out the way it was asked:
+// one block per screen, each answer under the question's own words, in the
+// questionnaire's order. Anything not in the schema (an older version of the
+// form) is still shown, at the end, under its own name.
+function bizSections(f) {
+  const used = new Set(['bizVersion', 'coverageCodes', 'coveragesRequested']);
+  const money = (q, v) => (q.kind === 'money' && /^\d+$/.test(String(v)) ? '$' + Number(v).toLocaleString('en-US') : v);
+  const row = (q, v) => '<tr><th>' + esc(q.label) + '</th><td>' + value(money(q, v)) + '</td></tr>';
+  let html = '<section><h2>Coverages requested</h2><p>' + (f.coveragesRequested || []).map((c) => '<span class="b">' + esc(c) + '</span>').join(' ')
+    + '</p><div class="meta">Questionnaire version ' + esc(f.bizVersion || '—') + '</div></section>';
+  for (const p of BIZ.pages) {
+    if (!p.section) continue;
+    let body = '';
+    const rows = [];
+    for (const q of p.qs) {
+      if (q.kind === 'list') {
+        const items = Array.isArray(f[q.id]) ? f[q.id] : [];
+        used.add(q.id);
+        if (!items.length) continue;
+        if (rows.length) { body += '<table>' + rows.join('') + '</table>'; rows.length = 0; }
+        body += '<h3>' + esc(q.label) + '</h3>' + items.map((it, i) => '<div class="sub"><b>' + (i + 1) + '</b><table>'
+          + q.items.filter((x) => it[x.id] !== undefined).map((x) => row(x, it[x.id])).join('')
+          + Object.keys(it).filter((k) => !q.items.some((x) => x.id === k)).map((k) => row({ label: human(k) }, it[k])).join('')
+          + '</table></div>').join('');
+        continue;
+      }
+      const sec = f[p.section];
+      if (sec && typeof sec === 'object' && sec[q.id] !== undefined) rows.push(row(q, sec[q.id]));
+    }
+    if (rows.length) body += '<table>' + rows.join('') + '</table>';
+    if (body) html += '<section><h2>' + esc(p.h) + '</h2>' + body + '</section>';
+  }
+  // Whatever the schema did not place.
+  const known = new Set(BIZ.pages.flatMap((p) => p.qs.map((q) => p.section + '.' + q.id)));
+  const rest = {};
+  for (const sname of BIZ.sections) {
+    used.add(sname);
+    for (const [k, v] of Object.entries(f[sname] || {})) if (!known.has(sname + '.' + k)) rest[sname + ' · ' + k] = v;
+  }
+  return { html, used, rest };
+}
+
 function one(r, referral) {
   let f = {};
   try { f = JSON.parse(r.form_json); } catch (e) { f = {}; }
@@ -181,6 +224,11 @@ function one(r, referral) {
   if (f.property) html += '<section><h2>Property</h2>' + tree(f.property) + '</section>';
   if (f.request) html += '<section><h2>Request details</h2>' + tree(f.request) + '</section>';
   if (f.motorcycle) html += '<section><h2>Motorcycle</h2>' + tree(f.motorcycle, ['disclosure']) + '</section>';
+  if (f.bizVersion) {
+    const b = bizSections(f);
+    html += b.html;
+    if (Object.keys(b.rest).length) html += '<section><h2>Other answers</h2>' + table(b.rest) + '</section>';
+  }
   let origin = null;
   try { origin = r.origin_json ? JSON.parse(r.origin_json) : null; } catch (e) { origin = null; }
   if (origin) html += '<section><h2>Where it came from</h2>' + table(origin) + '</section>';

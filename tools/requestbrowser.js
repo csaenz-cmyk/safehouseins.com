@@ -26,18 +26,18 @@ const SHOTS = process.argv[2] || '';
 
 // One valid answer per question of each line: [field, value, 'fill'|'select'].
 const ANSWERS = {
-  gl: [['businessName', 'Ruiz Landscaping LLC', 'fill'], ['whatYouDo', 'Landscaping', 'fill'], ['years', '3 to 5 years', 'select'], ['certificate', 'Yes', 'select']],
-  bop: [['businessName', 'Cafe Uno', 'fill'], ['whatYouDo', 'Coffee shop', 'fill'], ['space', 'Rents the space', 'select']],
-  wc: [['businessName', 'Ruiz Roofing', 'fill'], ['whatYouDo', 'Roofing', 'fill'], ['employees', '6 to 20', 'select'], ['statesWorked', 'Both', 'select']],
-  pl: [['businessName', 'Ruiz Bookkeeping', 'fill'], ['profession', 'Bookkeeper', 'fill'], ['priorCoverage', 'Not sure', 'select']],
-  property: [['businessName', 'Ruiz Tires', 'fill'], ['insureWhat', 'Equipment and inventory', 'select']],
-  trucking: [['businessName', 'Ruiz Hauling', 'fill'], ['operation', 'Own authority', 'select'], ['trucks', '2 to 5', 'select'], ['radius', 'Crosses into Mexico', 'select']],
   mexico: [['startDate', '2027-03-01', 'fill'], ['endDate', '2027-03-05', 'fill'], ['vehicle', '2019 Toyota Corolla', 'fill'], ['destination', 'Juarez or the border zone', 'select']],
   mobilehome: [['homeYear', '2008', 'fill'], ['sits', 'In a park', 'select'], ['financed', 'Paid off', 'select']],
 };
 const LINES = Object.keys(ANSWERS);
 // Where a landing page's button has to land.
-const LANDINGS = { '/business-insurance/general-liability/': 'gl', '/mobile-home-insurance/': 'mobilehome', '/texas/el-paso/mexico-auto-insurance/': 'mexico' };
+const LANDINGS = { '/mobile-home-insurance/': 'mobilehome', '/texas/el-paso/mexico-auto-insurance/': 'mexico' };
+// Lines that moved to the business questionnaire on /quote (tools/bizquote_data.py):
+// an old ?line= link and the landing pages' buttons go there instead.
+const MOVED = { gl: 'type=business&cov=gl', bop: 'type=business&cov=bop', wc: 'type=business&cov=wc',
+  pl: 'type=business&cov=pl', property: 'type=business&cov=property', trucking: 'type=commercial&cov=trucking' };
+const BIZ_LANDINGS = { '/business-insurance/general-liability/': 'type=business&cov=gl', '/business-insurance/': 'type=business',
+  '/business-insurance/trucking-insurance/': 'type=commercial&cov=trucking' };
 const PRICE = /\$\s?\d|instant quote|cotizaci[oó]n instant[aá]nea|quote in (seconds|minutes)|al instante/i;
 
 (async () => {
@@ -63,7 +63,7 @@ const PRICE = /\$\s?\d|instant quote|cotizaci[oó]n instant[aá]nea|quote in (se
 
     await p.goto(BASE + pre + '/request.html');
     check(await p.isHidden('#rqRest') && (await p.locator('.rq-line:not([hidden])').count()) === 0, tag + 'nothing is asked before a line is chosen');
-    check((await p.$$eval('#rqLine option', (o) => o.map((x) => x.value).filter(Boolean))).join() === LINES.join(), tag + 'exactly the eight lines, in order');
+    check((await p.$$eval('#rqLine option', (o) => o.map((x) => x.value).filter(Boolean))).join() === LINES.join(), tag + 'exactly the two lines left, in order');
     check(!PRICE.test(await p.innerText('main')), tag + 'no price and no instant quote on the page');
     check(/noindex/.test(await p.getAttribute('meta[name=robots]', 'content') || ''), tag + 'the form is noindex');
     check(!(await wide()), tag + 'no sideways scroll');
@@ -90,7 +90,7 @@ const PRICE = /\$\s?\d|instant quote|cotizaci[oó]n instant[aá]nea|quote in (se
       { const bad = await p.$$eval('.q.bad', (l) => l.map((x) => (x.querySelector('input,select') || {}).id)); check(bad.join() === 'rq-email' && count() === before, t + 'a bad email is caught on its own' + (bad.join() === 'rq-email' ? '' : ' [' + bad.join() + '] ' + count() + '/' + before)); }
       await p.fill('#rq-email', line + lang + width + '@example.com');
       await p.fill('#rq-notes', 'Call after 5');
-      if (SHOTS && line === 'trucking') await p.screenshot({ path: path.join(SHOTS, 'request-' + lang + '-' + width + '-trucking.png'), fullPage: true });
+      if (SHOTS && line === 'mobilehome') await p.screenshot({ path: path.join(SHOTS, 'request-' + lang + '-' + width + '-mobilehome.png'), fullPage: true });
       await p.click('#rqSend');
       await p.waitForSelector('#rqDone:not([hidden])', { timeout: 15000 }).catch(() => {});
       const id = (await p.textContent('#rqDoneId')).trim();
@@ -106,7 +106,7 @@ const PRICE = /\$\s?\d|instant quote|cotizaci[oó]n instant[aá]nea|quote in (se
       check(await p.isHidden('#rqForm') && !PRICE.test(done), t + 'the confirmation shows the number and no price');
       await p.waitForTimeout(700);
       check(await p.evaluate(() => { const r = document.getElementById('rqDoneH').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }), t + 'the confirmation is on screen, not scrolled past');
-      if (SHOTS && line === 'trucking') await p.screenshot({ path: path.join(SHOTS, 'request-' + lang + '-' + width + '-done.png') });
+      if (SHOTS && line === 'mobilehome') await p.screenshot({ path: path.join(SHOTS, 'request-' + lang + '-' + width + '-done.png') });
       check(!(await wide()), t + 'no sideways scroll');
     }
 
@@ -115,6 +115,18 @@ const PRICE = /\$\s?\d|instant quote|cotizaci[oó]n instant[aá]nea|quote in (se
       await p.locator('a[href*="request.html?line=' + line + '"]').first().click();
       await p.waitForLoadState('domcontentloaded');
       check(new URL(p.url()).pathname.replace(/\.html$/, '') === pre + '/request' && (await p.inputValue('#rqLine')) === line, tag + page + ' opens the form on ' + line);
+    }
+    for (const [line, q] of Object.entries(MOVED)) {
+      await p.goto(BASE + pre + '/request.html?line=' + line);
+      await p.waitForURL(/quote/, { timeout: 5000 }).catch(() => {});
+      const u = new URL(p.url());
+      check(u.pathname.replace(/\.html$/, '') === pre + '/quote' && u.search === '?' + q, tag + 'an old ?line=' + line + ' link opens /quote?' + q);
+    }
+    for (const [page, q] of Object.entries(BIZ_LANDINGS)) {
+      const r = await p.goto(BASE + pre + page);
+      if (!r || r.status() !== 200) { check(false, tag + page + ' exists'); continue; }
+      const n = await p.locator('a[href$="quote.html?' + q + '"]').count();
+      check(n > 0 && (await p.locator('a[href*="request.html"]').count()) === 0, tag + page + ' links to /quote?' + q + ', not to /request');
     }
     await ctx.close();
   }

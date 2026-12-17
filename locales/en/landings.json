@@ -2316,7 +2316,7 @@
         [
           "If you do not have a policy yet",
           [
-            "There is nothing to certify until coverage exists. Start with the <a href=\"/request.html?line=gl\">request form</a> and send the contract&rsquo;s insurance page, so that the policy we quote already has what the certificate will need to show. Contractors can read <a href=\"/business-insurance/contractors/\">general liability for contractors</a> first.",
+            "There is nothing to certify until coverage exists. Start with the <a href=\"/quote.html?type=business&amp;cov=gl\">quote request</a> and send the contract&rsquo;s insurance page, so that the policy we quote already has what the certificate will need to show. Contractors can read <a href=\"/business-insurance/contractors/\">general liability for contractors</a> first.",
             "These rules are for work and locations in Texas. For a job in New Mexico, tell us where it is and who is asking, and we check what applies there before the certificate is issued."
           ]
         ]

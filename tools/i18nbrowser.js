@@ -21,6 +21,7 @@ Exits 1 if anything fails.
 */
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
+const biz = require('./bizbrowser.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
@@ -391,14 +392,16 @@ function check(ok, what) {
     await ctx.close();
   }
 
-  // The short lines (renters, commercial) ask only for contact details.
-  for (const [lang, line] of [['en', 'renters'], ['es', 'commercial']]) {
+  // Renters asks only for contact details. Commercial vehicles and business
+  // walk the business questionnaire first (tools/bizbrowser.js tests it in full).
+  for (const [lang, line] of [['en', 'renters'], ['es', 'commercial'], ['es', 'business']]) {
     const log = [];
     const ctx = await b.newContext({ extraHTTPHeaders: { 'CF-Connecting-IP': nextIp() }, viewport: { width: 390, height: 844 } });
     const p = await page(ctx, log); watch(p);
     await p.goto(BASE + (lang === 'es' ? '/es' : '') + '/quote.html');
     await p.click('input[name=type][value=' + line + '] ~ .tx');
     await p.click('.step.on [data-next]'); await p.waitForTimeout(150);
+    if (line !== 'renters') await biz.walk(p, line === 'business' ? ['gl'] : []);
     await p.fill('#cfn', 'María'); await p.fill('#cln', 'López'); await p.fill('#cph', '9155551234');
     await p.fill('#cem', 'maria@example.com');
     await p.click('.step.on button[type=submit]');

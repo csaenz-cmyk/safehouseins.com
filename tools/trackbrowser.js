@@ -20,6 +20,7 @@ assets/sh-track.js in a real browser, against tools/devserver.mjs:
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
+const biz = require('./bizbrowser.js');
 
 let failed = 0;
 function check(ok, what) { console.log((ok ? 'ok    ' : 'FAIL  ') + what); if (!ok) failed++; }
@@ -56,28 +57,30 @@ const GOOGLE = /googletagmanager\.com|google-analytics\.com|analytics\.google\.c
     check(ev.filter((e) => e.name === 'click_to_call').length === 1, 'a double tap on the call button is one click_to_call');
     check(ev[0].params.page_lang === 'es' && ev[0].params.page_path === '/es/business-insurance/general-liability/', 'the event says which page and language');
 
-    await p.locator('a[href*="request.html?line=gl"]').first().click();
+    // The page's button opens the business questionnaire on /quote with
+    // general liability ticked (tools/bizquote_data.py).
+    await p.locator('a[href*="quote.html?type=business&cov=gl"]').first().click();
     await p.waitForLoadState('load');
     const o2 = await p.evaluate(() => window.shOrigin());
     check(o2.page === '/es/business-insurance/general-liability/' && o2.landing === o1.landing && o2.utm_source === 'gbp', 'on the form, the origin is the page the button was on, and the visit is the same one');
 
-    await p.fill('#gl-businessName', 'Ruiz Landscaping LLC'); await p.fill('#gl-whatYouDo', 'Landscaping');
-    await p.fill('#rq-zip', '79925'); await p.selectOption('#rq-state', 'TX');
-    await p.fill('#rq-firstName', 'María'); await p.fill('#rq-lastName', 'Ruiz');
-    await p.fill('#rq-phone', '915 555 0101'); await p.fill('#rq-email', 'maria.track@example.com');
+    await p.click('.step.on [data-next]');
+    await biz.walk(p, ['gl']);
+    await p.fill('#cfn', 'María'); await p.fill('#cln', 'Ruiz');
+    await p.fill('#cph', '915 555 0101'); await p.fill('#cem', 'maria.track@example.com');
     ev = await events(p);
-    check(ev.filter((e) => e.name === 'quote_start').length === 1 && ev.find((e) => e.name === 'quote_start').params.product === 'gl'
-      && ev.find((e) => e.name === 'quote_start').params.form === 'request', 'eight answers typed, one quote_start, for general liability');
-    await p.click('#rqSend');
-    await p.waitForSelector('#rqDone:not([hidden])', { timeout: 15000 });
-    const id = (await p.textContent('#rqDoneId')).trim();
+    check(ev.filter((e) => e.name === 'quote_start').length === 1 && ev.find((e) => e.name === 'quote_start').params.product === 'business'
+      && ev.find((e) => e.name === 'quote_start').params.form === 'quote', 'a whole questionnaire answered, one quote_start, for business');
+    await p.click('#submit');
+    await p.waitForSelector('[data-step="done"].on', { timeout: 15000 });
+    const id = (await p.textContent('#reqId')).trim();
     ev = await events(p);
     const sub = ev.filter((e) => e.name === 'quote_submit');
-    check(sub.length === 1 && sub[0].params.product === 'gl' && sub[0].params.origin_page === '/es/business-insurance/general-liability/'
+    check(sub.length === 1 && sub[0].params.product === 'business' && sub[0].params.origin_page === '/es/business-insurance/general-liability/'
       && sub[0].params.page_lang === 'es' && sub[0].params.visit_channel === 'paid', 'one quote_submit, with product, language, source page and channel');
-    check(await p.evaluate((i) => window.shTrack('quote_submit', { form: 'request', product: 'gl' }, i), id) === false, 'the same request cannot be reported twice');
+    check(await p.evaluate((i) => window.shTrack('quote_submit', { form: 'quote', product: 'business' }, i), id) === false, 'the same request cannot be reported twice');
     const all = JSON.stringify(ev);
-    check(!/Ruiz|María|maria\.track|555|79925|Landscaping/.test(all) && !all.includes(id), 'no event carries a name, phone, email, ZIP, answer or request number');
+    check(!/Ruiz|María|maria\.track|555|79925|Prueba|Test St|HVAC|El Paso|50000|238220/.test(all) && !all.includes(id), 'no event carries a name, phone, email, ZIP, business answer or request number');
     const row = db.prepare('SELECT * FROM quote_requests WHERE id = ?').get(id) || {};
     const saved = JSON.parse(row.origin_json || '{}');
     check(saved.page === '/es/business-insurance/general-liability/' && saved.landing === saved.page && saved.referrer === 'www.google.com'
@@ -158,15 +161,15 @@ const GOOGLE = /googletagmanager\.com|google-analytics\.com|analytics\.google\.c
 
     // to the request form and through it, on the real host
     await p.locator('a[href*="request.html"], a[href*="quote.html"]').first().evaluate(() => {});
-    await p.goto(LIVE + '/request.html?line=gl', { referer: LIVE + '/texas/el-paso/' });
-    await p.waitForSelector('#rqForm');
-    await p.fill('#gl-businessName', 'Ruiz Landscaping LLC'); await p.fill('#gl-whatYouDo', 'Landscaping');
-    await p.fill('#rq-zip', '79925'); await p.selectOption('#rq-state', 'TX');
-    await p.fill('#rq-firstName', 'María'); await p.fill('#rq-lastName', 'Ruiz');
-    await p.fill('#rq-phone', '915 555 0199'); await p.fill('#rq-email', 'maria.ga@example.com');
-    await p.click('#rqSend');
-    await p.waitForSelector('#rqDone:not([hidden])', { timeout: 15000 });
-    const id = (await p.textContent('#rqDoneId')).trim();
+    // the business questionnaire, the request with the most typed answers
+    await p.goto(LIVE + '/quote.html?type=business&cov=gl', { referer: LIVE + '/texas/el-paso/' });
+    await p.click('.step.on [data-next]');
+    await biz.walk(p, ['gl']);
+    await p.fill('#cfn', 'María'); await p.fill('#cln', 'Ruiz');
+    await p.fill('#cph', '915 555 0199'); await p.fill('#cem', 'maria.ga@example.com');
+    await p.click('#submit');
+    await p.waitForSelector('[data-step="done"].on', { timeout: 15000 });
+    const id = (await p.textContent('#reqId')).trim();
     await p.reload(); await p.waitForTimeout(300);
     dl = await dataLayer(p);
     // after a reload the dataLayer is the new page's: count across both pages from the browser's own record
@@ -175,7 +178,7 @@ const GOOGLE = /googletagmanager\.com|google-analytics\.com|analytics\.google\.c
     const sentBefore = hits.filter((u) => /gtag\/js/.test(u)).length;
     check(sentBefore >= 2, 'each page load configures Analytics once (' + sentBefore + ' loads)');
     const all = JSON.stringify(dl) + JSON.stringify(evs);
-    check(!/Mar[ií]a|Ruiz|maria\.ga|example\.com|555|0199|79925|Landscaping|TX123456/.test(all) && !all.includes(id),
+    check(!/Mar[ií]a|Ruiz|maria\.ga|example\.com|555|0199|79925|Prueba|Test St|HVAC|238220|50000|TX123456/.test(all) && !all.includes(id),
       'nothing sent to Analytics carries a name, email, phone, ZIP, answer, policy number or request number');
     await ctx.close();
   }
@@ -183,7 +186,7 @@ const GOOGLE = /googletagmanager\.com|google-analytics\.com|analytics\.google\.c
   // the same request, counted once: start, submit, and a reload of the confirmation
   {
     const { ctx, p } = await liveContext(false);
-    await p.goto(LIVE + '/es/request.html?line=trucking');
+    await p.goto(LIVE + '/es/request.html?line=mexico');
     await p.waitForSelector('#rqForm');
     const fill = async () => {
       for (const el of await p.$$('#rqForm [required]')) {
@@ -192,6 +195,7 @@ const GOOGLE = /googletagmanager\.com|google-analytics\.com|analytics\.google\.c
         if (!idv || idv === 'rqLine' || !(await el.isVisible())) continue;
         if (tag.startsWith('SELECT')) await p.selectOption('#' + idv, { index: 1 });
         else if (tag.endsWith(':checkbox') || tag.endsWith(':radio')) await p.check('#' + idv);
+        else if (tag.endsWith(':date')) await p.fill('#' + idv, /end/i.test(idv) ? '2027-03-05' : '2027-03-01');
         else await p.fill('#' + idv, /email/.test(idv) ? 'prueba.ga@example.com' : /phone/.test(idv) ? '915 555 0177' : /zip/.test(idv) ? '79925' : 'Prueba');
       }
     };
@@ -201,8 +205,8 @@ const GOOGLE = /googletagmanager\.com|google-analytics\.com|analytics\.google\.c
     await p.waitForSelector('#rqDone:not([hidden])', { timeout: 15000 }).catch(() => {});
     const dl = await dataLayer(p);
     const ev = (n) => dl.filter((a) => a[0] === 'event' && a[1] === n);
-    check(ev('quote_start').length === 1 && ev('quote_start')[0][2].product === 'trucking' && ev('quote_start')[0][2].page_lang === 'es',
-      'Spanish trucking request: quote_start reaches Analytics once, with product and language');
+    check(ev('quote_start').length === 1 && ev('quote_start')[0][2].product === 'mexico' && ev('quote_start')[0][2].page_lang === 'es',
+      'Spanish Mexico auto request: quote_start reaches Analytics once, with product and language');
     check(ev('quote_submit').length === 1 && ev('quote_submit')[0][2].form === 'request',
       'quote_submit reaches Analytics once, after the server confirmed');
     await p.click('#rqSend', { timeout: 1000 }).catch(() => {});

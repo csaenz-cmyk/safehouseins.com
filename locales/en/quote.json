@@ -16,6 +16,8 @@
     "carSub": "Full coverage or liability",
     "home": "Home",
     "homeSub": "Houses and mobile homes",
+    "business": "Business",
+    "businessSub": "Liability, BOP, workers&rsquo; comp and more",
     "commercial": "Commercial vehicle",
     "commercialSub": "Work trucks and fleets",
     "moto": "Motorcycle",
@@ -290,6 +292,7 @@
     "type": {
       "car": "Car",
       "home": "Home",
+      "business": "Business",
       "commercial": "Commercial vehicle",
       "moto": "Motorcycle",
       "renters": "Renters"
@@ -1627,6 +1630,9 @@
       "pick": "Choose an agent",
       "none": "No one referred me",
       "thanks": "Thanks — your agent will see this request."
+    },
+    "biz": {
+      "loadErr": "The business questions did not load. Check your connection and try again, or call us at 915-503-1207."
     }
   },
   "bikes": {
@@ -1758,5 +1764,9 @@
     "call": "Call",
     "text": "Text"
   },
-  "backHome": "Back to safehouseins.com"
+  "backHome": "Back to safehouseins.com",
+  "biz": {
+    "resume": "You have a business request in progress on this device.",
+    "resumeBtn": "Continue it"
+  }
 }

@@ -6,7 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fakeD1 } from './fakes.mjs';
 import { submit, check, LINES } from '../quote-request.js';
-import { REQUEST_LINES, QUOTE_LINES, LINE_EN } from '../lines.js';
+import { REQUEST_LINES, QUOTE_LINES, BIZ_LINES, LINE_EN } from '../lines.js';
 import { amsQuoteOn } from '../quote-ams.js';
 import { customerEmail } from '../customer-email.js';
 import { agent } from '../agent.js';
@@ -43,7 +43,7 @@ const post = (e, b, f) => submit(new Request(ORIGIN + '/api/quote-request', {
 }), e, f).then(async (r) => ({ status: r.status, body: await r.json() }));
 
 test('every line has a name for the agency and for the customer, in both languages', () => {
-  assert.deepEqual(LINES, [...QUOTE_LINES, ...REQUEST_LINES]);
+  assert.deepEqual(LINES, [...QUOTE_LINES, ...REQUEST_LINES, ...BIZ_LINES]);
   for (const line of LINES) {
     assert.ok(LINE_EN[line], line);
     for (const lang of ['en', 'es']) {

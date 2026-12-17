@@ -79,7 +79,7 @@ jobs:
       # rebuild silently throws away. Rebuild and require no difference.
       - name: Pages match their generators
         run: |
-          for g in genabout gencareers genupload genreview genrequest geninvestors genlegal genmakes genguides genblog gencommunity genproduct gencities genlanding genlocale genpreview gencards genllms; do
+          for g in genabout gencareers genupload genreview genrequest geninvestors genlegal genmakes genguides genblog gencommunity genproduct gencities genlanding genbizquote genlocale genpreview gencards genllms; do
             python3 tools/$g.py > /dev/null || exit 1
           done
           changed=$(git status --porcelain -- . ':!sitemap.xml')

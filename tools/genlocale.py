@@ -352,6 +352,18 @@ def block_ratecarriers(page, args, inner):
     return carriers.compare_marks(page['up'])
 
 
+@register('bizsrc')
+def block_bizsrc(page, args, inner):
+    """<!--block:bizsrc-->: where quote.html loads the business questionnaire
+    from, in this page's language, with tools/genbizquote.py's version so a
+    rebuilt questionnaire is never served from a stale cache."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    with open(os.path.join(here, 'bizquote', 'version.txt')) as f:
+        v = f.read().strip()
+    return ("<script>window.SH_BIZ_SRC='assets/quote-biz.%s.js?v=%s';</script>"
+            % (i18n.lang(), v))
+
+
 @register('ld-faq')
 def block_ld_faq(page, args, inner):
     """<!--block:ld-faq home.faq 9-->: FAQPage from home.faq.q1/a1 … q9/a9 —
