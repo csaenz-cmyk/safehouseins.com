@@ -14,6 +14,45 @@ All sources accessed **2026-12-17**.
 
 ---
 
+## 0b. Direct verification, 2026-12-17 (after the hosts were allowed)
+
+The owner allowed `www.hiscox.com`, `www.thehartford.com`,
+`www.nextinsurance.com` and `help.next-insurance.com` in the session network.
+Result, page by page — nothing was forced past a site that refused:
+
+- **NEXT — read directly.** https://www.nextinsurance.com/blog/business-insurance-quote-online/
+  and https://www.nextinsurance.com/help-center/how-do-i-get-a-quote-or-start-coverage.
+  The blog now lists all six steps, which section 3 could not see: (1) choose
+  your profession, and coverage is recommended from it (GL, workers' comp,
+  commercial property, professional liability, cyber); (2) business
+  information: name and phone, business name and address, business structure,
+  the year the business started, estimated annual payroll and revenue; (3)
+  operations: employees, tools and equipment, location, daily operations,
+  varying by profession (a contractor is asked about tools, a consultant about
+  client services); (4) a few yes/no insurance-history questions (recent
+  claims, a cancelled policy) and the date coverage should start; (5) choose
+  and customise coverage (limits, endorsements); (6) review and buy. It says
+  estimates are enough to start, "about 10 minutes" (the help page: "less than
+  10 minutes"), that a quote is saved to return to later, that one quote can
+  cover a single policy or several (GL, workers' comp, property), and that
+  licensed U.S.-based staff answer questions. Sections 3 rows 1, 3, 4, 5, 7, 9
+  and 10 are therefore confirmed at the source; the bundle-discount figure
+  (row 2) is on the help center, which refused (below), and stays unverified.
+- **NEXT help center** (`help.next-insurance.com`) — answers 403 to automated
+  requests. Not read.
+- **Hiscox** — answers 403 to automated requests. Not read; section 1 stays as
+  search extracts.
+- **The Hartford** — refuses this session's plain HTTP client (stream reset)
+  and the session's page reader cannot resolve it. Not read; section 2 stays as
+  search extracts.
+
+What this changes in the questionnaire: nothing. Its order (business type and
+state → coverages → the business → operations → location and size → one
+screen per coverage → history and start date → review) matches the order NEXT
+publishes; the difference is that Safe House asks for coverages right after
+the business type, as Hiscox and The Hartford are reported to, and shows no
+price at the end because an agent prices it.
+
 ## 1. Hiscox (US small business)
 
 | # | Topic | Finding | Source |
