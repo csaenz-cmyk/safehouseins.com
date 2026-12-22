@@ -106,6 +106,9 @@ async function fillScreen(page) {
   }
 }
 
+// The page scrolls smoothly to the top of each screen; a click aimed at a
+// point on it can land beside its target, so the choice is made on the input.
+const pick = (page, sel) => page.$eval(sel, e => e.click());
 async function screenId(page) { return page.$eval('#bizRoot .bq', b => b.getAttribute('data-page')).catch(() => ''); }
 async function next(page) {
   const before = await screenId(page);
@@ -145,7 +148,7 @@ async function run(browser, c) {
   await page.waitForSelector('#bizRoot .bq');
   const seen = [await screenId(page)];
   if (c.industry) await page.selectOption('#bq-industry', c.industry);
-  if (c.state) await page.click(`[data-w="state"] input[value="${c.state}"]`, { force: true });
+  if (c.state) await pick(page, `[data-w="state"] input[value="${c.state}"]`);
   await fillScreen(page);
   let at = await next(page);
   seen.push(at);
@@ -184,6 +187,7 @@ async function run(browser, c) {
   await page.waitForSelector('[data-step="done"].on', { timeout: 5000 }).catch(() => {});
   ok(await page.$eval('[data-step="done"]', s => s.classList.contains('on')), c.name + ': confirmation shown');
   ok(!page.errors.length, c.name + ': no script errors ' + page.errors.join(' '));
+  await page.waitForTimeout(400);   // longer than the 250 ms a save waits: one left pending would show
   ok(await page.evaluate(() => !localStorage.getItem('shq-biz-v1')), c.name + ': saved copy cleared after sending');
   if (SHOTS && c.shot) await page.screenshot({ path: path.join(SHOTS, c.shot + '-done.png'), fullPage: true });
   await ctx.close();
@@ -196,7 +200,7 @@ const has = (seen, s) => seen.indexOf(s) > -1;
 // Answers the whole questionnaire from wherever it is to the contact step.
 async function walk(page, cov, state = 'TX') {
   await page.waitForSelector('#bizRoot .bq');
-  if (await page.$(`[data-w="state"] input[value="${state}"]`)) await page.click(`[data-w="state"] input[value="${state}"]`, { force: true });
+  if (await page.$(`[data-w="state"] input[value="${state}"]`)) await pick(page, `[data-w="state"] input[value="${state}"]`);
   await fillScreen(page);
   let at = await next(page);
   for (const cv of cov || []) {
@@ -211,11 +215,12 @@ if (require.main === module) (async () => {
   if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
   const browser = await chromium.launch();
   try {
+    const jobs = [];
     // ---- each coverage alone -------------------------------------------
     const SCREEN = { gl: ['gl'], bop: ['gl', 'space', 'values'], wc: ['wc'], pl: ['pl'], property: ['space', 'values'],
       cyber: ['cyber'], umbrella: ['gl', 'umbrella'], equipment: ['equipment'], epli: ['epli'] };
     const ALL = ['gl', 'wc', 'pl', 'property', 'cyber', 'umbrella', 'equipment', 'epli', 'autoUse', 'vehicles', 'drivers', 'space', 'values'];
-    for (const cv of Object.keys(SCREEN)) {
+    for (const cv of Object.keys(SCREEN)) jobs.push(async () => {
       const r = await run(browser, { name: cv + ' alone', cov: [cv], state: 'TX', shot: cv === 'bop' ? 'bop-en' : '' });
       const want = SCREEN[cv];
       ok(want.every(s => has(r.seen, s)), `${cv}: brings ${want.join(', ')}`);
@@ -223,145 +228,185 @@ if (require.main === module) (async () => {
       ok(!extra.length, `${cv}: brings nothing else (${extra.join(', ') || 'none'})`);
       ok(r.body.line === 'business' && JSON.stringify(r.body.form.coverageCodes) === JSON.stringify([cv]), `${cv}: line business, coverageCodes [${cv}]`);
       ok(!('drivers' in r.body.form) && !('vehicles' in r.body.form) && !('coverages' in r.body.form), `${cv}: no car-quote keys in the payload`);
-    }
+    });
     // BOP asks the liability questions once, not twice.
     // ---- combinations ----------------------------------------------------
-    let r = await run(browser, { name: 'gl+wc+property (NM)', cov: ['gl', 'wc', 'property'], state: 'NM', industry: 'Construction or contracting', shot: 'combo-en', send: true,
-      before: { location: async page => {
-        ok(!await page.isVisible('[data-w="mailStreet"]'), 'mailing address hidden until asked');
-        await page.click('[data-w="mailingSame"] input[value="No"]', { force: true });
-        ok(await page.isVisible('[data-w="mailStreet"]'), 'mailing address asked when it differs');
-      }, operations: async page => {
-        ok(await page.isVisible('[data-w="trade"]') && !await page.isVisible('[data-w="cooking"]'), 'contractor: trade asked, restaurant questions not');
-      } } });
-    ok(['gl', 'wc', 'space', 'values'].every(s => has(r.seen, s)) && !has(r.seen, 'pl'), 'gl+wc+property: its screens, no PL');
-    ok(r.body.form.wc && 'wcNmCid' in r.body.form.wc && !('wcTx' in r.body.form.wc), 'NM asks the CID question, not the Texas one');
-    ok(r.body.form.operations && 'trade' in r.body.form.operations, 'contractor: trade question asked');
-    ok(Array.isArray(r.body.form.wcClasses) && r.body.form.wcClasses.length === 1, 'wc: employee classes sent as a list');
-    r = await run(browser, { name: 'pl+cyber+epli', cov: ['pl', 'cyber', 'epli'], state: 'TX' });
-    ok(['pl', 'cyber', 'epli'].every(s => has(r.seen, s)) && !has(r.seen, 'gl') && !has(r.seen, 'wc'), 'pl+cyber+epli: its screens only');
-    r = await run(browser, { name: 'all ten', cov: ['gl', 'bop', 'wc', 'pl', 'property', 'auto', 'cyber', 'umbrella', 'equipment', 'epli'], state: 'TX' });
-    ok(r.body.form.coverageCodes.length === 10 && r.body.line === 'business', 'all ten: one request, line business');
-    ok(r.seen.filter(s => s === 'gl').length === 1, 'all ten: liability screen once');
+    const lab = (page, id) => page.$eval(`[data-w="${id}"] [data-lab]`, e => e.textContent);
+    jobs.push(async () => {
+      let r;
+      r = await run(browser, { name: 'gl+wc+property (NM)', cov: ['gl', 'wc', 'property'], state: 'NM', industry: 'Construction or contracting', shot: 'combo-en', send: true,
+        before: { location: async page => {
+          ok(!await page.isVisible('[data-w="mailStreet"]'), 'mailing address hidden until asked');
+          await pick(page, '[data-w="mailingSame"] input[value="No"]');
+          ok(await page.isVisible('[data-w="mailStreet"]'), 'mailing address asked when it differs');
+        }, operations: async page => {
+          ok(await page.isVisible('[data-w="trade"]') && !await page.isVisible('[data-w="cooking"]'), 'contractor: trade asked, restaurant questions not');
+        } } });
+      ok(['gl', 'wc', 'space', 'values'].every(s => has(r.seen, s)) && !has(r.seen, 'pl'), 'gl+wc+property: its screens, no PL');
+      ok(r.body.form.wc && 'wcNmCid' in r.body.form.wc && !('wcTx' in r.body.form.wc), 'NM asks the CID question, not the Texas one');
+      ok(r.body.form.operations && 'trade' in r.body.form.operations, 'contractor: trade question asked');
+      ok(Array.isArray(r.body.form.wcClasses) && r.body.form.wcClasses.length === 1, 'wc: employee classes sent as a list');
+    });
+    jobs.push(async () => {
+      let r;
+      r = await run(browser, { name: 'pl+cyber+epli', cov: ['pl', 'cyber', 'epli'], state: 'TX' });
+      ok(['pl', 'cyber', 'epli'].every(s => has(r.seen, s)) && !has(r.seen, 'gl') && !has(r.seen, 'wc'), 'pl+cyber+epli: its screens only');
+    });
+    jobs.push(async () => {
+      let r;
+      r = await run(browser, { name: 'all ten', cov: ['gl', 'bop', 'wc', 'pl', 'property', 'auto', 'cyber', 'umbrella', 'equipment', 'epli'], state: 'TX' });
+      ok(r.body.form.coverageCodes.length === 10 && r.body.line === 'business', 'all ten: one request, line business');
+      ok(r.seen.filter(s => s === 'gl').length === 1, 'all ten: liability screen once');
+    });
 
     // ---- owner walkthrough proposals A–D (docs/business-quote-research.md 0c)
-    const lab = (page, id) => page.$eval(`[data-w="${id}"] [data-lab]`, e => e.textContent);
-    r = await run(browser, { name: 'gl+property: name, products, construction', cov: ['gl', 'property'], state: 'TX', before: {
-      business: async page => {
-        await page.selectOption('#bq-entity', 'Sole proprietor');
-        ok(/own name/.test(await lab(page, 'legalName')), 'A: sole proprietor sees "or your own name"');
-        await page.selectOption('#bq-entity', 'Corporation');
-        ok(/^Legal name/.test(await lab(page, 'legalName')), 'A: corporation sees "Legal name of the business"');
-      },
-      gl: async page => {
-        ok(!await page.isVisible('[data-w="resellOnly"]'), 'C: resale questions hidden until products = Yes');
-        await page.click('[data-w="products"] input[value="Yes"]', { force: true });
-        ok(await page.isVisible('[data-w="resellOnly"]') && await page.isVisible('[data-w="ownBrand"]'), 'C: products = Yes asks resale and own brand');
-      },
-      space: async page => {
-        ok(!await page.isVisible('[data-w="construction"]') && !await page.isVisible('[data-w="roofWood"]'), 'B: class not asked; roof question waits for the walls');
-        await page.click('[data-w="wallsWood"] input[value="Yes"]', { force: true });
-        ok(!await page.isVisible('[data-w="roofWood"]'), 'B: wood walls end the chain');
-        await page.click('[data-w="wallsWood"] input[value="No"]', { force: true });
-        ok(await page.isVisible('[data-w="roofWood"]'), 'B: not wood → asks about the roof');
-        await page.click('[data-w="roofWood"] input[value="No"]', { force: true });
-        await page.click('[data-w="masonryWalls"] input[value="Yes"]', { force: true });
-        ok(await page.isVisible('[data-w="concrete"]'), 'B: masonry → asks about concrete');
-        await page.click('[data-w="roofWood"] input[value="Yes"]', { force: true });
-        ok(!await page.isVisible('[data-w="masonryWalls"]') && !await page.isVisible('[data-w="concrete"]'), 'B: wood roof hides the rest of the chain');
-      },
-    } });
-    ok(r.body.form.gl && r.body.form.gl.resellOnly === 'No' && r.body.form.gl.ownBrand === 'No', 'C: resale answers sent');
-    const pr = r.body.form.property || {};
-    ok(pr.construction === 'Joisted masonry (brick or block walls, wood roof)', 'B: class worked out for the agent: ' + pr.construction);
-    ok(!('masonryWalls' in pr) && !('concrete' in pr), 'B: hidden answers in the chain are not sent');
-    ok(r.body.form.business.entity === 'Corporation', 'A: entity sent');
-    {
-      const { ctx, page } = await open(browser, '/es/quote.html');
-      await page.click('input[name=type][value="business"]', { force: true });
-      await page.click('[data-step="type"] [data-next]');
-      await page.waitForSelector('#bizRoot .bq');
-      const opts = await page.evaluate(() => window.SHBIZ_SCHEMA.options.hazards.length);
-      const sp = await page.$$eval('#bizRoot [data-w="industry"] option', o => o.length);
-      ok(opts === 21 && sp > 1, 'D: 21 activity choices in the Spanish form (' + opts + ')');
-      await ctx.close();
-    }
+    jobs.push(async () => {
+      let r;
+      r = await run(browser, { name: 'gl+property: name, products, construction', cov: ['gl', 'property'], state: 'TX', before: {
+        business: async page => {
+          await page.selectOption('#bq-entity', 'Sole proprietor');
+          ok(/own name/.test(await lab(page, 'legalName')), 'A: sole proprietor sees "or your own name"');
+          await page.selectOption('#bq-entity', 'Corporation');
+          ok(/^Legal name/.test(await lab(page, 'legalName')), 'A: corporation sees "Legal name of the business"');
+        },
+        gl: async page => {
+          ok(!await page.isVisible('[data-w="resellOnly"]'), 'C: resale questions hidden until products = Yes');
+          await pick(page, '[data-w="products"] input[value="Yes"]');
+          ok(await page.isVisible('[data-w="resellOnly"]') && await page.isVisible('[data-w="ownBrand"]'), 'C: products = Yes asks resale and own brand');
+        },
+        space: async page => {
+          ok(!await page.isVisible('[data-w="construction"]') && !await page.isVisible('[data-w="roofWood"]'), 'B: class not asked; roof question waits for the walls');
+          await pick(page, '[data-w="wallsWood"] input[value="Yes"]');
+          ok(!await page.isVisible('[data-w="roofWood"]'), 'B: wood walls end the chain');
+          await pick(page, '[data-w="wallsWood"] input[value="No"]');
+          ok(await page.isVisible('[data-w="roofWood"]'), 'B: not wood → asks about the roof');
+          await pick(page, '[data-w="roofWood"] input[value="No"]');
+          await pick(page, '[data-w="masonryWalls"] input[value="Yes"]');
+          ok(await page.isVisible('[data-w="concrete"]'), 'B: masonry → asks about concrete');
+          await pick(page, '[data-w="roofWood"] input[value="Yes"]');
+          ok(!await page.isVisible('[data-w="masonryWalls"]') && !await page.isVisible('[data-w="concrete"]'), 'B: wood roof hides the rest of the chain');
+        },
+      } });
+      ok(r.body.form.gl && r.body.form.gl.resellOnly === 'No' && r.body.form.gl.ownBrand === 'No', 'C: resale answers sent');
+      const pr = r.body.form.property || {};
+      ok(pr.construction === 'Joisted masonry (brick or block walls, wood roof)', 'B: class worked out for the agent: ' + pr.construction);
+      ok(!('masonryWalls' in pr) && !('concrete' in pr), 'B: hidden answers in the chain are not sent');
+      ok(r.body.form.business.entity === 'Corporation', 'A: entity sent');
+    });
+    jobs.push(async () => {
+      {
+        const { ctx, page } = await open(browser, '/es/quote.html');
+        await page.click('input[name=type][value="business"]', { force: true });
+        await page.click('[data-step="type"] [data-next]');
+        await page.waitForSelector('#bizRoot .bq');
+        const opts = await page.evaluate(() => window.SHBIZ_SCHEMA.options.hazards.length);
+        const sp = await page.$$eval('#bizRoot [data-w="industry"] option', o => o.length);
+        ok(opts === 21 && sp > 1, 'D: 21 activity choices in the Spanish form (' + opts + ')');
+        await ctx.close();
+      }
+    });
 
     // ---- commercial vehicle and trucking --------------------------------
-    r = await run(browser, { name: 'commercial vehicle', type: 'commercial', state: 'TX', shot: 'commercial-en' });
-    ok(r.body.line === 'commercial' && has(r.seen, 'vehicles') && has(r.seen, 'drivers'), 'commercial: line commercial, vehicles and drivers asked');
-    ok(Array.isArray(r.body.form.commercialVehicles) && Array.isArray(r.body.form.commercialDrivers), 'commercial: lists named commercialVehicles / commercialDrivers');
-    r = await run(browser, { name: 'trucking deep link', url: '/quote.html?type=commercial&cov=trucking', state: 'TX' });
-    ok(has(r.seen, 'trucking') && r.body.line === 'commercial', 'cov=trucking: for-hire screen asked, line commercial');
-    r = await run(browser, { name: 'commercial + gl', type: 'commercial', cov: ['gl'], state: 'TX' });
-    ok(r.body.line === 'business', 'commercial vehicle plus another coverage: line business');
+    jobs.push(async () => {
+      let r;
+      r = await run(browser, { name: 'commercial vehicle', type: 'commercial', state: 'TX', shot: 'commercial-en' });
+      ok(r.body.line === 'commercial' && has(r.seen, 'vehicles') && has(r.seen, 'drivers'), 'commercial: line commercial, vehicles and drivers asked');
+      ok(Array.isArray(r.body.form.commercialVehicles) && Array.isArray(r.body.form.commercialDrivers), 'commercial: lists named commercialVehicles / commercialDrivers');
+    });
+    jobs.push(async () => {
+      let r;
+      r = await run(browser, { name: 'trucking deep link', url: '/quote.html?type=commercial&cov=trucking', state: 'TX' });
+      ok(has(r.seen, 'trucking') && r.body.line === 'commercial', 'cov=trucking: for-hire screen asked, line commercial');
+    });
+    jobs.push(async () => {
+      let r;
+      r = await run(browser, { name: 'commercial + gl', type: 'commercial', cov: ['gl'], state: 'TX' });
+      ok(r.body.line === 'business', 'commercial vehicle plus another coverage: line business');
+    });
 
     // ---- deep links from the landing pages ------------------------------
-    for (const [u, cv] of [['/quote.html?type=business&cov=wc', 'wc'], ['/es/quote.html?type=business&cov=bop', 'bop']]) {
-      const { ctx, page } = await open(browser, u);
-      await page.click('[data-step="type"] [data-next]');
-      await page.waitForSelector('#bizRoot .bq');
-      await fillScreen(page); await next(page);
-      ok(await page.$eval(`input[name=bqcov][value="${cv}"]`, b => b.checked), `${u}: ${cv} ticked`);
-      await ctx.close();
-    }
+    jobs.push(async () => {
+      for (const [u, cv] of [['/quote.html?type=business&cov=wc', 'wc'], ['/es/quote.html?type=business&cov=bop', 'bop']]) {
+        const { ctx, page } = await open(browser, u);
+        await page.click('[data-step="type"] [data-next]');
+        await page.waitForSelector('#bizRoot .bq');
+        await fillScreen(page); await next(page);
+        ok(await page.$eval(`input[name=bqcov][value="${cv}"]`, b => b.checked), `${u}: ${cv} ticked`);
+        await ctx.close();
+      }
+    });
 
     // ---- conditionals ------------------------------------------------------
-    {
-      const { ctx, page } = await open(browser, '/quote.html?type=business&cov=gl');
-      await page.click('[data-step="type"] [data-next]');
-      await page.waitForSelector('#bizRoot .bq');
-      await page.click('[data-w="state"] input[value="TX"]', { force: true });
-      await fillScreen(page); await next(page); await next(page);   // start, coverages → business
-      const yr = String(new Date().getFullYear());
-      // Years of experience: asked always, required only of a business under 3.
-      const optMark = () => page.$eval('[data-opt="experience"]', e => e.textContent.trim());
-      await page.fill('#bq-yearStarted', yr);
-      ok(await optMark() === '', 'experience required for a business under 3 years old');
-      await page.fill('#bq-yearStarted', '2001');
-      ok(await optMark() !== '', 'and optional for an older one');
-      await page.click('[data-bq="next"]');
-      ok(await page.$$eval('#bizRoot .bad', b => b.length) > 0, 'Continue with required answers missing shows errors');
-      await ctx.close();
-    }
+    jobs.push(async () => {
+      {
+        const { ctx, page } = await open(browser, '/quote.html?type=business&cov=gl');
+        await page.click('[data-step="type"] [data-next]');
+        await page.waitForSelector('#bizRoot .bq');
+        await pick(page, '[data-w="state"] input[value="TX"]');
+        await fillScreen(page); await next(page); await next(page);   // start, coverages → business
+        const yr = String(new Date().getFullYear());
+        // Years of experience: asked always, required only of a business under 3.
+        const optMark = () => page.$eval('[data-opt="experience"]', e => e.textContent.trim());
+        await page.fill('#bq-yearStarted', yr);
+        ok(await optMark() === '', 'experience required for a business under 3 years old');
+        await page.fill('#bq-yearStarted', '2001');
+        ok(await optMark() !== '', 'and optional for an older one');
+        await page.click('[data-bq="next"]');
+        ok(await page.$$eval('#bizRoot .bad', b => b.length) > 0, 'Continue with required answers missing shows errors');
+        await ctx.close();
+      }
+    });
 
     // ---- save and resume ---------------------------------------------------
-    {
-      const { ctx, page } = await open(browser, '/quote.html?type=business&cov=gl');
-      await page.click('[data-step="type"] [data-next]');
-      await page.waitForSelector('#bizRoot .bq');
-      await page.click('[data-w="state"] input[value="TX"]', { force: true });
-      await fillScreen(page); await next(page); await next(page);
-      await page.fill('#bq-legalName', 'Resume Test LLC');
-      await page.waitForTimeout(400);
-      await page.goto(BASE + '/quote.html', { waitUntil: 'load' });
-      ok(await page.isVisible('#bizResume'), 'after a reload: the resume offer shows on the first screen');
-      await page.click('#bizResumeBtn');
-      await page.waitForSelector('#bizRoot .bq');
-      ok(await screenId(page) === 'business' && await page.inputValue('#bq-legalName') === 'Resume Test LLC', 'resume: back on the same screen with the answer');
-      ok(await page.evaluate(() => !/sms|consent/i.test(localStorage.getItem('shq-biz-v1'))), 'the saved copy holds no consent');
-      if (SHOTS) await page.screenshot({ path: path.join(SHOTS, 'resume-en.png'), fullPage: true });
-      // Back from the first questionnaire screen returns to the card choice.
-      await page.click('#back'); await page.click('#back'); await page.click('#back');
-      ok(await page.$eval('[data-step="type"]', s => s.classList.contains('on')), 'Back walks out to the card choice');
-      await ctx.close();
-    }
+    jobs.push(async () => {
+      {
+        const { ctx, page } = await open(browser, '/quote.html?type=business&cov=gl');
+        await page.click('[data-step="type"] [data-next]');
+        await page.waitForSelector('#bizRoot .bq');
+        await pick(page, '[data-w="state"] input[value="TX"]');
+        await fillScreen(page); await next(page); await next(page);
+        await page.fill('#bq-legalName', 'Resume Test LLC');
+        await page.waitForTimeout(400);
+        await page.goto(BASE + '/quote.html', { waitUntil: 'load' });
+        ok(await page.isVisible('#bizResume'), 'after a reload: the resume offer shows on the first screen');
+        await page.click('#bizResumeBtn');
+        await page.waitForSelector('#bizRoot .bq');
+        ok(await screenId(page) === 'business' && await page.inputValue('#bq-legalName') === 'Resume Test LLC', 'resume: back on the same screen with the answer');
+        ok(await page.evaluate(() => !/sms|consent/i.test(localStorage.getItem('shq-biz-v1'))), 'the saved copy holds no consent');
+        if (SHOTS) await page.screenshot({ path: path.join(SHOTS, 'resume-en.png'), fullPage: true });
+        // Back from the first questionnaire screen returns to the card choice.
+        await page.click('#back'); await page.click('#back'); await page.click('#back');
+        ok(await page.$eval('[data-step="type"]', s => s.classList.contains('on')), 'Back walks out to the card choice');
+        await ctx.close();
+      }
+    });
 
     // ---- Spanish and a phone ----------------------------------------------
-    r = await run(browser, { name: 'Spanish, phone, gl+wc', url: '/es/quote.html?type=business', cov: ['gl', 'wc'], state: 'TX',
-      ctx: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, shot: 'es-phone', send: true,
-      after: async page => { ok(await page.evaluate(() => document.documentElement.scrollWidth <= 391), 'phone: no sideways scroll'); } });
-    ok(r.body.lang === 'es' && r.body.form.preferredLanguage === 'es', 'Spanish: preferredLanguage es');
-    ok(r.body.form.wc && /^(Yes|No|Not sure)$/.test(r.body.form.wc.wcSeasonal || 'No'), 'Spanish: answers sent in English');
+    jobs.push(async () => {
+      let r;
+      r = await run(browser, { name: 'Spanish, phone, gl+wc', url: '/es/quote.html?type=business', cov: ['gl', 'wc'], state: 'TX',
+        ctx: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, shot: 'es-phone', send: true,
+        after: async page => { ok(await page.evaluate(() => document.documentElement.scrollWidth <= 391), 'phone: no sideways scroll'); } });
+      ok(r.body.lang === 'es' && r.body.form.preferredLanguage === 'es', 'Spanish: preferredLanguage es');
+      ok(r.body.form.wc && /^(Yes|No|Not sure)$/.test(r.body.form.wc.wcSeasonal || 'No'), 'Spanish: answers sent in English');
+    });
 
     // ---- the car quote is untouched -----------------------------------------
-    {
-      const { ctx, page } = await open(browser, '/quote.html?type=car');
-      await page.click('[data-step="type"] [data-next]');
-      ok(await page.$eval('[data-step="disclosure"]', s => s.classList.contains('on')), 'car: still opens on the disclosure');
-      ok(await page.evaluate(() => !window.SHBiz), 'car: the business questions are not downloaded');
-      await ctx.close();
-    }
+    jobs.push(async () => {
+      {
+        const { ctx, page } = await open(browser, '/quote.html?type=car');
+        await page.click('[data-step="type"] [data-next]');
+        ok(await page.$eval('[data-step="disclosure"]', s => s.classList.contains('on')), 'car: still opens on the disclosure');
+        ok(await page.evaluate(() => !window.SHBiz), 'car: the business questions are not downloaded');
+        await ctx.close();
+      }
+    });
+
+    // Three visitors at a time: the cases do not depend on each other, and one
+    // that breaks does not stop the rest.
+    await Promise.all([0, 1, 2].map(async () => {
+      for (let j = jobs.shift(); j; j = jobs.shift()) await j().catch(e => ok(false, String(e.message).split('\n')[0]));
+    }));
   } catch (e) {
     console.log('  FAIL ' + e.message); fails++;
   }

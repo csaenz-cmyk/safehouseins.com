@@ -572,7 +572,8 @@ window.SHBIZ_T={"cov.advice.desc":"Un agente te recomienda las coberturas para t
     payload: payload,
     line: function () { return st.cov.length === 1 && st.cov[0] === 'auto' ? 'commercial' : 'business'; },
     coverages: function () { return st.cov.slice(); },
-    clear: function () { try { localStorage.removeItem(KEY); } catch (e) {} st = { v: 1, mode: st.mode, cov: [], a: {}, page: 'start', contact: {}, at: '' }; },
+    // A save still waiting would write the draft back after it was forgotten.
+    clear: function () { clearTimeout(saveT); try { localStorage.removeItem(KEY); } catch (e) {} st = { v: 1, mode: st.mode, cov: [], a: {}, page: 'start', contact: {}, at: '' }; },
     draft: function () { var d = load(); return d && d.at ? { at: d.at, mode: d.mode, cov: d.cov } : null; },
   };
 })();
