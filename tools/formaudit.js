@@ -74,6 +74,7 @@ function look({ touch, deep }) {
     if (deep && /undefined|\bnull\b|\bNaN\b|\[object|\{\w+\}|^x$|&\w+;|\b(quote|err|ui|page|q|o)\.[a-z]+(\.|$)/.test(t)) add('a word that was never filled in', e);
     if (s.display !== 'inline' && e.scrollWidth > e.clientWidth + 2 && s.overflowX !== 'visible' && s.textOverflow !== 'ellipsis' && s.whiteSpace !== 'pre') add('text cut off', e);
     // its box spills out of the control or card that holds it
+    if (W < 500 && s.display !== 'inline' && !e.querySelector('.vh') && !e.closest('header a,.marq,[class*=strip]')) { const g = document.createRange(); g.selectNodeContents(e); const q = g.getBoundingClientRect(); if (q.width && (q.left < 9 || q.right > W - 9)) add('text against the edge', e); }
     const box = e.closest('.pill span,.btn,button,.opt,.qcard,.sidec'), rg = document.createRange(); rg.selectNodeContents(e);
     if (box && !e.querySelector('.vh')) { const r = rg.getBoundingClientRect(), b = box.getBoundingClientRect(); if (r.width && (r.right > b.right + 1 || r.left < b.left - 1)) add('text spills out', e); }
     if (!deep || e.matches(':disabled,option') || e.closest(':disabled')) continue;
@@ -133,7 +134,11 @@ async function run(b, base, form, lang, touch, bag) {
     for (const [i, [w, h]] of sizes.entries()) {
       await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(25);
       for (const [k, x] of await p.evaluate(look, { touch, deep: !i })) bag(k, `${form.id}/${name}`, x, w, lang);
-      if (SHOTS && SHOT_AT.includes(w)) await p.screenshot({ path: path.join(SHOTS, `${form.id}-${lang}-${w}-${String(screens).padStart(2, '0')}-${name}.png`), fullPage: true });
+      if (SHOTS && SHOT_AT.includes(w)) {
+        await p.screenshot({ path: path.join(SHOTS, `${form.id}-${lang}-${w}-${String(screens).padStart(2, '0')}-${name}.png`), fullPage: true });
+        // A full-page picture leaves the page believing it has a mouse.
+        if (touch) await (await c.newCDPSession(p)).send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
+      }
     }
     await p.setViewportSize({ width: sizes[0][0], height: sizes[0][1] });
     return words(p);
