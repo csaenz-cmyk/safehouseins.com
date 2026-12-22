@@ -1,6 +1,6 @@
 /* Safe House Insurance — where a visit came from, and what it led to.
 
-   Two jobs, one small file on every page:
+   Three jobs, one small file on every page:
 
    1. Remember, for this browser tab only (sessionStorage, no cookie), the first
       page of the visit, the site that sent the visitor and the campaign tags on
@@ -12,6 +12,13 @@
       browser that sends Global Privacy Control or Do Not Track. Everywhere
       else, Staging previews included, events are only kept in window.shEvents
       so a test can read them; nothing leaves the browser.
+
+   3. For a visit that came from one of the agency's own ads (its link carries
+      utm_campaign), tell this site's server which screen of the form it has
+      reached (/api/visit, server/visits.js), so the owner sees how many
+      started, finished and left, and where. A random number for this tab, the
+      ad's tags, the language, the product and the screen's name; never an
+      answer. Not for Global Privacy Control or Do Not Track.
 
    What is never sent: a name, phone, email, address, ZIP code, request number
    or anything a visitor typed. An event says which page, which language, which
@@ -80,6 +87,39 @@
     return o;
   };
 
+  // ------------------------------------------------------- visits from ads ---
+  // Each message is whole in itself and numbered: they can arrive in any order.
+  var vid = '', adOn = !OPTOUT && !!first.utm_campaign;
+  if (adOn) {
+    vid = store('sh_visit') || '';
+    if (!vid) {
+      try { vid = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (b) { return (b + 256).toString(16).slice(1); }).join(''); } catch (e) {}
+      store('sh_visit', vid);
+      // A browser that keeps nothing would be a new visit on every page.
+      if (store('sh_visit') !== vid) vid = '';
+    }
+  }
+  function visit(type, more) {
+    if (!adOn || !vid) return;
+    var n = (+store('sh_visit_n') || 0) + 1;
+    if (n > 200) return;
+    store('sh_visit_n', String(n));
+    var b = { v: vid, n: n, type: type, lang: lang, landing: first.landing, campaign: first.utm_campaign,
+      content: first.utm_content || '', source: first.utm_source || '', medium: first.utm_medium || '' };
+    for (var k in (more || {})) b[k] = more[k];
+    try { fetch('/api/visit', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }).catch(function () {}); } catch (e) {}
+  }
+  if (!store('sh_visit_n')) visit('view');
+  // The form names its screen (quote.html): once per change, never the answers.
+  var lastScreen = '';
+  w.shScreen = function (step, prod) {
+    var k = step + '|' + (prod || '');
+    if (!step || k === lastScreen) return;
+    lastScreen = k; visit('step', { step: step, product: prod || '' });
+  };
+  if (w.shScreenNow) w.shScreen(w.shScreenNow[0], w.shScreenNow[1]);
+  else if (d.getElementById('rqForm')) w.shScreen('request', '');
+
   // ------------------------------------------------------------ analytics ---
   var active = !!(GA && LIVE && !OPTOUT);
   w.shEvents = [];
@@ -130,6 +170,7 @@
     w.shEvents.push({ name: name, params: ev });
     if (w.shEvents.length > 50) w.shEvents.shift();
     if (active) gtag('event', name, ev);
+    visit({ quote_start: 'start', quote_submit: 'submit', click_to_call: 'call', click_to_text: 'text' }[name], { product: ev.product || '' });
     return true;
   };
 

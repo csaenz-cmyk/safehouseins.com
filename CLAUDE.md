@@ -268,6 +268,15 @@ Global Privacy Control. It accepts a fixed list of parameters: never add one
 that carries something a visitor typed. See `docs/analytics.md`;
 `tools/trackbrowser.js` checks it.
 
+**Visits from the agency's ads (`/api/visit`, `/api/ad-stats`).** A visit whose
+first address carries `utm_campaign` tells the server which screen of the form
+it reached (`shScreen()` in `assets/sh-track.js`, called by `quote.html`): one
+row per visit in D1 `ad_visits`, screen names and counts only, never an answer,
+never under Global Privacy Control. The AMS reads the counts with the secret
+both already share. A new screen in the form goes in `FLOWS` and `LABELS` of
+`server/visits.js` too — a test fails if it does not. See
+`docs/ad-campaigns.md`; `tools/adsbrowser.js` checks it in a browser.
+
 **Agents' digital cards (`/team/{slug}`, `/es/team/{slug}`) and the owner's
 panel (`/admin`).** Server-rendered by Pages Functions — `server/cards.js`,
 `server/attribution.js`, `server/admin.js` — from D1 (tables in

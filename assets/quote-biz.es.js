@@ -498,7 +498,7 @@ window.SHBIZ_T={"cov.advice.desc":"Un agente te recomienda las coberturas para t
 
   function progress() {
     var ps = pages(), i = pageIndex(st.page);
-    if (opts.onStep) opts.onStep((i + 1) / (ps.length + 1), i > -1 ? ps[i].step : 0);
+    if (opts.onStep) opts.onStep((i + 1) / (ps.length + 1), i > -1 ? ps[i].step : 0, st.page);
   }
 
   // Shows and hides the questions whose condition depends on an answer, and

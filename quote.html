@@ -2007,7 +2007,7 @@
     return v ? String(s).replace(/\{(\w+)\}/g,function(m,n){ return n in v ? v[n] : ''; }) : s;
   };
 })();</script><!--/block:jst-->
-<!--block:bizsrc--><script>window.SH_BIZ_SRC='assets/quote-biz.en.js?v=71054a6a';</script><!--/block:bizsrc-->
+<!--block:bizsrc--><script>window.SH_BIZ_SRC='assets/quote-biz.en.js?v=067c3338';</script><!--/block:bizsrc-->
 <script>
 /* ---------------------------------------------------------------------------
    Safe House quote flow.
@@ -4327,6 +4327,12 @@
   })();
 
   /* ---------- navigation ---------- */
+  // The screen's name, for a visit from one of our ads (assets/sh-track.js,
+  // which loads after this and reads shScreenNow). A name, never an answer.
+  function tellScreen(name){
+    window.shScreenNow=[name,chosenType()];
+    if(window.shScreen){ try{ window.shScreen(name,chosenType()); }catch(e){} }
+  }
   function stepEl(name){ return steps.filter(function(s){return s.dataset.step===name;})[0]; }
   function show(name){
     if(name!=='missing') missBack();
@@ -4364,7 +4370,7 @@
       back.style.visibility='hidden'; }
     chrome(name);
     window.scrollTo({top:0,behavior:'smooth'});
-    if(name==='biz') bizEnter();
+    if(name==='biz') bizEnter(); else tellScreen(name);
   }
   /* A native select cannot wrap its text, so a column narrower than the answer
      shows "Me" for Mercedes-Benz. On a phone, and in Spanish, where answers run
@@ -4457,7 +4463,7 @@
       if(toEnd) return SHBiz.toEnd();
       SHBiz.start({mode:chosenType(), cov:bizCov(), root:root, resume:bizResume,
         onDone:function(){ show('contact'); },
-        onStep:function(f,g){ bizStep=g||0; if(flow[at]==='biz'){ bar.style.width=Math.round((0.1+0.8*f)*100)+'%'; chrome('biz'); } }});
+        onStep:function(f,g,id){ bizStep=g||0; if(flow[at]==='biz'){ if(id) tellScreen('biz:'+id); bar.style.width=Math.round((0.1+0.8*f)*100)+'%'; chrome('biz'); } }});
       bizResume=false;
     },function(){
       root.innerHTML='<p class="warn" style="display:flex"><span>'+TT('biz.loadErr')+'</span></p>';
@@ -7014,6 +7020,6 @@
   });
 })();
 </script><!--/block:switchjs-->
-<script src="/assets/sh-track.js?v=2a35ca82" defer data-sh-track data-ga="G-LGRGZBW2NC"></script>
+<script src="/assets/sh-track.js?v=eae52409" defer data-sh-track data-ga="G-LGRGZBW2NC"></script>
 </body>
 </html>

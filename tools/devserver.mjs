@@ -20,6 +20,7 @@ import { apply } from '../server/careers.js';
 import { usdot } from '../server/usdot.js';
 import { documents } from '../server/documents.js';
 import { feedback } from '../server/feedback.js';
+import { visit, adStats } from '../server/visits.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json',
@@ -55,6 +56,8 @@ export async function start(port = 0, over = {}) {
       const u = new URL(request.url), p = u.pathname;
       let r = null;
       if (p === '/api/quote-request') r = req.method === 'GET' ? await config(env) : await submit(request, env, fetchMail);
+      else if (p === '/api/visit') r = await visit(request, env);
+      else if (p === '/api/ad-stats') r = await adStats(request, env);
       else if (p === '/api/usdot') r = await usdot(request, env, over.usdotFetch || fetch);
       else if (p === '/api/careers') r = await apply(request, env, fetchMail);
       else if (p.startsWith('/api/documents/')) r = await documents(request, env, fetchMail);
