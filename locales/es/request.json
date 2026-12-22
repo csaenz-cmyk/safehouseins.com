@@ -91,7 +91,7 @@
   "js": {
     "req": "Contesta esta pregunta, por favor.",
     "zip": "Escribe un código postal de 5 dígitos.",
-    "phone": "Escribe un teléfono de 10 dígitos.",
+    "phone": "Escribe un teléfono de 10 dígitos, o +52 y el número si es de México.",
     "email": "Escribe un correo electrónico válido.",
     "dates": "El día de regreso tiene que ser el mismo día o después.",
     "sending": "Enviando…",
@@ -101,6 +101,7 @@
     "doneP": "Un agente con licencia la va a revisar y te va a contactar. No has comprado nada y todavía no hay un precio.",
     "doneRef": "Tu número de solicitud:",
     "doneMail": "También te enviamos una confirmación por correo.",
-    "again": "Enviar otra solicitud"
+    "again": "Enviar otra solicitud",
+    "datePast": "Elige hoy o una fecha después."
   }
 }

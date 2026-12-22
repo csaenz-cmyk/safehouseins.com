@@ -36,6 +36,9 @@ import { attribute, describe } from './attribution.js';
 import { amsQuoteOn, syncQuoteAms } from './quote-ams.js';
 import { LINES, REQUEST_LINES, LINE_EN } from './lines.js';
 import { BIZ } from './biz-schema.js';
+import { phoneDigits, phoneOk } from './phone.js';
+
+export { phoneDigits };
 
 export { LINES };
 
@@ -106,12 +109,6 @@ const str = (v, max) => (typeof v === 'string' ? v.trim() : '').slice(0, max);
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i;
 const IDEM = /^[A-Za-z0-9-]{16,64}$/;
 
-export function phoneDigits(p) {
-  let d = String(p || '').replace(/\D/g, '');
-  if (d.length === 11 && d[0] === '1') d = d.slice(1);
-  return d;
-}
-
 function consent(c, required) {
   if (!c || typeof c !== 'object') refuse(400, 'consent');
   const text = str(c.text, 4000), version = str(c.version, 40);
@@ -134,7 +131,7 @@ export function check(body) {
   const firstName = str(c.firstName, 60), lastName = str(c.lastName, 60);
   const email = str(c.email, 254), phone = phoneDigits(c.phone);
   if (!firstName || !lastName) refuse(400, 'name');
-  if (phone.length !== 10) refuse(400, 'phone');
+  if (!phoneOk(phone)) refuse(400, 'phone');
   if (!EMAIL.test(email)) refuse(400, 'email');
 
   const form = body.form;

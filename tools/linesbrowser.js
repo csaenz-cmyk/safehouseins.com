@@ -145,7 +145,7 @@ async function blank(b, base, l, lang, width, S) {
     for (const [k, v] of [['cfn', 'Ana'], ['cln', 'Prueba'], ['cph', '9155550100'], ['cem', 'test@example.com']]) await p.fill('#' + k, v);
     const sent = p.waitForResponse((r) => r.url().endsWith('/api/quote-request'), { timeout: 8000 });
     await p.click('#submit');
-    if (l === 'home') { ok(await at(p) === 'contact' && await p.isVisible('#e-contact'), tag + 'the date of birth is asked for once more'); await p.click('#submit'); }
+    { ok(await at(p) === 'contact' && await p.isVisible('#e-contact'), tag + 'the date of birth is asked for once more'); await p.click('#submit'); }
     const out = await (await sent).json().catch(() => ({}));
     await p.waitForSelector('#docDone .dmsg.ok', { timeout: 8000 }).catch(() => {});
     ok(await at(p) === 'done' && !!out.id && await p.isVisible('#doneNext'), tag + 'sent, with what happens next');

@@ -222,6 +222,13 @@ never consents. Never ask SSN, FEIN or owners' dates of birth there. Read
 `docs/business-quote.md`; `tools/bizbrowser.js` checks it in a browser.
 `tools/linesbrowser.js` sends the other lines (car, home, motorcycle, renters)
 from the first card to the confirmation, in both languages.
+`tools/formcases.js` walks each mistake the forms once made; add one there when
+you fix one. `tools/formaudit.js` opens every screen of every form (request,
+upload, careers, review, pay, claims… too) at 14 widths, phone to computer, and
+looks for sideways scroll, small buttons, faint text, fields with no name and
+boxes that make an iPhone zoom: run it after any change to a form
+(`--only car,home`, `--shots dir`). A new line's fields go into the request only
+through `asked()` in `toAms()`, so one line's answers never travel in another's.
 
 **A missing answer never stops anyone, except on cars and motorcycles.** The
 owner's rule for business, commercial vehicles, home and renters: a blank goes

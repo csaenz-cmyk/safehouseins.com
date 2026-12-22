@@ -23,7 +23,7 @@ const flat = (v) => v == null || typeof v !== 'object';
 // [[screen, [labels]]]. The form sends their ids (form.missingAnswers,
 // "yearStarted;commercialVehicles#1.make"); an id nobody knows is skipped.
 export function bizMissing(form) {
-  const ids = String((form && form.missingAnswers) || '').split(';').map((x) => x.trim()).filter(Boolean).slice(0, 300);
+  const ids = String((form && form.missingAnswers) || '').split(';').map((x) => x.trim()).filter(Boolean).slice(0, 1000);
   const out = [];
   for (const p of BIZ.pages) {
     const labels = [];

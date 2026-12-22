@@ -63,6 +63,11 @@ Also added that day:
 - **Layout**: named steps, "Your request" and a help card beside the form from
   1100 px; on a phone the steps are a row and the summary opens from a button.
 
+An answer counts only while its question is on screen (`val()` in the engine):
+change "we own the building" to "no fixed location" and the building's value is
+neither asked nor sent. `tools/formcases.js` checks this and the other mistakes
+found on 22 December 2026.
+
 ## 2. Where it lives
 
 | Piece | File |

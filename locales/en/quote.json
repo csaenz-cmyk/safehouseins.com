@@ -265,14 +265,18 @@
   },
   "household": {
     "h1": "A few last things.",
-    "sub": "These three come up on every home application, so we ask them once here.",
+    "sub": "These come up on almost every home application, so we ask them once here.",
     "dog": "Is there a dog in the home?",
     "addDog": "+ Add another dog",
     "mortgage": "Is there a mortgage or loan on the property?",
     "damage": "Any unrepaired damage right now?",
     "damageSub": "Roof leaks, broken windows, missing siding, water damage &mdash; that sort of thing.",
     "damageWhat": "What needs repairing?",
-    "damagePh": "A short description is enough &mdash; the agent will follow up."
+    "damagePh": "A short description is enough &mdash; the agent will follow up.",
+    "pool": "Is there a swimming pool?",
+    "poolFenced": "Yes, with a fence",
+    "poolOpen": "Yes, no fence",
+    "trampoline": "Is there a trampoline?"
   },
   "disclosure": {
     "h1": "Before we shop this for you.",
@@ -1385,7 +1389,8 @@
       "lookupId": "Add your name and date of birth (MM/DD/YYYY) so we look up the right household.",
       "lookupOk": "Please authorize the lookup, or skip it and type everything in.",
       "last": "Please add your last name.",
-      "dobSoft": "We don&rsquo;t have your date of birth. Add it if you can, or press Submit again to send your request without it."
+      "dobSoft": "We don&rsquo;t have your date of birth. Add it if you can, or press Submit again to send your request without it.",
+      "phoneBad": "Please check the phone number: 10 digits, or +52 and the number for a phone in Mexico."
     },
     "personLower": "person {n}",
     "warn": {
@@ -1680,7 +1685,8 @@
       "systems": "Systems",
       "roof": "Roof",
       "garage": "Garage and safety",
-      "household": "Household"
+      "household": "Household",
+      "hhist": "Insurance and claims"
     },
     "doc": {
       "h": "Your current policy (optional)",
@@ -1909,6 +1915,21 @@
       "s2": "Within 30 days",
       "s3": "More than 30 days",
       "s4": "Just comparing"
+    },
+    "liab": {
+      "h1": "How much liability coverage?",
+      "sub": "It helps if someone gets hurt at your place or you damage the building. Your lease may ask for an amount.",
+      "label": "Liability coverage",
+      "l1": "$100,000",
+      "l2": "$300,000",
+      "l3": "$500,000"
+    },
+    "claims": {
+      "h1": "Any claims in the last 5 years?",
+      "sub": "On home or renters insurance. A claim does not stop you from getting a quote.",
+      "label": "Claims in the last 5 years",
+      "y": "Yes",
+      "n": "No"
     }
   },
   "miss": {
@@ -1918,5 +1939,14 @@
   "hrev": {
     "h1": "Review your answers",
     "sub": "Check your request. Tap Edit to change something."
+  },
+  "hhist": {
+    "h1": "Insurance and past claims.",
+    "sub": "Insurance companies ask about this. A claim does not stop you from getting a quote.",
+    "insured": "Is this home insured today?",
+    "ends": "That policy ends on",
+    "claims": "Any home insurance claims in the last 5 years?",
+    "claimsWhat": "What happened, and about when?",
+    "claimsPh": "For example: hail on the roof, spring of 2023."
   }
 }

@@ -218,6 +218,7 @@ async function walk(page, cov, state = 'TX') {
   await next(page);
 }
 const ONLY = process.env.ONLY || '';   // run the jobs whose code mentions this
+const [PART, PARTS] = (process.env.SHARD || '1/1').split('/').map(Number);   // SHARD=1/2: every other job
 module.exports = { fillScreen, next, screenId, walk };
 if (require.main === module) (async () => {
   if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
@@ -491,6 +492,7 @@ if (require.main === module) (async () => {
     });
 
     if (ONLY) jobs.splice(0, jobs.length, ...jobs.filter(j => String(j).includes(ONLY)));
+    jobs.splice(0, jobs.length, ...jobs.filter((j, i) => i % PARTS === PART - 1));
     // Three visitors at a time: the cases do not depend on each other, and one
     // that breaks does not stop the rest.
     await Promise.all([0, 1, 2].map(async () => {

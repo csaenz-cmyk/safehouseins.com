@@ -265,14 +265,18 @@
   },
   "household": {
     "h1": "Unas últimas preguntas.",
-    "sub": "Estas tres vienen en todas las solicitudes de seguro de casa, así que te las preguntamos una sola vez aquí.",
+    "sub": "Vienen en casi todas las solicitudes de seguro de casa, así que te las preguntamos una sola vez aquí.",
     "dog": "¿Hay algún perro en la casa?",
     "addDog": "+ Agregar otro perro",
     "mortgage": "¿La propiedad tiene hipoteca o algún préstamo?",
     "damage": "¿Tiene algún daño sin reparar en este momento?",
     "damageSub": "Goteras, ventanas rotas, revestimiento que falta, daños por agua &mdash; ese tipo de cosas.",
     "damageWhat": "¿Qué hay que reparar?",
-    "damagePh": "Basta con una descripción breve &mdash; el agente te dará seguimiento."
+    "damagePh": "Basta con una descripción breve &mdash; el agente te dará seguimiento.",
+    "pool": "¿Tiene alberca?",
+    "poolFenced": "Sí, con cerca",
+    "poolOpen": "Sí, sin cerca",
+    "trampoline": "¿Tiene brincolín (trampolín)?"
   },
   "disclosure": {
     "h1": "Antes de cotizarlo por ti.",
@@ -1385,7 +1389,8 @@
       "lookupId": "Agrega tu nombre y tu fecha de nacimiento (mes/día/año) para buscar el hogar correcto.",
       "lookupOk": "Autoriza la búsqueda, por favor, u omítela y escribe todo tú.",
       "last": "Agrega tu apellido, por favor.",
-      "dobSoft": "Nos falta tu fecha de nacimiento. Agrégala si puedes, o presiona Enviar otra vez para mandar tu solicitud sin ella."
+      "dobSoft": "Nos falta tu fecha de nacimiento. Agrégala si puedes, o presiona Enviar otra vez para mandar tu solicitud sin ella.",
+      "phoneBad": "Revisa el número de teléfono: 10 dígitos, o +52 y el número si es de México."
     },
     "personLower": "la persona {n}",
     "warn": {
@@ -1680,7 +1685,8 @@
       "systems": "Instalaciones",
       "roof": "Techo",
       "garage": "Cochera y seguridad",
-      "household": "Hogar"
+      "household": "Hogar",
+      "hhist": "Seguro y reclamos"
     },
     "doc": {
       "h": "Tu póliza actual (opcional)",
@@ -1909,6 +1915,21 @@
       "s2": "En los próximos 30 días",
       "s3": "En más de 30 días",
       "s4": "Solo estoy comparando"
+    },
+    "liab": {
+      "h1": "¿Cuánta responsabilidad civil quieres?",
+      "sub": "Ayuda si alguien se lastima en tu casa o si dañas el edificio. Tu contrato de renta puede pedir una cantidad.",
+      "label": "Responsabilidad civil",
+      "l1": "$100,000",
+      "l2": "$300,000",
+      "l3": "$500,000"
+    },
+    "claims": {
+      "h1": "¿Algún reclamo en los últimos 5 años?",
+      "sub": "De seguro de casa o de inquilinos. Un reclamo no te impide pedir una cotización.",
+      "label": "Reclamos en los últimos 5 años",
+      "y": "Sí",
+      "n": "No"
     }
   },
   "miss": {
@@ -1918,5 +1939,14 @@
   "hrev": {
     "h1": "Revisa tus respuestas",
     "sub": "Revisa tu solicitud. Toca Editar para cambiar algo."
+  },
+  "hhist": {
+    "h1": "Tu seguro y reclamos anteriores.",
+    "sub": "Las aseguradoras preguntan por esto. Un reclamo no te impide pedir una cotización.",
+    "insured": "¿Esta casa tiene seguro hoy?",
+    "ends": "Esa póliza termina el",
+    "claims": "¿Algún reclamo al seguro de casa en los últimos 5 años?",
+    "claimsWhat": "¿Qué pasó y más o menos cuándo?",
+    "claimsPh": "Por ejemplo: granizo en el techo, primavera de 2023."
   }
 }

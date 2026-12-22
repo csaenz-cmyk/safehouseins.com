@@ -3,6 +3,7 @@ import { BIZ } from './biz-schema.js';
 import { bizMissing } from './biz-layout.js';
 import { ensureDocsSchema } from './documents.js';
 import { ensureSchema } from './quote-request.js';
+import { phoneText } from './phone.js';
 import { describe } from './attribution.js';
 import { ensureCardsSchema } from './cards-db.js';
 
@@ -96,7 +97,7 @@ const when = (iso) => (iso ? new Date(iso).toLocaleString('en-US', { timeZone: '
 const LABEL = {
   firstName: 'First name', lastName: 'Last name', phone: 'Phone', email: 'Email', street: 'Street', city: 'City',
   state: 'State', zip: 'ZIP', residenceType: 'Residence', hasPriorInsurance: 'Currently insured',
-  priorMonths: 'Meses con seguro', priorCarrier: 'Aseguradora actual', priorExpiration: 'Vence',
+  insuranceStatus: 'Insurance status', priorMonths: 'Meses con seguro', priorCarrier: 'Aseguradora actual', priorExpiration: 'Vence',
   biLimit: 'Responsabilidad civil', dob: 'Fecha de nacimiento', gender: 'Sexo', maritalStatus: 'Estado civil',
   relationship: 'Relationship', licenseNumber: 'License number', licenseType: 'License type',
   licenseState: 'License state', licenseCountry: 'License country', employment: 'Employment', occupation: 'Occupation',
@@ -222,11 +223,11 @@ function docsSection(docs) {
 function one(r, referral, docs) {
   let f = {};
   try { f = JSON.parse(r.form_json); } catch (e) { f = {}; }
-  const contact = { Name: r.first_name + ' ' + r.last_name, Phone: r.phone.replace(/(\d{3})(\d{3})(\d{4})/, '$1-$2-$3'), Email: r.email,
+  const contact = { Name: r.first_name + ' ' + r.last_name, Phone: phoneText(r.phone), Email: r.email,
     Language: r.lang === 'es' ? 'Spanish' : 'English' };
   const address = ['street', 'city', 'state', 'zip', 'residenceType'].reduce((o, k) => (f[k] ? Object.assign(o, { [k]: f[k] }) : o), {});
   const coverage = Object.assign({}, f.biLimit ? { biLimit: f.biLimit } : {}, f.coverages || {});
-  const other = ['hasPriorInsurance', 'priorMonths', 'priorCarrier', 'priorExpiration', 'prefillUsed', 'source', 'submittedAt']
+  const other = ['hasPriorInsurance', 'insuranceStatus', 'priorMonths', 'priorCarrier', 'priorExpiration', 'prefillUsed', 'source', 'submittedAt']
     .reduce((o, k) => (f[k] !== undefined ? Object.assign(o, { [k]: f[k] }) : o), {});
   let html = '<section><h1>' + esc(r.id) + ' · ' + esc(LINE[r.line] || r.line) + (r.is_test ? ' <span class="b">TEST</span>' : '') + '</h1>'
     + '<div class="meta">Received ' + esc(when(r.created_at)) + ' (El Paso time) · Agency email: ' + esc(r.delivery) + ' · Client email: ' + esc(r.customer_delivery || 'off') + '</div></section>';

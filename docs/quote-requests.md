@@ -63,6 +63,26 @@ belongings, pets, landlord, insured today, start). Home and renters send
 lost over one answer" in `docs/business-quote.md`. The agent page also links
 the current policy when the visitor sent one.
 
+**Only what the visitor was asked is sent.** The form keeps every line's
+fields on one page, so `toAms()` in `quote.html` adds each part (`drivers`,
+`vehicles`, `coverages`, `biLimit`, prior insurance, `disclosure`) only when
+the screens of the line chosen include it. Before this, somebody who started a
+car and changed to renters sent the car and its drivers' birth dates too.
+
+**Questions added to home and renters (22 December 2026).** Home: swimming pool
+(fenced or not), trampoline, insured today with company and end date, and
+claims in the last 5 years (`form.property`: `swimmingPool`, `trampoline`,
+`insuredToday`, `currentCarrier`, `currentPolicyEnds`, `claimsLast5Years`,
+`claimsDescription`). Renters: liability amount, claims in the last 5 years and
+date of birth (`form.renters`). None of them stops anybody. A car whose
+insurance lapsed now also sends `insuranceStatus: "Lapsed"`; it used to read as
+a plain "not insured".
+
+**Phone numbers** (`server/phone.js`): ten digits, or a number in Mexico with
+its 52, stored as `52` + ten digits and shown as `+52 656-123-4567`. The AMS
+keeps ten digits and puts +1 before them, so for a number in Mexico its copy
+carries no phone and the first line of the notes says "Phone in Mexico: +52 …".
+
 ## The AMS copy (December 2026)
 
 After a request is saved, the agency notified and the customer confirmed,

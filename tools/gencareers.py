@@ -158,7 +158,7 @@ BODY = """
     section.blk.cr-tight .cr-list li{padding:9px 0 9px 22px;font-size:15px}
     .cr-quals>div{padding:11px 0}
   }
-  .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .vh,.fl input.vh{position:absolute!important;width:1px!important;height:1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .cr-rise{animation:crRise .5s cubic-bezier(.2,.7,.2,1) both}
   .cr-jobs .cr-rise:nth-child(2),.cr-why .cr-rise:nth-child(2){animation-delay:.07s}
   .cr-why .cr-rise:nth-child(3){animation-delay:.14s}
@@ -309,7 +309,7 @@ BODY = """
   @media(min-width:640px){ .g2{grid-template-columns:1fr 1fr} }
   .fl{margin-top:18px}
   .fl label,.fl .lbl,.q .qh{display:block;font-size:14.5px;font-weight:800;color:var(--ink);margin-bottom:9px;line-height:1.4}
-  .fl label .opt,.q .opt{font-weight:700;color:#9fb0c6}
+  .fl label .opt,.q .opt{font-weight:700;color:var(--muted)}
   .q .qhint{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin:-5px 0 9px}
   .fl input,.fl select,.fl textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;
       border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;outline:none;transition:.18s}
@@ -336,7 +336,7 @@ BODY = """
   .ch input[type=checkbox]+span::before{border-radius:6px}
   .ch input[type=checkbox]:checked+span::before{border:0;background:var(--blue) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'><path d='M20 6 9 17l-5-5'/></svg>") center/12px no-repeat}
   .chs.days{grid-template-columns:repeat(2,1fr)}
-  @media(min-width:520px){ .chs.days{grid-template-columns:repeat(5,1fr)} .chs.days .ch span{justify-content:center;padding-left:8px;padding-right:8px} }
+  @media(min-width:720px){ .chs.days{grid-template-columns:repeat(5,1fr)} .chs.days .ch span{justify-content:center;padding-left:8px;padding-right:8px} }
   /* The confirmation: one big box to tick. Scoped under .wiz .fl so the
      form's general label rule (display:block, small caps) cannot flatten it. */
   .wiz .fl label.cfm{display:flex;align-items:flex-start;gap:14px;cursor:pointer;border:2px solid #C6D4E8;border-radius:16px;
@@ -370,7 +370,7 @@ BODY = """
   .drop b{display:block;color:var(--navy);font-weight:800;overflow-wrap:anywhere;text-transform:none;letter-spacing:0}
   .drop small{display:block;color:var(--muted);font-weight:600;font-size:12.5px;margin-top:2px;text-transform:none;letter-spacing:0}
   .wiz .fl .drop.has{border-style:solid;border-color:var(--blue);background:#fff}
-  .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .vh,.fl input.vh{position:absolute!important;width:1px!important;height:1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   .wiz .err{display:none;font-size:14px;color:#C2410C;font-weight:800;margin-top:16px}
   .wiz .err.on{display:block}
@@ -383,7 +383,7 @@ BODY = """
   .wz-nav #wzBack{flex:0 0 auto}
   @media(min-width:640px){ .wz-nav{justify-content:space-between} .wz-nav #wzNext{flex:0 0 auto;margin-left:auto;min-width:200px} }
   .wz-nav .btn[disabled]{opacity:.7;cursor:progress}
-  .wiz .fine{font-size:12.5px;color:#7d8da6;font-weight:600;margin-top:16px;line-height:1.6}
+  .wiz .fine{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:16px;line-height:1.6}
   .done{text-align:center;padding:16px 4px 6px}
   .done .tick{display:grid;place-items:center;width:60px;height:60px;border-radius:99px;background:var(--grad);color:#fff;font-size:28px;margin:0 auto 16px}
   .done h3{font-size:23px;outline:none;color:var(--navy)}

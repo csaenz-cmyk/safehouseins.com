@@ -1,4 +1,5 @@
 import { bizLayout } from './biz-layout.js';
+import { inMexico, phoneText } from './phone.js';
 import { QUOTE_LINES, AMS_GATED_LINES } from './lines.js';
 // A quote request, on to the AMS — after it is saved and the agency is told.
 //
@@ -56,6 +57,10 @@ export function amsQuoteBody(rec) {
   let origin = null;
   try { origin = rec.origin_json ? JSON.parse(rec.origin_json) : null; } catch (e) { origin = null; }
   const layout = bizLayout(form);
+  // The AMS keeps ten digits and puts +1 before them, so a number in Mexico
+  // would come out as somebody else's in the United States. It goes in words.
+  const mx = inMexico(rec.phone);
+  if (mx) form = { ...form, phone: '', notes: 'Phone in Mexico: ' + phoneText(rec.phone) + (form.notes ? '\n' + form.notes : '') };
   return {
     id: rec.id, line: rec.line, lang: rec.lang, createdAt: rec.created_at,
     // Where it came from (page, first page, referrer host, campaign tags). The
@@ -64,7 +69,7 @@ export function amsQuoteBody(rec) {
     // A business or commercial-vehicle request, already in order with its
     // questions' words (server/biz-layout.js): the AMS shows it as it comes.
     ...(layout ? { layout } : {}),
-    contact: { firstName: rec.first_name, lastName: rec.last_name, email: rec.email, phone: rec.phone },
+    contact: { firstName: rec.first_name, lastName: rec.last_name, email: rec.email, phone: mx ? '' : rec.phone },
     form,
     consents: {
       notice: { text: rec.notice_text, version: rec.notice_version, at: rec.notice_at },

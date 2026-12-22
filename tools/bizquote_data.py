@@ -270,7 +270,7 @@ PAGES = [
     # The company's public registration, looked up by its number, so the
     # screens after it come partly filled in (server/usdot.js).
     {'id': 'dot', 'section': 'auto', 'show': cov('auto'), 'qs': [
-        Q('usdot', 'text', req=False, max=8),
+        Q('usdot', 'text', req=False, max=20),   # digits only, 8 at most, read by the engine
         # Never asked: what the registration said, once the visitor confirmed
         # it is theirs. For the agent.
         Q('dotRecord', 'text', req=False, auto=True),

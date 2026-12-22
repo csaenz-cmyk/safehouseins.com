@@ -89,7 +89,7 @@
       justify-content:center;font-size:21px;font-weight:900;color:var(--pblue);overflow:hidden}
   .pcard .badge img{width:100%;height:100%;object-fit:contain}
   .pcard .eyebrow{font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
-      font-weight:800;color:#7C8BA4}
+      font-weight:800;color:#5C6A80}
   .pcard h2{margin:2px 0 0;font-size:23px;font-weight:800;color:var(--pnavy);letter-spacing:-.02em}
 
   /* The carrier's claims line, as the button. */
@@ -111,7 +111,7 @@
   .pweb:hover{border-color:#C6D8F5}
   .pweb svg{width:15px;height:15px;flex:0 0 auto;fill:none;stroke:#9FB0C6;stroke-width:2}
   .pcard .dest{display:flex;align-items:flex-start;gap:7px;margin:12px 0 0;font-size:12.5px;
-      line-height:1.5;font-weight:600;color:#7C8BA4}
+      line-height:1.5;font-weight:600;color:#5C6A80}
   .pcard .dest svg{width:14px;height:14px;flex:0 0 auto;margin-top:1px;fill:none;stroke:#9FB0C6;stroke-width:2}
   .pcard .dest b{color:#42536D;font-weight:800}
   .pnolink{margin:16px 0 0;border:1.5px dashed #D6E1F2;border-radius:14px;padding:14px;
@@ -127,7 +127,7 @@
       display:flex;align-items:center;justify-content:center}
   .palt .i svg{width:17px;height:17px;fill:none;stroke:var(--pblue);stroke-width:2;
       stroke-linecap:round;stroke-linejoin:round}
-  .palt s{display:block;text-decoration:none;font-size:11.5px;font-weight:700;color:#7C8BA4}
+  .palt s{display:block;text-decoration:none;font-size:11.5px;font-weight:700;color:#5C6A80}
   .palt b{display:block;font-size:14.5px;font-weight:800;color:var(--pnavy);
       font-family:'Geist Mono',monospace;letter-spacing:-.01em}
 
@@ -164,9 +164,11 @@
   .drow .t a.tel{display:inline-block;margin-top:3px;font-family:'Geist Mono',monospace;
       font-size:15px;font-weight:700;color:var(--pblue);text-decoration:none}
   .drow .t a.tel:hover{text-decoration:underline}
-  .drow .t a.web{display:block;margin-top:3px;font-size:12.5px;font-weight:700;color:#7C8BA4;
+  .drow .t a.web{display:block;margin-top:3px;font-size:12.5px;font-weight:700;color:#5C6A80;
       text-decoration:none;overflow-wrap:anywhere}
   .drow .t a.web:hover{color:var(--pblue)}
+  /* a phone number somebody taps after a crash: a finger-sized row */
+  @media(pointer:coarse){ .drow .t a.tel,.drow .t a.web{display:flex;align-items:center;min-height:44px;margin-top:0} }
   .dnote{margin:16px 0 0;border:1.5px dashed #D6E1F2;border-radius:16px;padding:16px 18px;
       font-size:13.5px;line-height:1.65;font-weight:600;color:#5C6A80}
   .dnote b{color:var(--pnavy)}
@@ -222,7 +224,7 @@
       background:#fff;text-decoration:none;transition:border-color .16s,transform .16s}
   .pegrid a:hover{border-color:#BBD6FB;transform:translateY(-2px)}
   .pegrid b{display:block;font-size:14.5px;font-weight:800;color:var(--pnavy);margin-bottom:4px}
-  .pegrid span{display:block;font-size:12.5px;line-height:1.5;color:#7C8BA4;font-weight:600}
+  .pegrid span{display:block;font-size:12.5px;line-height:1.5;color:#5C6A80;font-weight:600}
   /* Keyboard and screen-reader users get past the nav in one tab. Off-screen
      until it is focused, which is the only time it is useful. */
   .skip{position:absolute;left:-9999px;top:0;z-index:100;background:#1666ED;color:#fff;

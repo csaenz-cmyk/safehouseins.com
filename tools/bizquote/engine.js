@@ -29,15 +29,16 @@
   'use strict';
   var S = window.SHBIZ_SCHEMA, D = window.SHBIZ_T;
   var KEY = 'shq-biz-v1', DAYS = 30;
-  var Q = {}, ITEM = {};          // id → question; list id → {id → item question}
+  var Q = {}, ITEM = {}, PAGE = {};   // id → question; list id → {id → item question}; id → its page
   S.pages.forEach(function (p) {
     p.qs.forEach(function (q) {
-      Q[q.id] = q;
+      Q[q.id] = q; PAGE[q.id] = p;
       if (q.items) { ITEM[q.id] = {}; q.items.forEach(function (i) { ITEM[q.id][i.id] = i; }); }
     });
   });
   var US = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
   var THIS_YEAR = new Date().getFullYear();
+  var ES = /^es/i.test(document.documentElement.lang);   // "mil" is a thousand in Spanish only
 
   // ------------------------------------------------------------- words ---
   function t(k, v) {
@@ -77,9 +78,22 @@
   }
 
   // -------------------------------------------------------- conditions ---
+  // An answer counts only while its own question does: change "we own the
+  // building" to "no fixed place" and what was asked because of it goes too.
+  // A condition only looks back at earlier questions (bizquote_data.check()),
+  // so this always ends.
   function val(ref, item) {
     if (ref.charAt(0) === '@') return item ? item[ref.slice(1)] : undefined;
-    return st.a[ref];
+    var q = Q[ref];
+    return q && !(cond(PAGE[ref].show) && cond(q.show)) ? undefined : st.a[ref];
+  }
+  // A number as people type it: "$1,500.50" is 1500, not 150050, and "500k" is
+  // 500000. Cents never matter to a quote.
+  function whole(s, kind) {
+    s = String(s).trim();
+    var m = kind === 'money' && s.match(/^\$?\s*(\d+(?:[.,]\d+)?)\s*(k|mil|m|mm|million|millon(?:es)?|mill\u00f3n)\.?$/i);
+    if (m) return String(Math.round(parseFloat(m[1].replace(',', '.')) * (/^k$/i.test(m[2]) || (/^mil$/i.test(m[2]) && ES) ? 1e3 : 1e6)));
+    return s.replace(/\.\d{0,2}$/, '').replace(/[^\d]/g, '');
   }
   function empty(v) { return v == null || v === '' || (Array.isArray(v) && !v.length); }
   function cond(c, item) {
@@ -163,6 +177,15 @@
     });
     return out;
   }
+  // List items nobody filled in go, so "vehicle 2" means the same one on the
+  // review, in the request and in what is still missing.
+  function compact() {
+    for (var l in ITEM) {
+      if (!st.a[l]) continue;
+      st.a[l] = st.a[l].filter(function (item) { return Q[l].items.some(function (i) { return shown(i, item) && !empty(item[i.id]); }); });
+      if (!st.a[l].length) delete st.a[l];
+    }
+  }
   function lacks(q, v, item) {
     if (q.derive || q.auto || !shown(q, item)) return false;
     return empty(v) ? required(q, item) : !!problem(q, v, item);
@@ -231,6 +254,9 @@
 
   function listBlock(q) {
     var items = st.a[q.id] || [];
+    // Owners, vehicles, drivers… open with the first one ready to fill in. A
+    // screen with only an "add" button reads as nothing to answer.
+    if (!items.length && q.min) items = st.a[q.id] = [{}];
     var html = '<div class="bql" data-list="' + q.id + '"><span class="lab">' + label(q.id) + '</span>';
     items.forEach(function (item, ix) {
       html += '<div class="blk" data-item="' + ix + '"><div class="bt"><b>' + t('ui.item', { n: ix + 1 }) + '</b>'
@@ -338,8 +364,16 @@
       .then(function (d) { if (dot === mine) { dot = d && d.found && d.company ? d.company : { none: true }; dotDraw(); } })
       .catch(function () { if (dot === mine) { dot = { err: true }; dotDraw(); } });
   }
+  // Another number is another company: what the first one filled in goes with
+  // it, unless the visitor has changed it since.
+  function dotForget() {
+    var f = st.dotFill || {};
+    for (var k in f) if (st.a[k] === f[k]) delete st.a[k];
+    delete st.dotFill; delete st.a.dotRecord;
+  }
   function dotUse() {
-    var c = dot, set = function (k, v) { if (v && empty(st.a[k])) st.a[k] = v; };
+    var c = dot, set = function (k, v) { if (v && empty(st.a[k])) { st.a[k] = v; st.dotFill[k] = v; } };
+    st.dotFill = {};
     set('legalName', c.legalName); set('dba', c.dba); set('mc', c.mc);
     if ((c.state === 'TX' || c.state === 'NM')) set('state', c.state);
     // The address only when it is in the state being quoted.
@@ -433,6 +467,8 @@
   function draw(focus) {
     var p = S.pages.filter(function (x) { return x.id === st.page; })[0] || S.pages[0];
     var body = '';
+    // Redrawn in place (add, remove): the groups stay as the visitor left them.
+    var open = focus === false ? [].map.call(root.querySelectorAll('.bqgrp'), function (g) { return g.open; }) : [];
     if (p.id === 'coverages') body = coveragePage();
     else if (p.id === 'review') body = reviewPage();
     else if (p.id === 'facts') body = factsPage();
@@ -440,6 +476,7 @@
     else if (p.id === 'missing') body = missingPage();
     else p.qs.forEach(function (q) { body += q.kind === 'list' ? '<div class="bqf" data-w="' + q.id + '">' + listBlock(q) + '</div>' : field(q, st.a[q.id]); });
     root.innerHTML = '<div class="bq" data-page="' + p.id + '">' + (pendingDraft ? resumeCardFor(pendingDraft) : '') + head(p) + body + navButtons(p) + '</div>';
+    [].forEach.call(root.querySelectorAll('.bqgrp'), function (g, i) { if (i in open) g.open = open[i]; });
     refresh();
     progress();
     if (focus !== false) {
@@ -504,9 +541,10 @@
       v = el.value;
     } else {
       v = el.value.trim();
-      if (q.kind === 'money' || q.kind === 'int' || q.kind === 'pct' || q.kind === 'year' || q.kind === 'zip') v = v.replace(/[^\d]/g, '');
+      if (NUMERIC[q.kind]) v = whole(v, q.kind);
       if (q.kind === 'phone') { v = v.replace(/\D/g, ''); if (v.length === 11 && v[0] === '1') v = v.slice(1); }
-      if (q.id === 'usdot') { v = v.replace(/\D/g, ''); if (v !== st.a.usdot) { delete st.a.dotRecord; dot = null; dotDraw(); } }
+      // "USDOT 1234567", as it is painted on the truck, is 1234567.
+      if (q.id === 'usdot') { v = v.replace(/\D/g, '').slice(0, 8); if (v !== (st.a.usdot || '')) { dotForget(); dot = null; dotDraw(); } }
       if (q.id === 'vin') v = v.toUpperCase();
     }
     if (empty(v)) delete target[id]; else target[id] = v;
@@ -548,7 +586,7 @@
     var bad = [], sig = st.page;
     [].forEach.call(root.querySelectorAll('.bqf[data-w]'), function (w) {
       var id = w.getAttribute('data-w'), l = w.getAttribute('data-wl');
-      if (w.hidden) return;
+      if (w.closest('[hidden]')) return;    // its own, or the list it belongs to
       if (l) {
         var item = (st.a[l] || [])[+w.getAttribute('data-wi')] || {}, m = problem(ITEM[l][id], item[id], item);
         flag(w, m); if (m) { bad.push(w); sig += '|' + l + id + item[id]; }
@@ -587,9 +625,16 @@
   }
 
   // ----------------------------------------------------------- moving ---
-  function go(id, focus) { st.page = id; ask = null; nag = ''; save(); draw(focus || 'h1'); }
+  function go(id, focus) { pendingDraft = null; st.page = id; ask = null; nag = ''; save(); draw(focus || 'h1'); }
+  // Where a saved request opens: the "missing" screen only if something still
+  // is, and never a screen that no longer applies.
+  function landing() {
+    if (st.page === 'missing' && !missingList().length) return 'review';
+    return pageIndex(st.page) > -1 ? st.page : 'start';
+  }
   function next() {
     if (!validate()) return;
+    compact();
     // Nothing ticked is an answer too: an agent helps choose.
     if (st.page === 'coverages' && !st.cov.length) st.cov = ['advice'];
     if (fromReview && st.page !== 'review') { fromReview = false; return go('review'); }
@@ -618,8 +663,8 @@
       [].forEach.call(root.querySelectorAll('input[name=bqcov]'), function (i) { i.checked = st.cov.indexOf(i.value) > -1; });
       save(); refresh(); progress(); return;
     }
-    if (a === 'resume') { var d = pendingDraft; pendingDraft = null; st = d; restoreContact(); return go(st.page); }
-    if (a === 'restart') { pendingDraft = null; try { localStorage.removeItem(KEY); } catch (x) {} return draw(); }
+    if (a === 'resume') { st = pendingDraft; restoreContact(); return go(landing()); }
+    if (a === 'restart') { pendingDraft = null; clearTimeout(saveT); try { localStorage.removeItem(KEY); } catch (x) {} return draw(); }
     if (b.hasAttribute('data-go')) { fromReview = true; return go(b.getAttribute('data-go')); }
     var l = b.getAttribute('data-add');
     if (l) { (st.a[l] = st.a[l] || []).push({}); save(); draw(false);
@@ -652,7 +697,7 @@
     var el = e.target;
     if (!el.hasAttribute || !el.hasAttribute('data-k')) return;
     var l = el.getAttribute('data-l'), id = el.getAttribute('data-k'), q = l ? ITEM[l][id] : Q[id];
-    if (q.kind === 'money') { var v = el.value.replace(/[^\d]/g, ''); el.value = v ? '$' + money(v) : ''; }
+    if (q.kind === 'money') { var v = whole(el.value, 'money'); el.value = v ? '$' + money(v) : ''; }
     if (q.kind === 'phone') { var d = el.value.replace(/\D/g, ''); if (d.length === 11 && d[0] === '1') d = d.slice(1);
       if (d.length === 10) el.value = '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6); }
   }
@@ -675,7 +720,7 @@
 
   // ---------------------------------------------------------- payload ---
   function payload() {
-    derive();
+    compact(); derive();
     var out = { bizVersion: S.version, coverageCodes: st.cov.slice(),
       coveragesRequested: st.cov.map(function (c) { return S.covEn[c]; }) };
     pages().forEach(function (p) {
@@ -721,15 +766,18 @@
       var d = load();
       if (opts.resume && d && d.at) {
         // The banner on the first screen of the form: straight back in.
-        st = d; pendingDraft = null; restoreContact();
+        st = d; st.page = landing(); pendingDraft = null; restoreContact();
       } else if (st.page === 'start' && !st.at) {
         // A fresh start unless this visitor left one unfinished; then offer it.
         st = { v: 1, mode: mode, cov: cov, a: {}, page: 'start', contact: {}, at: '' };
         if ((opts.cov || []).indexOf('trucking') > -1) st.a.autoUse = 'Hauling goods for others for pay (for-hire)';
         pendingDraft = d && d.at ? d : null;
       }
+      // Came for a business, went back and picked the commercial vehicle: add
+      // it. Only then — this runs on every return to the questions, and a
+      // coverage somebody unticked must stay unticked.
+      if (mode === 'commercial' && st.mode !== mode && st.cov.indexOf('auto') < 0) st.cov.unshift('auto');
       st.mode = mode;
-      if (mode === 'commercial' && st.cov.indexOf('auto') < 0) st.cov.unshift('auto');
       if (!wired) {
         wired = true;
         root.addEventListener('click', onClick);

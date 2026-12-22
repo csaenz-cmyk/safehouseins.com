@@ -316,7 +316,7 @@
   .cinfo{display:flex;flex-direction:column;gap:18px;margin-top:28px}
   .cinfo a,.cinfo div{display:flex;gap:14px;align-items:center;color:#fff;font-size:16px;font-weight:600}
   .cinfo .ic{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:20px}
-  .cinfo small{display:block;color:var(--muted);font-weight:500;font-size:13px}
+  .cinfo small{display:block;color:#A9BBD6;font-weight:500;font-size:13px}
   .ccard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:28px;backdrop-filter:blur(8px)}
   .ccard h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:28px}
   .ccard .field{display:flex;flex-direction:column;gap:7px;margin-top:14px}

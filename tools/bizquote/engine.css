@@ -80,3 +80,8 @@
 .bq .bqgrp[open] summary::after{transform:rotate(225deg);margin-bottom:-4px}
 .bq .bqgrp .fl:first-of-type{margin-top:2px}
 @media(max-width:420px){.bq .bqsec th{width:42%}}
+/* Fingers: what is pressed is at least 44px tall on a touch screen. Last. */
+@media(pointer:coarse){
+  .bq .bqsec summary{min-height:44px}
+  .bq .bqedit{min-width:44px}
+}

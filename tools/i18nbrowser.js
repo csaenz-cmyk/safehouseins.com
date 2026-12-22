@@ -407,6 +407,7 @@ function check(ok, what) {
     else await toContact(p);
     await p.fill('#cfn', 'María'); await p.fill('#cln', 'López'); await p.fill('#cph', '9155551234');
     await p.fill('#cem', 'maria@example.com');
+    if (line === 'renters') await p.fill('#hDob', '05/12/1990');
     await p.click('.step.on button[type=submit]');
     await p.waitForFunction(() => document.querySelector('.step.on').dataset.step === 'done', null, { timeout: 8000 }).catch(() => {});
     check(await stepNow(p) === 'done', lang + ' ' + line + ': reaches the confirmation');
@@ -441,7 +442,7 @@ function check(ok, what) {
       await p.goto(BASE + '/quote.html');
       await p.click('input[name=type][value=renters] ~ .tx');
       await toContact(p);
-      await p.fill('#cfn', 'Ana'); await p.fill('#cln', 'Ruiz'); await p.fill('#cph', '9155550000'); await p.fill('#cem', 'ana@example.com');
+      await p.fill('#cfn', 'Ana'); await p.fill('#cln', 'Ruiz'); await p.fill('#cph', '9155550000'); await p.fill('#cem', 'ana@example.com'); await p.fill('#hDob', '05/12/1990');
       await p.click('.step.on button[type=submit]'); await p.waitForTimeout(700);
       last = (await stepNow(p)) + ' ' + ((await p.isVisible('#e-contact')) ? (await p.textContent('#e-contact')).trim() : '');
       await ctx.close();

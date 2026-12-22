@@ -140,7 +140,7 @@ BODY = """
   .fl{margin-top:18px}
   fieldset{border:0;padding:0;margin:18px 0 0;min-width:0}
   .fl label,legend{display:block;font-size:14.5px;font-weight:800;color:var(--ink);margin-bottom:9px;line-height:1.4;padding:0}
-  .fl .opt{font-weight:700;color:#9fb0c6}
+  .fl .opt{font-weight:700;color:var(--muted)}
   .fl input,.fl textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;
       border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;outline:none;transition:.18s}
   .fl textarea{resize:vertical;min-height:110px}
@@ -154,7 +154,7 @@ BODY = """
   .st svg{width:44px;height:44px;fill:#E3EAF5;stroke:#C9D5E6;stroke-width:1;transition:.12s}
   .stars .st.on svg{fill:#F5B301;stroke:#E2A200}
   .st input:focus-visible+svg{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
-  .chk{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;line-height:1.45}
+  .chk{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:14px;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;line-height:1.45}
   .chk input{width:22px;height:22px;flex:0 0 22px;margin:0;accent-color:var(--blue)}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   .vh{position:absolute!important;width:1px!important;height:1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -163,7 +163,7 @@ BODY = """
   .rv-send{width:100%;margin-top:20px;min-height:54px}
   .rv-send[disabled]{opacity:.75;cursor:progress}
   @media(min-width:640px){ .rv-card .rv-send{width:auto;min-width:220px} }
-  .rv-card .fine{font-size:12.5px;color:#7d8da6;font-weight:600;margin-top:16px;line-height:1.6}
+  .rv-card .fine{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:16px;line-height:1.6}
   .rv-card [hidden]{display:none!important}
   .done{text-align:center;padding:18px 4px 8px}
   .done .tick{display:grid;place-items:center;width:60px;height:60px;border-radius:99px;background:var(--grad);color:#fff;font-size:28px;margin:0 auto 16px}
@@ -189,7 +189,7 @@ BODY = """
   .rv-dlg-ic svg{width:30px;height:30px;fill:none;stroke:#13804B;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .rv-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1;color:#7d8da6;cursor:pointer;border-radius:12px}
   .rv-x:hover{background:var(--ice)}
-  @media(max-width:380px){ .st svg{width:38px;height:38px} }
+  @media(max-width:380px){ .st svg{width:40px;height:40px} }
 </style>
 [[I18N_JS]]
 <script>
@@ -234,14 +234,23 @@ BODY = """
   function tsSpent(){ TS.token=null; if(TS.id!=null&&window.turnstile){ try{ turnstile.reset(TS.id); }catch(e){} } }
 
   /* ---- the two choices ---- */
+  // Behind the dialog nobody could reach the check when it asks for a tap, so
+  // it is drawn inside the form that is open. An iframe that moves loses what
+  // it had: it is taken away and made again.
+  function tsIn(f){
+    var box=$('tsBox'), at=f.querySelector('.rv-send'); if(box.parentNode===f) return;
+    if(TS.id!=null&&window.turnstile){ try{ turnstile.remove(TS.id); }catch(e){} TS.id=null; TS.token=null; }
+    f.insertBefore(box,at);
+    if(window.turnstile&&window.__shTs&&TS.state!=='idle') window.__shTs(); else tsInit();
+  }
   function openGood(){
-    tsInit();
+    tsIn(goodF);
     if(dlg.showModal){ dlg.showModal(); } else { dlg.setAttribute('open',''); }
     var first=dlg.querySelector('input[name="gstars"]'); if(first) first.focus();
   }
   function closeGood(){ if(dlg.close) dlg.close(); else dlg.removeAttribute('open'); if(!sent) $('rvGood').focus(); }
   $('rvGood').onclick=openGood;
-  $('rvBad').onclick=function(){ tsInit(); pick.hidden=true; badF.hidden=false; badF.querySelector('h2').focus(); };
+  $('rvBad').onclick=function(){ tsIn(badF); pick.hidden=true; badF.hidden=false; badF.querySelector('h2').focus(); };
   badF.querySelector('[data-back]').onclick=function(){ badF.hidden=true; pick.hidden=false; $('rvBad').focus(); };
   dlg.querySelector('[data-close]').onclick=closeGood;
   dlg.addEventListener('click',function(e){ if(e.target===dlg) closeGood(); });

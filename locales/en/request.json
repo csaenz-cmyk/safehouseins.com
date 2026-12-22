@@ -91,7 +91,7 @@
   "js": {
     "req": "Please answer this one.",
     "zip": "Enter a 5-digit ZIP code.",
-    "phone": "Enter a 10-digit phone number.",
+    "phone": "Enter a 10-digit phone number, or +52 and the number for a phone in Mexico.",
     "email": "Enter a valid email address.",
     "dates": "The return day has to be the same day or later.",
     "sending": "Sending…",
@@ -101,6 +101,7 @@
     "doneP": "A licensed agent will review it and contact you. Nothing has been purchased and no price has been set yet.",
     "doneRef": "Your request number:",
     "doneMail": "We also sent a confirmation to your email.",
-    "again": "Send another request"
+    "again": "Send another request",
+    "datePast": "Choose today or a later date."
   }
 }
