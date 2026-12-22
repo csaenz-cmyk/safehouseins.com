@@ -190,6 +190,23 @@ the request (`origin_json`) and shows it to the agent. That works with
 Analytics off, and it is what will appear in the AMS Callback Queue — see
 `docs/ams-request-lines.md`.
 
+## Links for an ad campaign
+
+Every ad must carry its tags, or the visit reads as plain Google or Facebook
+traffic. Lowercase, no spaces, never a person's name:
+
+- Google Ads (account settings → Tracking → *Final URL suffix*; leave
+  auto-tagging on): `utm_source=google&utm_medium=cpc&utm_campaign=<name>`
+- Meta (ad → Tracking → *URL parameters*):
+  `utm_source=facebook&utm_medium=paid_social&utm_campaign=<name>&utm_content=<ad>`
+
+A `utm_medium` that starts with `cpc`, `ppc` or `paid`, or a Google, Microsoft
+or TikTok click id (`gclid`, `gbraid`, `wbraid`, `msclkid`, `ttclid`), makes
+the channel `paid`. A Facebook link with only `fbclid` reads as `social`,
+because an ordinary post carries it too: that is why the tags matter. The
+origin lasts for the browser tab: someone who sees the ad and returns another
+day by typing the address reads as `direct`.
+
 ## Testing
 
 ```

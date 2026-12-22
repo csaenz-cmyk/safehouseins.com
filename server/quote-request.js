@@ -200,7 +200,7 @@ export function originOf(o) {
     if (!v) continue;
     if (k === 'page' || k === 'landing') { v = v.split(/[?#]/)[0]; if (v[0] !== '/') continue; }
     if (k === 'referrer') { v = v.replace(/^[a-z]+:\/\//i, '').split(/[/?#]/)[0].toLowerCase(); if (!/^[a-z0-9.-]{3,}$/.test(v)) continue; }
-    if (k === 'click_id' && !/^(gclid|fbclid|msclkid)$/.test(v)) continue;
+    if (k === 'click_id' && !/^(gclid|gbraid|wbraid|msclkid|ttclid|fbclid)$/.test(v)) continue;
     out[k] = v.slice(0, 120);
   }
   return Object.keys(out).length ? out : null;

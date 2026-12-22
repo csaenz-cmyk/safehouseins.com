@@ -132,8 +132,6 @@ still accepts the six old line names from a page cached before the change.
 - Liquor liability, crime/fidelity and surety bonds are not in the
   questionnaire (the research lists their questions in section 4.8 of
   `docs/business-quote-research.md`).
-- The **Business** card's icon (`assets/icon-business.webp`) is a provisional
-  drawing, not the 3D style of the other five.
 - Resuming on **another device** would need drafts kept on the server (a link
   by email). Not built.
 

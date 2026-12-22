@@ -54,6 +54,7 @@ test('origin keeps only its own short, plain fields', () => {
   assert.equal(o.utm_campaign.length, 120);
   assert.equal(originOf({ page: 'https://evil.example/x' }), null);       // a path on this site, or nothing
   assert.equal(originOf({ click_id: 'Cj0KCQ-the-actual-click-value' }), null);
+  for (const k of ['gbraid', 'wbraid', 'ttclid']) assert.deepEqual(originOf({ click_id: k }), { click_id: k });
 });
 
 test('a request is saved with its origin, and the notice does not carry it', async () => {

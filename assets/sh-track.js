@@ -55,8 +55,9 @@
     if (host) o.referrer = host;
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach(function (k) { var v = short(q.get(k)); if (v) o[k] = v; });
     // Which kind of ad click it was — the name of the parameter, never its value.
-    ['gclid', 'msclkid', 'fbclid'].some(function (k) { if (q.get(k)) { o.click_id = k; return true; } return false; });
-    o.channel = o.click_id === 'gclid' || o.click_id === 'msclkid' || /^(cpc|ppc|paid)/i.test(o.utm_medium || '') ? 'paid'
+    // gbraid / wbraid are what Google Ads sends instead of gclid from iPhones.
+    ['gclid', 'gbraid', 'wbraid', 'msclkid', 'ttclid', 'fbclid'].some(function (k) { if (q.get(k)) { o.click_id = k; return true; } return false; });
+    o.channel = /^(gclid|gbraid|wbraid|msclkid|ttclid)$/.test(o.click_id || '') || /^(cpc|ppc|paid)/i.test(o.utm_medium || '') ? 'paid'
       : o.utm_source || o.utm_medium ? 'campaign'
       : AI.test(host) ? 'ai'
       : SEARCH.test(host) ? 'organic'

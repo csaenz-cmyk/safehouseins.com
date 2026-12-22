@@ -220,6 +220,8 @@ It sends line `commercial` for vehicles alone and `business` otherwise; the
 commercial vehicles for hire, not a line. Answers autosave on the device only,
 never consents. Never ask SSN, FEIN or owners' dates of birth there. Read
 `docs/business-quote.md`; `tools/bizbrowser.js` checks it in a browser.
+`tools/linesbrowser.js` sends the other lines (car, home, motorcycle, renters)
+from the first card to the confirmation, in both languages.
 
 **The request form (`/request`, `/es/request`) is for the lines nobody can
 rate online** that are not business: Mexico tourist auto and mobile homes.
