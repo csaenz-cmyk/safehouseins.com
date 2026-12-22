@@ -1253,6 +1253,8 @@
   "tipH": "To go over with your agent",
   "addSug": "+ Add these {n} coverages",
   "addSug1": "+ Add this coverage",
+  "addLeft": "+ Add the {n} you don’t have yet",
+  "addLeft1": "+ Add the one you don’t have yet",
   "fromFacts": "From what you told us",
   "dotGo": "Look up my company",
   "dotBusy": "Looking it up&hellip;",

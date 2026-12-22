@@ -426,6 +426,9 @@ if (require.main === module) (async () => {
       if (SHOTS) await page.screenshot({ path: path.join(SHOTS, 'facts-es.png'), fullPage: true });
       await next(page);
       ok(await page.$$eval('input[name=bqcov]:checked', b => b.length) === 0, 'facts: suggest, never tick by themselves');
+      const sug = () => page.textContent('[data-bq="addsug"]');
+      const all = await sug(); await page.click('.bqcov label:has(input[value=wc])'); const one = await sug(); await page.click('.bqcov label:has(input[value=wc])');
+      ok(/estas 2/.test(all) && /la que falta/.test(one) && await sug() === all, 'facts: the button counts only what is not ticked yet: ' + all + ' / ' + one);
       await page.click('[data-bq="addsug"]');
       ok((await page.$$eval('input[name=bqcov]:checked', b => b.map(x => x.value))).sort().join() === 'auto,wc', 'facts: one tap adds the suggested ones');
       await next(page);

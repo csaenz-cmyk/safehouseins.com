@@ -1253,6 +1253,8 @@
   "tipH": "Para revisar con tu agente",
   "addSug": "+ Agregar estas {n} coberturas",
   "addSug1": "+ Agregar esta cobertura",
+  "addLeft": "+ Agregar las {n} que faltan",
+  "addLeft1": "+ Agregar la que falta",
   "fromFacts": "Por lo que nos contaste",
   "dotGo": "Buscar mi empresa",
   "dotBusy": "Buscando&hellip;",

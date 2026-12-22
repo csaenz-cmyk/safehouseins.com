@@ -517,7 +517,12 @@
     }
     if (st.page === 'coverages') {
       var add = root.querySelector('[data-bq=addsug]');
-      if (add) add.hidden = factCov().every(function (c) { return st.cov.indexOf(c) > -1; });
+      if (add) {
+        // Some may be ticked already: offer only the ones that are not.
+        var fc = factCov(), left = fc.filter(function (c) { return st.cov.indexOf(c) < 0; }).length;
+        add.hidden = !left;
+        if (left) add.innerHTML = t(left === fc.length ? (left === 1 ? 'ui.addSug1' : 'ui.addSug') : (left === 1 ? 'ui.addLeft1' : 'ui.addLeft'), { n: left });
+      }
       [].forEach.call(root.querySelectorAll('.bqcov .opt'), function (o) { o.classList.toggle('on', o.querySelector('input').checked); });
       var bop = root.querySelector('[data-note=bop]'), adv = root.querySelector('[data-note=advice]');
       if (bop) bop.style.display = st.cov.indexOf('bop') > -1 && (st.cov.indexOf('gl') > -1 || st.cov.indexOf('property') > -1) ? 'flex' : 'none';
