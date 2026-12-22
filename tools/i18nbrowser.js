@@ -392,7 +392,9 @@ function check(ok, what) {
     await ctx.close();
   }
 
-  // Renters asks only for contact details. Commercial vehicles and business
+  // Renters asks one thing a screen and lets every one through unanswered.
+  const toContact = async (p) => { for (let n = 0; n < 12 && await stepNow(p) !== 'contact'; n++) { await p.click('.step.on [data-next]'); await p.waitForTimeout(80); } };
+  // Renters is one question a screen, none required. Commercial vehicles and business
   // walk the business questionnaire first (tools/bizbrowser.js tests it in full).
   for (const [lang, line] of [['en', 'renters'], ['es', 'commercial'], ['es', 'business']]) {
     const log = [];
@@ -402,6 +404,7 @@ function check(ok, what) {
     await p.click('input[name=type][value=' + line + '] ~ .tx');
     await p.click('.step.on [data-next]'); await p.waitForTimeout(150);
     if (line !== 'renters') await biz.walk(p, line === 'business' ? ['gl'] : []);
+    else await toContact(p);
     await p.fill('#cfn', 'María'); await p.fill('#cln', 'López'); await p.fill('#cph', '9155551234');
     await p.fill('#cem', 'maria@example.com');
     await p.click('.step.on button[type=submit]');
@@ -419,7 +422,7 @@ function check(ok, what) {
     const p = await page(ctx, log);
     await p.goto(BASE + '/quote.html');
     await p.click('input[name=type][value=renters] ~ .tx');
-    await p.click('.step.on [data-next]'); await p.waitForTimeout(150);
+    await toContact(p);
     const before = rows().length;
     await p.fill('#cfn', 'María'); await p.fill('#cln', 'López'); await p.fill('#cph', '123');
     await p.click('.step.on button[type=submit]'); await p.waitForTimeout(500);
@@ -437,7 +440,7 @@ function check(ok, what) {
       const p = await page(ctx, []);
       await p.goto(BASE + '/quote.html');
       await p.click('input[name=type][value=renters] ~ .tx');
-      await p.click('.step.on [data-next]'); await p.waitForTimeout(100);
+      await toContact(p);
       await p.fill('#cfn', 'Ana'); await p.fill('#cln', 'Ruiz'); await p.fill('#cph', '9155550000'); await p.fill('#cem', 'ana@example.com');
       await p.click('.step.on button[type=submit]'); await p.waitForTimeout(700);
       last = (await stepNow(p)) + ' ' + ((await p.isVisible('#e-contact')) ? (await p.textContent('#e-contact')).trim() : '');

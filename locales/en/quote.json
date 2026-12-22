@@ -1317,7 +1317,8 @@
     "addr": {
       "home": "What is the property address?",
       "moto": "Where is the motorcycle kept?",
-      "car": "Where do you keep the car?"
+      "car": "Where do you keep the car?",
+      "renters": "What is the address of the place you rent?"
     },
     "err": {
       "past": "Coverage cannot start in the past — pick today or a day after it.",
@@ -1379,11 +1380,12 @@
       "phone": "Please add a phone number we can reach you at.",
       "email": "We need your email — that is where your quote gets sent.",
       "emailBad": "That email looks incomplete — please check it.",
-      "dob": "We need your date of birth &mdash; type it as MM/DD/YYYY.",
       "age": "The applicant has to be 18 or older.",
       "dobOff": "That date of birth looks off — please check it.",
       "lookupId": "Add your name and date of birth (MM/DD/YYYY) so we look up the right household.",
-      "lookupOk": "Please authorize the lookup, or skip it and type everything in."
+      "lookupOk": "Please authorize the lookup, or skip it and type everything in.",
+      "last": "Please add your last name.",
+      "dobSoft": "We don&rsquo;t have your date of birth. Add it if you can, or press Submit again to send your request without it."
     },
     "personLower": "person {n}",
     "warn": {
@@ -1633,6 +1635,74 @@
     },
     "biz": {
       "loadErr": "The business questions did not load. Check your connection and try again, or call us at 915-503-1207."
+    },
+    "side": {
+      "biz0": "Coverages",
+      "biz1": "Business",
+      "biz2": "Details",
+      "biz3": "Contact",
+      "home0": "Address",
+      "home1": "The home",
+      "home2": "Details",
+      "home3": "Contact",
+      "what": "Insurance",
+      "where": "Address",
+      "kind": "Property",
+      "built": "Year built",
+      "roof": "Roof year",
+      "value": "Your belongings",
+      "start": "Start"
+    },
+    "miss": {
+      "again": "Or press Continue again and an agent will confirm it with you."
+    },
+    "rev": {
+      "miss": "{n} answers are missing",
+      "miss1": "1 answer is missing",
+      "missP": "Add them if you can. If not, send your request anyway and an agent will ask you.",
+      "ready": "Everything is filled in",
+      "readyP": "Take a quick look and continue.",
+      "none": "Not answered",
+      "lack": "Missing: {list}",
+      "add": "Add",
+      "g1": "The property",
+      "g2": "How it is built",
+      "g3": "Systems and roof",
+      "g4": "Safety and household",
+      "address": "Address",
+      "property": "Type",
+      "details": "Size and age",
+      "construction": "Construction",
+      "foundation": "Foundation",
+      "siding": "Outside walls",
+      "flooring": "Floors",
+      "countertops": "Countertops",
+      "systems": "Systems",
+      "roof": "Roof",
+      "garage": "Garage and safety",
+      "household": "Household"
+    },
+    "doc": {
+      "h": "Your current policy (optional)",
+      "p": "A photo or file helps the agent compare. Only our team sees it.",
+      "doneH": "Send my current policy",
+      "doneP": "A photo or file helps the agent compare. Only our team sees it.",
+      "photo": "Take a photo",
+      "file": "Choose a file",
+      "more": "Add another",
+      "no": "I don&rsquo;t have it at hand",
+      "noOk": "No problem. You can also send it after you submit your request.",
+      "ready": "Will go with your request",
+      "wait": "Waiting",
+      "up": "Sending&hellip;",
+      "ok": "Received",
+      "bad": "Not sent",
+      "sending": "Sending. Please keep this page open.",
+      "got": "We have it. The agent will see it with this request.",
+      "fail": "It could not be sent. Try again, or text it to 915-594-3777. The request itself was received.",
+      "retry": "Try again",
+      "type": "Use a photo or a PDF.",
+      "size": "That file is over 10 MB."
     }
   },
   "bikes": {
@@ -1753,8 +1823,15 @@
     "h1": "Your Quote Request Has Been Received!",
     "p": "<b>Thank you for choosing Safe House Insurance!</b> One of our licensed insurance agents will personally review your information and compare available options to help you find the right coverage at a competitive price.",
     "diag": "Diagnostic &middot; not shown on the live site",
-    "p2": "An agent will contact you by phone, text message, or email to discuss your quote.",
-    "num": "Your request number"
+    "num": "Your request number",
+    "talk": "Talk now: 915-503-1207",
+    "nextH": "What happens next",
+    "n1": "An agent reviews your answers",
+    "n1p": "A licensed person, not a robot.",
+    "n2": "We compare companies",
+    "n2p": "Based on what you told us and what you asked for.",
+    "n3": "We contact you",
+    "n3p": "By phone or email, or by text message if you agreed to it."
   },
   "trust": {
     "h": "Your information stays with us",
@@ -1768,5 +1845,78 @@
   "biz": {
     "resume": "You have a business request in progress on this device.",
     "resumeBtn": "Continue it"
+  },
+  "soft": "Don&rsquo;t have something at hand? Keep going &mdash; we&rsquo;ll ask again at the end.",
+  "side": {
+    "btn": "My request",
+    "steps": "Steps",
+    "h": "Your request",
+    "empty": "Your answers will show up here as you go.",
+    "helpH": "Questions? Talk to an agent",
+    "helpP": "We can do it with you over the phone, in English or Spanish.",
+    "text": "Text 915-594-3777"
+  },
+  "rent": {
+    "kind": {
+      "h1": "What do you rent?",
+      "sub": "Tap one and we move on.",
+      "label": "What you rent",
+      "apt": "Apartment",
+      "house": "House",
+      "condo": "Condo or townhouse",
+      "room": "A room"
+    },
+    "value": {
+      "h1": "What would it cost to replace your things?",
+      "sub": "Furniture, clothes, electronics. A rough guess is fine.",
+      "label": "Value of your belongings",
+      "v1": "Up to $10,000",
+      "v2": "$10,000 to $20,000",
+      "v3": "$20,000 to $35,000",
+      "v4": "$35,000 to $50,000",
+      "v5": "More than $50,000"
+    },
+    "pets": {
+      "h1": "Do you have pets?",
+      "sub": "Some companies ask, others don&rsquo;t.",
+      "label": "Pets",
+      "none": "No pets",
+      "dog": "Dog",
+      "cat": "Cat",
+      "both": "Dog and cat",
+      "other": "Other"
+    },
+    "landlord": {
+      "h1": "Does your landlord require insurance?",
+      "sub": "It&rsquo;s usually in the lease.",
+      "label": "Your landlord requires insurance",
+      "y": "Yes",
+      "n": "No"
+    },
+    "insured": {
+      "h1": "Do you have renters insurance today?",
+      "sub": "Either answer is fine.",
+      "label": "Renters insurance today",
+      "y": "Yes",
+      "n": "No",
+      "l": "It lapsed"
+    },
+    "start": {
+      "h1": "When do you need it?",
+      "sub": "You can change it later with your agent.",
+      "label": "When you need it",
+      "s1": "As soon as possible",
+      "s2": "Within 30 days",
+      "s3": "More than 30 days",
+      "s4": "Just comparing"
+    }
+  },
+  "miss": {
+    "h1": "Do you have any of these now?",
+    "sub": "We ask one last time. If you don&rsquo;t have something, continue and send your request anyway."
+  },
+  "hrev": {
+    "h1": "Review your answers",
+    "sub": "Check your request. Tap Edit to change something."
   }
 }

@@ -6,13 +6,21 @@
  *
  * quote.html loads the asset when someone picks Business or Commercial
  * vehicle, and talks to it through window.SHBiz:
- *   start({mode, cov, root, onDone, onStep})  draw the first (or saved) screen
+ *   start({mode, cov, root, onDone, onStep})  draw the first (or saved) screen;
+ *               onStep(fraction, step) — step 0 Coverages, 1 Business, 2 Details
  *   back()      one screen back; false when already on the first
  *   toEnd()     reopen the last screen (coming back from the contact step)
  *   payload()   the answers to send, in English, sectioned for the agent
  *   line()      'commercial' for vehicles only, 'business' otherwise
  *   clear()     forget the saved draft (after the request is received)
  *   draft()     the saved draft's date, or null
+ *   summary()   [[label, value]] of the main answers, for "Your request"
+ *
+ * A missing answer never stops the visitor. Continue goes on; at the end the
+ * "missing" screen asks once more for whatever was left, and whatever is
+ * still blank then travels as `missingAnswers` for the agent to ask. A value
+ * that looks wrong (four digits of a ZIP) is pointed out once, and a second
+ * Continue lets it through the same way.
  *
  * Nothing here sends anything anywhere. The draft lives in this browser's
  * localStorage only, for 30 days, and never holds the consents.
@@ -79,6 +87,8 @@
     if (c.all) return c.all.every(function (x) { return cond(x, item); });
     if (c.any) return c.any.some(function (x) { return cond(x, item); });
     if (c.not) return !cond(c.not, item);
+    if (c.mode) return st.mode === c.mode;
+    if (c.missing) return st.page === 'missing' || missingList().length > 0;
     if (c.cov) return c.cov.some(function (x) { return st.cov.indexOf(x) > -1; });
     if (c.set) return !empty(val(c.set, item));
     var k = Object.keys(c)[0], a = c[k], v = val(a[0], item);
@@ -128,6 +138,38 @@
   function pages() {
     return S.pages.filter(function (p) { return !p.show || cond(p.show); });
   }
+  // What was left blank (or looks wrong) among the questions that matter, over
+  // every screen: { p: page, q: question, l: list id, i: item index }. A list
+  // item nobody started counts once, as the list.
+  function missingList() {
+    var out = [];
+    S.pages.forEach(function (p) {
+      if (!p.qs.length || (p.show && !cond(p.show))) return;
+      p.qs.forEach(function (q) {
+        if (q.derive || q.auto || !shown(q)) return;
+        if (q.kind === 'list') {
+          var items = st.a[q.id] || [], min = q.min || 0;
+          if (items.length < min) { out.push({ p: p, q: q, l: q.id, whole: true }); return; }
+          items.forEach(function (item, ix) {
+            if (!Object.keys(item).length) { if (ix < min) out.push({ p: p, q: q, l: q.id, whole: true }); return; }
+            q.items.forEach(function (i) {
+              if (lacks(i, item[i.id], item)) out.push({ p: p, q: i, l: q.id, i: ix });
+            });
+          });
+          return;
+        }
+        if (lacks(q, st.a[q.id])) out.push({ p: p, q: q });
+      });
+    });
+    return out;
+  }
+  function lacks(q, v, item) {
+    if (q.derive || q.auto || !shown(q, item)) return false;
+    return empty(v) ? required(q, item) : !!problem(q, v, item);
+  }
+  function missLabel(m) {
+    return m.l && !m.whole ? label(m.l) + ' ' + (m.i + 1) + ': ' + label(m.q.id) : labelOf(m.q);
+  }
   function pageIndex(id) {
     var ps = pages();
     for (var i = 0; i < ps.length; i++) if (ps[i].id === id) return i;
@@ -176,7 +218,7 @@
   }
 
   function field(q, v, list, ix) {
-    if (q.derive) return '';
+    if (q.derive || q.auto) return '';
     var fid = 'bq-' + (list ? list + '-' + ix + '-' : '') + q.id;
     var hint = D['q.' + q.id + '.hint'] ? '<span class="hint">' + t('q.' + q.id + '.hint') + '</span>' : '';
     var opt = q.req === true || (q.req && typeof q.req === 'object') ? '' : ' <span class="opt2">' + t('ui.optional') + '</span>';
@@ -209,6 +251,7 @@
     return '<p class="err bqerr" role="alert"><span></span></p>'
       + (fromReview && !last ? '<button class="btn" type="button" data-bq="review">' + t('ui.toReview') + '</button>'
         : '<button class="btn" type="button" data-bq="next">' + t('ui.continue') + ' <svg class="i"><use href="#ar"/></svg></button>')
+      + (p.qs.some(function (q) { return q.req; }) ? '<p class="bqsoft">' + t('ui.softNote') + '</p>' : '')
       + '<p class="note bqsaved"><svg class="i"><use href="#lock"/></svg> ' + t('ui.privacy') + '</p>';
   }
 
@@ -223,14 +266,31 @@
       + '<div class="bqex" id="' + id + '" hidden><b>' + t('ui.exWhen') + '</b><ul>' + li + '</ul>'
       + '<p><b>' + t('ui.exNot') + ':</b> ' + t('cov.' + c + '.not') + '</p><p class="bqexn">' + t('ui.exNote') + '</p></div>';
   }
+  // What the plain facts point at, in the order of the coverage list.
+  function factCov() {
+    var on = {};
+    (st.a.facts || []).forEach(function (f) { (S.facts[f] || []).forEach(function (c) { on[c] = 1; }); });
+    return S.coverages.filter(function (c) { return on[c]; });
+  }
+  function names(cs) { return cs.map(function (c) { return t('cov.' + c + '.name'); }).join(' &middot; '); }
+  function factsPage() {
+    var cur = st.a.facts || [];
+    return '<div class="opts bqfacts" role="group" aria-label="' + esc(plain(t('page.facts.h'))) + '">' + S.options.facts.map(function (o) {
+      return '<label class="opt ck"><input type="checkbox" name="facts" value="' + esc(o) + '" data-k="facts"' + (cur.indexOf(o) > -1 ? ' checked' : '') + '>'
+        + '<span class="tx"><b>' + optLabel('facts', o) + '</b></span><span class="rd"></span></label>';
+    }).join('') + '</div><div class="bqtip" id="bqtip" role="status" hidden></div>';
+  }
   function coveragePage() {
-    var sug = S.suggest[st.a.industry] || [];
+    var fc = factCov(), ind = (S.suggest[st.a.industry] || []).filter(function (c) { return fc.indexOf(c) < 0; });
+    var sug = fc.concat(ind);
     var order = sug.concat(S.coverages.filter(function (c) { return sug.indexOf(c) < 0; })).concat(S.extra);
-    return '<div class="opts bqcov" role="group" aria-label="' + esc(plain(t('page.coverages.h'))) + '">' + order.map(function (c) {
+    return (fc.length ? '<div class="bqtip"><b>' + t('ui.tipH') + '</b><p>' + names(fc) + '</p>'
+      + '<button type="button" class="addbtn" data-bq="addsug">' + t(fc.length === 1 ? 'ui.addSug1' : 'ui.addSug', { n: fc.length }) + '</button></div>' : '')
+      + '<div class="opts bqcov" role="group" aria-label="' + esc(plain(t('page.coverages.h'))) + '">' + order.map(function (c) {
       var on = st.cov.indexOf(c) > -1, s = sug.indexOf(c) > -1;
       return '<div class="opt ck' + (on ? ' on' : '') + '"><label class="bqcl"><input type="checkbox" name="bqcov" value="' + c + '"' + (on ? ' checked' : '') + '>'
         + '<span class="tx"><b>' + t('cov.' + c + '.name') + '</b><small>' + t('cov.' + c + '.desc') + '</small>'
-        + (s ? '<em class="bqsug">' + t('ui.suggested') + '</em>' : '') + '</span><span class="rd"></span></label>' + examples(c) + '</div>';
+        + (s ? '<em class="bqsug">' + t(fc.indexOf(c) > -1 ? 'ui.fromFacts' : 'ui.suggested') + '</em>' : '') + '</span><span class="rd"></span></label>' + examples(c) + '</div>';
     }).join('') + '</div>'
       + '<p class="warn bqnote" data-note="bop"><span>' + t('ui.bopNote') + '</span></p>'
       + '<p class="warn bqnote" data-note="advice"><span>' + t('ui.adviceNote') + '</span></p>';
@@ -246,30 +306,125 @@
     return v;
   }
 
+  // The company's public registration, by its USDOT number (/api/usdot).
+  // Nothing is filled in until the visitor says it is theirs, and nothing they
+  // typed is written over.
+  var dot = null;                 // null | {busy} | {err} | {none} | company
+  function dotCard() {
+    if (st.a.dotRecord) return '<div class="bqtip ok"><b>' + t('ui.dotDoneH') + '</b><p>' + t('ui.dotDone') + '</p></div>';
+    if (!dot) return '';
+    if (dot.busy) return '<p class="bqdotmsg"><span class="dot"></span>' + t('ui.dotBusy') + '</p>';
+    if (dot.err || dot.none) return '<p class="bqdotmsg">' + t(dot.err ? 'ui.dotErr' : 'ui.dotNone') + '</p>';
+    var bits = [[dot.city, dot.state].filter(Boolean).join(', ')];
+    if (dot.trucks && dot.trucks !== '0') bits.push(t('ui.dotTrucks', { n: esc(dot.trucks) }));
+    if (dot.drivers && dot.drivers !== '0') bits.push(t('ui.dotDrivers', { n: esc(dot.drivers) }));
+    return '<div class="bqtip"><small>' + t('ui.dotQ') + '</small><b>' + esc(dot.legalName) + '</b>'
+      + (dot.dba ? '<p>' + esc(dot.dba) + '</p>' : '') + '<p>' + bits.filter(Boolean).map(function (x, i) { return i ? x : esc(x); }).join(' &middot; ') + '</p>'
+      + '<div class="bqtwo"><button type="button" class="btn" data-bq="dotyes">' + t('ui.dotYes') + '</button>'
+      + '<button type="button" class="btn ghost" data-bq="dotno">' + t('ui.dotNo') + '</button></div></div>';
+  }
+  function dotPage() {
+    return field(Q.usdot, st.a.usdot) + '<button type="button" class="addbtn" data-bq="dotgo">' + t('ui.dotGo') + '</button>'
+      + '<div id="bqdot" role="status">' + dotCard() + '</div>';
+  }
+  function dotDraw() { var e = document.getElementById('bqdot'); if (e) e.innerHTML = dotCard(); }
+  function dotLook() {
+    var n = String(st.a.usdot || '');
+    if (!n || (dot && dot.busy)) { var i = document.getElementById('bq-usdot'); if (i) i.focus(); return; }
+    delete st.a.dotRecord;
+    var mine = dot = { busy: true }; dotDraw();
+    fetch('/api/usdot?n=' + encodeURIComponent(n), { headers: { Accept: 'application/json' } })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) { if (dot === mine) { dot = d && d.found && d.company ? d.company : { none: true }; dotDraw(); } })
+      .catch(function () { if (dot === mine) { dot = { err: true }; dotDraw(); } });
+  }
+  function dotUse() {
+    var c = dot, set = function (k, v) { if (v && empty(st.a[k])) st.a[k] = v; };
+    set('legalName', c.legalName); set('dba', c.dba); set('mc', c.mc);
+    if ((c.state === 'TX' || c.state === 'NM')) set('state', c.state);
+    // The address only when it is in the state being quoted.
+    if (c.state === st.a.state && !st.a.street) { set('street', c.street); set('city', c.city); set('zip', c.zip); }
+    st.a.dotRecord = [c.legalName, 'USDOT ' + c.usdot, c.active ? 'Active' : 'Not active', [c.city, c.state].filter(Boolean).join(', '),
+      c.trucks && c.trucks + ' power units', c.drivers && c.drivers + ' drivers'].filter(Boolean).join(' - ').slice(0, 300);
+    dot = null; save(); dotDraw();
+  }
+
+  // Everything left blank, once more, screen by screen. The questions that
+  // only appear after one of these is answered are drawn too, hidden.
+  var ask = null;
+  function missingPage() {
+    if (!ask) {
+      ask = [];
+      missingList().forEach(function (m) {
+        var g = ask.filter(function (x) { return x.p === m.p; })[0];
+        if (!g) ask.push(g = { p: m.p, n: 0, q: {} });
+        g.n++;
+        if (m.whole) { g.q[m.l] = 'whole'; if (!(st.a[m.l] || []).length) st.a[m.l] = [{}]; }
+        else if (m.l) { g.q[m.l] = g.q[m.l] || {}; if (g.q[m.l] !== 'whole') (g.q[m.l][m.i] = g.q[m.l][m.i] || {})[m.q.id] = 1; }
+        else g.q[m.q.id] = 1;
+      });
+    }
+    var total = ask.reduce(function (s, g) { return s + g.n; }, 0);
+    return ask.map(function (g, gi) {
+      var body = '';
+      g.p.qs.forEach(function (q) {
+        var a = g.q[q.id], later = q.req && !shown(q);
+        if (!a && !later) return;
+        if (q.kind !== 'list') { body += field(q, st.a[q.id]); return; }
+        if (a === 'whole' || !a) { body += '<div class="bqf" data-w="' + q.id + '">' + listBlock(q) + '</div>'; return; }
+        Object.keys(a).forEach(function (ix) {
+          var item = (st.a[q.id] || [])[ix]; if (!item) return;
+          body += '<div class="blk"><div class="bt"><b>' + label(q.id) + ' ' + (+ix + 1) + '</b></div>'
+            + q.items.filter(function (i) { return a[ix][i.id] || (i.req && !shown(i, item)); }).map(function (i) { return field(i, item[i.id], q.id, ix); }).join('') + '</div>';
+        });
+      });
+      return '<details class="bqgrp"' + (total <= 8 || gi === 0 ? ' open' : '') + '><summary><b>' + t('page.' + g.p.id + '.h') + '</b><em>' + g.n + '</em></summary>' + body + '</details>';
+    }).join('');
+  }
+
+  var ICON = { shield: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', store: 'M4 9l1-5h14l1 5M4 9v11h16V9M10 20v-6h4v6', users: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M3 20c0-4 3-6 6-6s6 2 6 6M16 5a3 3 0 0 1 0 6M18 14c2 1 3 3 3 6',
+    brief: 'M4 8h16v11H4zM9 8V5h6v3M4 13h16', pin: 'M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5', build: 'M5 21V4h14v17M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4', chart: 'M4 20V10M10 20V4M16 20v-7M21 20H3',
+    truck: 'M3 6h11v10H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4M17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4', lock: 'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3', umb: 'M12 3v1M4 12a8 8 0 0 1 16 0zM12 12v7a2 2 0 0 1-4 0', tool: 'M14 6a4 4 0 0 0-5 5l-6 6 3 3 6-6a4 4 0 0 0 5-5l-3 3-3-3z', cal: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' };
+  var PIC = { start: 'store', facts: 'store', dot: 'truck', business: 'store', owners: 'users', operations: 'brief', location: 'pin', size: 'chart', gl: 'shield', space: 'build', values: 'build', wc: 'users', pl: 'brief', cyber: 'lock',
+    autoUse: 'truck', trucking: 'truck', vehicles: 'truck', drivers: 'users', umbrella: 'umb', equipment: 'tool', epli: 'users', history: 'cal', coverages: 'shield' };
+  function icon(id) { return '<span class="bqic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="' + ICON[PIC[id] || 'shield'] + '"/></svg></span>'; }
+  function cut(v) { v = String(v); return v.length > 48 ? v.slice(0, 46).replace(/\s+\S*$/, '') + '…' : v; }
+
   function reviewPage() {
     derive();
-    var html = '<div class="bqrev"><div class="bqsec"><div class="bqsh"><b>' + t('ui.reviewCov') + '</b>'
+    var miss = missingList();
+    var html = '<div class="bqtip' + (miss.length ? ' amber' : ' ok') + '"><b>' + (miss.length ? t(miss.length === 1 ? 'ui.missH1' : 'ui.missH', { n: miss.length }) : t('ui.readyH'))
+      + '</b><p>' + t(miss.length ? 'ui.missP' : 'ui.readyP') + '</p></div>'
+      + '<div class="bqrev"><div class="bqsec"><div class="bqsh">' + icon('coverages') + '<b>' + t('ui.reviewCov') + '</b>'
       + '<button type="button" class="bqedit" data-go="coverages">' + t('ui.edit') + '</button></div><p>'
-      + st.cov.map(function (c) { return t('cov.' + c + '.name'); }).join(' · ') + '</p></div>';
+      + names(st.cov) + '</p></div>';
     pages().forEach(function (p) {
-      if (p.id === 'review' || p.id === 'coverages') return;
-      var rows = '';
+      if (!p.qs.length) return;
+      var rows = '', n = 0, brief = [];
       p.qs.forEach(function (q) {
-        if (!shown(q)) return;
+        if (q.auto || !shown(q)) return;
         if (q.kind === 'list') {
           (st.a[q.id] || []).forEach(function (item, ix) {
-            var r = q.items.filter(function (i) { return shown(i, item) && !empty(item[i.id]); })
-              .map(function (i) { return esc(plain(label(i.id))) + ': ' + esc(fmt(i, item[i.id])); }).join(' · ');
-            if (r) rows += '<tr><th>' + label(q.id) + ' ' + (ix + 1) + '</th><td>' + r + '</td></tr>';
+            var got = q.items.filter(function (i) { return shown(i, item) && !empty(item[i.id]); });
+            if (!got.length) return;
+            rows += '<tr><th>' + label(q.id) + ' ' + (ix + 1) + '</th><td>' + got.map(function (i) { return esc(plain(label(i.id))) + ': ' + esc(fmt(i, item[i.id])); }).join(' · ') + '</td></tr>';
+            n++; brief.push(got.slice(0, q.id === 'commercialVehicles' ? 3 : 2).map(function (i) { return fmt(i, item[i.id]); }).join(' '));
           });
           return;
         }
         var v = fmt(q, st.a[q.id]);
-        if (v !== '') rows += '<tr><th>' + labelOf(q) + '</th><td>' + esc(v) + '</td></tr>';
+        if (v === '') return;
+        n++; rows += '<tr><th>' + labelOf(q) + '</th><td>' + esc(v) + '</td></tr>';
+        if (q.kind !== 'yn' && q.kind !== 'ynu') brief.push(v);
       });
-      html += '<div class="bqsec"><div class="bqsh"><b>' + t('page.' + p.id + '.h') + '</b>'
-        + '<button type="button" class="bqedit" data-go="' + p.id + '">' + t('ui.edit') + '</button></div>'
-        + (rows ? '<table>' + rows + '</table>' : '<p class="meta">' + t('ui.reviewEmpty') + '</p>') + '</div>';
+      var lack = miss.filter(function (m) { return m.p === p; });
+      if (!n && !lack.length) return;       // an optional screen left blank
+      html += '<div class="bqsec' + (lack.length ? ' miss' : '') + '"><div class="bqsh">' + icon(p.id) + '<b>' + t('page.' + p.id + '.h') + '</b>'
+        + '<button type="button" class="bqedit" data-go="' + p.id + '" aria-label="' + esc(plain(t('ui.edit') + ': ' + t('page.' + p.id + '.h'))) + '">' + t('ui.edit') + '</button></div>'
+        + (brief.length ? '<p>' + brief.slice(0, 3).map(function (x) { return esc(cut(x)); }).join(' &middot; ') + '</p>' : '')
+        + (lack.length ? '<div class="bqlack"><span><b>' + t('ui.lack') + '</b> ' + lack.slice(0, 4).map(missLabel).join(', ')
+          + (lack.length > 4 ? ' ' + t('ui.andMore', { n: lack.length - 4 }) : '') + '</span><button type="button" class="bqadd" data-go="' + p.id + '">' + t('ui.addIt') + '</button></div>' : '')
+        + (n ? '<details><summary>' + t(n === 1 ? 'ui.seeAll1' : 'ui.seeAll', { n: n }) + '</summary><table>' + rows + '</table></details>' : '') + '</div>';
     });
     return html + '</div>';
   }
@@ -280,6 +435,9 @@
     var body = '';
     if (p.id === 'coverages') body = coveragePage();
     else if (p.id === 'review') body = reviewPage();
+    else if (p.id === 'facts') body = factsPage();
+    else if (p.id === 'dot') body = dotPage();
+    else if (p.id === 'missing') body = missingPage();
     else p.qs.forEach(function (q) { body += q.kind === 'list' ? '<div class="bqf" data-w="' + q.id + '">' + listBlock(q) + '</div>' : field(q, st.a[q.id]); });
     root.innerHTML = '<div class="bq" data-page="' + p.id + '">' + (pendingDraft ? resumeCardFor(pendingDraft) : '') + head(p) + body + navButtons(p) + '</div>';
     refresh();
@@ -299,7 +457,7 @@
 
   function progress() {
     var ps = pages(), i = pageIndex(st.page);
-    if (opts.onStep) opts.onStep((i + 1) / (ps.length + 1));
+    if (opts.onStep) opts.onStep((i + 1) / (ps.length + 1), i > -1 ? ps[i].step : 0);
   }
 
   // Shows and hides the questions whose condition depends on an answer, and
@@ -315,7 +473,14 @@
       var o = w.querySelector('[data-opt="' + id + '"]');
       if (o && typeof q.req === 'object' && q.req) o.innerHTML = required(q, item) ? '' : ' <span class="opt2">' + t('ui.optional') + '</span>';
     });
+    if (st.page === 'facts') {
+      var tip = document.getElementById('bqtip'), fc = factCov();
+      [].forEach.call(root.querySelectorAll('.bqfacts .opt'), function (o) { o.classList.toggle('on', o.querySelector('input').checked); });
+      if (tip) { tip.hidden = !fc.length; tip.innerHTML = fc.length ? '<b>' + t('ui.tipH') + '</b><p>' + names(fc) + '</p>' : ''; }
+    }
     if (st.page === 'coverages') {
+      var add = root.querySelector('[data-bq=addsug]');
+      if (add) add.hidden = factCov().every(function (c) { return st.cov.indexOf(c) > -1; });
       [].forEach.call(root.querySelectorAll('.bqcov .opt'), function (o) { o.classList.toggle('on', o.querySelector('input').checked); });
       var bop = root.querySelector('[data-note=bop]'), adv = root.querySelector('[data-note=advice]');
       if (bop) bop.style.display = st.cov.indexOf('bop') > -1 && (st.cov.indexOf('gl') > -1 || st.cov.indexOf('property') > -1) ? 'flex' : 'none';
@@ -330,7 +495,7 @@
     var target = l ? (st.a[l][ix] = st.a[l][ix] || {}) : st.a;
     var v;
     if (q.kind === 'checks') {
-      var box = el.closest('.pills'), all = [].slice.call(box.querySelectorAll('input'));
+      var box = el.closest('.pills,.bqfacts'), all = [].slice.call(box.querySelectorAll('input'));
       // "None of these" cannot stand next to anything else: picking it clears
       // the rest, and picking anything else clears it.
       if (q.none && el.checked) all.forEach(function (i) { if ((el.value === q.none) !== (i.value === q.none)) i.checked = false; });
@@ -341,6 +506,7 @@
       v = el.value.trim();
       if (q.kind === 'money' || q.kind === 'int' || q.kind === 'pct' || q.kind === 'year' || q.kind === 'zip') v = v.replace(/[^\d]/g, '');
       if (q.kind === 'phone') { v = v.replace(/\D/g, ''); if (v.length === 11 && v[0] === '1') v = v.slice(1); }
+      if (q.id === 'usdot') { v = v.replace(/\D/g, ''); if (v !== st.a.usdot) { delete st.a.dotRecord; dot = null; dotDraw(); } }
       if (q.id === 'vin') v = v.toUpperCase();
     }
     if (empty(v)) delete target[id]; else target[id] = v;
@@ -349,8 +515,7 @@
   // --------------------------------------------------------- validation ---
   var EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i;
   function problem(q, v, item) {
-    if (q.derive || !shown(q, item)) return '';
-    if (empty(v)) return required(q, item) ? (q.kind === 'checks' ? t('err.pickOne') : t('err.req')) : '';
+    if (q.derive || q.auto || !shown(q, item) || empty(v)) return '';
     var n = parseFloat(v);
     switch (q.kind) {
       case 'email': return EMAIL.test(v) ? '' : t('err.email');
@@ -376,65 +541,57 @@
     return '';
   }
 
-  function validate(show) {
-    var p = S.pages.filter(function (x) { return x.id === st.page; })[0], bad = [];
-    if (!p) return true;
-    if (p.id === 'coverages') {
-      var ok = st.cov.length > 0;
-      if (show) flag(root.querySelector('.bqcov'), ok ? '' : t('err.cov'), true);
-      return ok;
-    }
-    p.qs.forEach(function (q) {
-      if (q.kind === 'list') {
-        if (!shown(q)) return;
-        var items = st.a[q.id] || [];
-        var lfe = root.querySelector('[data-lfe="' + q.id + '"]');
-        var msg = items.length < (q.min || 0) ? t('err.req') : '';
-        if (!msg && q.id === 'owners') {
-          var sum = items.reduce(function (s, i) { return s + (parseFloat(i.ownership) || 0); }, 0);
-          if (sum > 100) msg = t('err.own');
-        }
-        if (show && lfe) { lfe.textContent = plain(msg); lfe.style.display = msg ? 'block' : 'none'; }
-        if (msg) bad.push(lfe);
-        items.forEach(function (item, ix) {
-          q.items.forEach(function (i) {
-            var m = problem(i, item[i.id], item);
-            var w = root.querySelector('[data-w="' + i.id + '"][data-wl="' + q.id + '"][data-wi="' + ix + '"]');
-            if (show) flag(w, m);
-            if (m) bad.push(w);
-          });
-        });
+  // Only what looks wrong; blank answers wait for the "missing" screen. The
+  // second Continue over the same wrong value goes through.
+  var nag = '';
+  function validate() {
+    var bad = [], sig = st.page;
+    [].forEach.call(root.querySelectorAll('.bqf[data-w]'), function (w) {
+      var id = w.getAttribute('data-w'), l = w.getAttribute('data-wl');
+      if (w.hidden) return;
+      if (l) {
+        var item = (st.a[l] || [])[+w.getAttribute('data-wi')] || {}, m = problem(ITEM[l][id], item[id], item);
+        flag(w, m); if (m) { bad.push(w); sig += '|' + l + id + item[id]; }
         return;
       }
-      var m = problem(q, st.a[q.id]);
-      var w = root.querySelector('[data-w="' + q.id + '"]:not([data-wl])');
-      if (show) flag(w, m);
-      if (m) bad.push(w);
-    });
-    if (show) {
-      var e = root.querySelector('.bqerr');
-      if (e) { e.querySelector('span').textContent = bad.length ? plain(t('err.page')) : ''; e.style.display = bad.length ? 'flex' : 'none'; }
-      if (bad.length && bad[0]) {
-        bad[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
-        var f = bad[0].querySelector && bad[0].querySelector('input,select,textarea');
-        if (f) try { f.focus({ preventScroll: true }); } catch (x) {}
+      var q = Q[id]; if (!q) return;
+      if (q.kind === 'list') {
+        var sum = (st.a[id] || []).reduce(function (s, i) { return s + (parseFloat(i.ownership) || 0); }, 0);
+        var msg = id === 'owners' && sum > 100 ? t('err.own') : '', lfe = w.querySelector('[data-lfe]');
+        if (lfe) { lfe.textContent = plain(msg); lfe.style.display = msg ? 'block' : 'none'; }
+        if (msg) { bad.push(lfe || w); sig += '|own' + sum; }
+        return;
       }
+      var p = problem(q, st.a[id]);
+      flag(w, p); if (p) { bad.push(w); sig += '|' + id + st.a[id]; }
+    });
+    var pass = !bad.length || sig === nag;
+    nag = bad.length ? sig : '';
+    var e = root.querySelector('.bqerr');
+    if (e) { e.querySelector('span').textContent = pass ? '' : plain(t('err.page')); e.style.display = pass ? 'none' : 'flex'; }
+    if (!pass) {
+      var g = bad[0].closest('details'); if (g) g.open = true;
+      bad[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
+      var f = bad[0].querySelector('input,select,textarea');
+      if (f) try { f.focus({ preventScroll: true }); } catch (x) {}
     }
-    return !bad.length;
+    return pass;
   }
-  function flag(w, msg, block) {
+  function flag(w, msg) {
     if (!w) return;
-    var fe = block ? root.querySelector('.bqerr') : w.querySelector('.fe');
+    var fe = w.querySelector('.fe');
     w.classList.toggle('bad', !!msg);
-    if (!block && fe) fe.textContent = plain(msg || '');
+    if (fe) fe.textContent = plain(msg || '');
     var ctl = w.querySelector('input,select,textarea');
     if (ctl) { if (msg) ctl.setAttribute('aria-invalid', 'true'); else ctl.removeAttribute('aria-invalid'); }
   }
 
   // ----------------------------------------------------------- moving ---
-  function go(id, focus) { st.page = id; save(); draw(focus || 'h1'); }
+  function go(id, focus) { st.page = id; ask = null; nag = ''; save(); draw(focus || 'h1'); }
   function next() {
-    if (!validate(true)) return;
+    if (!validate()) return;
+    // Nothing ticked is an answer too: an agent helps choose.
+    if (st.page === 'coverages' && !st.cov.length) st.cov = ['advice'];
     if (fromReview && st.page !== 'review') { fromReview = false; return go('review'); }
     var ps = pages(), i = pageIndex(st.page);
     if (i < ps.length - 1) return go(ps[i + 1].id);
@@ -451,7 +608,16 @@
       var x = document.getElementById(b.getAttribute('aria-controls'));
       x.hidden = !x.hidden; b.setAttribute('aria-expanded', String(!x.hidden)); return;
     }
-    if (a === 'review') { if (validate(true)) { fromReview = false; go('review'); } return; }
+    if (a === 'review') return next();
+    if (a === 'dotgo') return dotLook();
+    if (a === 'dotyes') return dotUse();
+    if (a === 'dotno') { dot = null; return dotDraw(); }
+    if (a === 'addsug') {
+      factCov().forEach(function (c) { if (st.cov.indexOf(c) < 0) st.cov.push(c); });
+      st.cov.sort(function (x, y) { return S.all.indexOf(x) - S.all.indexOf(y); });
+      [].forEach.call(root.querySelectorAll('input[name=bqcov]'), function (i) { i.checked = st.cov.indexOf(i.value) > -1; });
+      save(); refresh(); progress(); return;
+    }
     if (a === 'resume') { var d = pendingDraft; pendingDraft = null; st = d; restoreContact(); return go(st.page); }
     if (a === 'restart') { pendingDraft = null; try { localStorage.removeItem(KEY); } catch (x) {} return draw(); }
     if (b.hasAttribute('data-go')) { fromReview = true; return go(b.getAttribute('data-go')); }
@@ -475,6 +641,7 @@
     readInput(el);
     save(); refresh();
     var w = el.closest('[data-w]');
+    if (el.name === 'facts') progress();
     if (w && w.classList.contains('bad')) {
       var l = w.getAttribute('data-wl'), id = w.getAttribute('data-w'), q = l ? ITEM[l][id] : Q[id];
       var item = l ? st.a[l][+w.getAttribute('data-wi')] : null;
@@ -529,7 +696,17 @@
         (out[p.section] = out[p.section] || {})[q.id] = q.kind === 'checks' ? v.join('; ') : v;
       });
     });
+    // Ids, not words: the server knows each one's English label.
+    var miss = missingList().map(function (m) { return m.whole ? m.l : m.l ? m.l + '#' + (m.i + 1) + '.' + m.q.id : m.q.id; });
+    if (miss.length) out.missingAnswers = miss.join(';');
     return out;
+  }
+  function summary() {
+    var a = st.a, rows = [];
+    if (st.cov.length) rows.push([t('ui.reviewCov'), st.cov.map(function (c) { return plain(t('cov.' + c + '.name')); }).join(', ')]);
+    [['ui.sumName', a.legalName], ['ui.sumKind', a.industry && fmt(Q.industry, a.industry)], ['ui.sumPlace', [a.city, a.state].filter(Boolean).join(', ')],
+      ['ui.sumStart', a.effective]].forEach(function (x) { if (x[1]) rows.push([plain(t(x[0])), x[1]]); });
+    return rows;
   }
 
   // ---------------------------------------------------------- public ---
@@ -563,7 +740,9 @@
         // submit the whole form from the middle of the questions.
         root.addEventListener('keydown', function (e) {
           if (e.key !== 'Enter' || !e.target.matches || !e.target.matches('input')) return;
-          e.preventDefault(); if (e.target.matches('[data-k]')) onChange(e); next();
+          e.preventDefault(); if (e.target.matches('[data-k]')) onChange(e);
+          if (e.target.id === 'bq-usdot' && st.a.usdot && !st.a.dotRecord && !dot) return dotLook();
+          next();
         });
       }
       bindContact();
@@ -581,10 +760,11 @@
     stop: function () { active = false; },
     valid: function () { return st.cov.length > 0 && pageIndex(st.page) === pages().length - 1; },
     payload: payload,
+    summary: summary,
     line: function () { return st.cov.length === 1 && st.cov[0] === 'auto' ? 'commercial' : 'business'; },
     coverages: function () { return st.cov.slice(); },
     // A save still waiting would write the draft back after it was forgotten.
-    clear: function () { clearTimeout(saveT); try { localStorage.removeItem(KEY); } catch (e) {} st = { v: 1, mode: st.mode, cov: [], a: {}, page: 'start', contact: {}, at: '' }; },
+    clear: function () { clearTimeout(saveT); dot = ask = null; try { localStorage.removeItem(KEY); } catch (e) {} st = { v: 1, mode: st.mode, cov: [], a: {}, page: 'start', contact: {}, at: '' }; },
     draft: function () { var d = load(); return d && d.at ? { at: d.at, mode: d.mode, cov: d.cov } : null; },
   };
 })();

@@ -138,3 +138,19 @@ test('the AMS copy carries the answers in order, under their questions', async (
   // Not a business request: no layout.
   assert.ok(!('layout' in amsQuoteBody({ id: 'SH-3', line: 'car', form_json: '{}' })));
 });
+
+test('what the visitor left for later reaches the agent and the AMS in words, first', async () => {
+  const { bizLayout } = await import('../biz-layout.js');
+  const f = form({ missingAnswers: 'yearStarted;commercialVehicles#2.make;owners;nonsense' });
+  check(body('business', f));
+  const first = bizLayout(f).sections[0];
+  assert.equal(first.title, 'Still to ask the customer');
+  const all = JSON.stringify(first.rows);
+  assert.match(all, /Year/); assert.match(all, /Vehicles? 2 — Make/i); assert.ok(!/nonsense|yearStarted/.test(all));
+  assert.ok(!JSON.stringify(bizLayout(form())).includes('Still to ask'));
+  const e = env({ AGENT_LINK_ONLY: '1' });
+  const r = await post(e, body('business', f), mailer());
+  const row = await e.DB.prepare('SELECT view_key FROM quote_requests WHERE id = ?').bind(r.body.id).first();
+  const html = await (await agent(new Request(ORIGIN + '/agent/requests/' + r.body.id + '?k=' + row.view_key), e)).text();
+  assert.match(html, /Still to ask the customer/);
+});

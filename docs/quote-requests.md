@@ -57,6 +57,12 @@ them leaks into the notice.
 The table creates itself on first use. Logs carry only the request number and
 status.
 
+Renters (22 December 2026) sends `form.renters` (kind of home, value of
+belongings, pets, landlord, insured today, start). Home and renters send
+`form.missingAnswers`, the English names of what was left blank — see "Nobody is
+lost over one answer" in `docs/business-quote.md`. The agent page also links
+the current policy when the visitor sent one.
+
 ## The AMS copy (December 2026)
 
 After a request is saved, the agency notified and the customer confirmed,

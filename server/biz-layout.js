@@ -19,9 +19,31 @@ const show = (q, v) => (q.kind === 'money' && /^\d+$/.test(String(v)) ? '$' + Nu
   : q.kind === 'pct' && /^\d+(\.\d+)?$/.test(String(v)) ? v + '%' : str(v));
 const flat = (v) => v == null || typeof v !== 'object';
 
+// The questions the visitor left for later, with their words, by screen:
+// [[screen, [labels]]]. The form sends their ids (form.missingAnswers,
+// "yearStarted;commercialVehicles#1.make"); an id nobody knows is skipped.
+export function bizMissing(form) {
+  const ids = String((form && form.missingAnswers) || '').split(';').map((x) => x.trim()).filter(Boolean).slice(0, 300);
+  const out = [];
+  for (const p of BIZ.pages) {
+    const labels = [];
+    for (const id of ids) {
+      const m = /^(\w+)(?:#(\d+)(?:\.(\w+))?)?$/.exec(id);
+      const q = m && p.qs.find((x) => x.id === m[1]);
+      if (!q) continue;
+      const item = m[3] && (q.items || []).find((x) => x.id === m[3]);
+      labels.push(item ? q.label + ' ' + m[2] + ' — ' + item.label : q.label);
+    }
+    if (labels.length) out.push([p.h, labels]);
+  }
+  return out;
+}
+
 export function bizLayout(form) {
   if (!form || typeof form !== 'object' || !form.bizVersion) return null;
   const sections = [];
+  const missing = bizMissing(form);
+  if (missing.length) sections.push({ title: 'Still to ask the customer', rows: missing.map(([h, l]) => [h, str(l.join('; '))]), lists: [] });
   const known = new Set();
   for (const p of BIZ.pages) {
     if (!p.section) continue;

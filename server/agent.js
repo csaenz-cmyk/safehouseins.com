@@ -1,5 +1,7 @@
 import { LINE_EN } from './lines.js';
 import { BIZ } from './biz-schema.js';
+import { bizMissing } from './biz-layout.js';
+import { ensureDocsSchema } from './documents.js';
 import { ensureSchema } from './quote-request.js';
 import { describe } from './attribution.js';
 import { ensureCardsSchema } from './cards-db.js';
@@ -164,7 +166,7 @@ const badge = (yes) => '<span class="b ' + (yes ? 'ok' : 'no') + '">' + (yes ? '
 // questionnaire's order. Anything not in the schema (an older version of the
 // form) is still shown, at the end, under its own name.
 function bizSections(f) {
-  const used = new Set(['bizVersion', 'coverageCodes', 'coveragesRequested']);
+  const used = new Set(['bizVersion', 'coverageCodes', 'coveragesRequested', 'missingAnswers']);
   const money = (q, v) => (q.kind === 'money' && /^\d+$/.test(String(v)) ? '$' + Number(v).toLocaleString('en-US') : v);
   const row = (q, v) => '<tr><th>' + esc(q.label) + '</th><td>' + value(money(q, v)) + '</td></tr>';
   let html = '<section><h2>Coverages requested</h2><p>' + (f.coveragesRequested || []).map((c) => '<span class="b">' + esc(c) + '</span>').join(' ')
@@ -201,7 +203,23 @@ function bizSections(f) {
   return { html, used, rest };
 }
 
-function one(r, referral) {
+// What the visitor did not have at hand and sent the request without: the
+// first thing to ask on the call.
+function missingSection(f) {
+  if (!f.missingAnswers || typeof f.missingAnswers !== 'string') return '';
+  const rows = f.bizVersion ? bizMissing(f).map(([h, l]) => [h, l.join('; ')]) : [['', f.missingAnswers]];
+  if (!rows.length) return '';
+  return '<section><h2>Still to ask the customer</h2><table>' + rows.map(([h, l]) => '<tr>' + (h ? '<th>' + esc(h) + '</th>' : '') + '<td>' + esc(l) + '</td></tr>').join('') + '</table></section>';
+}
+// Photos of the current policy, sent with the request (/api/documents). They
+// open in the panel, behind its login, never here.
+function docsSection(docs) {
+  if (!docs || !docs.length) return '';
+  return '<section><h2>Current policy sent by the customer</h2><ul>' + docs.map((d) => '<li><a href="/admin#doc/' + esc(d.id) + '"><b>' + esc(d.id) + '</b></a> · '
+    + esc(d.files) + (Number(d.files) === 1 ? ' file' : ' files') + '<div class="meta">Opens in the panel (sign-in required)</div></li>').join('') + '</ul></section>';
+}
+
+function one(r, referral, docs) {
   let f = {};
   try { f = JSON.parse(r.form_json); } catch (e) { f = {}; }
   const contact = { Name: r.first_name + ' ' + r.last_name, Phone: r.phone.replace(/(\d{3})(\d{3})(\d{4})/, '$1-$2-$3'), Email: r.email,
@@ -218,10 +236,12 @@ function one(r, referral) {
   }
   html += '<section><h2>Client and contact</h2><table>' + Object.entries(contact).map(([k, v]) => '<tr><th>' + esc(k) + '</th><td>' + esc(v) + '</td></tr>').join('')
     + '</table>' + (Object.keys(address).length ? '<h3>Address</h3>' + table(address) : '') + '</section>';
+  html += missingSection(f) + docsSection(docs);
   if (Array.isArray(f.vehicles) && f.vehicles.length) html += '<section><h2>Vehicles</h2>' + tree({ vehicles: f.vehicles }).replace(/^<h3>[^<]*<\/h3>/, '') + '</section>';
   if (Array.isArray(f.drivers) && f.drivers.length) html += '<section><h2>Drivers</h2>' + tree({ drivers: f.drivers }).replace(/^<h3>[^<]*<\/h3>/, '') + '</section>';
   if (Object.keys(coverage).length) html += '<section><h2>Coverage</h2>' + tree(coverage) + '</section>';
   if (f.property) html += '<section><h2>Property</h2>' + tree(f.property) + '</section>';
+  if (f.renters) html += '<section><h2>Renters</h2>' + tree(f.renters) + '</section>';
   if (f.request) html += '<section><h2>Request details</h2>' + tree(f.request) + '</section>';
   if (f.motorcycle) html += '<section><h2>Motorcycle</h2>' + tree(f.motorcycle, ['disclosure']) + '</section>';
   if (f.bizVersion) {
@@ -268,7 +288,13 @@ export async function agent(request, env, fetchImpl = fetch) {
         await ensureCardsSchema(env.DB);
         referral = await describe(env.DB, await env.DB.prepare('SELECT * FROM request_attribution WHERE request_id = ?').bind(r.id).first());
       } catch (e) { referral = null; }
-      return page(r.id, one(r, referral), !linkOnly);
+      let docs = [];
+      try {
+        await ensureDocsSchema(env.DB);
+        docs = (await env.DB.prepare("SELECT u.id, (SELECT COUNT(*) FROM doc_files f WHERE f.upload_id = u.id) AS files FROM doc_uploads u WHERE u.note = ? ORDER BY u.created_at")
+          .bind('Current policy for quote request ' + r.id).all()).results || [];
+      } catch (e) { docs = []; }
+      return page(r.id, one(r, referral, docs.filter((d) => Number(d.files))), !linkOnly);
     }
     deny(404, 'No such page.');
   } catch (e) {

@@ -2,7 +2,7 @@
 // The business questionnaire on /quote, with English labels: what the
 // server accepts and how the agent page lays it out.
 export const BIZ = {
- "version": "2026-12-17.2",
+ "version": "2026-12-22",
  "pages": [
   {
    "id": "start",
@@ -18,6 +18,35 @@ export const BIZ = {
      "id": "state",
      "kind": "pills",
      "label": "Where is the business based?"
+    }
+   ]
+  },
+  {
+   "id": "facts",
+   "section": "business",
+   "h": "What applies to your business?",
+   "qs": [
+    {
+     "id": "facts",
+     "kind": "checks",
+     "label": "What applies to the business"
+    }
+   ]
+  },
+  {
+   "id": "dot",
+   "section": "auto",
+   "h": "Do you have a USDOT number?",
+   "qs": [
+    {
+     "id": "usdot",
+     "kind": "text",
+     "label": "USDOT number"
+    },
+    {
+     "id": "dotRecord",
+     "kind": "text",
+     "label": "FMCSA registration confirmed by the customer"
     }
    ]
   },
@@ -763,11 +792,6 @@ export const BIZ = {
      "id": "authority",
      "kind": "select",
      "label": "Operating authority"
-    },
-    {
-     "id": "usdot",
-     "kind": "text",
-     "label": "USDOT number"
     },
     {
      "id": "mc",

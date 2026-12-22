@@ -1317,7 +1317,8 @@
     "addr": {
       "home": "¿Cuál es la dirección de la propiedad?",
       "moto": "¿Dónde guardas la moto?",
-      "car": "¿Dónde guardas el carro?"
+      "car": "¿Dónde guardas el carro?",
+      "renters": "¿Cuál es la dirección de lo que rentas?"
     },
     "err": {
       "past": "La cobertura no puede empezar en el pasado — elige hoy o un día después.",
@@ -1379,11 +1380,12 @@
       "phone": "Agrega un número de teléfono donde podamos contactarte, por favor.",
       "email": "Necesitamos tu correo electrónico — ahí te enviamos tu cotización.",
       "emailBad": "Ese correo parece incompleto — revísalo, por favor.",
-      "dob": "Necesitamos tu fecha de nacimiento &mdash; escríbela como mes/día/año.",
       "age": "Quien solicita el seguro debe tener 18 años o más.",
       "dobOff": "Esa fecha de nacimiento no parece correcta — revísala, por favor.",
       "lookupId": "Agrega tu nombre y tu fecha de nacimiento (mes/día/año) para buscar el hogar correcto.",
-      "lookupOk": "Autoriza la búsqueda, por favor, u omítela y escribe todo tú."
+      "lookupOk": "Autoriza la búsqueda, por favor, u omítela y escribe todo tú.",
+      "last": "Agrega tu apellido, por favor.",
+      "dobSoft": "Nos falta tu fecha de nacimiento. Agrégala si puedes, o presiona Enviar otra vez para mandar tu solicitud sin ella."
     },
     "personLower": "la persona {n}",
     "warn": {
@@ -1633,6 +1635,74 @@
     },
     "biz": {
       "loadErr": "Las preguntas para negocios no cargaron. Revisa tu conexión e inténtalo de nuevo, o llámanos al 915-503-1207."
+    },
+    "side": {
+      "biz0": "Coberturas",
+      "biz1": "Negocio",
+      "biz2": "Detalles",
+      "biz3": "Contacto",
+      "home0": "Dirección",
+      "home1": "La casa",
+      "home2": "Detalles",
+      "home3": "Contacto",
+      "what": "Seguro",
+      "where": "Dirección",
+      "kind": "Vivienda",
+      "built": "Año de construcción",
+      "roof": "Año del techo",
+      "value": "Tus cosas",
+      "start": "Inicio"
+    },
+    "miss": {
+      "again": "O presiona Continuar otra vez y un agente lo confirma contigo."
+    },
+    "rev": {
+      "miss": "Faltan {n} datos",
+      "miss1": "Falta 1 dato",
+      "missP": "Agrégalos si puedes. Si no, manda tu solicitud de todos modos y un agente te los pregunta.",
+      "ready": "Todo está completo",
+      "readyP": "Dale una revisada rápida y continúa.",
+      "none": "Sin respuesta",
+      "lack": "Falta: {list}",
+      "add": "Agregar",
+      "g1": "La propiedad",
+      "g2": "Cómo está construida",
+      "g3": "Instalaciones y techo",
+      "g4": "Seguridad y hogar",
+      "address": "Dirección",
+      "property": "Tipo",
+      "details": "Tamaño y edad",
+      "construction": "Construcción",
+      "foundation": "Cimentación",
+      "siding": "Paredes de afuera",
+      "flooring": "Pisos",
+      "countertops": "Cubiertas",
+      "systems": "Instalaciones",
+      "roof": "Techo",
+      "garage": "Cochera y seguridad",
+      "household": "Hogar"
+    },
+    "doc": {
+      "h": "Tu póliza actual (opcional)",
+      "p": "Una foto o un archivo ayuda al agente a comparar. Solo la ve nuestro equipo.",
+      "doneH": "Mandar mi póliza actual",
+      "doneP": "Una foto o un archivo ayuda al agente a comparar. Solo la ve nuestro equipo.",
+      "photo": "Tomar foto",
+      "file": "Elegir archivo",
+      "more": "Agregar otro",
+      "no": "No la tengo a la mano",
+      "noOk": "No hay problema. También la puedes mandar después de enviar tu solicitud.",
+      "ready": "Se manda con tu solicitud",
+      "wait": "En espera",
+      "up": "Enviando&hellip;",
+      "ok": "Recibido",
+      "bad": "No se envió",
+      "sending": "Enviando. No cierre esta página.",
+      "got": "Ya la tenemos. El agente la verá junto con esta solicitud.",
+      "fail": "No se pudo enviar. Intente otra vez o mándela por texto al 915-594-3777. La solicitud sí se recibió.",
+      "retry": "Intentar otra vez",
+      "type": "Use una foto o un PDF.",
+      "size": "Ese archivo pesa más de 10 MB."
     }
   },
   "bikes": {
@@ -1753,8 +1823,15 @@
     "h1": "¡Hemos recibido su solicitud de cotización!",
     "p": "<b>¡Gracias por elegir Safe House Insurance!</b> Uno de nuestros agentes de seguros revisará personalmente su información y comparará las opciones disponibles para ayudarle a encontrar la cobertura adecuada a un precio competitivo.",
     "diag": "Diagnóstico &middot; no se muestra en el sitio en vivo",
-    "p2": "Un agente se comunicará con usted por teléfono, mensaje de texto o correo electrónico para darle seguimiento a su cotización.",
-    "num": "Su número de solicitud"
+    "num": "Su número de solicitud",
+    "talk": "Hablar ahora: 915-503-1207",
+    "nextH": "Qué sigue",
+    "n1": "Un agente revisa sus respuestas",
+    "n1p": "Una persona con licencia, no un robot.",
+    "n2": "Comparamos aseguradoras",
+    "n2p": "Según sus respuestas y lo que nos pidió.",
+    "n3": "Le contactamos",
+    "n3p": "Por teléfono o correo electrónico, o por mensaje de texto si lo autorizó."
   },
   "trust": {
     "h": "Tu información se queda con nosotros",
@@ -1768,5 +1845,78 @@
   "biz": {
     "resume": "Tienes una solicitud de negocio sin terminar en este dispositivo.",
     "resumeBtn": "Continuarla"
+  },
+  "soft": "¿No tienes un dato a la mano? Continúa: te lo preguntamos otra vez al final.",
+  "side": {
+    "btn": "Mi solicitud",
+    "steps": "Pasos",
+    "h": "Tu solicitud",
+    "empty": "Aquí vas a ver tus respuestas.",
+    "helpH": "¿Dudas? Habla con un agente",
+    "helpP": "Podemos hacerlo contigo por teléfono, en español o en inglés.",
+    "text": "Texto 915-594-3777"
+  },
+  "rent": {
+    "kind": {
+      "h1": "¿Qué rentas?",
+      "sub": "Toca una opción y seguimos.",
+      "label": "Lo que rentas",
+      "apt": "Departamento",
+      "house": "Casa",
+      "condo": "Condominio o townhouse",
+      "room": "Un cuarto"
+    },
+    "value": {
+      "h1": "¿Cuánto costaría reponer tus cosas?",
+      "sub": "Muebles, ropa, electrónicos. Un aproximado está bien.",
+      "label": "Valor de tus cosas",
+      "v1": "Hasta $10,000",
+      "v2": "$10,000 a $20,000",
+      "v3": "$20,000 a $35,000",
+      "v4": "$35,000 a $50,000",
+      "v5": "Más de $50,000"
+    },
+    "pets": {
+      "h1": "¿Tienes mascotas?",
+      "sub": "Algunas aseguradoras lo preguntan y otras no.",
+      "label": "Mascotas",
+      "none": "No tengo",
+      "dog": "Perro",
+      "cat": "Gato",
+      "both": "Perro y gato",
+      "other": "Otra"
+    },
+    "landlord": {
+      "h1": "¿El dueño te pide tener seguro?",
+      "sub": "Casi siempre viene en el contrato de renta.",
+      "label": "El dueño te pide seguro",
+      "y": "Sí",
+      "n": "No"
+    },
+    "insured": {
+      "h1": "¿Tienes seguro de inquilinos hoy?",
+      "sub": "Cualquier respuesta está bien.",
+      "label": "Seguro de inquilinos hoy",
+      "y": "Sí",
+      "n": "No",
+      "l": "Se venció"
+    },
+    "start": {
+      "h1": "¿Para cuándo lo necesitas?",
+      "sub": "Lo puedes cambiar después con tu agente.",
+      "label": "Para cuándo lo necesitas",
+      "s1": "Lo antes posible",
+      "s2": "En los próximos 30 días",
+      "s3": "En más de 30 días",
+      "s4": "Solo estoy comparando"
+    }
+  },
+  "miss": {
+    "h1": "¿Ya tienes alguno de estos datos?",
+    "sub": "Te lo preguntamos por última vez. Si no tienes alguno, continúa y manda tu solicitud de todos modos."
+  },
+  "hrev": {
+    "h1": "Revisa tus respuestas",
+    "sub": "Revisa tu solicitud. Toca Editar para cambiar algo."
   }
 }

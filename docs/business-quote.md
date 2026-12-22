@@ -34,6 +34,35 @@ Every answer is saved on the device as it is typed (localStorage, key
 time. Consents are never saved. Sending clears it. There is no price and no
 promise of one anywhere: an agent prices these, company by company.
 
+## 1b. Nobody is lost over one answer (22 December 2026)
+
+The owner's rule: in business, commercial vehicles, home and renters a missing
+answer never stops the visitor. **Cars and motorcycles keep their required
+fields.** A blank is let through; the `missing` screen asks for all of them once
+more before the review; the review marks what is still blank with **Add**; and
+the request is sent anyway with the list in `form.missingAnswers`. The agent
+page and the AMS `layout` open with **"Still to ask the customer"**. A value
+that looks wrong (a two-digit year) is pointed out once, and a second Continue
+goes on with it. Name, last name, phone and email stay required: without them
+nobody can answer the request. A home's disclosure still has to be accepted.
+
+Also added that day:
+
+- **Plain facts** (`facts`, business only): "I have employees", "I use vehicles
+  for work"… Each names coverages *to review with the agent* (`FACTS` in
+  `tools/bizquote_data.py`). They are suggestions: nothing is ticked until the
+  visitor taps "Add the suggested ones".
+- **USDOT look-up** (`dot`, vehicles only): `/api/usdot?n=` (`server/usdot.js`)
+  reads the FMCSA company census (public data, data.transportation.gov). The
+  visitor confirms the company before anything is filled in; `dotRecord` tells
+  the agent what was found. If the service does not answer, they continue.
+- **Current policy**: a photo or file, on the contact step and on the
+  confirmation. It waits in the browser until the request has its number, then
+  uses the client-documents upload with the note `Current policy for quote
+  request SH-…`, which is how the agent page links it. Optional.
+- **Layout**: named steps, "Your request" and a help card beside the form from
+  1100 px; on a phone the steps are a row and the summary opens from a button.
+
 ## 2. Where it lives
 
 | Piece | File |
@@ -146,7 +175,7 @@ question in the questionnaire is attributed to an insurer.
 
 ## 8. The questions
 
-Generated from `tools/bizquote_data.py`. **R** required, **C** conditional
+Generated from `tools/bizquote_data.py`. **R** asked again if left blank (1b), **C** conditional
 (shown or required only when stated), **O** optional. A screen with a
 condition is skipped unless it holds.
 
@@ -156,6 +185,19 @@ condition is skipped unless it holds.
 |---|---|---|---|
 | What kind of business is it? (`industry`) | select | R |  |
 | Where is the business based? (`state`) | pills | R |  |
+
+#### facts — What applies to your business? (business only)
+
+| Question | Kind | | When |
+| --- | --- | --- | --- |
+| Facts about the business (`facts`) | checks | O |  |
+
+#### dot — USDOT look-up (vehicles only)
+
+| Question | Kind | | When |
+| --- | --- | --- | --- |
+| USDOT number (`usdot`) | text | O | moved here from trucking |
+| What the FMCSA record said (`dotRecord`) | filled in by the form | O | only once confirmed |
 
 #### business — The business
 
@@ -367,7 +409,6 @@ Screen shown when: (coverage: auto) and ((autoUse = Hauling goods for others for
 | Question | Kind | R/C/O | Condition |
 |---|---|---|---|
 | Operating authority (`authority`) | select | R |  |
-| USDOT number (`usdot`) | text | O |  |
 | MC number (`mc`) | text | O |  |
 | What do you haul? (`cargo`) | checks | R |  |
 | Cargo coverage (`cargoLimit`) | select | R |  |

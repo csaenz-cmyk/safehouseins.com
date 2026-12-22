@@ -86,7 +86,19 @@
   },
   "review": {
    "h": "Revisa tus respuestas",
-   "sub": "Revisa todo antes de enviarlo. Toca Editar para cambiar una sección."
+   "sub": "Revisa tu solicitud. Toca Editar para cambiar una sección."
+  },
+  "facts": {
+   "h": "¿Qué aplica a tu negocio?",
+   "sub": "Marca lo que aplique. Te mostramos qué coberturas revisar con tu agente."
+  },
+  "dot": {
+   "h": "¿Tienes número USDOT?",
+   "sub": "Podemos buscar tu empresa en el registro público federal para que escribas menos. Si no tienes, solo continúa."
+  },
+  "missing": {
+   "h": "¿Ya tienes alguno de estos datos?",
+   "sub": "Te lo preguntamos por última vez. Si no tienes alguno, continúa y manda tu solicitud de todos modos."
   }
  },
  "cov": {
@@ -794,6 +806,12 @@
   },
   "zip": {
    "label": "Código postal"
+  },
+  "facts": {
+   "label": "Lo que aplica al negocio"
+  },
+  "dotRecord": {
+   "label": "Registro de la FMCSA confirmado por el cliente"
   }
  },
  "o": {
@@ -1187,6 +1205,15 @@
    "someone-in-house": "Alguien del negocio",
    "an-outside-hr-company-or-peo": "Una empresa externa de RR. HH. o PEO",
    "no-one-in-particular": "Nadie en particular"
+  },
+  "facts": {
+   "we-have-employees": "Tengo empleados",
+   "we-use-vehicles-for-work": "Uso vehículos para trabajar",
+   "we-work-at-customers-homes-or-businesses": "Voy a casas o negocios de clientes",
+   "we-have-a-shop-office-or-warehouse": "Tengo local, oficina o bodega",
+   "we-carry-expensive-tools-or-equipment": "Llevo herramientas o equipo caro",
+   "we-keep-customers-data-or-card-numbers": "Guardo datos o tarjetas de clientes",
+   "we-give-advice-or-professional-services": "Doy asesoría o servicios profesionales"
   }
  },
  "ui": {
@@ -1207,7 +1234,6 @@
   "resume": "Continuar mi solicitud",
   "restart": "Empezar de nuevo",
   "saved": "Guardado en este dispositivo",
-  "reviewEmpty": "No contestaste nada aquí.",
   "reviewCov": "Coberturas",
   "yes": "Sí",
   "no": "No",
@@ -1222,11 +1248,39 @@
   "exAria": "Ver ejemplos: {name}",
   "exWhen": "Cuándo te puede ayudar",
   "exNot": "Normalmente no incluye",
-  "exNote": "Son solo ejemplos. Lo que se cubre depende de cada póliza, sus límites y sus exclusiones."
+  "exNote": "Son solo ejemplos. Lo que se cubre depende de cada póliza, sus límites y sus exclusiones.",
+  "softNote": "¿No tienes un dato a la mano? Continúa: te lo preguntamos otra vez al final.",
+  "tipH": "Para revisar con tu agente",
+  "addSug": "+ Agregar estas {n} coberturas",
+  "addSug1": "+ Agregar esta cobertura",
+  "fromFacts": "Por lo que nos contaste",
+  "dotGo": "Buscar mi empresa",
+  "dotBusy": "Buscando&hellip;",
+  "dotErr": "No pudimos buscarla en este momento. Continúa y llena los datos tú.",
+  "dotNone": "No encontramos ese número. Revísalo o solo continúa.",
+  "dotQ": "¿Es esta tu empresa?",
+  "dotTrucks": "Vehículos: {n}",
+  "dotDrivers": "Conductores: {n}",
+  "dotYes": "Sí, es la mía",
+  "dotNo": "No es esta",
+  "dotDoneH": "Listo",
+  "dotDone": "Llenamos lo que tiene el registro. Puedes cambiar cualquier dato en las siguientes pantallas.",
+  "missH": "Faltan {n} datos",
+  "missH1": "Falta 1 dato",
+  "missP": "Agrégalos si puedes. Si no, manda tu solicitud de todos modos y un agente te los pregunta.",
+  "readyH": "Todo está completo",
+  "readyP": "Dale una revisada rápida y continúa.",
+  "lack": "Falta:",
+  "andMore": "y {n} más",
+  "addIt": "Agregar",
+  "seeAll": "Ver las {n} respuestas",
+  "seeAll1": "Ver 1 respuesta",
+  "sumName": "Negocio",
+  "sumKind": "Tipo",
+  "sumPlace": "Ubicación",
+  "sumStart": "Fecha de inicio"
  },
  "err": {
-  "req": "Por favor contesta esta pregunta.",
-  "pickOne": "Elige al menos una opción.",
   "email": "Escribe un correo válido.",
   "phone": "Escribe un teléfono de 10 dígitos.",
   "zip": "Escribe un código postal de 5 dígitos.",
@@ -1240,8 +1294,7 @@
   "adult": "Los conductores deben tener al menos 16 años.",
   "vin": "El VIN tiene 17 letras y números. Déjalo en blanco si no lo tienes.",
   "own": "Los porcentajes de propiedad suman más de 100%.",
-  "page": "Algunas respuestas necesitan atención.",
-  "cov": "Elige al menos una cobertura.",
+  "page": "Hay algo que no parece correcto. Corrígelo, o toca Continuar otra vez y un agente lo confirma contigo.",
   "none": "&ldquo;{none}&rdquo; no se puede combinar con otras opciones."
  }
 }

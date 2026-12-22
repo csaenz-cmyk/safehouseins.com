@@ -105,21 +105,88 @@ async function line(b, base, l, lang, width, db) {
   await ctx.close();
 }
 
+/* Home and renters with nothing answered: every screen lets the visitor on,
+   the last ask shows what is missing, one answer given there is kept, and the
+   request goes with the list of what is left for the agent, and with a photo
+   of the current policy. The car form, beside it, still asks for its fields. */
+async function blank(b, base, l, lang, width, S) {
+  const tag = `${lang} ${l} ${width}px, blank: `;
+  const ctx = await b.newContext({ viewport: { width, height: 850 },
+    extraHTTPHeaders: S ? { 'CF-Connecting-IP': '198.51.100.' + (1 + Math.floor(Math.random() * 250)) } : {} });
+  const p = await ctx.newPage(); const errs = [], seen = [];
+  p.on('pageerror', (e) => errs.push(String(e)));
+  await p.goto(base + (lang === 'es' ? '/es' : '') + '/quote.html');
+  await p.click(`input[name=type][value=${l}] ~ .tx`);
+  for (let n = 0; n < 25 && await at(p) !== 'contact'; n++) {
+    const s = await at(p); seen.push(s);
+    if (s === 'disclosure') await p.click('.step.on input[value=Agree] + span');
+    if (s === 'missing') {
+      ok(await p.$$eval('#missBox .fl', (f) => f.length) >= 5, tag + 'what is missing is asked once more');
+      const zip = await p.$('#missBox #zip'); await zip.fill('799');
+      await p.click('.step.on [data-next]');
+      ok(await at(p) === 'missing' && await p.isVisible('#e-missing'), tag + 'a ZIP that looks wrong is pointed out');
+      await zip.fill('79925');
+    }
+    if (s === 'hreview') {
+      ok(await p.$$eval('.rvr.miss', (r) => r.length) >= 5 && /79925/.test(await p.textContent('#hrevBox')), tag + 'the review marks what is missing and keeps what was added');
+      await p.click('[data-rev=roof]'); await p.fill('#hRoofYr', '2018'); await p.click('.step.on [data-next]');
+      ok(await at(p) === 'hreview' && /2018/.test(await p.textContent('#hrevBox')), tag + 'Edit comes back to the review');
+    }
+    await p.click('.step.on [data-next]'); await p.waitForTimeout(60);
+    if (await at(p) === s) break;
+  }
+  ok(await at(p) === 'contact', tag + 'reaches the contact step (' + seen.length + ' screens)');
+  ok(await p.evaluate(() => document.querySelector('[data-step=address]').contains(document.getElementById('zip'))), tag + 'the fields went back to their own screen');
+  ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), tag + 'no sideways scroll');
+  if (S) {
+    const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
+    await p.setInputFiles('#docPick label:not(.cam) input', { name: 'my policy.png', mimeType: 'image/png', buffer: png });
+    ok(/my policy/.test(await p.textContent('#docPick')), tag + 'the photo of the policy waits for the request');
+    for (const [k, v] of [['cfn', 'Ana'], ['cln', 'Prueba'], ['cph', '9155550100'], ['cem', 'test@example.com']]) await p.fill('#' + k, v);
+    const sent = p.waitForResponse((r) => r.url().endsWith('/api/quote-request'), { timeout: 8000 });
+    await p.click('#submit');
+    if (l === 'home') { ok(await at(p) === 'contact' && await p.isVisible('#e-contact'), tag + 'the date of birth is asked for once more'); await p.click('#submit'); }
+    const out = await (await sent).json().catch(() => ({}));
+    await p.waitForSelector('#docDone .dmsg.ok', { timeout: 8000 }).catch(() => {});
+    ok(await at(p) === 'done' && !!out.id && await p.isVisible('#doneNext'), tag + 'sent, with what happens next');
+    const db = S.env.DB.raw, r = db.prepare('SELECT * FROM quote_requests').all().find((x) => x.id === out.id) || {};
+    const form = JSON.parse(r.form_json || '{}');
+    ok(/Street address/.test(form.missingAnswers) && !/ZIP/.test(form.missingAnswers), tag + 'the agent is told what is missing: ' + String(form.missingAnswers).slice(0, 60) + '…');
+    const up = db.prepare('SELECT u.id, (SELECT COUNT(*) FROM doc_files f WHERE f.upload_id = u.id) n FROM doc_uploads u WHERE u.note = ?').all('Current policy for quote request ' + out.id);
+    ok(up.length === 1 && up[0].n === 1, tag + 'the policy photo arrived with the request number');
+    const ag = await (await fetch(base + '/agent/requests/' + out.id + '?k=' + r.view_key)).text();
+    ok(ag.includes('Still to ask the customer') && ag.includes(up[0] && up[0].id), tag + 'the agent page shows both');
+  }
+  ok(!errs.length, tag + 'no script errors ' + errs.join(' '));
+  await ctx.close();
+}
+async function strict(b, base, l) {
+  const ctx = await b.newContext(), p = await ctx.newPage();
+  await p.goto(base + '/quote.html');
+  await p.click(`input[name=type][value=${l}] ~ .tx`); await p.click('.step.on [data-next]');
+  await p.click('.step.on input[value=Agree] + span'); await p.click('.step.on [data-next]'); await p.click('.step.on [data-next]');
+  ok(await at(p) === 'address' && await p.isVisible('#e-address'), l + ': still asks for its required fields');
+  ok(await p.evaluate(() => !document.body.classList.contains('qwide')), l + ': keeps its own layout');
+  await ctx.close();
+}
+
 (async () => {
-  let base = URL_, db = null;
+  let base = URL_, db = null, S = null;
   if (!base) {
     const { start } = await import('./devserver.mjs');
-    const S = await start(0);
+    S = await start(0);
     base = 'http://localhost:' + S.port;
     db = () => S.env.DB.raw.prepare('SELECT * FROM quote_requests').all();
   }
   const b = await chromium.launch();
   const cases = [];
-  for (const l of ['car', 'home', 'moto', 'renters']) for (const [lang, w] of [['en', 1440], ['es', 390]]) cases.push([l, lang, w]);
+  for (const l of ['car', 'home', 'moto', 'renters']) for (const [lang, w] of [['en', 1440], ['es', 390]]) cases.push(() => line(b, base, l, lang, w, db));
+  for (const [l, lang, w] of [['home', 'es', 390], ['renters', 'en', 1440]]) cases.push(() => blank(b, base, l, lang, w, S));
+  for (const l of ['car', 'moto']) cases.push(() => strict(b, base, l));
   // Three at a time: independent visitors, without crowding the machine.
   await Promise.all([0, 1, 2].map(async () => {
     for (let c = cases.shift(); c; c = cases.shift()) {
-      await line(b, base, ...c, db).catch((e) => ok(false, c.join(' ') + ': ' + String(e).split('\n')[0]));
+      await c().catch((e) => ok(false, String(e).split('\n')[0]));
     }
   }));
   await b.close();

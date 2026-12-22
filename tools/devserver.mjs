@@ -17,6 +17,7 @@ import { card, cardEvent, referral } from '../server/cards.js';
 import { admin } from '../server/admin.js';
 import { agent } from '../server/agent.js';
 import { apply } from '../server/careers.js';
+import { usdot } from '../server/usdot.js';
 import { documents } from '../server/documents.js';
 import { feedback } from '../server/feedback.js';
 
@@ -54,6 +55,7 @@ export async function start(port = 0, over = {}) {
       const u = new URL(request.url), p = u.pathname;
       let r = null;
       if (p === '/api/quote-request') r = req.method === 'GET' ? await config(env) : await submit(request, env, fetchMail);
+      else if (p === '/api/usdot') r = await usdot(request, env, over.usdotFetch || fetch);
       else if (p === '/api/careers') r = await apply(request, env, fetchMail);
       else if (p.startsWith('/api/documents/')) r = await documents(request, env, fetchMail);
       else if (p === '/api/feedback') r = await feedback(request, env, fetchMail);

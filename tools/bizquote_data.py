@@ -12,9 +12,12 @@ Who uses this file:
 How a question is written: Q(id, kind, ...).
   kind     text textarea money int pct year date email phone zip state usstate
            select pills yn ynu checks list
-  req      True (required), False (optional) or a condition (required when true)
+  req      True, False or a condition. "Required" never stops the visitor: a
+           blank is asked once more on the "missing" page and then goes to the
+           agent in missingAnswers
   show     a condition; a hidden question is never asked, never validated and
            never sent, even if it was answered before it was hidden
+  auto     filled in by the form itself, never shown as a question
   opts     the OPTIONS group of a select/pills/checks question. The values are
            what is sent, in English in both languages; only labels translate.
   items    for kind 'list': the questions asked for each item
@@ -29,6 +32,8 @@ on the server:
   {"lt"/"gt": ["qid", n]}       a number answer is below/above n
   {"set": "qid"}                an answer was given
   {"recent": ["qid", n]}        a year answer is within the last n years
+  {"mode": "business"}          opened as business, not commercial vehicles
+  {"missing": True}             something required is still blank
   {"all": [..]} {"any": [..]} {"not": c}
   In a list item, "@field" names a field of the same item.
 
@@ -42,7 +47,7 @@ of birth, bank or card details. Those are collected when a policy is bound,
 not in a request.
 """
 
-VERSION = '2026-12-17.2'
+VERSION = '2026-12-22'
 
 # --------------------------------------------------------------- coverages ---
 # code → shown on the coverage screen in this order. 'auto' is commercial
@@ -90,8 +95,23 @@ SUGGEST = {
     'Other': ['gl'],
 }
 
+# Plain facts about the business, for someone who does not know the names of
+# the policies. Each one puts coverages on the "to review with your agent"
+# list: a starting point for the conversation, never a statement that a policy
+# is required or enough. Keys are FACTS values.
+FACTS = {
+    'We have employees': ['wc'],
+    'We use vehicles for work': ['auto'],
+    'We work at customers\u2019 homes or businesses': ['gl'],
+    'We have a shop, office or warehouse': ['property'],
+    'We carry expensive tools or equipment': ['equipment'],
+    'We keep customers\u2019 data or card numbers': ['cyber'],
+    'We give advice or professional services': ['pl'],
+}
+
 # ----------------------------------------------------------------- options ---
 OPTIONS = {
+    'facts': list(FACTS.keys()),
     'industry': list(SUGGEST.keys()),
     'yn': ['Yes', 'No'],
     'ynu': ['Yes', 'No', 'Not sure'],
@@ -241,7 +261,20 @@ PAGES = [
         Q('industry', 'select', opts='industry'),
         Q('state', 'pills', opts='state2'),
     ]},
+    # What the business does, in plain words: it suggests coverages to review.
+    # Not asked of someone who came for a commercial vehicle.
+    {'id': 'facts', 'section': 'business', 'show': {'mode': 'business'}, 'qs': [
+        Q('facts', 'checks', req=False, opts='facts'),
+    ]},
     {'id': 'coverages', 'section': None, 'qs': []},   # drawn by the engine
+    # The company's public registration, looked up by its number, so the
+    # screens after it come partly filled in (server/usdot.js).
+    {'id': 'dot', 'section': 'auto', 'show': cov('auto'), 'qs': [
+        Q('usdot', 'text', req=False, max=8),
+        # Never asked: what the registration said, once the visitor confirmed
+        # it is theirs. For the agent.
+        Q('dotRecord', 'text', req=False, auto=True),
+    ]},
     {'id': 'business', 'section': 'business', 'qs': [
         Q('entity', 'select', opts='entity'),
         # A sole proprietor often has no business name: the label says so.
@@ -403,7 +436,6 @@ PAGES = [
     ]},
     {'id': 'trucking', 'section': 'auto', 'show': {'all': [cov('auto'), FOR_HIRE]}, 'qs': [
         Q('authority', 'select', opts='authority'),
-        Q('usdot', 'text', req=False, max=12),
         Q('mc', 'text', req=False, max=12),
         Q('cargo', 'checks', opts='cargo'),
         Q('cargoLimit', 'select', opts='cargoLimit'),
@@ -484,8 +516,17 @@ PAGES = [
         Q('effective', 'date', future=True),
         Q('reason', 'select', req=False, opts='shopReason'),
     ]},
+    # Whatever was left blank, asked once more. Drawn by the engine, and only
+    # when something is missing; it never stops the visitor.
+    {'id': 'missing', 'section': None, 'show': {'missing': True}, 'qs': []},
     {'id': 'review', 'section': None, 'qs': []},     # drawn by the engine
 ]
+
+# The named steps over the form: 0 Coverages, 1 Business, 2 Details (3 is the
+# contact step, which belongs to quote.html).
+STEP = {'start': 0, 'facts': 0, 'coverages': 0, 'dot': 1, 'business': 1, 'owners': 1, 'operations': 1, 'location': 1, 'size': 1}
+for _p in PAGES:
+    _p['step'] = STEP.get(_p['id'], 2)
 
 # The answers that hold the visitor's own words (shown to the agent as typed,
 # never sent anywhere else). Everything is behind the agent's login anyway;
@@ -514,6 +555,8 @@ def check():
             assert q['none'] in OPTIONS[q['opts']], q['id']
     for k in SUGGEST.values():
         assert all(c in COVERAGES for c in k)
+    for k in FACTS.values():
+        assert all(c in COVERAGES for c in k)
     assert set(COV_EN) == set(COVERAGES + EXTRA_CHOICES)
     # A condition may only name a question that exists (or a coverage).
     def walk(c, item_ids=()):
@@ -529,6 +572,10 @@ def check():
                 assert all(x in COV_EN for x in v), v
             elif k == 'set':
                 assert v in seen, v
+            elif k == 'mode':
+                assert v in ('business', 'commercial'), v
+            elif k == 'missing':
+                assert v is True
             else:
                 ref = v[0]
                 if ref.startswith('@'):

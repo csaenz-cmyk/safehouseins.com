@@ -502,3 +502,11 @@ test('the office address and its hours are shown or hidden separately', async ()
   h = await page({ show_address: true, show_hours: false });
   assert.match(h, /6065 Montana/); assert.doesNotMatch(h, /id="open"/);
 });
+
+test('the panel script declares each top-level name once', async () => {
+  // Two tabs once shared `var RF`: the later one emptied the Solicitudes tab.
+  const { readFile } = await import('node:fs/promises');
+  const src = await readFile(new URL('../admin-ui.js', import.meta.url), 'utf8');
+  const names = [...src.matchAll(/^(?:var |function )(\w+)/gm)].map((m) => m[1]);
+  assert.deepEqual(names.filter((n, i) => names.indexOf(n) !== i), []);
+});

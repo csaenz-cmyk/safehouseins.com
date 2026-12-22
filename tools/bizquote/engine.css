@@ -38,9 +38,17 @@
 .bq .bqresb .skip{margin-top:12px;background:none;border:0;font-family:inherit;cursor:pointer}
 .bq .bqrev{margin-top:20px;display:grid;gap:10px}
 .bq .bqsec{border:2px solid var(--line);border-radius:16px;padding:12px 14px;background:#FCFDFF}
-.bq .bqsh{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.bq .bqsh b{font-size:14px;color:var(--navy)}
-.bq .bqedit{background:none;border:0;color:var(--blue);font:inherit;font-size:13px;font-weight:800;cursor:pointer;padding:6px 2px}
+.bq .bqsh{display:flex;align-items:center;gap:10px}
+.bq .bqsh>b{flex:1;min-width:0;font-size:15px;line-height:1.25;color:var(--navy)}
+.bq .bqic{display:grid;place-items:center;flex:0 0 auto;width:36px;height:36px;border-radius:11px;background:var(--ice);color:var(--blue)}
+.bq .bqic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bq .bqsec.miss{border-color:#F0CE86;background:#FFFCF4}
+.bq .bqlack{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;line-height:1.4;color:#7A4E00;font-weight:600}
+.bq .bqlack span{flex:1;min-width:0}
+.bq .bqadd{flex:0 0 auto;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:#FFE9B8;color:#6B4400;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.bq .bqsec details{margin-top:4px}
+.bq .bqsec summary{display:inline-flex;align-items:center;min-height:36px;font-size:13px;font-weight:800;color:var(--blue-d);cursor:pointer}
+.bq .bqedit{min-height:44px;background:none;border:0;color:var(--blue);font:inherit;font-size:13px;font-weight:800;cursor:pointer;padding:6px 2px}
 .bq .bqsec p{font-size:13.5px;color:var(--ink);margin-top:4px}
 .bq .bqsec .meta{color:var(--muted)}
 .bq .bqsec table{width:100%;border-collapse:collapse;margin-top:6px;font-size:13px}
@@ -48,4 +56,27 @@
 .bq .bqsec th{color:var(--muted);font-weight:700;width:46%;padding-right:10px}
 .bq .bqsec td{color:var(--ink);font-weight:600}
 .bq h1:focus{outline:none}
+.bq .bqtip{margin-top:16px;padding:14px 16px;border-radius:16px;background:#EFF5FF;font-size:14px;line-height:1.45;color:#33425C;text-align:left}
+.bq .bqtip[hidden],.bq .addbtn[hidden]{display:none}
+.bq .bqtip b{display:block;font-size:14.5px;color:var(--navy);font-weight:800}
+.bq .bqtip small{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.bq .bqtip p{margin-top:3px;font-weight:600}
+.bq .bqtip.ok{background:#E7F6EE}.bq .bqtip.amber{background:#FFF6E0}
+.bq .bqtip .addbtn{margin-top:10px;background:#fff}
+.bq .bqtwo{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bq .bqtwo .btn{flex:1 1 130px;width:auto;margin:0;padding:12px 16px;font-size:14.5px}
+.bq .bqfacts .opt{padding:15px 16px}
+.bq .bqfacts .opt .tx b{font-size:15.5px;font-weight:700}
+.bq .bqsoft{margin-top:12px;text-align:center;font-size:13px;line-height:1.45;font-weight:600;color:var(--muted);text-wrap:balance}
+.bq .bqdotmsg{display:flex;align-items:center;gap:9px;margin-top:14px;font-size:14px;font-weight:600;color:var(--muted)}
+.bq .bqdotmsg .dot{width:16px;height:16px;flex:0 0 auto;border-radius:99px;border:2.5px solid #DCE7F8;border-top-color:var(--blue);animation:sp .9s linear infinite}
+.bq .bqgrp{margin-top:14px;border:2px solid var(--line);border-radius:18px;padding:0 14px 14px;background:#fff}
+.bq .bqgrp:not([open]){padding-bottom:0}
+.bq .bqgrp summary{display:flex;align-items:center;gap:10px;min-height:52px;cursor:pointer;list-style:none}
+.bq .bqgrp summary::-webkit-details-marker{display:none}
+.bq .bqgrp summary b{flex:1;font-size:15px;color:var(--navy)}
+.bq .bqgrp summary em{min-width:26px;height:26px;padding:0 8px;display:grid;place-items:center;border-radius:99px;background:#FFE9B8;color:#6B4400;font-style:normal;font-size:13px;font-weight:800}
+.bq .bqgrp summary::after{content:'';width:9px;height:9px;margin:0 4px 4px 2px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg)}
+.bq .bqgrp[open] summary::after{transform:rotate(225deg);margin-bottom:-4px}
+.bq .bqgrp .fl:first-of-type{margin-top:2px}
 @media(max-width:420px){.bq .bqsec th{width:42%}}

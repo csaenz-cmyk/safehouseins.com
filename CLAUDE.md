@@ -223,6 +223,15 @@ never consents. Never ask SSN, FEIN or owners' dates of birth there. Read
 `tools/linesbrowser.js` sends the other lines (car, home, motorcycle, renters)
 from the first card to the confirmation, in both languages.
 
+**A missing answer never stops anyone, except on cars and motorcycles.** The
+owner's rule for business, commercial vehicles, home and renters: a blank goes
+through, is asked once more on the "missing" screen, and then the request is
+sent with `missingAnswers` for the agent. Do not add a blocking required field
+to those four; only name, last name, phone, email and the home disclosure stop.
+Home and renters do it in `quote.html` (`ASK`), business in the engine.
+`/api/usdot` looks a trucking company up in the public FMCSA data, and the
+photo of the current policy goes through `/api/documents`.
+
 **The request form (`/request`, `/es/request`) is for the lines nobody can
 rate online** that are not business: Mexico tourist auto and mobile homes.
 `REQUEST_LINES` in `server/lines.js` still lists the six business lines that

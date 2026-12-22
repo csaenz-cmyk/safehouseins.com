@@ -38,6 +38,7 @@ def schema():
         'extra': D.EXTRA_CHOICES,
         'all': D.COVERAGES + D.EXTRA_CHOICES,
         'suggest': D.SUGGEST,
+        'facts': D.FACTS,
         'covEn': D.COV_EN,
     }
 

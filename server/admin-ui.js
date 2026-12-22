@@ -392,7 +392,6 @@ function settings(){
 var JST={sent:['Enviado','ok'],failed:['Falló','bad'],pending:['Pendiente','warn'],test:['Prueba',''],'needs-turnstile':['Sin Turnstile','warn']};
 function jpill(s){var x=JST[s]||[s,''];return '<span class="pill '+x[1]+'">'+x[0]+'</span>'}
 var POS={'Customer Service Representative':'Servicio al cliente','Sales Representative':'Ventas','Both Positions':'Ambos puestos'};
-var JF={tests:false};
 // Where each applicant stands. The labels are the agency's own words.
 var JSS={new:'blue',review:'warn',interview:'ok',hired:'ok',rejected:'bad'};
 function spill(st,labels){return '<span class="pill '+(JSS[st]||'')+'">'+h((labels||{})[st]||st)+'</span>'}
@@ -422,7 +421,6 @@ function jobs(){
     [].forEach.call(MAIN.querySelectorAll('tr.click'),function(tr){tr.onclick=tr.onkeydown=function(e){if(e.type==='keydown'&&e.key!=='Enter')return;location.hash='job/'+tr.getAttribute('data-id')}});
   });
 }
-var POS={'Customer Service Representative':1,'Sales Representative':1,'Both Positions':1};
 function job(id){
   return api('GET','/applications/'+id).then(function(d){
     var a=d.application,L=d.labels;
@@ -510,19 +508,19 @@ function doc(id){
 }
 // ------------------------------------------------------------ reviews ---
 // Answers from safehouseins.com/review. Private: never published.
-var RF={show:'pending',verdict:'all',tests:false};
+var VF={show:'pending',verdict:'all',tests:false};
 function starTxt(n){n=+n||0;return '<span class="stars" aria-label="'+n+' de 5">'+'★★★★★'.slice(0,n)+'<span class="soff">'+'★★★★★'.slice(0,5-n)+'</span></span>'}
 function agentBySlug(sl){if(!sl)return '';for(var k in AG)if(AG[k].slug===sl)return AG[k].name;return sl}
 function reviews(){
-  var qs='?show='+RF.show+'&verdict='+RF.verdict+(RF.tests?'&tests=1':'');
+  var qs='?show='+VF.show+'&verdict='+VF.verdict+(VF.tests?'&tests=1':'');
   return api('GET','/feedback'+qs).then(function(d){
     var s=d.summary;
     MAIN.innerHTML='<div class="row"><div class="grow"><h1>Reseñas</h1><p class="sub">Lo que contestan los clientes en safehouseins.com/review. Es privado: no se publica en ningún lado. Las malas llegan también a contact@.</p></div></div>'
     +'<div class="kpis"><div class="kpi"><small>Respuestas (90 días)</small><b>'+s.n+'</b></div><div class="kpi"><small>Promedio</small><b>'+(s.avg==null?'—':s.avg.toFixed(1)+' ★')+'</b></div><div class="kpi"><small>Bien</small><b>'+s.good+'</b></div><div class="kpi"><small>Mal</small><b>'+s.bad+'</b></div></div>'
     +'<p class="note">El link para mandar: <b>https://www.safehouseins.com/review</b> (español: <b>/es/review</b>). Agrega <b>?a=</b> y la dirección de la tarjeta del agente para saber de quién era el cliente.</p>'
-    +'<div class="row" style="gap:8px;margin:12px 0">'+[['pending','Por atender'],['handled','Atendidas'],['all','Todas']].map(function(x){return '<button class="btn sm'+(RF.show===x[0]?' pri':'')+'" data-sh="'+x[0]+'">'+x[1]+'</button>'}).join('')
-    +'<span style="width:12px"></span>'+[['all','Bien y mal'],['bad','Solo mal'],['good','Solo bien']].map(function(x){return '<button class="btn sm'+(RF.verdict===x[0]?' pri':'')+'" data-vd="'+x[0]+'">'+x[1]+'</button>'}).join('')
-    +'<label class="chk" style="margin-left:8px"><input type="checkbox" id="rt"'+(RF.tests?' checked':'')+'> Incluir pruebas</label></div>'
+    +'<div class="row" style="gap:8px;margin:12px 0">'+[['pending','Por atender'],['handled','Atendidas'],['all','Todas']].map(function(x){return '<button class="btn sm'+(VF.show===x[0]?' pri':'')+'" data-sh="'+x[0]+'">'+x[1]+'</button>'}).join('')
+    +'<span style="width:12px"></span>'+[['all','Bien y mal'],['bad','Solo mal'],['good','Solo bien']].map(function(x){return '<button class="btn sm'+(VF.verdict===x[0]?' pri':'')+'" data-vd="'+x[0]+'">'+x[1]+'</button>'}).join('')
+    +'<label class="chk" style="margin-left:8px"><input type="checkbox" id="rt"'+(VF.tests?' checked':'')+'> Incluir pruebas</label></div>'
     +'<div class="tbl"><table><thead><tr><th>Fecha</th><th>Respuesta</th><th>Cliente</th><th>Qué dijo</th><th>Estatus</th></tr></thead><tbody>'
     +(d.feedback.length?d.feedback.map(function(f){var bad=f.verdict==='bad';return '<tr class="click'+(bad&&!f.handled_at?' jnew':'')+'" data-id="'+h(f.id)+'" tabindex="0"><td>'+fmtDate(f.created_at)+'</td>'
       +'<td>'+(bad?'<span class="pill bad">Mal</span>':'<span class="pill ok">Bien</span>')+' '+starTxt(f.stars)+'</td>'
@@ -530,9 +528,9 @@ function reviews(){
       +'<td class="meta">'+h(f.excerpt||'—')+'</td><td>'+(f.handled_at?'<span class="pill ok">Atendida</span>':bad?'<span class="pill bad">Por atender</span>':'<span class="pill">Nueva</span>')+'</td></tr>'}).join('')
       :'<tr><td colspan="5" class="empty">No hay respuestas.</td></tr>')
     +'</tbody></table></div>';
-    [].forEach.call(MAIN.querySelectorAll('[data-sh]'),function(b){b.onclick=function(){RF.show=b.getAttribute('data-sh');route()}});
-    [].forEach.call(MAIN.querySelectorAll('[data-vd]'),function(b){b.onclick=function(){RF.verdict=b.getAttribute('data-vd');route()}});
-    document.getElementById('rt').onchange=function(){RF.tests=this.checked;route()};
+    [].forEach.call(MAIN.querySelectorAll('[data-sh]'),function(b){b.onclick=function(){VF.show=b.getAttribute('data-sh');route()}});
+    [].forEach.call(MAIN.querySelectorAll('[data-vd]'),function(b){b.onclick=function(){VF.verdict=b.getAttribute('data-vd');route()}});
+    document.getElementById('rt').onchange=function(){VF.tests=this.checked;route()};
     [].forEach.call(MAIN.querySelectorAll('tr.click'),function(tr){tr.onclick=tr.onkeydown=function(e){if(e.type==='keydown'&&e.key!=='Enter')return;location.hash='review/'+tr.getAttribute('data-id')}});
   });
 }

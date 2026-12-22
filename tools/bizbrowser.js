@@ -106,6 +106,12 @@ async function fillScreen(page) {
   }
 }
 
+// Continue until the screen is `id` (the plain-facts and USDOT screens are
+// optional and answer nothing by themselves here).
+async function to(page, id) {
+  for (let n = 0; n < 6 && await screenId(page) !== id; n++) await next(page);
+  return screenId(page);
+}
 // The page scrolls smoothly to the top of each screen; a click aimed at a
 // point on it can land beside its target, so the choice is made on the input.
 const pick = (page, sel) => page.$eval(sel, e => e.click());
@@ -152,6 +158,7 @@ async function run(browser, c) {
   await fillScreen(page);
   let at = await next(page);
   seen.push(at);
+  if (at === 'facts') { at = await next(page); seen.push(at); }
   if (at === 'coverages') {
     for (const cv of c.cov || []) {
       const box = await page.$(`input[name=bqcov][value="${cv}"]`);
@@ -202,7 +209,7 @@ async function walk(page, cov, state = 'TX') {
   await page.waitForSelector('#bizRoot .bq');
   if (await page.$(`[data-w="state"] input[value="${state}"]`)) await pick(page, `[data-w="state"] input[value="${state}"]`);
   await fillScreen(page);
-  let at = await next(page);
+  let at = await to(page, 'coverages');
   for (const cv of cov || []) {
     const box = await page.$(`input[name=bqcov][value="${cv}"]`);
     if (box && !await box.isChecked()) await box.evaluate(b => b.click());
@@ -210,6 +217,7 @@ async function walk(page, cov, state = 'TX') {
   for (let n = 0; n < 40 && at !== 'review'; n++) { await fillScreen(page); at = await next(page); }
   await next(page);
 }
+const ONLY = process.env.ONLY || '';   // run the jobs whose code mentions this
 module.exports = { fillScreen, next, screenId, walk };
 if (require.main === module) (async () => {
   if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
@@ -301,7 +309,7 @@ if (require.main === module) (async () => {
         await page.waitForSelector('#bizRoot .bq');
         const opts = await page.evaluate(() => window.SHBIZ_SCHEMA.options.hazards.length);
         const sp = await page.$$eval('#bizRoot [data-w="industry"] option', o => o.length);
-        await fillScreen(page); await next(page);
+        await fillScreen(page); await to(page, 'coverages');
       const btns = await page.$$('#bizRoot .bqinfo');
       ok(btns.length === 10, 'examples: a button on each of the ten coverages (' + btns.length + ')');
       const wc = page.locator('[aria-controls="bqx-wc"]');
@@ -342,7 +350,7 @@ if (require.main === module) (async () => {
         const { ctx, page } = await open(browser, u);
         await page.click('[data-step="type"] [data-next]');
         await page.waitForSelector('#bizRoot .bq');
-        await fillScreen(page); await next(page);
+        await fillScreen(page); await to(page, 'coverages');
         ok(await page.$eval(`input[name=bqcov][value="${cv}"]`, b => b.checked), `${u}: ${cv} ticked`);
         await ctx.close();
       }
@@ -355,7 +363,7 @@ if (require.main === module) (async () => {
         await page.click('[data-step="type"] [data-next]');
         await page.waitForSelector('#bizRoot .bq');
         await pick(page, '[data-w="state"] input[value="TX"]');
-        await fillScreen(page); await next(page); await next(page);   // start, coverages → business
+        await fillScreen(page); await to(page, 'business');
         const yr = String(new Date().getFullYear());
         // Years of experience: asked always, required only of a business under 3.
         const optMark = () => page.$eval('[data-opt="experience"]', e => e.textContent.trim());
@@ -363,10 +371,78 @@ if (require.main === module) (async () => {
         ok(await optMark() === '', 'experience required for a business under 3 years old');
         await page.fill('#bq-yearStarted', '2001');
         ok(await optMark() !== '', 'and optional for an older one');
+        await page.fill('#bq-yearStarted', '12');
         await page.click('[data-bq="next"]');
-        ok(await page.$$eval('#bizRoot .bad', b => b.length) > 0, 'Continue with required answers missing shows errors');
+        ok(await screenId(page) === 'business' && await page.$$eval('#bizRoot .bad', b => b.length) === 1, 'a value that looks wrong is pointed out, blanks are not');
+        await page.click('[data-bq="next"]');
+        ok(await screenId(page) === 'owners', 'and a second Continue goes on with it');
         await ctx.close();
       }
+    });
+
+    // ---- nothing answered: asked once more, then sent all the same --------
+    jobs.push(async () => {
+      const { ctx, page } = await open(browser, '/quote.html?type=business');
+      await page.click('[data-step="type"] [data-next]');
+      await page.waitForSelector('#bizRoot .bq');
+      const seen = [];
+      for (let n = 0; n < 20 && seen[seen.length - 1] !== 'missing'; n++) seen.push(await next(page));
+      ok(has(seen, 'missing'), 'blank form: walks to the last ask without stopping (' + seen.length + ' screens)');
+      ok(await page.$$eval('#bizRoot .bqgrp', g => g.length) >= 5, 'blank form: what is missing, by section');
+      await page.click('.bqgrp:has(#bq-legalName) summary');
+      await page.fill('#bq-legalName', 'Blank Test LLC');
+      ok(await next(page) === 'review' && await page.$$eval('#bizRoot .bqsec.miss', g => g.length) >= 5, 'blank form: the review marks what is still missing');
+      ok(/Blank Test LLC/.test(await page.$eval('#bizRoot .bqrev', e => e.textContent)), 'blank form: what was just added is there');
+      await page.click('#bizRoot .bqadd'); await page.waitForTimeout(120);
+      ok(await screenId(page) !== 'review', 'review: Add opens that section');
+      await page.click('#bizRoot [data-bq="review"]'); await page.waitForTimeout(120);
+      ok(await screenId(page) === 'review', 'and saving comes back to the review');
+      await next(page);
+      if (!REMOTE) {
+        await page.fill('#cfn', 'Ana'); await page.fill('#cln', 'Prueba'); await page.fill('#cph', '9155550100'); await page.fill('#cem', 'test@example.com');
+        const sent = page.waitForResponse(r => r.url().endsWith('/api/quote-request'));
+        await page.click('#submit');
+        const res = await sent, form = JSON.parse(res.request().postData()).form;
+        ok(res.status() === 200, 'blank form: accepted by the server');
+        ok(form.coverageCodes.join() === 'advice', 'blank form: no coverage ticked goes as "help me choose"');
+        ok(/(^|;)yearStarted(;|$)/.test(form.missingAnswers) && !/legalName/.test(form.missingAnswers), 'blank form: the agent gets the list of what is missing');
+      }
+      ok(!page.errors.length, 'blank form: no script errors ' + page.errors.join(' '));
+      await ctx.close();
+    });
+
+    // ---- plain facts suggest coverages; the USDOT look-up ----------------
+    jobs.push(async () => {
+      const { ctx, page } = await open(browser, '/es/quote.html?type=business');
+      const REC = { usdot: '300571', legalName: 'EXAMPLE FREIGHT INC', dba: '', active: true, street: '1 TEST ST', city: 'EL PASO', state: 'TX', zip: '79925', trucks: '4', drivers: '5', mc: '203504' };
+      await ctx.route('**/api/usdot?n=*', r => r.fulfill({ json: /300571/.test(r.request().url()) ? { found: true, company: REC } : { found: false } }));
+      await page.click('[data-step="type"] [data-next]');
+      await page.waitForSelector('#bizRoot .bq');
+      await pick(page, '[data-w="state"] input[value="TX"]');
+      await next(page);
+      for (const f of ['We have employees', 'We use vehicles for work']) await page.click(`.bqfacts label:has(input[value="${f}"])`);
+      ok(/Compensación/.test(await page.textContent('#bqtip')) && /Vehículos/.test(await page.textContent('#bqtip')), 'facts: name the coverages to review');
+      if (SHOTS) await page.screenshot({ path: path.join(SHOTS, 'facts-es.png'), fullPage: true });
+      await next(page);
+      ok(await page.$$eval('input[name=bqcov]:checked', b => b.length) === 0, 'facts: suggest, never tick by themselves');
+      await page.click('[data-bq="addsug"]');
+      ok((await page.$$eval('input[name=bqcov]:checked', b => b.map(x => x.value))).sort().join() === 'auto,wc', 'facts: one tap adds the suggested ones');
+      await next(page);
+      ok(await screenId(page) === 'dot', 'vehicles: the USDOT screen');
+      await page.fill('#bq-usdot', '99'); await page.click('[data-bq="dotgo"]');
+      await page.waitForSelector('.bqdotmsg:not(:has(.dot))');
+      ok(!await page.$('[data-bq="dotyes"]'), 'USDOT: an unknown number says so');
+      await page.fill('#bq-usdot', '300571'); await page.click('[data-bq="dotgo"]');
+      await page.waitForSelector('[data-bq="dotyes"]');
+      ok(await page.evaluate(() => !window.SHBiz.payload().business.legalName), 'USDOT: nothing is filled before it is confirmed');
+      if (SHOTS) await page.screenshot({ path: path.join(SHOTS, 'dot-es.png'), fullPage: true });
+      await page.click('[data-bq="dotyes"]');
+      await next(page);
+      ok(await page.inputValue('#bq-legalName') === 'EXAMPLE FREIGHT INC', 'USDOT: confirmed, the name is filled in');
+      const pay = await page.evaluate(() => window.SHBiz.payload());
+      ok(pay.location.zip === '79925' && /300571 - Active/.test(pay.auto.dotRecord), 'USDOT: address filled and the record noted for the agent');
+      ok(pay.business.facts === 'We have employees; We use vehicles for work', 'facts: sent in English');
+      await ctx.close();
     });
 
     // ---- save and resume ---------------------------------------------------
@@ -376,7 +452,7 @@ if (require.main === module) (async () => {
         await page.click('[data-step="type"] [data-next]');
         await page.waitForSelector('#bizRoot .bq');
         await pick(page, '[data-w="state"] input[value="TX"]');
-        await fillScreen(page); await next(page); await next(page);
+        await fillScreen(page); await to(page, 'business');
         await page.fill('#bq-legalName', 'Resume Test LLC');
         await page.waitForTimeout(400);
         await page.goto(BASE + '/quote.html', { waitUntil: 'load' });
@@ -387,7 +463,7 @@ if (require.main === module) (async () => {
         ok(await page.evaluate(() => !/sms|consent/i.test(localStorage.getItem('shq-biz-v1'))), 'the saved copy holds no consent');
         if (SHOTS) await page.screenshot({ path: path.join(SHOTS, 'resume-en.png'), fullPage: true });
         // Back from the first questionnaire screen returns to the card choice.
-        await page.click('#back'); await page.click('#back'); await page.click('#back');
+        for (let n = 0; n < 6 && await page.$eval('[data-step="biz"]', s => s.classList.contains('on')); n++) await page.click('#back');
         ok(await page.$eval('[data-step="type"]', s => s.classList.contains('on')), 'Back walks out to the card choice');
         await ctx.close();
       }
@@ -414,6 +490,7 @@ if (require.main === module) (async () => {
       }
     });
 
+    if (ONLY) jobs.splice(0, jobs.length, ...jobs.filter(j => String(j).includes(ONLY)));
     // Three visitors at a time: the cases do not depend on each other, and one
     // that breaks does not stop the rest.
     await Promise.all([0, 1, 2].map(async () => {
