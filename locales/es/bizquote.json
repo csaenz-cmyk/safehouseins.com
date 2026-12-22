@@ -92,43 +92,83 @@
  "cov": {
   "gl": {
    "name": "Responsabilidad civil general",
-   "desc": "Lesiones y daños que causes a otras personas"
+   "desc": "Lesiones y daños que causes a otras personas",
+   "ex1": "Un cliente se resbala en tu tienda y se lastima.",
+   "ex2": "Rompes una ventana mientras trabajas en la casa de un cliente.",
+   "ex3": "Otro negocio dice que tu anuncio copió el suyo.",
+   "not": "lesiones de tus propios empleados, tu propiedad ni tus vehículos."
   },
   "bop": {
    "name": "Póliza para dueños de negocio (BOP)",
-   "desc": "Responsabilidad civil y propiedad juntas, para negocios pequeños"
+   "desc": "Responsabilidad civil y propiedad juntas, para negocios pequeños",
+   "ex1": "Un incendio daña tu local y tu inventario.",
+   "ex2": "Un cliente se tropieza en la entrada y se lastima.",
+   "ex3": "Tienes que cerrar por reparaciones después de un incendio cubierto y pierdes ingresos.",
+   "not": "lesiones de empleados, vehículos ni errores en trabajo profesional."
   },
   "wc": {
    "name": "Compensación para trabajadores",
-   "desc": "Empleados que se lastiman en el trabajo"
+   "desc": "Empleados que se lastiman en el trabajo",
+   "ex1": "Un empleado se cae de una escalera y necesita un doctor.",
+   "ex2": "Un cocinero se quema la mano en tu cocina.",
+   "ex3": "Un trabajador se lastima la espalda cargando cajas y falta varias semanas.",
+   "not": "lesiones de clientes o visitantes. Eso es responsabilidad civil general."
   },
   "pl": {
    "name": "Responsabilidad civil profesional (E&amp;O)",
-   "desc": "Errores en tu trabajo o asesoría profesional"
+   "desc": "Errores en tu trabajo o asesoría profesional",
+   "ex1": "Te equivocas en la contabilidad de un cliente y paga una multa.",
+   "ex2": "Un error en tu diseño obliga a rehacer el trabajo.",
+   "ex3": "Un cliente dice que perdió dinero por tu asesoría.",
+   "not": "lesiones ni daños a propiedad. Eso es responsabilidad civil general."
   },
   "property": {
    "name": "Propiedad comercial",
-   "desc": "Tu edificio, equipo e inventario"
+   "desc": "Tu edificio, equipo e inventario",
+   "ex1": "Un incendio destruye tu equipo.",
+   "ex2": "Alguien entra a robar y se lleva tu inventario.",
+   "ex3": "El granizo daña el techo de tu edificio.",
+   "not": "daños por inundación ni las herramientas que llevas a las obras."
   },
   "auto": {
    "name": "Vehículos comerciales",
-   "desc": "Carros, camionetas, vans y tráileres del negocio"
+   "desc": "Carros, camionetas, vans y tráileres del negocio",
+   "ex1": "Tu chofer choca con otro carro mientras hace una entrega.",
+   "ex2": "Se roban tu camioneta de trabajo en la noche.",
+   "ex3": "Tu tráiler tiene un accidente mientras lleva una carga.",
+   "not": "las herramientas o la mercancía que llevas. Eso necesita su propia cobertura."
   },
   "cyber": {
    "name": "Responsabilidad cibernética",
-   "desc": "Robo de datos, ransomware y fraude en pagos"
+   "desc": "Robo de datos, ransomware y fraude en pagos",
+   "ex1": "Un ransomware bloquea tus computadoras y no puedes trabajar.",
+   "ex2": "Alguien roba los números de tarjeta de tus clientes y tienes que avisarles.",
+   "ex3": "Un correo falso engaña a un empleado para que mande un pago.",
+   "not": "reponer una computadora perdida o robada."
   },
   "umbrella": {
    "name": "Umbrella comercial",
-   "desc": "Responsabilidad civil adicional sobre tus otras pólizas"
+   "desc": "Responsabilidad civil adicional sobre tus otras pólizas",
+   "ex1": "Un choque grave cuesta más de lo que paga tu póliza de vehículos comerciales.",
+   "ex2": "La lesión de un cliente cuesta más que el límite de tu responsabilidad civil general.",
+   "ex3": "Un contrato te pide límites más altos que los de tus pólizas.",
+   "not": "daños a tu propia propiedad. Además, necesita otras pólizas debajo."
   },
   "equipment": {
    "name": "Herramientas y equipo",
-   "desc": "Herramientas y equipo fuera de tu taller"
+   "desc": "Herramientas y equipo fuera de tu taller",
+   "ex1": "Se roban tus herramientas de una obra.",
+   "ex2": "Tu compresor se daña de camino a un trabajo.",
+   "ex3": "Una máquina que rentaste se daña mientras la usas.",
+   "not": "el desgaste normal ni la camioneta que lleva las herramientas."
   },
   "epli": {
    "name": "Prácticas laborales (EPLI)",
-   "desc": "Reclamos de empleados"
+   "desc": "Reclamos de empleados",
+   "ex1": "Un exempleado dice que lo despediste injustamente.",
+   "ex2": "Alguien que no contrataste dice que fue por su edad.",
+   "ex3": "Un empleado reporta acoso de un supervisor.",
+   "not": "lesiones en el trabajo ni salarios sin pagar."
   },
   "advice": {
    "name": "No estoy seguro &mdash; ayúdenme a elegir",
@@ -1177,7 +1217,12 @@
   "perYear": "al año",
   "stateLabel": "Estado",
   "next": "Sigue: {name}",
-  "commercialH": "Vehículos comerciales"
+  "commercialH": "Vehículos comerciales",
+  "exBtn": "Ver ejemplos",
+  "exAria": "Ver ejemplos: {name}",
+  "exWhen": "Cuándo te puede ayudar",
+  "exNot": "Normalmente no incluye",
+  "exNote": "Son solo ejemplos. Lo que se cubre depende de cada póliza, sus límites y sus exclusiones."
  },
  "err": {
   "req": "Por favor contesta esta pregunta.",

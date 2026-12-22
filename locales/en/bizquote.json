@@ -92,43 +92,83 @@
  "cov": {
   "gl": {
    "name": "General liability",
-   "desc": "Injuries and property damage you cause to others"
+   "desc": "Injuries and property damage you cause to others",
+   "ex1": "A customer slips in your store and gets hurt.",
+   "ex2": "You break a client&rsquo;s window while working at their house.",
+   "ex3": "Another business says your ad copied theirs.",
+   "not": "injuries to your own employees, your own property or your vehicles."
   },
   "bop": {
    "name": "Business owners policy (BOP)",
-   "desc": "Liability and property together, for small businesses"
+   "desc": "Liability and property together, for small businesses",
+   "ex1": "A fire damages your shop and your inventory.",
+   "ex2": "A customer trips on your doorstep and gets hurt.",
+   "ex3": "You have to close for repairs after a covered fire and lose income.",
+   "not": "employee injuries, vehicles or mistakes in professional work."
   },
   "wc": {
    "name": "Workers&rsquo; compensation",
-   "desc": "Employees hurt on the job"
+   "desc": "Employees hurt on the job",
+   "ex1": "An employee falls off a ladder and needs a doctor.",
+   "ex2": "A cook burns a hand in your kitchen.",
+   "ex3": "A worker hurts their back lifting boxes and misses weeks of work.",
+   "not": "injuries to customers or visitors. That is general liability."
   },
   "pl": {
    "name": "Professional liability (E&amp;O)",
-   "desc": "Mistakes in your professional work or advice"
+   "desc": "Mistakes in your professional work or advice",
+   "ex1": "You make a mistake in a client&rsquo;s books and they pay a penalty.",
+   "ex2": "An error in your design means the work has to be redone.",
+   "ex3": "A client says your advice made them lose money.",
+   "not": "injuries or property damage. That is general liability."
   },
   "property": {
    "name": "Commercial property",
-   "desc": "Your building, equipment and inventory"
+   "desc": "Your building, equipment and inventory",
+   "ex1": "A fire destroys your equipment.",
+   "ex2": "Someone breaks in and steals your inventory.",
+   "ex3": "Hail damages the roof of your building.",
+   "not": "flood damage, or tools you take to job sites."
   },
   "auto": {
    "name": "Commercial vehicles",
-   "desc": "Cars, trucks, vans and semis used for the business"
+   "desc": "Cars, trucks, vans and semis used for the business",
+   "ex1": "Your driver hits another car while making a delivery.",
+   "ex2": "Your work truck is stolen overnight.",
+   "ex3": "Your semi is in an accident while hauling a load.",
+   "not": "the tools or goods you carry. Those need their own coverage."
   },
   "cyber": {
    "name": "Cyber liability",
-   "desc": "Data breaches, ransomware and payment fraud"
+   "desc": "Data breaches, ransomware and payment fraud",
+   "ex1": "Ransomware locks your computers and you can&rsquo;t work.",
+   "ex2": "Someone steals your customers&rsquo; card numbers and you have to notify them.",
+   "ex3": "A fake email tricks an employee into sending a payment.",
+   "not": "replacing a lost or stolen computer."
   },
   "umbrella": {
    "name": "Commercial umbrella",
-   "desc": "Extra liability above your other policies"
+   "desc": "Extra liability above your other policies",
+   "ex1": "A serious crash costs more than your commercial auto policy pays.",
+   "ex2": "A customer&rsquo;s injury costs more than your general liability limit.",
+   "ex3": "A contract asks for higher limits than your policies have.",
+   "not": "damage to your own property. It also needs other policies underneath it."
   },
   "equipment": {
    "name": "Tools and equipment",
-   "desc": "Tools and equipment away from your shop"
+   "desc": "Tools and equipment away from your shop",
+   "ex1": "Your tools are stolen from a job site.",
+   "ex2": "Your compressor is damaged on the way to a job.",
+   "ex3": "A machine you rented is damaged while you&rsquo;re using it.",
+   "not": "normal wear, or the truck that carries the tools."
   },
   "epli": {
    "name": "Employment practices (EPLI)",
-   "desc": "Claims from employees"
+   "desc": "Claims from employees",
+   "ex1": "A former employee says you fired them unfairly.",
+   "ex2": "Someone you didn&rsquo;t hire says it was because of their age.",
+   "ex3": "An employee reports harassment by a supervisor.",
+   "not": "injuries on the job or unpaid wages."
   },
   "advice": {
    "name": "Not sure &mdash; help me choose",
@@ -1177,7 +1217,12 @@
   "perYear": "per year",
   "stateLabel": "State",
   "next": "Next: {name}",
-  "commercialH": "Commercial vehicles"
+  "commercialH": "Commercial vehicles",
+  "exBtn": "Examples",
+  "exAria": "Examples: {name}",
+  "exWhen": "When it can help",
+  "exNot": "Usually doesn&rsquo;t include",
+  "exNote": "These are only examples. What is covered depends on each policy, its limits and its exclusions."
  },
  "err": {
   "req": "Please answer this one.",

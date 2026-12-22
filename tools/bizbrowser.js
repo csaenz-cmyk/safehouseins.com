@@ -301,7 +301,19 @@ if (require.main === module) (async () => {
         await page.waitForSelector('#bizRoot .bq');
         const opts = await page.evaluate(() => window.SHBIZ_SCHEMA.options.hazards.length);
         const sp = await page.$$eval('#bizRoot [data-w="industry"] option', o => o.length);
-        ok(opts === 21 && sp > 1, 'D: 21 activity choices in the Spanish form (' + opts + ')');
+        await fillScreen(page); await next(page);
+      const btns = await page.$$('#bizRoot .bqinfo');
+      ok(btns.length === 10, 'examples: a button on each of the ten coverages (' + btns.length + ')');
+      const wc = page.locator('[aria-controls="bqx-wc"]');
+      ok(!await page.isVisible('#bqx-wc'), 'examples: closed to begin with');
+      await wc.click();
+      ok(await page.isVisible('#bqx-wc') && await wc.getAttribute('aria-expanded') === 'true', 'examples: opens');
+      ok(await page.$$eval('input[name=bqcov]:checked', b => b.length) === 0, 'examples: opening them ticks nothing');
+      await page.locator('.bqcl:has(input[value="wc"])').click();
+      ok(await page.isChecked('input[value="wc"]') && await page.isVisible('#bqx-wc'), 'examples: choosing the coverage leaves them open');
+      await wc.click();
+      ok(!await page.isVisible('#bqx-wc') && await page.isChecked('input[value="wc"]'), 'examples: closing them keeps the choice');
+      ok(opts === 21 && sp > 1, 'D: 21 activity choices in the Spanish form (' + opts + ')');
         await ctx.close();
       }
     });

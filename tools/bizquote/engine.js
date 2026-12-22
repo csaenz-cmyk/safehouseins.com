@@ -212,14 +212,25 @@
       + '<p class="note bqsaved"><svg class="i"><use href="#lock"/></svg> ' + t('ui.privacy') + '</p>';
   }
 
+  // "Examples" under each coverage: three everyday cases and what it usually
+  // leaves out. Outside the label, so opening it never ticks the coverage.
+  function examples(c) {
+    if (!D['cov.' + c + '.ex1']) return '';
+    var id = 'bqx-' + c, li = '';
+    for (var i = 1; D['cov.' + c + '.ex' + i]; i++) li += '<li>' + t('cov.' + c + '.ex' + i) + '</li>';
+    return '<button type="button" class="bqinfo" data-bq="info" aria-expanded="false" aria-controls="' + id + '" aria-label="'
+      + esc(plain(t('ui.exAria', { name: t('cov.' + c + '.name') }))) + '"><i aria-hidden="true">i</i>' + t('ui.exBtn') + '</button>'
+      + '<div class="bqex" id="' + id + '" hidden><b>' + t('ui.exWhen') + '</b><ul>' + li + '</ul>'
+      + '<p><b>' + t('ui.exNot') + ':</b> ' + t('cov.' + c + '.not') + '</p><p class="bqexn">' + t('ui.exNote') + '</p></div>';
+  }
   function coveragePage() {
     var sug = S.suggest[st.a.industry] || [];
     var order = sug.concat(S.coverages.filter(function (c) { return sug.indexOf(c) < 0; })).concat(S.extra);
     return '<div class="opts bqcov" role="group" aria-label="' + esc(plain(t('page.coverages.h'))) + '">' + order.map(function (c) {
       var on = st.cov.indexOf(c) > -1, s = sug.indexOf(c) > -1;
-      return '<label class="opt ck' + (on ? ' on' : '') + '"><input type="checkbox" name="bqcov" value="' + c + '"' + (on ? ' checked' : '') + '>'
+      return '<div class="opt ck' + (on ? ' on' : '') + '"><label class="bqcl"><input type="checkbox" name="bqcov" value="' + c + '"' + (on ? ' checked' : '') + '>'
         + '<span class="tx"><b>' + t('cov.' + c + '.name') + '</b><small>' + t('cov.' + c + '.desc') + '</small>'
-        + (s ? '<em class="bqsug">' + t('ui.suggested') + '</em>' : '') + '</span><span class="rd"></span></label>';
+        + (s ? '<em class="bqsug">' + t('ui.suggested') + '</em>' : '') + '</span><span class="rd"></span></label>' + examples(c) + '</div>';
     }).join('') + '</div>'
       + '<p class="warn bqnote" data-note="bop"><span>' + t('ui.bopNote') + '</span></p>'
       + '<p class="warn bqnote" data-note="advice"><span>' + t('ui.adviceNote') + '</span></p>';
@@ -436,6 +447,10 @@
     if (!b || !root.contains(b)) return;
     var a = b.getAttribute('data-bq');
     if (a === 'next') return next();
+    if (a === 'info') {
+      var x = document.getElementById(b.getAttribute('aria-controls'));
+      x.hidden = !x.hidden; b.setAttribute('aria-expanded', String(!x.hidden)); return;
+    }
     if (a === 'review') { if (validate(true)) { fromReview = false; go('review'); } return; }
     if (a === 'resume') { var d = pendingDraft; pendingDraft = null; st = d; restoreContact(); return go(st.page); }
     if (a === 'restart') { pendingDraft = null; try { localStorage.removeItem(KEY); } catch (x) {} return draw(); }
